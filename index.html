@@ -1254,6 +1254,15 @@ body.werk #scrPlay .stage { background: rgba(255, 252, 240, .2); }
 body.werk .taskrow .task { background: rgba(8, 60, 56, .45); }
 body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #b8e2b0 58%, #7cbf6a 72%, #5e9e48 100%); border-color: #e6fbf6; outline-color: #5fb8ad; }
 .tank .biberteich { position: absolute; left: 26%; right: 26%; bottom: 9%; height: 12%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #bfe8ff, #4aa3d8 70%); opacity: .85; }
+/* Schriftlich rechnen (Eulenklasse) */
+.schr { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.schr-g { display: grid; grid-template-columns: repeat(var(--cols), clamp(38px, 7vw, 58px)); background: #fffdf5; border-radius: 20px; padding: 12px 16px; box-shadow: 0 6px 0 var(--sand-edge), 0 12px 24px var(--shadow);
+  background-image: linear-gradient(#e3edf7 1px, transparent 1px), linear-gradient(90deg, #e3edf7 1px, transparent 1px); background-size: clamp(38px, 7vw, 58px) clamp(38px, 7vw, 58px); background-position: 16px 12px; }
+.schr-c { height: clamp(38px, 7vw, 58px); display: grid; place-items: center; font-size: clamp(26px, 5vw, 40px); font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.schr-c.hd { font-size: 14px; color: #6f8396; height: 24px; }
+.schr-c.cy { height: 26px; font-size: 18px; color: #c2410c; align-self: start; } .schr-c.ln { height: 0; border-top: 4px solid #17324a; }
+.schr-c.rs.slot { border: 3px dashed var(--sand-edge); border-radius: 10px; margin: 3px; height: auto; aspect-ratio: 1; background: #fff; }
+.schr-c.rs.act { border: 4px solid var(--gold); box-shadow: 0 0 0 4px rgba(255,215,94,.5); } .schr-c.rs.ok { border: 3px solid var(--good); background: #e3f6e8; color: #145c2c; }
 .qroom.werk-r { background: linear-gradient(160deg, #fff1c9, #f9d48b 60%, #c98a1d); --edge: #7a520f; }
 .qroom.otter-r { background: linear-gradient(160deg, #c9f2ec, #86cfc6 60%, #3c9d91); --edge: #1f6159; }
 /* Schreibschrift (Lateinische Ausgangsschrift) für ganze Wörter: Schrift „Playwrite DE LA“, Copyright 2023 The Playwrite Project Authors
@@ -4489,6 +4498,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const fit = () => fitEq(card); requestAnimationFrame(fit);
     if (eqObs) { eqObs.disconnect(); eqObs.observe(card); if (box.parentElement) eqObs.observe(box.parentElement); }
     let cur = 0;
+    L.padAns = () => slots[cur] && slots[cur].a;   // für automatische Tests
     const mark = () => slots.forEach((s, i) => s.el.classList.toggle("act", i === cur));
     mark();
     numPad(box, (k) => {
@@ -8140,7 +8150,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
   }
   // Reihenfolge auf der Karte: oben die Vokale, darunter die häufigen Buchstaben, unten die seltenen
-  const LA_ROWS = [["🅰️ Vokale", "aeiouäöü"], ["⭐ Häufige Buchstaben", "nrstdhlmcgbkwf"], ["🔍 Seltene Buchstaben", "zpvjßyxq"]];
+  const LA_ROWS = [["👑 Silbenkönige (Vokale)", "aeiouäöü"], ["⭐ Häufige Buchstaben", "nrstdhlmcgbkwf"], ["🔍 Seltene Buchstaben", "zpvjßyxq"]];
   const LA_PAIRS = LA_ROWS.flatMap(r => [...r[1]]).map(k => [k, k === "ß" ? null : k.toUpperCase()]);
   const LA_COL = ["#e63946", "#f77f00", "#e0a400", "#2a9d8f", "#3a86ff", "#7b4fc9", "#d1495b", "#43aa8b"];
   const LAABC = LA_PAIRS.map(([k, K], i) => ({
@@ -9087,6 +9097,143 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     llLevel("saetze", "Sätze lesen", "📜", "#f77f00", ["Lies einen kurzen Satz und finde das Bild.", "Lies den Satz genau.", "Lies den Satz Wort für Wort."], `${lwFont("Mama malt.")} → 👩`)
   ];
 
+  /* ======================= Eulenklasse: Rechnen bis 1 Million =======================
+     Plus und Minus: leicht = glatte Zahlen im Kopf (Analogie zur kleinen Aufgabe), mittel = halbschriftlich in Schritten nach Stellenwerten,
+     schwer = schriftlich rechnen (Stellenwerttafel, von rechts, mit Übertrag; Minus als Ergänzungsverfahren).
+     Mal und Geteilt: nur Einer und glatte Zahlen – immer über die kleine Einmaleins-Aufgabe, nie schriftlich. */
+  const PW = [1, 10, 100, 1000, 10000, 100000, 1000000];
+  const glatt = (lo, hi) => { const k = rint(lo, hi); return rint(1, 9) * PW[k]; };      // eine Ziffer, Rest Nullen
+  const nulls = (n) => { let k = 0; while (n && n % 10 === 0) { n /= 10; k++; } return k; };
+  const stell = (n) => { const k = String(n).length - 1; return ["Einer", "Zehner", "Hunderter", "Tausender", "Zehntausender", "Hunderttausender"][k] || ""; };
+  // Schriftliches Rechnen: Stellen von rechts nach links, Übertrag wird klein mitgeschrieben (Minus: Ergänzen mit Übertrag)
+  function schriftlich(stage, x, factor) {
+    const P = x.op === "+", A = String(x.a), B = String(x.b), R = String(x.r), cols = Math.max(A.length, B.length, R.length) + 1;
+    const dig = (s, i) => { const k = s.length - 1 - i; return k >= 0 ? +s[k] : null; };   // i = Stelle von rechts
+    const box = el("div", "schr"), grid = el("div", "schr-g"); grid.style.setProperty("--cols", cols);
+    const cell = (cls, t) => { const c = el("div", "schr-c " + (cls || ""), t == null ? "" : String(t)); grid.appendChild(c); return c; };
+    const head = ["", "HT", "ZT", "T", "H", "Z", "E"].slice(-cols);
+    head.forEach(h => cell("hd", h));
+    for (let i = cols - 1; i >= 0; i--) cell("dg", dig(A, i));
+    for (let i = cols - 1; i >= 0; i--) cell("dg", i === cols - 1 ? (P ? "+" : MI) : dig(B, i));
+    const carry = []; for (let i = cols - 1; i >= 0; i--) carry[i] = cell("cy", "");
+    for (let i = 0; i < cols; i++) cell("ln", "");
+    const res = []; for (let i = cols - 1; i >= 0; i--) res[i] = cell("rs" + (i < R.length ? " slot" : ""), "");
+    box.appendChild(grid); stage.appendChild(box);
+    let i = 0, c = 0;   // aktuelle Stelle, Übertrag
+    const mark = () => res.forEach((r, k) => r.classList.toggle("act", k === i && !L.locked));
+    const colInfo = () => {
+      const a = dig(A, i) || 0, b = dig(B, i) || 0;
+      if (P) { const s = a + b + c; return { want: s % 10, nc: s >= 10 ? 1 : 0, tip: `${a} + ${b}${c ? " + 1 (Übertrag)" : ""} = ${s}.` + (s >= 10 ? ` Schreib ${s % 10}, merk dir 1.` : "") }; }
+      const lowv = b + c, top = a >= lowv ? a : a + 10;
+      return { want: top - lowv, nc: a >= lowv ? 0 : 1, tip: `Ergänze: ${b}${c ? " + 1 (Übertrag) = " + lowv : ""} – wie viel fehlt bis ${top}?` + (top > a ? ` (${a} ist zu klein, also bis ${top}.) Schreib ${top - lowv}, merk dir 1.` : "") };
+    };
+    mark();
+    numPad(box, (k) => {
+      if (L.locked || k === "del" || k === "ok") return;
+      const ci = colInfo();
+      if (+k === ci.want) {
+        res[i].textContent = k; res[i].classList.add("ok"); tone([600 + i * 60], 0.05);
+        c = ci.nc; if (c && i + 1 < cols) { carry[i + 1].textContent = "1"; carry[i + 1].classList.add("on"); }
+        i++;
+        if (i >= R.length) { L.locked = true; mark(); award(box, factor); hint(praise() + ` ${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b)} = ${fmtN(x.r)}`, true); speak(`${x.a} ${opW(x.op)} ${x.b} gleich ${x.r}.`); done(1900); return; }
+        mark();
+      } else { L.colMiss = (L.colMiss || 0) + 1; miss(res[i], ci.tip); }
+    });
+    L.speakNow = () => speak(`Rechne schriftlich: ${x.a} ${opW(x.op)} ${x.b}. Fang rechts bei den Einern an.`);
+  }
+  function erItems(id, d) {
+    const n = 7;
+    if (id === "plusminus") return gen(n, (k) => {
+      const op = k % 2 ? "−" : "+";
+      if (d === "leicht") {   // glatte Zahlen: 300 000 + 200 000, 70 000 − 40 000, auch gemischte Stellen 400 000 + 30 000
+        const e = rint(3, 5), mix = k > 3; let a = rint(1, 9) * PW[e], b = mix ? rint(1, 9) * PW[e - 1] : rint(1, 9) * PW[e];
+        if (op === "+" && a + b >= 1e6) return null; if (op === "−" && b >= a) { [a, b] = [b, a]; if (b >= a) return null; }
+        return { kind: "erglatt", a, op, b, r: op === "+" ? a + b : a - b, small: mix ? null : [a / PW[e], b / PW[e], PW[e]], lab: a + op + b };
+      }
+      if (d === "mittel") {   // halbschriftlich: zweite Zahl hat zwei Stellen (z. B. 23 000 + 4 500): erst die großen, dann die kleinen Stellen
+        const e = rint(3, 4), a = rint(11, 98) * PW[e - 1] + rint(0, 9) * PW[e - 2], b1 = rint(1, 9) * PW[e], b2 = rint(1, 9) * PW[e - 1], b = b1 + b2;
+        const r = op === "+" ? a + b : a - b; if (r <= 0 || r >= 1e6) return null;
+        return { kind: "erschritt", a, op, b, b1, b2, r, lab: a + op + b };
+      }
+      // schwer: schriftlich, vier- bis sechsstellig, mit Übertrag
+      const len = k < 2 ? 4 : k < 5 ? 5 : 6, a = rint(PW[len - 1] * 2, PW[len] - 1), b = rint(PW[len - 2] * 3, op === "+" ? Math.min(PW[len] - 1, 999999 - a) : a - 1);
+      if (b <= 0) return null; const r = op === "+" ? a + b : a - b; if (r >= 1e6) return null;
+      return { kind: "erschr", a, op, b, r, lab: a + op + b };
+    });
+    if (id === "mal") return gen(n, (k) => {
+      if (d === "leicht") { const a = rint(2, 9), g = glatt(1, 3), r = a * g; return { kind: "ermal", a, b: g, r, lab: a + "x" + g }; }
+      if (d === "mittel") { const a = rint(3, 9), g = glatt(2, 5), r = a * g; if (r >= 1e6) return null; return k % 3 === 2 ? { kind: "ermalp", a, b: g, r, lab: "p" + a + "x" + g } : { kind: "ermal", a, b: g, r, lab: a + "x" + g }; }
+      const a = glatt(1, 2), b = glatt(1, 4), r = a * b; if (r >= 1e6 || r < 1000) return null; return { kind: "ermal", a, b, r, lab: a + "x" + b };   // glatt mal glatt: 40 · 300
+    });
+    return gen(n, (k) => {   // geteilt: Ergebnis kommt immer aus dem Einmaleins
+      if (d === "leicht") { const b = rint(2, 9), q = glatt(1, 3); return { kind: "erdiv", a: b * q, b, q, lab: b * q + ":" + b }; }
+      if (d === "mittel") { const b = rint(3, 9), q = glatt(2, 5), a = b * q; if (a >= 1e6) return null; return { kind: "erdiv", a, b, q, lab: a + ":" + b }; }
+      const b = glatt(1, 2), q = glatt(0, 3), a = b * q; if (a >= 1e6 || a < 1000) return null; return { kind: "erdiv", a, b, q, lab: a + ":" + b };   // glatt durch glatt: 24 000 : 300
+    });
+  }
+  // kleine Einmaleins-Aufgabe zu glatten Zahlen: 7 · 8 000 → 7 · 8; 40 · 300 → 4 · 3
+  const kern = (n) => n / PW[nulls(n)];
+  function erRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
+    if (x.kind === "erglatt") {
+      task("Rechne mit glatten Zahlen!");
+      const col = mathRow(stage, null), lines = [];
+      if (x.small) lines.push({ t: [{ t: "🐣", c: "tag" }, x.small[0], opS(x.op), x.small[1], "=", { a: x.op === "+" ? x.small[0] + x.small[1] : x.small[0] - x.small[1] }], c: "small" });
+      lines.push({ t: [fmtN(x.a), opS(x.op), fmtN(x.b), "=", { a: x.r }] });
+      padTask(col, { layout: eqLayout(lines), maxLen: 7, group: true, say: `${x.a} ${opW(x.op)} ${x.b}`, factor: f,
+        why: (k, v) => k === 0 && x.small ? "Rechne die kleine Aufgabe ohne Nullen." : x.small ? `Das ist die kleine Aufgabe mit ${stell(x.small[2]).replace(/er$/, "ern")}: Häng die Nullen wieder an.` : `Schau auf die Stellen: ${fmtN(x.a)} hat ${stell(x.a)}, ${fmtN(x.b)} hat ${stell(x.b)}.`,
+        okText: `${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b)} = ${fmtN(x.r)}`, okSay: `${x.a} ${opW(x.op)} ${x.b} gleich ${x.r}.` });
+      return;
+    }
+    if (x.kind === "erschritt") {
+      task("Rechne in Schritten: erst die großen Stellen!");
+      const m = x.op === "+" ? x.a + x.b1 : x.a - x.b1, col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout([{ t: [fmtN(x.a), opS(x.op), fmtN(x.b), "=", { t: "?", c: "qmark" }], c: "eqhead" },
+          { t: [{ t: "1.", c: "tag" }, fmtN(x.a), opS(x.op), { t: fmtN(x.b1), c: "stepnum" }, "=", { a: m }], c: "step" },
+          { t: [{ t: "2.", c: "tag" }, { ref: 0 }, opS(x.op), { t: fmtN(x.b2), c: "stepnum" }, "=", { a: x.r }], c: "step" }]), maxLen: 7, group: true, say: `${x.a} ${opW(x.op)} ${x.b}. Rechne in zwei Schritten.`, factor: f,
+        why: (k, v) => k === 0 ? `Nur die ${stell(x.b1)}: ${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b1)}.` : `Jetzt noch die ${stell(x.b2)}: ${opS(x.op)} ${fmtN(x.b2)}.`,
+        onDone: () => { const q = col.querySelector(".qmark"); if (q) { q.textContent = fmtN(x.r); q.classList.add("ok"); } }, okText: `${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b)} = ${fmtN(x.r)}`, okSay: `${x.a} ${opW(x.op)} ${x.b} gleich ${x.r}.` });
+      return;
+    }
+    if (x.kind === "erschr") { task(x.op === "+" ? "Rechne schriftlich: Plus!" : "Rechne schriftlich: Minus!"); return schriftlich(stage, x, f); }
+    if (x.kind === "ermal" || x.kind === "ermalp") {
+      const ka = kern(x.a), kb = kern(x.b), z = nulls(x.a) + nulls(x.b), col = mathRow(stage, null);
+      task(x.kind === "ermalp" ? "Welche Zahl fehlt?" : "Rechne mit der kleinen Aufgabe!");
+      const lines = x.kind === "ermalp" ? [{ t: [{ a: x.a }, MAL, fmtN(x.b), "=", fmtN(x.r)] }]
+        : [{ t: [{ t: "🐣", c: "tag" }, ka, MAL, kb, "=", { a: ka * kb }], c: "small" }, { t: [fmtN(x.a), MAL, fmtN(x.b), "=", { a: x.r }] }];
+      padTask(col, { layout: eqLayout(lines), maxLen: 7, group: true, say: x.kind === "ermalp" ? `Wie viel mal ${x.b} gleich ${x.r}?` : `${x.a} mal ${x.b}`, factor: f,
+        why: (k, v) => x.kind === "ermalp" ? `Denk an die kleine Aufgabe: ? ${MAL} ${kb} = ${x.a * kb}.` : k === 0 ? malWhy(ka, kb, v) : `${ka * kb} und dann noch ${z} ${z === 1 ? "Null" : "Nullen"} anhängen.`,
+        okText: `${fmtN(x.a)} ${MAL} ${fmtN(x.b)} = ${fmtN(x.r)}`, okSay: `${x.a} mal ${x.b} gleich ${x.r}.` });
+      return;
+    }
+    if (x.kind === "erdiv") {
+      const zb = nulls(x.b), ka = x.a / PW[zb], kb = kern(x.b), kq = kern(x.q), col = mathRow(stage, null);
+      task("Teile mit der kleinen Aufgabe!");
+      padTask(col, { layout: eqLayout([{ t: [{ t: "🐣", c: "tag" }, kq * kb, ":", kb, "=", { a: kq }], c: "small" }, { t: [fmtN(x.a), ":", fmtN(x.b), "=", { a: x.q }] }]), maxLen: 7, group: true, say: `${x.a} geteilt durch ${x.b}`, factor: f,
+        why: (k, v) => k === 0 ? `Welche Zahl mal ${kb} gibt ${kq * kb}?` : zb ? `Streich bei beiden Zahlen gleich viele Nullen: ${fmtN(ka)} : ${kb}. Dann rechne.` : `Probe: ${fmtN(v)} ${MAL} ${x.b} = ${fmtN(v * x.b)}. Passt das zu ${fmtN(x.a)}?`,
+        okText: `${fmtN(x.a)} : ${fmtN(x.b)} = ${fmtN(x.q)}, weil ${fmtN(x.q)} ${MAL} ${fmtN(x.b)} = ${fmtN(x.a)}`, okSay: `${x.a} geteilt durch ${x.b} gleich ${x.q}.` });
+      return;
+    }
+  }
+  const erLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: (d) => ex[DK.indexOf(d)] || ex[2], say: (d) => intro[DK.indexOf(d)] || intro[2],
+    build(d) { return erItems(id, d === "experte" ? "schwer" : d); }, render: erRender,
+    explain: (x) => {
+      if (!x) return { html: "", say: "" };
+      if (x.kind === "erschr") return { html: `<p><b>Schriftlich rechnen:</b> Schreib die Zahlen genau untereinander – Einer unter Einer, Zehner unter Zehner.</p><p>Fang <b>rechts bei den Einern</b> an. ${x.op === "+" ? "Ist eine Stelle 10 oder mehr, schreibst du die Einer hin und merkst dir 1 für die nächste Stelle." : "Ergänze von unten nach oben: Wie viel fehlt bis zur oberen Ziffer? Ist sie zu klein, rechne bis 10 mehr und merk dir 1 für die nächste Stelle."}</p>`, say: x.op === "+" ? "Fang rechts bei den Einern an. Ist eine Stelle zehn oder mehr, merk dir eins für die nächste Stelle." : "Fang rechts an und ergänze von unten nach oben. Ist die obere Ziffer zu klein, rechne bis zehn mehr und merk dir eins." };
+      if (x.kind === "erschritt") return { html: `<p>Zerlege die zweite Zahl: ${fmtN(x.b)} = ${fmtN(x.b1)} + ${fmtN(x.b2)}.</p><p>1. ${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b1)} = ${fmtN(x.op === "+" ? x.a + x.b1 : x.a - x.b1)}<br>2. … ${opS(x.op)} ${fmtN(x.b2)} = <b>${fmtN(x.r)}</b></p>`, say: "Zerlege die zweite Zahl und rechne erst die großen Stellen, dann die kleinen." };
+      if (x.kind === "erglatt") return { html: `<p>Bei glatten Zahlen hilft die kleine Aufgabe${x.small ? `: ${x.small[0]} ${opS(x.op)} ${x.small[1]} = ${x.op === "+" ? x.small[0] + x.small[1] : x.small[0] - x.small[1]}. Also ${fmtN(x.a)} ${opS(x.op)} ${fmtN(x.b)} = <b>${fmtN(x.r)}</b>` : ". Achte darauf, welche Stelle sich ändert"}.</p>`, say: "Bei glatten Zahlen hilft die kleine Aufgabe." };
+      if (x.kind === "erdiv") return { html: `<p>${fmtN(x.a)} : ${fmtN(x.b)} – denk an die kleine Aufgabe ${kern(x.q) * kern(x.b)} : ${kern(x.b)} = ${kern(x.q)}.</p><p>Probe mit Mal: ${fmtN(x.q)} ${MAL} ${fmtN(x.b)} = ${fmtN(x.a)}</p>`, say: "Denk an die kleine Aufgabe aus dem Einmaleins und mach die Probe mit mal." };
+      return { html: `<p>${fmtN(x.a)} ${MAL} ${fmtN(x.b)}: Rechne zuerst die kleine Aufgabe ${kern(x.a)} ${MAL} ${kern(x.b)} = ${kern(x.a) * kern(x.b)}.</p><p>Dann hängst du alle Nullen an: <b>${fmtN(x.r)}</b></p>`, say: "Rechne zuerst die kleine Aufgabe ohne Nullen. Dann hängst du alle Nullen an." };
+    } });
+  const EULERECHNEN = [
+    erLevel("plusminus", "Plus und Minus", "➕", "#3a86ff", ["Glatte Zahlen im Kopf: 300 000 + 200 000 – die kleine Aufgabe hilft.", "In Schritten rechnen: erst die großen Stellen, dann die kleinen.", "Schriftlich rechnen: Stelle für Stelle, mit Übertrag."],
+      ["3 + 2 → 300 000 + 200 000 = <b>500 000</b>", "23 000 + 4 500 → 27 000 → <b>27 500</b>", "45 678 + 37 845 = <b>83 523</b>"]),
+    erLevel("mal", "Malnehmen", "✖️", "#7b4fc9", ["Einer mal glatte Zahl: 4 · 2 000 – erst 4 · 2.", "Größere glatte Zahlen und Platzhalter-Aufgaben.", "Glatte Zahl mal glatte Zahl: 40 · 300."],
+      ["4 · 2 = 8 → 4 · 2 000 = <b>8 000</b>", "7 · 60 000 = <b>420 000</b>", "4 · 3 = 12 → 40 · 300 = <b>12 000</b>"]),
+    erLevel("geteilt", "Teilen", "➗", "#2a9d8f", ["Glatte Zahl geteilt durch einen Einer: 8 000 : 4.", "Große glatte Zahlen teilen: 42 000 : 6.", "Glatte Zahl durch glatte Zahl: 24 000 : 300."],
+      ["8 : 4 = 2 → 8 000 : 4 = <b>2 000</b>", "42 : 6 = 7 → 42 000 : 6 = <b>7 000</b>", "240 : 3 = 80 → 24 000 : 300 = <b>80</b>"])
+  ];
+
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -9130,6 +9277,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // ---- Eulenklasse (Eddie) ----
     { id: "million", world: "eule", name: "Zahlen bis 1 Million", title: "Millionen-Inseln", sub: "Zahlenraum bis 1 000 000", icon: "🔢", ready: true, levels: MILLION, award: "Millionen-Profi", hunter: "Millionen",
       bonusPlan: [["nachbarzahlen", "schwer", 2], ["nachbartausender", "mittel", 2], ["stellenwert", "schwer", 2], ["zahlwoerter", "leicht", 2], ["plaettchen", "schwer", 2], ["zahlenstrahl", "mittel", 2], ["ordnen", "mittel", 1]] },
+    { id: "eulerechnen", world: "eule", name: "Rechnen bis 1 Million", title: "Rechen-Inseln", sub: "Plus, Minus, Mal und Geteilt", icon: "🧮", ready: true, levels: EULERECHNEN, award: "Rechen-Eule", hunter: "Rechen", noExpert: true,
+      bonusPlan: [["plusminus", "leicht", 1], ["plusminus", "mittel", 2], ["plusminus", "schwer", 2], ["mal", "mittel", 2], ["mal", "schwer", 1], ["geteilt", "mittel", 2], ["geteilt", "schwer", 1]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
       bonusPlan: [["kern", "schwer", 2], ["geteilt", "mittel", 2], ["geteilt", "schwer", 1], ["luecke", "schwer", 2], ["kniff", "schwer", 1], ["gross", "mittel", 2], ["sach", "schwer", 1]] },
     // ---- Schachschule (auf der kleinen Schach-Insel vor der Schule, mit dem Schachpferd Hopsi) ----
@@ -10897,7 +11046,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Eddie fliegen?` : S.name ? `Hallo ${S.name}! Wohin soll Eddie fliegen?` : "Wohin soll Eddie fliegen?";
     updateFoot(); freiHello();
     show("scrHome");
-    const P = portrait(), mc = CHAPTERS.find(c => c.id === "million"), wc = CHAPTERS.find(c => c.id === "eddiewerk");
+    const P = portrait(), mc = CHAPTERS.find(c => c.id === "million"), wc = CHAPTERS.find(c => c.id === "eddiewerk"), rc = CHAPTERS.find(c => c.id === "eulerechnen");
     const pos = P ? { tree: [300, 1610], m: [180, 1180], wk: [420, 760], soon: [260, 300], w: 600, h: 1830, r0: 96 } : { tree: [190, 420], m: [520, 320], wk: [850, 420], soon: [1160, 320], w: 1320, h: 660, r0: 96 };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtE = i; save(); swimTo(i, renderMap); };
@@ -10910,12 +11059,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         deco: [[-0.55, -0.3, "🌲", 0.46], [0.56, -0.26, "⭐", 0.32]], aria: "Millionen-Inseln: Zahlenraum bis eine Million", ch: mc, tap: enter(mc) },
       { x: pos.wk[0], y: pos.wk[1], r: pos.r0, icon: "🛠️", grass: "#e9c46a", label: "Eddies Werkstatt", big: true, sub: starTotal(wc) ? chapSub(wc) : "✨ Neu: Einmaleins!", subGold: !starTotal(wc), next: !starTotal(wc) && !!starTotal(mc),
         deco: [[-0.55, -0.3, "🔨", 0.4], [0.56, -0.26, "✖️", 0.32]], aria: "Eddies Werkstatt: Einmaleins-Wiederholung", ch: wc, tap: enter(wc) },
-      { x: pos.soon[0], y: pos.soon[1], r: pos.r0 * 0.82, icon: "🧮", label: "Rechnen bis 1 Million", big: true, sub: "🚧 Bald geht's los!", fog: true, fogIcon: "🚧",
-        deco: [[-0.5, -0.3, "🌲", 0.44]], aria: "Rechnen bis eine Million, kommt bald",
-        tap: (i) => { S.homeAtE = i; save(); swimTo(i, () => openSheet(c => { sheetTop(c, "🧮", "Rechnen bis 1 Million", "kommt bald"); c.appendChild(el("p", "note", "🚧 Hier bauen wir gerade neue Inseln. Bald kann Eddie hier landen!")); })); } }
+      { x: pos.soon[0], y: pos.soon[1], r: pos.r0, icon: "🧮", grass: "#bde0fe", label: "Rechnen bis 1 Million", big: true, sub: starTotal(rc) ? chapSub(rc) : "✨ Neu!", subGold: !starTotal(rc), next: !starTotal(rc) && !!starTotal(mc),
+        deco: [[-0.5, -0.3, "🌲", 0.44], [0.56, -0.26, "➗", 0.32]], aria: "Rechen-Inseln: Plus, Minus, Mal und Geteilt bis eine Million", ch: rc, tap: enter(rc) }
     ];
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, "faint"]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, islandsDoneCount(rc) ? "done" : ""]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
     setCoins(false);
   }
 
@@ -12466,7 +12614,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const FREI_NAME = { vorlaeufer: ["Hör-Inseln", "den Hör-Inseln"], buchstaben: ["Buchstaben-Inseln", "den Buchstaben-Inseln"], nomen: ["Nomen-Inseln", "den Nomen-Inseln"], leuchtturm: ["Leuchtturm-Insel", "der Leuchtturm-Insel"],
     lesen: ["Lese-Lagune", "der Lese-Lagune"], rechtschreibung: ["Rechtschreib-Inseln", "den Rechtschreib-Inseln"], zahlen: ["Zahlen-Inseln", "den Zahlen-Inseln"],
     rechnen: ["Plus-Minus-Inseln", "den Plus-Minus-Inseln"], plus10: ["Plus über den Zehner", "der Insel Plus über den Zehner"], minus10: ["Minus über den Zehner", "der Insel Minus über den Zehner"], werkstatt: ["Pollys Werkstatt", "Pollys Werkstatt"], schrittweise: ["Schritte-Inseln", "den Schritte-Inseln"],
-    eddiewerk: ["Eddies Werkstatt", "Eddies Werkstatt"], schachbrett: ["Brett-Inseln", "den Brett-Inseln"], schachpartie: ["Partie-Inseln", "den Partie-Inseln"], schachzuege: ["Zug-Inseln", "den Zug-Inseln"], schachmatt: ["Matt-Inseln", "den Matt-Inseln"], schachmeister: ["Meister-Inseln", "den Meister-Inseln"] };
+    eddiewerk: ["Eddies Werkstatt", "Eddies Werkstatt"], eulerechnen: ["Eulen-Rechen-Inseln", "den Eulen-Rechen-Inseln"], schachbrett: ["Brett-Inseln", "den Brett-Inseln"], schachpartie: ["Partie-Inseln", "den Partie-Inseln"], schachzuege: ["Zug-Inseln", "den Zug-Inseln"], schachmatt: ["Matt-Inseln", "den Matt-Inseln"], schachmeister: ["Meister-Inseln", "den Meister-Inseln"] };
   function freiParse() {
     if (SCHOOL) return null;
     const m = location.hash.match(/(?:^#|&)f=([A-Za-z0-9_-]+)/); if (!m) return null;
