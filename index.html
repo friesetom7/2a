@@ -1263,6 +1263,19 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .schr-c.cy { height: 26px; font-size: 18px; color: #c2410c; align-self: start; } .schr-c.ln { height: 0; border-top: 4px solid #17324a; }
 .schr-c.rs.slot { border: 3px dashed var(--sand-edge); border-radius: 10px; margin: 3px; height: auto; aspect-ratio: 1; background: #fff; }
 .schr-c.rs.act { border: 4px solid var(--gold); box-shadow: 0 0 0 4px rgba(255,215,94,.5); } .schr-c.rs.ok { border: 3px solid var(--good); background: #e3f6e8; color: #145c2c; }
+/* Schach: Blitzblick, Tagebuch */
+.chpicbox .cb.small { --bs: min(300px, 62vw); }
+.chblitz.zu .cb-grid { filter: blur(18px) grayscale(.6); transition: filter .4s; }
+.chdiary { background: #fff8e1; border-radius: 18px; padding: 10px 14px; margin: 8px auto; max-width: 520px; text-align: center; }
+.opt.chname, .cha .opt.chname { flex: 1 1 100%; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.25; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: manual; min-width: 0; width: 100%; padding: 10px 14px; }
+.chd-t { font-weight: 900; color: #17324a; font-size: 18px; margin-bottom: 6px; }
+.chd-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.chd-b { background: #fff; border-radius: 16px; padding: 6px 12px; font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 #e9d8a6; display: flex; flex-direction: column; align-items: center; }
+.chd-b span { font-size: 32px; } .chd-b.on { background: #c9f0d4; box-shadow: 0 4px 0 #8fd3a3; }
+.chd-plan { display: flex; flex-direction: column; gap: 8px; align-items: stretch; background: #f3ecff; border-radius: 16px; padding: 10px; margin: 8px 0; }
+.chd-go { font-size: 20px; min-width: 0; } .chd-go small { font-size: 14px; opacity: .8; }
+.chd-list { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+.chd-e { background: #fff; border-radius: 12px; padding: 6px 10px; font-size: 16px; } .chd-d { color: #6f8396; font-weight: 700; } .chd-m { color: #c2410c; font-weight: 700; } .chd-mood { font-size: 20px; }
 .qroom.werk-r { background: linear-gradient(160deg, #fff1c9, #f9d48b 60%, #c98a1d); --edge: #7a520f; }
 .qroom.otter-r { background: linear-gradient(160deg, #c9f2ec, #86cfc6 60%, #3c9d91); --edge: #1f6159; }
 /* Schreibschrift (Lateinische Ausgangsschrift) für ganze Wörter: Schrift „Playwrite DE LA“, Copyright 2023 The Playwrite Project Authors
@@ -1809,7 +1822,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
 
   /* ---------- state ---------- */
   const KEY = "nemo-spielplatz-v2";
-  const fresh = () => ({ name: "", coins: 0, total: 0, stars: {}, perfect: {}, bonus: {}, expert: {}, aqua: [], jungle: [], wald: [], savanne: [], schatz: [], bach: [], biber: [] });
+  const fresh = () => ({ name: "", coins: 0, total: 0, stars: {}, perfect: {}, bonus: {}, expert: {}, aqua: [], jungle: [], wald: [], savanne: [], schatz: [], bach: [], biber: [], chDiary: [] });
   let S = fresh();
   // Datenschutz:
   //  - Ohne Schulserver (z. B. GitHub-Version) speichert das Spiel NICHTS: alles nur im Arbeitsspeicher, jedes Öffnen beginnt bei 0.
@@ -9234,6 +9247,430 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       ["8 : 4 = 2 → 8 000 : 4 = <b>2 000</b>", "42 : 6 = 7 → 42 000 : 6 = <b>7 000</b>", "240 : 3 = 80 → 24 000 : 300 = <b>80</b>"])
   ];
 
+  /* ======================= Schachschule: Muster, Endspiel, Training (nach anerkannten Lernmodellen, für Klasse 1–4) =======================
+     Chunking (de Groot, Chase/Simon): Mattbilder und Taktikmotive als „Bild-Wörter“ immer wieder sehen und benennen.
+     Stufenmethode (Brunia/van Wijgerden): erst Regeln und Matt (Stufe 1), dann Muster und Taktik (Stufe 2) – ohne Eröffnungstheorie.
+     Capablanca: Endspiele mit wenigen Figuren (aktiver König, Quadratregel, Dame sperrt ein, Patt erkennen).
+     Deliberate Practice (Ericsson): gezielt an der eigenen Grenze, sofortige Rückmeldung, Fehler nachbesprechen.
+     Botwinnik: Schach-Tagebuch – nach jeder Insel kurz festhalten, wie es lief; Hopsi schlägt die nächste Übung vor. */
+  const chPinned = (pos, side) => {   // gefesselte Figuren: Zieht diese Figur weg, steht der eigene König im Schach
+    const opp = chOther(side);
+    if (chInCheck(pos, side)) return [];
+    return chPieces(pos, side).filter(s => { if (pos[s][1] === "K") return false; const p = Object.assign({}, pos); delete p[s]; return chInCheck(p, side); });
+  };
+  const chHang = (pos, side) => {     // hängende Figuren: angegriffen und ungedeckt – oder von einer billigeren Figur angegriffen
+    const opp = chOther(side);
+    return chPieces(pos, side).filter(s => { const t = pos[s][1]; if (t === "K") return false; const at = chAttackers(pos, s, opp); if (!at.length) return false;
+      const def = chAttackers(pos, s, side); return !def.length || Math.min(...at.map(q => PVAL[pos[q][1]] || 99)) < PVAL[t]; });
+  };
+  const chRnd = (pos, code, rs) => { for (let k = 0; k < 80; k++) { const s = sqOf(rint(0, 7), rs ? chPickOne(rs) : rint(0, 7)); if (pos[s] || (code[1] === "B" && (s[1] === "1" || s[1] === "8"))) continue; pos[s] = code; return s; } return null; };
+  const chKings = (pos) => { const wk = chRnd(pos, "wK"), bk = chRnd(pos, "bK"); return wk && bk && chDist(wk, bk) >= 2 ? [wk, bk] : null; };
+  const chOkStart = (pos) => !chInCheck(pos, "w") && !chInCheck(pos, "b");
+
+  /* ---------- Muster-Inseln (Stufe 2): Mattbilder, Blitzblick, Fesselung, Doppelangriff, Spieß ---------- */
+  const MATT_NAMES = { treppe: "Treppenmatt", grund: "Grundreihenmatt", dameK: "Matt mit Dame und König", turmK: "Matt mit Turm und König" };
+  const MATT_TIP = { treppe: "Zwei Türme (oder Turm und Dame) sperren zwei Reihen hintereinander.", grund: "Der König ist hinter seinen eigenen Bauern eingesperrt – ein Turm oder die Dame setzt auf der letzten Reihe matt.",
+    dameK: "Die Dame steht ganz nah am König, der eigene König beschützt sie.", turmK: "Der König steht am Rand, der eigene König steht ihm gegenüber, der Turm setzt auf der Randreihe matt." };
+  function chMateAfter(pos) { const m = chLegal(pos, "w").find(([f, t]) => chMate(chMove(pos, f, t), "b")); return m ? { m, after: chMove(pos, m[0], m[1]) } : null; }
+  function chMattBild(d) {
+    const kinds = d === "leicht" ? ["treppe", "grund"] : d === "mittel" ? ["treppe", "grund", "dameK"] : ["treppe", "grund", "dameK", "turmK"];
+    for (let g = 0; g < 60; g++) {
+      const kind = chPickOne(kinds), base = chBase([kind])[0], r = chMateAfter(base); if (!r) continue;
+      return { kind: "cmbild", typ: kind, pos: r.after, opts: kinds, m: r.m, lab: "b" + chStr(r.after) };
+    }
+    return null;
+  }
+  function chBlitz(d) {
+    for (let g = 0; g < 80; g++) {
+      const base = chBase(d === "leicht" ? ["treppe", "grund"] : ["treppe", "grund", "dameK", "turmK", "mix"])[0], want = rint(0, 1) === 1;
+      const ms = chLegal(base, "w").map(([f, t]) => chMove(base, f, t));
+      const pick = want ? ms.find(p => chMate(p, "b")) : shuffle(ms.filter(p => !chMate(p, "b") && (d === "leicht" ? true : chInCheck(p, "b"))))[0];
+      if (!pick) continue;
+      return { kind: "cmblitz", pos: pick, mate: chMate(pick, "b"), t: d === "leicht" ? 0 : d === "mittel" ? 4000 : 2500, lab: "z" + chStr(pick) };
+    }
+    return null;
+  }
+  function chPinGen(d) {
+    for (let g = 0; g < 900; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      const bk = chFind(pos, "bK")[0], t = chPickOne(d === "leicht" ? ["T", "L"] : ["T", "L", "D"]);
+      const line = chReach({ [bk]: "w" + t }, bk).filter(q => chDist(q, bk) >= 3 && !pos[q]); if (!line.length) continue;
+      const a = chPickOne(line), mid = chBetween(bk, a).filter(q => !pos[q]); if (!mid.length) continue;
+      pos[a] = "w" + t; const x = chPickOne(mid); pos[x] = chBlack(x, ["S", "L", "T", "B"]);
+      if (d === "schwer") { delete pos[a]; const fs = ALLSQ.filter(q => !pos[q] && chDist(q, a) >= 2); const st = chPickOne(fs); if (!st) continue; pos[st] = "w" + t; }
+      for (let i = 0; i < (d === "leicht" ? 1 : 3); i++) chRnd(pos, (i % 2 ? "w" : "b") + chPickOne(["B", "S", "L"]));
+      if (!chOkStart(pos) || chHang(pos, "b").length) continue;
+      if (d !== "schwer") { const pin = chPinned(pos, "b"); if (pin.length !== 1) continue; return { kind: "cmpin", pos, pin: pin[0], by: a, lab: "p" + chStr(pos) }; }
+      const good = chLegal(pos, "w").filter(([f, to]) => { if (pos[f][1] === "K") return false; const af = chMove(pos, f, to); if (chInCheck(af, "b") || chAttacked(af, to, "b")) return false;
+        return chPinned(af, "b").some(q => !chPinned(pos, "b").includes(q) && PVAL[af[q][1]] >= 3); });
+      if (good.length < 1 || good.length > 3 || chPinned(pos, "b").length) continue;
+      return { kind: "cmpinmake", pos, good, lab: "q" + chStr(pos) };
+    }
+    return null;
+  }
+  // Doppelangriff: eine Figur greift zwei schwarze Figuren an (oder König und Figur) und steht selbst sicher
+  const chForkGood = (pos, f, to) => {
+    if (pos[to] || pos[f][1] === "K") return false;
+    const af = chMove(pos, f, to); if (chAttacked(af, to, "b") && !(af[to][1] === "B" && false)) return false;
+    const hits = chReach(af, to).filter(q => af[q] && af[q][0] === "b" && (af[q][1] === "K" || !chAttackers(af, q, "b").length || PVAL[af[q][1]] > PVAL[af[to][1]]));
+    return hits.length >= 2;
+  };
+  function chForkGen(d) {
+    const types = d === "leicht" ? ["D"] : d === "mittel" ? ["D", "T", "L"] : ["D", "T", "L", "S", "B"];
+    for (let g = 0; g < 1200; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      const t = chPickOne(types), ws = chRnd(pos, "w" + t, t === "B" ? [2, 3, 4] : null);
+      for (let i = 0; i < (d === "leicht" ? 2 : 3); i++) chRnd(pos, "b" + chPickOne(["S", "L", "T", "B", "D"]));
+      if (d !== "leicht") chRnd(pos, "w" + chPickOne(["B", "S"]));
+      if (!chOkStart(pos) || chHang(pos, "b").length || chHang(pos, "w").length) continue;
+      const good = chLegal(pos, "w").filter(([f, to]) => chForkGood(pos, f, to));
+      if (!good.length || good.length > (d === "schwer" ? 2 : 1)) continue;
+      return { kind: "cmfork", pos, good, lab: "f" + chStr(pos) };
+    }
+    return null;
+  }
+  // Spieß: Schach geben – der König muss weg, dahinter steht eine wertvolle Figur
+  const chSkewer = (pos, f, to) => {
+    const af = chMove(pos, f, to); if (!chInCheck(af, "b") || chAttacked(af, to, "b") || ["T", "L", "D"].indexOf(af[to][1]) < 0) return false;
+    const bk = chFind(af, "bK")[0]; if (!chReach(af, to).includes(bk)) return false;
+    const df = Math.sign(sqF(bk) - sqF(to)), dr = Math.sign(sqR(bk) - sqR(to));
+    for (let k = 1; k < 8; k++) { const f2 = sqF(bk) + df * k, r2 = sqR(bk) + dr * k; if (!onB(f2, r2)) return false; const q = af[sqOf(f2, r2)]; if (q) return q[0] === "b" && q[1] !== "B" && PVAL[q[1]] >= 3; }
+    return false;
+  };
+  function chSkewerGen(d) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      const bk = chFind(pos, "bK")[0], t = chPickOne(d === "leicht" ? ["T"] : d === "mittel" ? ["T", "L"] : ["T", "L", "D"]);
+      const dirs = (t === "T" ? CH_STRAIGHT : t === "L" ? CH_DIAG : CH_STRAIGHT.concat(CH_DIAG)), [df, dr] = chPickOne(dirs), k = rint(2, 3);
+      const xf = sqF(bk) - df * k, xr = sqR(bk) - dr * k; if (!onB(xf, xr) || pos[sqOf(xf, xr)]) continue;
+      pos[sqOf(xf, xr)] = "b" + chPickOne(["D", "T"]); chRnd(pos, "w" + t);
+      if (d !== "leicht") { chRnd(pos, "b" + chPickOne(["B", "S"])); chRnd(pos, "w" + chPickOne(["B", "S"])); }
+      if (!chOkStart(pos) || chHang(pos, "b").length) continue;
+      const good = chLegal(pos, "w").filter(([f, to]) => chSkewer(pos, f, to));
+      if (good.length !== 1 && !(d === "schwer" && good.length === 2)) continue;
+      return { kind: "cmspiess", pos, good, lab: "s" + chStr(pos) };
+    }
+    return null;
+  }
+
+  /* ---------- Endspiel-Inseln (Capablanca) ---------- */
+  function chKingRun(d) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}, start = chRnd(pos, "wK", [0, 1, 2]), goal = sqOf(rint(0, 7), rint(5, 7)); if (pos[goal] || chDist(start, goal) < 4) continue;
+      if (d !== "leicht") for (let i = 0; i < (d === "mittel" ? 4 : 2); i++) chRnd(pos, "wB", [2, 3, 4, 5]);
+      if (d === "schwer") { chRnd(pos, "b" + chPickOne(["T", "L"]), [3, 4, 5]); chRnd(pos, "bS", [3, 4, 5]); }
+      if (pos[goal] || chAttacked(pos, start, "b") || chAttacked(pos, goal, "b")) continue;
+      const safe = (q) => !pos[q] && !chAttacked(pos, q, "b"); const dist = { [start]: 0 }, qu = [start];
+      while (qu.length) { const s = qu.shift(); chReach({ [s]: "wK" }, s).forEach(q => { if (dist[q] == null && safe(q)) { dist[q] = dist[s] + 1; qu.push(q); } }); }
+      if (dist[goal] == null || (d !== "leicht" && dist[goal] === chDist(start, goal))) { if (d !== "leicht") continue; }
+      if (dist[goal] == null) continue;
+      return { kind: "cekoenig", pos, start, goal, best: dist[goal], lab: chStr(pos) + goal };
+    }
+    return null;
+  }
+  function chKingRunTask(stage, x, f) {
+    let at = x.start, n = 0; const pos = Object.assign({}, x.pos);
+    const B = chBoard({ pos, marks: { [x.goal]: "star" }, onTap: (s, c) => {
+      if (L.locked) return;
+      if (chDist(s, at) !== 1) { hint("Der König zieht nur ein Feld – in jede Richtung, auch schräg!"); return; }
+      if (B.pos[s]) { miss(c, "Da steht schon eine Figur."); return; }
+      if (chAttacked(B.pos, s, "b")) { B.mark(s, "no"); setTimeout(() => B.mark(s, "no", false), 800); miss(c, "Halt! Dieses Feld wird von Hopsis Figur bewacht. Dort würde dein König im Schach stehen."); return; }
+      const from = at; at = s; n++; B.move(from, s, () => {
+        stat.textContent = `👑 Züge: ${n} · Ziel: ${x.best}`;
+        if (s === x.goal) { if (n <= x.best) { L.locked = true; B.mark(s, "ok"); award(c, f); hint(praise() + ` Der König ist in ${n} Zügen angekommen – kürzer geht es nicht!`, true); speak("Super! Der kürzeste Weg!"); done(1900); }
+          else { miss(c, `Angekommen – aber in ${n} statt ${x.best} Zügen. Schräg ist der König genauso schnell wie geradeaus! Nochmal.`); setTimeout(() => { if (!L.locked) { stage.innerHTML = ""; chKingRunTask(stage, x, f); } }, 1800); }
+        } else if (n >= x.best) { miss(c, `Das waren schon ${n} Züge. Plane den Weg: Schräg sparst du Züge! Nochmal.`); setTimeout(() => { if (!L.locked) { stage.innerHTML = ""; chKingRunTask(stage, x, f); } }, 1800); }
+      });
+    } });
+    const lay = chLayout(stage, B.el, `<b>König-Lauf!</b> Bring deinen König zum Stern – auf dem kürzesten Weg.${x.pos && chPieces(x.pos, "b").length ? " Meide die bewachten Felder!" : ""}`), stat = el("div", "card chgstat", `👑 Züge: 0 · Ziel: ${x.best}`);
+    lay.a.appendChild(stat); L.speakNow = () => speak("Bring deinen König zum Stern, auf dem kürzesten Weg. Der König zieht ein Feld in jede Richtung, auch schräg.");
+  }
+  function chQuadrat(d) {
+    for (let g = 0; g < 600; g++) {
+      const f = rint(1, 6), r = rint(2, 5), p = sqOf(f, r), n = 7 - r, q8 = sqOf(f, 7), want = rint(0, 1) === 1;
+      const bk = sqOf(rint(0, 7), rint(2, 7)), wk = sqOf(rint(0, 7), 0);
+      if (new Set([p, bk, wk]).size < 3 || chDist(bk, wk) < 2 || chDist(bk, p) < 2) continue;
+      const dd = chDist(bk, q8); if (want ? dd > n || dd < n - 1 : dd !== n + 1 && dd !== n + 2) continue;   // knapp drinnen oder knapp draußen
+      if (chDist(wk, q8) <= n + 2) continue;
+      const pos = { [p]: "wB", [bk]: "bK", [wk]: "wK" }; if (!chOkStart(pos)) continue;
+      return { kind: "cequadrat", pos, p, n, q8, catch: dd <= n, lab: chStr(pos) };
+    }
+    return null;
+  }
+  const qMarks = (x) => { const m = {}, f = sqF(x.p), bkf = sqF(chFind(x.pos, "bK")[0]), side = bkf >= f ? 1 : -1;
+    for (let r = sqR(x.p); r < 8; r++) for (let k = 0; k <= x.n; k++) { const ff = f + side * k; if (onB(ff, r)) m[sqOf(ff, r)] = "hl"; } return m; };
+  // Dame sperrt den König ein: Das Kästchen, in dem der König noch laufen kann, wird kleiner (ohne Schach, ohne Patt, Dame sicher)
+  const qBox = (pos) => { const q = chFind(pos, "wD")[0], k = chFind(pos, "bK")[0]; if (!q || !k) return 99; const qf = sqF(q), qr = sqR(q), kf = sqF(k), kr = sqR(k); if (qf === kf || qr === kr) return 99; return (kf < qf ? qf : 7 - qf) * (kr < qr ? qr : 7 - qr); };
+  const qMoveInfo = (pos, f, to) => { const af = chMove(pos, f, to); return { af, check: chInCheck(af, "b"), patt: chPatt(af, "b"), unsafe: chAttacked(af, to, "b") && !chAttacked(af, to, "w"), box: qBox(af) }; };
+  function chQueenBox(d) {
+    for (let g = 0; g < 800; g++) {
+      const pos = {}, bk = chRnd(pos, "bK", d === "schwer" ? [6, 7] : [3, 4, 5, 6]), q = chRnd(pos, "wD", [1, 2, 3, 4]), wk = chRnd(pos, "wK", [0, 1, 2]);
+      if (!bk || !q || !wk || chDist(bk, wk) < 2 || !chOkStart(pos) || chAttacked(pos, q, "b") || qBox(pos) === 99) continue;
+      const b0 = qBox(pos), ms = chLegal(pos, "w").filter(([f]) => pos[f] === "wD").map(([f, to]) => ({ f, to, ...qMoveInfo(pos, f, to) }));
+      const good = ms.filter(m => !m.check && !m.patt && !m.unsafe && m.box < b0); if (!good.length) continue;
+      const best = Math.min(...good.map(m => m.box)), pattTrap = ms.some(m => m.patt);
+      if (d === "schwer" && !pattTrap) continue;
+      if (d !== "leicht" && good.filter(m => m.box === best).length > 3) continue;
+      return { kind: "cedame", pos, b0, best, strict: d !== "leicht", lab: chStr(pos) };
+    }
+    return null;
+  }
+  function chPattMatt(d) {
+    for (let g = 0; g < 200; g++) {
+      const want = chPickOne(d === "leicht" ? ["matt", "patt"] : ["matt", "patt", "weiter"]);
+      let pos = null;
+      if (want === "patt") pos = chBase(["patt"])[0];
+      else { const base = chBase(["dameK", "turmK", "treppe"])[0], ms = chLegal(base, "w").map(([f, t]) => chMove(base, f, t)); pos = want === "matt" ? ms.find(p => chMate(p, "b")) : shuffle(ms.filter(p => !chMate(p, "b") && !chPatt(p, "b") && chLegal(p, "b").length <= 3))[0]; }
+      if (!pos) continue;
+      const st = chMate(pos, "b") ? "matt" : chPatt(pos, "b") ? "patt" : "weiter"; if (st !== want) continue;
+      return { kind: "cepatt", pos, st, lab: chStr(pos) };
+    }
+    return null;
+  }
+
+  /* ---------- Hopsis Trainingslager (Deliberate Practice): Gefahr-Check, Retten, Denk-Check, Fehler-Detektiv ---------- */
+  function chDanger(d) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      for (let i = 0; i < (d === "leicht" ? 2 : 3); i++) chRnd(pos, "w" + chPickOne(["S", "L", "T", "D", "B"]));
+      for (let i = 0; i < (d === "leicht" ? 1 : 2); i++) chRnd(pos, "b" + chPickOne(["S", "L", "T", "B"]));
+      if (!chOkStart(pos)) continue;
+      const hang = chHang(pos, "w"), att = chPieces(pos, "w").filter(s => pos[s][1] !== "K" && chAttacked(pos, s, "b")), safeAtt = att.filter(s => !hang.includes(s));
+      if (d === "leicht" && !(hang.length === 1)) continue;
+      if (d === "mittel" && !(hang.length === 1 && safeAtt.length >= 1)) continue;
+      if (d === "schwer" && !(hang.length === 2)) continue;
+      return { kind: "ctgefahr", pos, hang, lab: chStr(pos) };
+    }
+    return null;
+  }
+  function chRescue(d) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      for (let i = 0; i < (d === "leicht" ? 1 : 2); i++) chRnd(pos, "w" + chPickOne(["S", "L", "T", "D"]));
+      for (let i = 0; i < (d === "leicht" ? 1 : d === "mittel" ? 2 : 3); i++) chRnd(pos, "b" + chPickOne(["S", "L", "T", "B"]));
+      if (!chOkStart(pos)) continue;
+      const hang = chHang(pos, "w"); if (hang.length !== 1) continue;
+      const ms = chLegal(pos, "w"), ok = ms.filter(([f, t]) => !chHang(chMove(pos, f, t), "w").length && (!pos[t] || chGain(pos, f, t) >= 0)), bad = ms.filter(([f, t]) => f === hang[0] && chHang(chMove(pos, f, t), "w").length);
+      if (!ok.length || (d !== "leicht" && bad.length < 2)) continue;
+      return { kind: "ctretten", pos, hang: hang[0], lab: chStr(pos) };
+    }
+    return null;
+  }
+  function chThink(d) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      for (let i = 0; i < 2; i++) chRnd(pos, "w" + chPickOne(["S", "L", "T", "D"]));
+      for (let i = 0; i < 2; i++) chRnd(pos, "b" + chPickOne(["S", "L", "T", "B"]));
+      if (!chOkStart(pos)) continue;
+      const ms = chLegal(pos, "w"), checks = ms.filter(([f, t]) => chInCheck(chMove(pos, f, t), "b") && !chHang(chMove(pos, f, t), "w").length), caps = ms.filter(([f, t]) => pos[t] && chGain(pos, f, t) > 0);
+      if (d === "leicht") { const want = rint(0, 1) === 1; if ((checks.length > 0) !== want) continue; return { kind: "ctfrage", q: "schach", yes: want, pos, lab: "s" + chStr(pos) }; }
+      if (d === "mittel") { const want = rint(0, 1) === 1; if ((caps.length > 0) !== want || chHang(pos, "w").length) continue; return { kind: "ctfrage", q: "gratis", yes: want, pos, lab: "g" + chStr(pos) }; }
+      if (checks.length < 1 || checks.length > 2 || caps.length) continue;
+      return { kind: "ctcheck", pos, lab: "c" + chStr(pos) };
+    }
+    return null;
+  }
+  function chBlunder(d, better) {
+    for (let g = 0; g < 1500; g++) {
+      const pos = {}; if (!chKings(pos)) continue;
+      const own = []; for (let i = 0; i < (d === "schwer" ? 3 : 2); i++) own.push(chRnd(pos, "w" + chPickOne(["S", "L", "T", "D"])));
+      for (let i = 0; i < (d === "leicht" ? 2 : 3); i++) chRnd(pos, "b" + chPickOne(["S", "L", "T", "B"]));
+      if (!chOkStart(pos) || chHang(pos, "w").length || chHang(pos, "b").length) continue;
+      const ms = chLegal(pos, "w").filter(([f, t]) => pos[f][1] !== "K" && !pos[t]);
+      const blunders = ms.filter(([f, t]) => chHang(chMove(pos, f, t), "w").includes(t)), goods = ms.filter(([f, t]) => !chHang(chMove(pos, f, t), "w").length);
+      if (!blunders.length || goods.length < 3) continue;
+      const fault = better || rint(0, 3) > 0, m = fault ? chPickOne(blunders) : chPickOne(goods);
+      if (better && !goods.some(([f]) => f === m[0])) continue;
+      return { kind: better ? "ctbesser" : "ctfehler", pos, m, fault, after: chMove(pos, m[0], m[1]), lab: chStr(pos) + m.join("") };
+    }
+    return null;
+  }
+
+  /* ---------- Aufgaben anzeigen ---------- */
+  function chNewRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3;
+    if (x.kind === "cmbild") {
+      const right = MATT_NAMES[x.typ];
+      return chAsk(stage, el("div", "chpicbox", chPic(x.pos, { [x.m[1]]: "to", [chFind(x.pos, "bK")[0]]: "chk" }, { small: false })), "<b>Mattbild!</b> Wie heißt dieses Matt?",
+        { opts: x.opts.map(k => ({ label: MATT_NAMES[k], correct: k === x.typ, cls: "chname", wrongText: `Schau genau: ${MATT_TIP[x.typ]}` })), factor: f, okText: `${right}! ${MATT_TIP[x.typ]}`, okSpeak: right, say: "Mattbild! Wie heißt dieses Matt?" });
+    }
+    if (x.kind === "cmblitz") {
+      const pic = el("div", "chpicbox chblitz", chPic(x.pos, {}, { small: false }));
+      if (x.t) setTimeout(() => { if (pic.isConnected && !L.locked) { pic.classList.add("zu"); hint("Weg ist das Bild! War es Matt?"); } }, x.t);
+      return chAsk(stage, pic, x.t ? `<b>Blitzblick!</b> Schau ${x.t / 1000} Sekunden hin: Ist der schwarze König <b>schachmatt</b>?` : "<b>Blitzblick!</b> Ist der schwarze König <b>schachmatt</b>?",
+        { opts: [{ label: "👍 Ja, Matt!", correct: x.mate, wrongText: "Prüf nochmal: Steht der König im Schach? Kann er weglaufen, schlagen oder sich schützen?" }, { label: "👎 Kein Matt", correct: !x.mate, wrongText: "Doch! Der König steht im Schach und kann nichts mehr tun." }],
+          factor: f, onRight: () => pic.classList.remove("zu"), okText: x.mate ? "Matt! Dieses Bild merkst du dir." : "Richtig – kein Matt. Der König hat noch einen Ausweg.", okSpeak: x.mate ? "Matt!" : "Kein Matt!", say: "Blitzblick! Ist der schwarze König schachmatt?" });
+    }
+    if (x.kind === "cmpin") {
+      return chTap(stage, { pos: x.pos, targets: [x.pin], factor: f, prompt: "<b>Fesselung!</b> Welche schwarze Figur ist <b>gefesselt</b>? Sie darf nicht weg – sonst stünde ihr König im Schach.",
+        marks: d === "leicht" ? { [x.by]: "hl" } : {}, why: (s) => x.pos[s] && x.pos[s][0] === "b" ? `${capF(pNom(x.pos[s]))} darf ziehen – dahinter steht kein König.` : "Tippe eine schwarze Figur an.",
+        okText: `Gefesselt! ${capF(pNom(x.pos[x.pin]))} steht zwischen ${pNom(x.pos[x.by])} und dem König.`, okSay: "Gefesselt!" });
+    }
+    if (x.kind === "cmpinmake") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2300, prompt: "<b>Fessle eine Figur!</b> Stell deine Figur so, dass eine schwarze Figur vor ihrem König gefesselt ist – und deine Figur sicher steht.",
+        ok: (fr, to) => x.good.some(m => m[0] === fr && m[1] === to) ? true : (() => { const af = chMove(x.pos, fr, to); return chInCheck(af, "b") ? "Das ist Schach – wir wollen fesseln: Die schwarze Figur soll zwischen deiner Figur und dem König stehen." : chAttacked(af, to, "b") ? "Vorsicht, dort wird deine Figur geschlagen!" : "Da ist noch nichts gefesselt. Zieh auf die Linie des schwarzen Königs – mit einer schwarzen Figur dazwischen."; })(),
+        okText: "Gefesselt! Die schwarze Figur kann nicht mehr weg.", okSay: "Gefesselt!" });
+    }
+    if (x.kind === "cmfork") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2400, prompt: "<b>Doppelangriff!</b> Zieh so, dass deine Figur <b>zwei</b> schwarze Figuren auf einmal angreift – und selbst sicher steht.",
+        ok: (fr, to) => x.good.some(m => m[0] === fr && m[1] === to) ? true : (() => { const af = chMove(x.pos, fr, to); if (chAttacked(af, to, "b")) return "Dort kann Hopsi deine Figur schlagen!"; const n = chReach(af, to).filter(q => af[q] && af[q][0] === "b").length; return n >= 2 ? "Zwei Angriffe – aber Hopsi kann eine Figur einfach beschützen. Such ungedeckte Ziele oder den König!" : "Von dort greifst du nur eine Figur an. Such ein Feld mit zwei Zielen!"; })(),
+        after: (B, fr, to) => chReach(B.pos, to).filter(q => B.pos[q] && B.pos[q][0] === "b").forEach(q => B.mark(q, "chk")), okText: "Doppelangriff! Hopsi kann nur eine Figur retten.", okSay: "Doppelangriff!" });
+    }
+    if (x.kind === "cmspiess") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2400, prompt: "<b>Spieß!</b> Gib Schach – so, dass hinter dem König eine wertvolle Figur steht. Muss der König weg, schlägst du sie!",
+        ok: (fr, to) => x.good.some(m => m[0] === fr && m[1] === to) ? true : (() => { const af = chMove(x.pos, fr, to); return !chInCheck(af, "b") ? "Das ist kein Schach. Greif den König an!" : chAttacked(af, to, "b") ? "Schach – aber Hopsi schlägt deine Figur." : "Schach – aber hinter dem König steht keine wertvolle Figur."; })(),
+        after: (B, fr, to) => B.mark(chFind(B.pos, "bK")[0], "chk"), okText: "Spieß! Der König muss weg – dann gehört die Figur dahinter dir.", okSay: "Spieß!" });
+    }
+    if (x.kind === "cekoenig") return chKingRunTask(stage, x, f);
+    if (x.kind === "cequadrat") {
+      return chAsk(stage, el("div", "chpicbox", chPic(x.pos, d === "leicht" ? qMarks(x) : d === "mittel" ? { [x.q8]: "star" } : {}, { small: false })),
+        `<b>Quadrat-Regel!</b> Weiß ist am Zug, der Bauer läuft los. Holt der schwarze König den Bauern ein?${d === "leicht" ? " Steht der König im gelben Quadrat, schafft er es." : ""}`,
+        { opts: [{ label: "👑 Ja, er holt ihn ein", correct: x.catch, wrongText: `Zähle: Der Bauer braucht ${x.n} Züge bis nach oben. Wie viele braucht der König bis zum Zielfeld?` }, { label: "🏃 Nein, der Bauer ist schneller", correct: !x.catch, wrongText: `Zähle: Der Bauer braucht ${x.n} Züge – der König ist schnell genug.` }],
+          factor: f, okText: x.catch ? `Der König steht im Quadrat – er fängt den Bauern.` : "Der König steht außerhalb des Quadrats – der Bauer wird zur Dame!", okSpeak: x.catch ? "Der König holt ihn ein." : "Der Bauer ist schneller!", say: "Quadrat-Regel! Weiß ist am Zug. Holt der schwarze König den Bauern ein?" });
+    }
+    if (x.kind === "cedame") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2400, marks: d === "leicht" ? boxMarks(x.pos) : {},
+        prompt: `<b>Die Dame sperrt ein!</b> Zieh die Dame so, dass Hopsis König ${x.strict ? "<b>möglichst wenig</b>" : "weniger"} Platz hat. Kein Schach – und Vorsicht vor Patt!`,
+        ok: (fr, to) => { if (x.pos[fr] !== "wD") return "Hier zieht nur die Dame."; const m = qMoveInfo(x.pos, fr, to);
+          if (m.patt) return "Patt! Der König kann nicht mehr ziehen, steht aber nicht im Schach – unentschieden. Lass ihm ein Feld!";
+          if (m.unsafe) return "Dort kann der König deine Dame schlagen!"; if (m.check) return "Kein Schach geben – sperr ihn ein! Die Dame soll einen Springersprung vom König entfernt stehen.";
+          if (m.box >= x.b0) return "Das Kästchen für den König wird nicht kleiner."; if (x.strict && m.box > x.best) return "Gut – aber es geht noch enger. Such das Feld, das ihm am wenigsten Platz lässt!"; return true; },
+        after: (B) => { B.clear("hl"); Object.keys(boxMarks(B.pos)).forEach(q => B.mark(q, "hl")); }, okText: "Eingesperrt! Das gelbe Kästchen ist kleiner geworden.", okSay: "Eingesperrt!" });
+    }
+    if (x.kind === "cepatt") {
+      const lab = { matt: "Schachmatt", patt: "Patt", weiter: "Hopsi kann noch ziehen" };
+      return chAsk(stage, el("div", "chpicbox", chPic(x.pos, chInCheck(x.pos, "b") ? { [chFind(x.pos, "bK")[0]]: "chk" } : {}, { small: false })), "Schwarz ist am Zug. <b>Was ist das?</b>",
+        { opts: (d === "leicht" ? ["matt", "patt"] : ["matt", "patt", "weiter"]).map(k => ({ label: lab[k], correct: k === x.st, cls: "chname", wrongText: "Prüfe: Steht der König im Schach? Hat Schwarz noch einen erlaubten Zug?" })), factor: f,
+          okText: x.st === "matt" ? "Schachmatt: im Schach und kein Ausweg." : x.st === "patt" ? "Patt: nicht im Schach, aber kein erlaubter Zug – unentschieden!" : "Hopsi hat noch einen Zug – das Spiel geht weiter.", okSpeak: lab[x.st], say: "Schwarz ist am Zug. Ist das Matt, Patt, oder kann Hopsi noch ziehen?" });
+    }
+    if (x.kind === "ctgefahr") {
+      return chTap(stage, { pos: x.pos, targets: x.hang, all: true, factor: f, prompt: `<b>Gefahr-Check!</b> Welche ${x.hang.length > 1 ? "deiner Figuren sind" : "deiner Figuren ist"} in Gefahr? Tippe ${x.hang.length > 1 ? "alle" : "sie"} an.`,
+        why: (s) => !x.pos[s] || x.pos[s][0] !== "w" ? "Tippe eine weiße Figur an." : chAttacked(x.pos, s, "b") ? `${capF(pNom(x.pos[s]))} wird angegriffen, ist aber beschützt – Hopsi würde nichts gewinnen.` : `${capF(pNom(x.pos[s]))} wird nicht angegriffen.`,
+        okText: "Gut aufgepasst! Diese Figur kann Hopsi gratis schlagen.", okSay: "Gut aufgepasst!" });
+    }
+    if (x.kind === "ctretten") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2300, marks: d === "leicht" ? { [x.hang]: "chk" } : {}, prompt: `<b>Rette deine Figur!</b> ${d === "leicht" ? `${capF(pNom(x.pos[x.hang]))} ist in Gefahr.` : "Eine deiner Figuren ist in Gefahr."} Zieh so, dass Hopsi nichts gratis schlagen kann.`,
+        ok: (fr, to) => { const af = chMove(x.pos, fr, to), h = chHang(af, "w"); if (x.pos[to] && chGain(x.pos, fr, to) < 0) return "Der Schlag lohnt sich nicht – Hopsi schlägt zurück."; if (h.length) return `Danach kann Hopsi ${pAkk(af[h[0]])} gratis schlagen. Such ein sicheres Feld – oder beschütze die Figur!`; return true; },
+        okText: "Gerettet! Jetzt kann Hopsi nichts gratis schlagen.", okSay: "Gerettet!" });
+    }
+    if (x.kind === "ctfrage") {
+      const q = x.q === "schach" ? "<b>Denk-Check 1:</b> Kannst du dem schwarzen König <b>Schach</b> geben (ohne dass deine Figur geschlagen wird)?" : "<b>Denk-Check 2:</b> Kannst du eine schwarze Figur <b>gratis schlagen</b>?";
+      return chAsk(stage, el("div", "chpicbox", chPic(x.pos, {}, { small: false })), q, { opts: [{ label: "👍 Ja", correct: x.yes, wrongText: "Schau jede deiner Figuren an: Wohin kann sie ziehen?" }, { label: "👎 Nein", correct: !x.yes, wrongText: x.q === "schach" ? "Doch – eine Figur kann Schach geben. Such sie!" : "Doch – eine Figur ist ungedeckt. Such sie!" }],
+        factor: f, okText: "Genau so denken Schach-Profis: vor jedem Zug kurz prüfen!", okSpeak: x.yes ? "Ja!" : "Nein!", say: chPlain(q) });
+    }
+    if (x.kind === "ctcheck") {
+      return chMoveTask(stage, { pos: x.pos, side: "w", factor: f, delay: 2200, prompt: "<b>Denk-Check!</b> Gib Schach – aber nur so, dass Hopsi deine Figur nicht gratis schlagen kann.",
+        ok: (fr, to) => { const af = chMove(x.pos, fr, to); return !chInCheck(af, "b") ? "Das ist kein Schach." : chHang(af, "w").length ? "Schach – aber dann verlierst du eine Figur. Such ein sicheres Schach!" : true; },
+        after: (B) => B.mark(chFind(B.pos, "bK")[0], "chk"), okText: "Sicheres Schach!", okSay: "Schach!" });
+    }
+    if (x.kind === "ctfehler") {
+      const [fr, to] = x.m, nm = pNom(x.pos[fr]);
+      return chAsk(stage, el("div", "chpicbox", chPic(x.after, { [fr]: "from", [to]: "to" }, { small: false })), `<b>Fehler-Detektiv:</b> In einer Partie ist ${nm} nach <b>${to}</b> gezogen (gelb). War das ein guter Zug?`,
+        { opts: [{ label: "⚔️ Fehler: Die Figur kann jetzt geschlagen werden", cls: "chname", correct: x.fault, wrongText: "Prüf das Zielfeld: Welche schwarze Figur kann dorthin ziehen?" }, { label: "👍 Guter Zug – die Figur steht sicher", cls: "chname", correct: !x.fault, wrongText: "Prüf nochmal: Kann Hopsi die Figur schlagen? Und wird sie beschützt?" }],
+          factor: f, okText: x.fault ? "Genau! So einen Fehler merkst du dir für deine nächste Partie." : "Richtig – die Figur steht sicher.", okSpeak: x.fault ? "Genau, ein Fehler!" : "Richtig, ein guter Zug!", say: `In einer Partie ist ${nm} nach ${to} gezogen. War das ein guter Zug?` });
+    }
+    if (x.kind === "ctbesser") {
+      const [fr, to] = x.m, nm = pNom(x.pos[fr]);
+      return chMoveTask(stage, { pos: x.pos, side: "w", from: fr, factor: f, delay: 2300, marks: { [to]: "no" }, prompt: `<b>Besser machen!</b> In der Partie zog ${nm} auf das rote Feld – dort wurde ${nm.split(" ")[0] === "die" ? "sie" : "er"} geschlagen. Finde ein <b>sicheres</b> Feld!`,
+        ok: (a, b) => { if (b === to) return "Genau dieser Zug war der Fehler!"; const af = chMove(x.pos, a, b); return chHang(af, "w").length ? "Dort ist die Figur auch nicht sicher." : true; },
+        okText: "Besser! So lernst du aus Fehlern.", okSay: "Besser!" });
+    }
+  }
+  const boxMarks = (pos) => { const q = chFind(pos, "wD")[0], k = chFind(pos, "bK")[0], m = {}; if (!q || !k || qBox(pos) === 99) return m; const qf = sqF(q), qr = sqR(q), kf = sqF(k), kr = sqR(k);
+    ALLSQ.forEach(s => { const f = sqF(s), r = sqR(s); if ((kf < qf ? f < qf : f > qf) && (kr < qr ? r < qr : r > qr)) m[s] = "hl"; }); return m; };
+  const chNewLevel = (id, name, icon, color, gen1, intro, ex, xp) => ({ id, name, icon, color, task: () => name,
+    intro: (d) => intro[DK.indexOf(d)] || intro[2], say: (d) => chPlain(intro[DK.indexOf(d)] || intro[2]), ex: (d) => ex(d),
+    build(d) { const dd = d === "experte" ? "schwer" : d; return gen(id === "koenigslauf" ? 4 : 6, (k) => gen1(dd, k)); }, render: chNewRender,
+    explain: (x) => xp(x) });
+  const SCHACH_F = [
+    chNewLevel("mattbild", "Mattbilder", "🖼️", "#3a86ff", chMattBild, ["Lerne die wichtigsten Mattbilder kennen: Treppenmatt und Grundreihenmatt.", "Drei Mattbilder: Treppe, Grundreihe und Dame mit König.", "Alle vier Mattbilder – erkennst du sie auf einen Blick?"],
+      () => chPic(chParse("wTa7 wTb8 bKh8 wKe1"), { b8: "to", h8: "chk" }) + "<br>Treppenmatt",
+      (x) => ({ html: chPic(x.pos, { [chFind(x.pos, "bK")[0]]: "chk" }) + `<p><b>${MATT_NAMES[x.typ]}:</b> ${MATT_TIP[x.typ]}</p><p>Profis erkennen solche Bilder sofort – wie Wörter beim Lesen.</p>`, say: `${MATT_NAMES[x.typ]}. ${MATT_TIP[x.typ]}` })),
+    chNewLevel("blitzblick", "Blitzblick", "⚡", "#e0a400", chBlitz, ["Ist der König schachmatt? Schau genau hin.", "Nur 4 Sekunden! Ist es Matt?", "Nur 2 Sekunden! Ist es Matt?"],
+      () => "👀 → Matt? 👍 / 👎",
+      (x) => ({ html: chPic(x.pos, chInCheck(x.pos, "b") ? { [chFind(x.pos, "bK")[0]]: "chk" } : {}) + "<p>Matt heißt: Der König steht im Schach und kann nicht <b>weglaufen</b>, nicht <b>schlagen</b> und sich nicht <b>schützen</b>.</p>", say: "Matt heißt: Der König steht im Schach und kann nicht weglaufen, nicht schlagen und sich nicht schützen." })),
+    chNewLevel("fesselung", "Fesselung", "⛓️", "#7b4fc9", chPinGen, ["Eine schwarze Figur steht zwischen deiner Figur und dem König. Sie ist gefesselt!", "Finde die gefesselte Figur – es gibt mehr Figuren.", "Jetzt fesselst du selbst: Zieh deine Figur auf die Linie des Königs."],
+      () => chPic(chParse("wTe1 bSe5 bKe8"), { e1: "hl", e5: "chk" }) + "<br>Der Springer ist gefesselt.",
+      (x) => ({ html: chPic(x.pos, x.pin ? { [x.pin]: "chk", [x.by]: "hl" } : {}) + "<p><b>Fesselung:</b> Eine Figur steht zwischen dem Angreifer und ihrem König. Zieht sie weg, stünde der König im Schach – also darf sie nicht ziehen.</p>", say: "Fesselung: Die Figur steht zwischen dem Angreifer und ihrem König. Sie darf nicht weg." })),
+    chNewLevel("doppelangriff", "Doppelangriff", "⚔️", "#e63946", chForkGen, ["Die Dame greift zwei Figuren auf einmal an!", "Dame, Turm oder Läufer: Finde den Doppelangriff.", "Alle Figuren – auch Springer und Bauer – können doppelt angreifen."],
+      () => chPic(chParse("wDd4 bTa7 bSg7"), { d4: "hl", a7: "chk", g7: "chk" }) + "<br>Zwei Ziele auf einmal!",
+      (x) => ({ html: chPic(x.pos, x.good ? { [x.good[0][1]]: "ok" } : {}) + "<p><b>Doppelangriff:</b> Eine Figur greift zwei Ziele gleichzeitig an. Hopsi kann nur eines retten. Wichtig: Deine Figur muss selbst sicher stehen!</p>", say: "Doppelangriff: Eine Figur greift zwei Ziele gleichzeitig an. Hopsi kann nur eines retten." })),
+    chNewLevel("spiess", "Spieß", "🗡️", "#1b2a4a", chSkewerGen, ["Gib mit dem Turm Schach – hinter dem König wartet eine Figur.", "Turm oder Läufer: Finde den Spieß.", "Auch mit der Dame: Finde den Spieß."],
+      () => chPic(chParse("wTa1 bKe5 bDh8"), { a5: "ok", e5: "chk" }) + "<br>Erst Schach, dann die Dame!",
+      (x) => ({ html: chPic(x.pos, x.good ? { [x.good[0][1]]: "ok" } : {}) + "<p><b>Spieß:</b> Du gibst Schach auf einer Linie. Der König muss weg – dahinter steht eine wertvolle Figur, die du dann schlägst.</p>", say: "Spieß: Du gibst Schach auf einer Linie. Der König muss weg, dann schlägst du die Figur dahinter." }))
+  ];
+  const SCHACH_G = [
+    chNewLevel("koenigslauf", "König-Lauf", "👑", "#e0a400", chKingRun, ["Im Endspiel ist der König stark! Lauf zum Stern – schräg ist genauso schnell.", "Deine Bauern stehen im Weg. Finde den kürzesten Weg.", "Hopsis Figuren bewachen Felder. Finde einen sicheren, kurzen Weg."],
+      () => chPic(chParse("wKa1"), { h8: "star" }) + "<br>7 Züge – schräg!",
+      (x) => ({ html: chPic(x.pos, { [x.goal]: "star" }) + `<p>Der König zieht ein Feld in jede Richtung. <b>Schräg</b> kommt er genauso schnell voran wie geradeaus. Der kürzeste Weg hat hier ${x.best} Züge.</p>`, say: `Schräg kommt der König genauso schnell voran wie geradeaus. Der kürzeste Weg hat ${x.best} Züge.` })),
+    chNewLevel("quadrat", "Quadrat-Regel", "🟨", "#2b9348", chQuadrat, ["Holt der König den Bauern ein? Das gelbe Quadrat verrät es dir.", "Stell dir das Quadrat selbst vor – der Stern ist das Zielfeld.", "Ohne Hilfe: Zähle die Züge von Bauer und König."],
+      () => chPic(chParse("wBc4 bKg6"), { c4: "hl", d4: "hl", e4: "hl", f4: "hl", g4: "hl", c8: "hl", g8: "hl" }) + "<br>Im Quadrat? Dann fängt er ihn!",
+      (x) => ({ html: chPic(x.pos, qMarks(x)) + `<p>Zeichne ein Quadrat vom Bauern bis zur obersten Reihe (${x.n} Felder weit). Steht der König <b>im</b> Quadrat, holt er den Bauern ein. Steht er draußen, wird der Bauer zur Dame.</p>`, say: "Zeichne ein Quadrat vom Bauern bis zur obersten Reihe. Steht der König im Quadrat, holt er den Bauern ein." })),
+    chNewLevel("dameeinsperren", "Dame sperrt ein", "📦", "#9b5de5", chQueenBox, ["Mach das gelbe Kästchen für Hopsis König kleiner – ohne Schach.", "Mach das Kästchen so klein wie möglich.", "So klein wie möglich – aber Vorsicht: Patt ist unentschieden!"],
+      () => chPic(chParse("wDc3 bKe6 wKa1"), boxMarks(chParse("wDc3 bKe6 wKa1"))) + "<br>Der König darf nur ins gelbe Kästchen.",
+      (x) => ({ html: chPic(x.pos, boxMarks(x.pos)) + "<p>Die Dame sperrt den König in ein Kästchen ein. Mach es Schritt für Schritt kleiner – am besten steht die Dame einen <b>Springersprung</b> vom König entfernt. Lass ihm aber immer ein Feld, sonst ist es <b>Patt</b>.</p>", say: "Die Dame sperrt den König ein. Mach das Kästchen kleiner, aber lass ihm immer ein Feld, sonst ist es Patt." })),
+    chNewLevel("pattmatt", "Matt oder Patt?", "🤝", "#e76f51", chPattMatt, ["Matt oder Patt? Schau genau hin.", "Matt, Patt – oder kann Hopsi noch ziehen?", "Matt, Patt – oder kann Hopsi noch ziehen? Prüfe jedes Feld."],
+      () => chPic(chParse("wKf6 wDg6 bKh8"), {}) + "<br>Kein Schach, kein Zug: Patt!",
+      (x) => ({ html: chPic(x.pos, {}) + "<p><b>Matt:</b> im Schach und kein Ausweg – gewonnen. <b>Patt:</b> nicht im Schach, aber kein erlaubter Zug – unentschieden.</p>", say: "Matt heißt im Schach und kein Ausweg. Patt heißt nicht im Schach, aber kein erlaubter Zug. Das ist unentschieden." }))
+  ];
+  const SCHACH_H = [
+    chNewLevel("gefahr", "Gefahr-Check", "🚨", "#e63946", chDanger, ["Welche deiner Figuren kann Hopsi gratis schlagen?", "Achtung: Manche Figuren werden angegriffen, sind aber beschützt.", "Zwei Figuren sind in Gefahr – finde beide!"],
+      () => chPic(chParse("wSd4 bLb6 wKg1 bKg8"), { d4: "chk" }) + "<br>Der Springer hängt!",
+      (x) => ({ html: chPic(x.pos, Object.fromEntries(x.hang.map(q => [q, "chk"]))) + "<p>Prüfe jede deiner Figuren: <b>Wird sie angegriffen?</b> Und: <b>Wird sie beschützt?</b> Angegriffen und nicht beschützt heißt: in Gefahr!</p>", say: "Prüfe jede deiner Figuren: Wird sie angegriffen? Wird sie beschützt?" })),
+    chNewLevel("retten", "Rettungsaktion", "🛟", "#2a9d8f", chRescue, ["Deine Figur ist in Gefahr – bring sie in Sicherheit!", "Welche Figur ist in Gefahr? Rette sie.", "Retten mit Köpfchen: Wegziehen, beschützen oder den Angreifer schlagen."],
+      () => "🚨 → 🛟 → ✅",
+      (x) => ({ html: chPic(x.pos, { [x.hang]: "chk" }) + "<p>Drei Wege retten eine Figur: <b>wegziehen</b> auf ein sicheres Feld, <b>beschützen</b> mit einer anderen Figur oder den <b>Angreifer schlagen</b>.</p>", say: "Drei Wege retten eine Figur: wegziehen, beschützen oder den Angreifer schlagen." })),
+    chNewLevel("denkcheck", "Denk-Check", "🧠", "#3a86ff", chThink, ["Vor jedem Zug: Kann ich Schach geben?", "Vor jedem Zug: Kann ich etwas gratis schlagen?", "Gib ein sicheres Schach!"],
+      () => "1️⃣ Schach? 2️⃣ Schlagen? 3️⃣ Gefahr?",
+      (x) => ({ html: chPic(x.pos, {}) + "<p>Der <b>Denk-Check</b> vor jedem Zug: 1. Kann ich Schach geben? 2. Kann ich etwas gratis schlagen? 3. Ist eine meiner Figuren in Gefahr?</p>", say: "Der Denk-Check vor jedem Zug: Kann ich Schach geben? Kann ich etwas gratis schlagen? Ist eine meiner Figuren in Gefahr?" })),
+    chNewLevel("fehlerdetektiv", "Fehler-Detektiv", "🔎", "#6f4fa0", (d, k) => chBlunder(d, d !== "leicht" && k % 2 === 1), ["War der Zug gut oder ein Fehler?", "Erkenne den Fehler – und mach es besser.", "Erkenne den Fehler – und mach es besser. Mehr Figuren!"],
+      () => chPic(chParse("wSe5 bBd6 wKg1 bKg8"), { e5: "to" }) + "<br>Fehler: Der Bauer schlägt!",
+      (x) => ({ html: chPic(x.after, { [x.m[0]]: "from", [x.m[1]]: "to" }) + "<p>Profis schauen sich ihre Partien hinterher an: <b>Wo war mein Fehler? Was wäre besser gewesen?</b> So lernst du aus jeder Partie.</p>", say: "Schau dir deine Partien hinterher an: Wo war mein Fehler? Was wäre besser gewesen?" }))
+  ];
+
+  /* ---------- Schach-Tagebuch (Botwinnik): nach jeder Insel ein Eintrag, Hopsi schlägt die nächste Übung vor ---------- */
+  const CH_MOOD = [["😀", "lief super"], ["🙂", "ging gut"], ["😕", "war schwer"]];
+  function chDiaryAdd(stars) {
+    if (!Array.isArray(S.chDiary)) S.chDiary = [];
+    S.chDiary.push({ ch: CH.id, li: L.li, d: L.d, st: stars, m: L.mistakes, t: Date.now() });
+    if (S.chDiary.length > 40) S.chDiary.shift();
+    return S.chDiary[S.chDiary.length - 1];
+  }
+  function chDiaryBox(entry) {
+    let box = $("chDiary"); if (!box) { box = el("div", "chdiary"); box.id = "chDiary"; $("resText").after(box); }
+    if (!entry) { box.hidden = true; return; }
+    box.hidden = false; box.innerHTML = `<div class="chd-t">📔 Mein Schach-Tagebuch: Wie war's?</div>`;
+    const row = el("div", "chd-row");
+    CH_MOOD.forEach(([e, t]) => { const b = el("button", "chd-b" + (entry.mood === e ? " on" : ""), `<span>${e}</span>${t}`); b.addEventListener("click", () => { entry.mood = e; save(); row.querySelectorAll(".chd-b").forEach(x => x.classList.remove("on")); b.classList.add("on"); tone([660], 0.05); speak(t === "war schwer" ? "Das notiere ich. Dann üben wir das gezielt!" : "Notiert!"); }); row.appendChild(b); });
+    box.appendChild(row);
+  }
+  // Trainingsplan: Inseln, die schwer waren (wenig Sterne, viele Fehler oder „war schwer“) – gezielt üben
+  function chPlan() {
+    const out = [], seen = new Set();
+    (S.chDiary || []).slice().reverse().forEach(e => {
+      const key = e.ch + ":" + e.li; if (seen.has(key)) return; seen.add(key);
+      const ch = CHAPTERS.find(c => c.id === e.ch); if (!ch || typeof e.li !== "number" || !ch.levels[e.li]) return;
+      const best = DK.reduce((a, d) => Math.max(a, S.stars[skey(ch, e.li, d)] || 0), 0);
+      if (e.st < 3 || e.mood === "😕") out.push({ ch, li: e.li, d: e.d, why: e.mood === "😕" ? "war schwer" : `${e.st} von 3 Sternen` , best });
+    });
+    return out.slice(0, 3);
+  }
+  function chDiarySheet() {
+    openSheet(c => {
+      sheetTop(c, "📔", "Mein Schach-Tagebuch", "Was ich geübt habe – und was ich als Nächstes übe");
+      const plan = chPlan(), D = (S.chDiary || []).slice(-10).reverse();
+      const pl = el("div", "chd-plan"); pl.appendChild(el("div", "chd-t", "🎯 Hopsis Trainingsplan für dich"));
+      if (!plan.length) pl.appendChild(el("p", "note", D.length ? "Super – gerade gibt es nichts nachzuholen! Probier eine neue Insel." : "Spiel eine Schach-Insel – danach schreibt Hopsi hier mit."));
+      plan.forEach(p => { const lv = p.ch.levels[p.li], b = el("button", "opt small chd-go", `${lv.icon} ${lv.name} <small>(${p.why})</small>`);
+        b.addEventListener("click", () => { closeSheet(); CH = p.ch; setTimeout(() => openIntro(p.li, p.d), 50); }); pl.appendChild(b); });
+      c.appendChild(pl);
+      if (D.length) { const ls = el("div", "chd-list"); D.forEach(e => { const ch = CHAPTERS.find(q => q.id === e.ch), lv = ch && typeof e.li === "number" ? ch.levels[e.li] : null; if (!lv) return;
+          const dt = new Date(e.t); ls.appendChild(el("div", "chd-e", `<span class="chd-d">${dt.getDate()}.${dt.getMonth() + 1}.</span> ${lv.icon} <b>${lv.name}</b> <span class="chd-s">${DIFFS[e.d] ? DIFFS[e.d].icon : ""} ${"⭐".repeat(e.st)}</span> ${e.m ? `<span class="chd-m">${e.m} ${e.m === 1 ? "Fehler" : "Fehler"}</span>` : "💎"} <span class="chd-mood">${e.mood || ""}</span>`)); });
+        c.appendChild(ls); }
+      c.appendChild(el("p", "note", "Tipp von Weltmeister Botwinnik: Schreib nach jeder Partie auf, was gut lief und was schwer war. So wirst du jeden Tag ein bisschen besser."));
+    });
+  }
+
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -9292,6 +9729,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["gabel", "leicht", 2], ["gabel", "mittel", 2], ["gabel", "schwer", 2]] },
     { id: "schachmeister", world: "schach", name: "Hopsis Herausforderungen", title: "Meister-Inseln", sub: "Taktik und Endspiele", icon: "🏆", ready: true, levels: SCHACH_E, award: "Schach-Meister", hunter: "Meister", noExpert: true,
       bonusPlan: [["sternenjagd", "mittel", 1], ["gratis", "mittel", 2], ["gratis", "schwer", 2], ["kroenung", "mittel", 2]] },
+    // Stufe 2 (Stufenmethode): Muster und Taktik als „Bild-Wörter“ (Chunking)
+    { id: "schachmuster", world: "schach", name: "Muster und Taktik", title: "Muster-Inseln", sub: "Mattbilder, Fesselung, Doppelangriff, Spieß", icon: "🧩", ready: true, levels: SCHACH_F, award: "Muster-Meister", hunter: "Muster", noExpert: true,
+      bonusPlan: [["mattbild", "mittel", 2], ["blitzblick", "mittel", 2], ["fesselung", "mittel", 1], ["doppelangriff", "mittel", 2], ["spiess", "leicht", 1]] },
+    // Vom Endspiel zur Eröffnung (Capablanca)
+    { id: "schachendspiel", world: "schach", name: "Endspiel", title: "Endspiel-Inseln", sub: "König, Quadrat, Dame, Patt", icon: "♚", ready: true, levels: SCHACH_G, award: "Endspiel-Profi", hunter: "Endspiel", noExpert: true,
+      bonusPlan: [["koenigslauf", "mittel", 1], ["quadrat", "mittel", 2], ["dameeinsperren", "mittel", 2], ["pattmatt", "mittel", 2]] },
+    // Gezieltes Üben mit sofortiger Rückmeldung (Deliberate Practice) und Fehleranalyse (Botwinnik)
+    { id: "schachtraining", world: "schach", name: "Hopsis Trainingslager", title: "Trainings-Inseln", sub: "Gefahr-Check, Denk-Check, Fehler-Detektiv", icon: "🏋️", ready: true, levels: SCHACH_H, award: "Trainings-Champion", hunter: "Trainings", noExpert: true,
+      bonusPlan: [["gefahr", "mittel", 2], ["retten", "mittel", 2], ["denkcheck", "leicht", 1], ["denkcheck", "mittel", 1], ["fehlerdetektiv", "mittel", 2]] },
     // ---- Löwenklasse (1. Klasse) mit Lino, dem Löwen ----
     { id: "vorlaeufer", world: "loewe", name: "Hören und Sehen", title: "Hör-Inseln", sub: "Laute, Reime und Silben", icon: "👂", ready: true, levels: VORL, award: "Hör-Profi", hunter: "Hör", noExpert: true,
       bonusPlan: [["hoerbild", "schwer", 2], ["reime", "mittel", 2], ["silbentrommel", "mittel", 2], ["anlautohr", "mittel", 2]] },
@@ -11013,33 +11459,41 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Hopsi hüpfen?` : S.name ? `Hallo ${S.name}! Wohin soll Hopsi hüpfen?` : "Wohin soll Hopsi hüpfen?";
     updateFoot(); freiHello();
     show("scrHome");
-    const P = portrait(), A = CHAPTERS.find(c => c.id === "schachbrett"), B = CHAPTERS.find(c => c.id === "schachzuege"), C = CHAPTERS.find(c => c.id === "schachmatt"), D = CHAPTERS.find(c => c.id === "schachpartie"), E = CHAPTERS.find(c => c.id === "schachmeister");
-    const pos = P ? { hof: [150, 2160], pal: [450, 2160], a: [170, 1810], b: [430, 1480], c: [170, 1150], d: [430, 810], e: [180, 450], w: 600, h: 2350, r0: 92 }
-                  : { hof: [200, 520], pal: [230, 190], a: [490, 460], b: [740, 250], c: [990, 460], d: [1240, 250], e: [1490, 460], w: 1690, h: 680, r0: 92 };
+    const P = portrait(), C_ = (id) => CHAPTERS.find(c => c.id === id), A = C_("schachbrett"), B = C_("schachzuege"), C = C_("schachmatt"), D = C_("schachpartie"), E = C_("schachmeister"), F = C_("schachmuster"), G = C_("schachendspiel"), H = C_("schachtraining");
+    // Stufenmethode: Stufe 1 (Regeln, Matt, kleine Partien), Stufe 2 (Muster, Taktik, Herausforderungen), Endspiel und Training mit Tagebuch
+    const pos = P ? { hof: [150, 3080], pal: [450, 3080], a: [160, 2700], b: [440, 2700], c: [160, 2330], d: [440, 2330], f: [160, 1790], e: [440, 1790], g: [160, 1250], tr: [440, 1250], tb: [300, 730], w: 600, h: 3270, r0: 92,
+                      zones: [{ x: 14, y: 2130, w: 572, h: 760, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 14, y: 1600, w: 572, h: 400, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 14, y: 1060, w: 572, h: 400, label: "♚ Endspiel und Training" }] }
+                  : { hof: [180, 620], pal: [200, 260], a: [500, 260], b: [790, 260], c: [1080, 260], d: [1370, 260], f: [500, 640], e: [790, 640], g: [1080, 640], tr: [1370, 640], tb: [1370, 960], w: 1560, h: 1110, r0: 92,
+                      zones: [{ x: 370, y: 90, w: 1150, h: 300, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 370, y: 470, w: 580, h: 300, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 960, y: 470, w: 560, h: 300, label: "♚ Endspiel und Training" }] };
     const inv = palastInv(), canBuy = SHOP_S.some(w => countOf(w) < maxOf(w) && S.coins >= w.p), cheapest = Math.min(...SHOP_S.filter(w => countOf(w) < maxOf(w)).map(w => w.p));
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtS = i; save(); swimTo(i, renderMap); };
     const isl = (ch, xy, icon, grass, label, aria, deco, first) => ({ x: xy[0], y: xy[1], r: pos.r0, icon, grass, label, big: true, sub: starTotal(ch) ? chapSub(ch) : first ? "✨ Hier geht's los!" : chapSub(ch), subGold: first && !starTotal(ch), next: first && !starTotal(ch), deco, aria, ch, tap: enter(ch) });
+    const neu = (n, ch) => Object.assign(n, starTotal(ch) ? {} : { sub: "✨ Neu!", subGold: true });
+    const plan = chPlan(), nd = (S.chDiary || []).length;
     const nodes = [
       { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.8, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
         deco: [[-0.55, -0.26, "🌳", 0.44]], tap: (i) => { S.homeAtS = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
       isl(A, pos.a, "🏁", "#f6e7c8", "Brett und Figuren", "Brett-Inseln: das Schachbrett und die Figuren kennenlernen", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "⭐", 0.26]], true),
       isl(B, pos.b, "🐴", "#cfeec0", "So ziehen die Figuren", "Zug-Inseln: so ziehen Turm, Läufer, Dame, König, Springer und Bauer", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "⭐", 0.26]]),
       isl(C, pos.c, "⚔️", "#ffd6a5", "Schlagen, Schach und Matt", "Matt-Inseln: schlagen, Schach geben und matt setzen", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "🏆", 0.28]]),
-      Object.assign(isl(D, pos.d, "🎲", "#d7ecff", "Kleine Partien", "Partie-Inseln: kurze Spiele gegen Hopsi", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "🐴", 0.3]]),
-        starTotal(D) ? {} : { sub: "✨ Neu!", subGold: true }),
+      isl(D, pos.d, "🎲", "#d7ecff", "Kleine Partien", "Partie-Inseln: kurze Spiele gegen Hopsi", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "🐴", 0.3]]),
       { x: pos.pal[0], y: pos.pal[1], r: pos.r0 * 0.9, icon: "🏰", grass: "#e9d8fd", label: "Hopsis Schachpalast", big: true, subGold: canBuy, next: canBuy,
         sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : inv.length ? `♞ ${inv.length} ${inv.length === 1 ? "Schatz" : "Schätze"} im Palast` : `Spezial-Figuren ab ${cheapest} 🪙`,
         deco: [[-0.55, -0.3, "👑", 0.36], [0.56, -0.26, "♞", 0.36]], aria: "Hopsis Schachpalast: dein eigenes Schachbrett mit besonderen Figuren", tap: (i) => { S.homeAtS = i; save(); swimTo(i, renderAqua); } },
-      Object.assign(isl(E, pos.e, "🏆", "#ffe8a3", "Hopsis Herausforderungen", "Meister-Inseln: Sternen-Jagd, Gratis-Figur, Bauern-Krönung und Matt-Training", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "👑", 0.3]]),
-        starTotal(E) ? {} : { sub: "✨ Neu!", subGold: true })
+      neu(isl(E, pos.e, "🏆", "#ffe8a3", "Hopsis Herausforderungen", "Meister-Inseln: Sternen-Jagd, Gratis-Figur, Bauern-Krönung und Matt-Training", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "👑", 0.3]]), E),
+      neu(isl(F, pos.f, "🧩", "#e9d8fd", "Muster und Taktik", "Muster-Inseln: Mattbilder, Blitzblick, Fesselung, Doppelangriff und Spieß", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "⚡", 0.3]]), F),
+      neu(isl(G, pos.g, "♚", "#cdeac0", "Endspiel", "Endspiel-Inseln: König-Lauf, Quadrat-Regel, Dame sperrt ein, Matt oder Patt", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "🟨", 0.3]]), G),
+      neu(isl(H, pos.tr, "🏋️", "#ffd6a5", "Hopsis Trainingslager", "Trainings-Inseln: Gefahr-Check, Rettungsaktion, Denk-Check und Fehler-Detektiv", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "🔎", 0.3]]), H),
+      { x: pos.tb[0], y: pos.tb[1], r: pos.r0 * 0.82, icon: "📔", grass: "#fff3c4", label: "Mein Schach-Tagebuch", big: true, sub: plan.length ? `🎯 ${plan.length} Übungs-${plan.length === 1 ? "Tipp" : "Tipps"}` : nd ? `${nd} ${nd === 1 ? "Eintrag" : "Einträge"}` : "Hopsi schreibt mit",
+        subGold: !!plan.length, deco: [[-0.55, -0.28, "✏️", 0.34]], aria: "Mein Schach-Tagebuch mit Trainingsplan", tap: (i) => { S.homeAtS = i; save(); swimTo(i, chDiarySheet); } }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, dn(A)], [1, 2, dn(B)], [2, 3, dn(C)], [3, 4, dn(D)], [4, 6, dn(E)], [0, 5, inv.length ? "done" : ""]], at: S.homeAtS == null ? 0 : S.homeAtS, label: "Schach-Inseln", seed: 11, nemo: 62, wrapBig: true, clouds: 4 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: [[0, 1, dn(A)], [1, 2, dn(B)], [2, 3, dn(C)], [3, 4, dn(D)], [0, 5, inv.length ? "done" : ""], [1, 7, dn(F)], [7, 6, dn(E)], [6, 8, dn(G)], [8, 9, dn(H)], [9, 10, nd ? "done" : ""]],
+      at: S.homeAtS == null ? 0 : S.homeAtS, label: "Schach-Inseln", seed: 11, nemo: 62, wrapBig: true, clouds: 2 });
     setCoins(false);
   }
-
   // Eddies Karte (Eulenklasse): Eddies Wald mit dem Laden, die Millionen-Inseln, Eddies Werkstatt (Einmaleins) und eine Baustelle
   function renderHomeEule() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
@@ -11310,12 +11764,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         $("resPerfect").hidden = false; $("resPerfect").innerHTML = `💎 Ohne Fehler! +${bonusCoins} Extra-<span class="coin sm"></span>`;
         S.perfect[pkey(CH, L.li)] = true;
       }
+      L.diary = W.id === "schach" ? chDiaryAdd(stars) : null;
       save(); setCoins(true);
       if (!wasOpen && bonusOpen(CH)) { $("resBonus").hidden = false; $("resBonus").textContent = `🎁 Die Bonusaufgabe „${W.chest}“ ist freigeschaltet!`; }
       $("resTitle").textContent = stars === 3 ? "Fantastisch!" : stars === 2 ? "Super gemacht!" : "Geschafft!";
       $("resStars").innerHTML = starStr(stars);
       $("resText").textContent = perfect ? "" : (stars < 3 ? "Spiel nochmal und hol dir 3 Sterne!" : "Schaffst du es auch ohne Fehler? Dann gibt es einen 💎.");
     }
+    chDiaryBox(L.li !== "bonus" && L.li !== "expert" ? L.diary : null);
     $("resEarned").innerHTML = L.li === "expert" ? "⚓ Schatz statt Münzen" : `+${L.earned} <span class="coin"></span>`;
     const li = L.li, d = L.d, bonus = L.li === "bonus" || L.li === "expert", expertWin = L.li === "expert" && stars >= 2;
     $("resAgain").hidden = false; $("resAgain").textContent = "🔁 Nochmal"; $("resAgain").onclick = () => startLevel(li, d);
@@ -12614,7 +13070,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const FREI_NAME = { vorlaeufer: ["Hör-Inseln", "den Hör-Inseln"], buchstaben: ["Buchstaben-Inseln", "den Buchstaben-Inseln"], nomen: ["Nomen-Inseln", "den Nomen-Inseln"], leuchtturm: ["Leuchtturm-Insel", "der Leuchtturm-Insel"],
     lesen: ["Lese-Lagune", "der Lese-Lagune"], rechtschreibung: ["Rechtschreib-Inseln", "den Rechtschreib-Inseln"], zahlen: ["Zahlen-Inseln", "den Zahlen-Inseln"],
     rechnen: ["Plus-Minus-Inseln", "den Plus-Minus-Inseln"], plus10: ["Plus über den Zehner", "der Insel Plus über den Zehner"], minus10: ["Minus über den Zehner", "der Insel Minus über den Zehner"], werkstatt: ["Pollys Werkstatt", "Pollys Werkstatt"], schrittweise: ["Schritte-Inseln", "den Schritte-Inseln"],
-    eddiewerk: ["Eddies Werkstatt", "Eddies Werkstatt"], eulerechnen: ["Eulen-Rechen-Inseln", "den Eulen-Rechen-Inseln"], schachbrett: ["Brett-Inseln", "den Brett-Inseln"], schachpartie: ["Partie-Inseln", "den Partie-Inseln"], schachzuege: ["Zug-Inseln", "den Zug-Inseln"], schachmatt: ["Matt-Inseln", "den Matt-Inseln"], schachmeister: ["Meister-Inseln", "den Meister-Inseln"] };
+    eddiewerk: ["Eddies Werkstatt", "Eddies Werkstatt"], eulerechnen: ["Eulen-Rechen-Inseln", "den Eulen-Rechen-Inseln"], schachbrett: ["Brett-Inseln", "den Brett-Inseln"], schachpartie: ["Partie-Inseln", "den Partie-Inseln"], schachzuege: ["Zug-Inseln", "den Zug-Inseln"], schachmatt: ["Matt-Inseln", "den Matt-Inseln"], schachmeister: ["Meister-Inseln", "den Meister-Inseln"], schachmuster: ["Muster-Inseln", "den Muster-Inseln"], schachendspiel: ["Endspiel-Inseln", "den Endspiel-Inseln"], schachtraining: ["Trainings-Inseln", "den Trainings-Inseln"] };
   function freiParse() {
     if (SCHOOL) return null;
     const m = location.hash.match(/(?:^#|&)f=([A-Za-z0-9_-]+)/); if (!m) return null;
