@@ -7,7 +7,13 @@ Lernspiel für die Klasse 2a mit Hai Nemo: https://friesetom7.github.io/2a/
 - Leuchtturm-Insel (der, die, das)
 - Lese-Lagune
 - Rechtschreib-Inseln (doppelte Mitlaute, ck, tz, ie, Verlängern, Ableiten, Sp/St, V-Wörter, -er, Satzzeichen)
-- Adjektiv-Inseln (folgen)
+- Adjektiv-Inseln
+- Pollys Klasse: Zahlen, Rechnen bis 100, Verdoppeln und Halbieren, Zauberwort MAL (Einführung)
+- Löwenklasse: Hören und Sehen, Buchstaben, Lese-Inseln (mit Anlauttabelle)
+- Lernwerkstatt: Schreibschrift (alle Buchstaben, Wörter) und Einmaleins (alle Reihen)
+- Otterklasse: Zahlen und Rechnen bis 20
 
 Jede Insel hat drei Stufen (leicht, mittel, schwer), jedes Kapitel eine Schatzinsel und eine Experten-Insel.
 Das Spiel startet jedes Mal bei 0 und speichert keine Daten der Spieler.
+
+Die Schreibschrift für ganze Wörter nutzt die Schrift „Playwrite DE LA“ (Copyright 2023 The Playwrite Project Authors, SIL Open Font License 1.1), eingebettet in index.html.
