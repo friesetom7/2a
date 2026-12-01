@@ -11881,12 +11881,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "polly", floor: "og", x: 740, name: "Pollys Klasse", world: "polly", door: "#ffd166", line: "#e0a400" },
     { id: "eule", floor: "og", x: 450, name: "Eulenklasse", art: "der", emo: "🦉", world: "eule", door: "#b9a6e8", line: "#6f4fa0" },
     { id: "maus", floor: "og", x: 160, name: "Mausklasse", art: "der", emo: "🐭", mouse: true, door: "#c3cad1", line: "#8a939c" },
-    { id: "loewe", floor: "eg", x: 160, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
-    { id: "werk", floor: "eg", x: 450, name: "Lernwerkstatt", art: "der", emo: "✒️", world: "werk", door: "#f9d48b", line: "#c98a1d" },
-    { id: "nemo", floor: "eg", x: 740, name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
-    { id: "otter", floor: "kg", x: 160, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
-    { id: "waschbaer", floor: "kg", x: 450, name: "Waschbärklasse", art: "der", emo: "🦝", door: "#b3aed3", line: "#7a73a8" },
-    { id: "luchs", floor: "kg", x: 740, name: "Luchsklasse", art: "der", lynx: true, door: "#e6bd85", line: "#b88a4a" }
+    { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, name: "Lernwerkstatt", art: "der", emo: "✒️", world: "werk", door: "#f9d48b", line: "#c98a1d" },
+    { id: "loewe", floor: "eg", x: 335, k: .84, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
+    { id: "otter", floor: "eg", x: 550, k: .84, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
+    { id: "nemo", floor: "eg", x: 765, k: .84, name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
+    { id: "waschbaer", floor: "kg", x: 260, name: "Waschbärklasse", art: "der", emo: "🦝", door: "#b3aed3", line: "#7a73a8" },
+    { id: "luchs", floor: "kg", x: 630, name: "Luchsklasse", art: "der", lynx: true, door: "#e6bd85", line: "#b88a4a" }
   ];
   // Treppenhaus im Altbau: hoch bei x 1010, runter bei x 1240, Eingang dazwischen
   const ST = { up: 1010, down: 1240, entry: 1125, landUp: [1244, 525], landDown: [1006, 750] };
@@ -11929,16 +11929,17 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         <rect x="${x - 47}" y="${t - 5}" width="94" height="155" rx="4" fill="#6b4e35"/><rect x="${x - 40}" y="${t}" width="80" height="150" rx="3" fill="${r.door}"/>
         <rect x="${x - 26}" y="${t + 16}" width="52" height="44" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 27}" cy="${t + 82}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>
         ${r.world ? "" : `<g transform="translate(${x - 4} ${t + 96})"><path d="M0 -6 L26 -14" stroke="#8d6346" stroke-width="2"/><rect x="-18" y="-6" width="44" height="26" rx="5" fill="#fff" stroke="#e0a400" stroke-width="2"/><text x="4" y="12" text-anchor="middle" class="soon">bald</text></g>`}
-        <rect x="${x - 118}" y="${t - 52}" width="236" height="40" rx="20" fill="#fff" stroke="${r.line}" stroke-width="4"/>
+        <g transform="translate(${x + (r.sx || 0)} ${t - 32}) scale(${r.k || 1}) translate(${-x} ${-(t - 32)})"><rect x="${x - 118}" y="${t - 52}" width="236" height="40" rx="20" fill="#fff" stroke="${r.line}" stroke-width="4"/>
         ${r.world === "polly" || r.world === "eule" || r.world === "otter" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
-        <text x="${x + (r.name.length >= 12 ? 24 : 18)}" y="${t - 24}" text-anchor="middle" class="signt"${r.name.length >= 12 ? ` textLength="${Math.min(174, r.name.length * 14.3)}" lengthAdjust="spacingAndGlyphs"` : ""}>${r.name}</text>`;
+        <text x="${x + (r.name.length >= 12 ? 24 : 18)}" y="${t - 24}" text-anchor="middle" class="signt"${r.name.length >= 12 ? ` textLength="${Math.min(174, r.name.length * 14.3)}" lengthAdjust="spacingAndGlyphs"` : ""}>${r.name}</text></g>`;
       // Bild an der Wand: was in der Klasse gelernt wird (bei den leeren Klassen: das Klassentier)
-      const px = x + 62, py = t + 22;
+      const px = r.k ? x + 56 : x + 62, py = t + 22;
+      const s0 = s.length;
       if (r.world === "polly") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#2d6a4f" stroke="#8d6346" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="chalk" style="font-size:21px">8 + 2 = 10</text><text x="${px + 62}" y="${py + 63}" text-anchor="middle" class="chalk" style="font-size:21px">38 + 5 = 43</text>
         <svg x="${px + 62}" y="${py - 54}" width="60" height="60" viewBox="0 0 100 100">${ART.polly ? shade3d(ART.polly) : ""}</svg>`;
       else if (r.world === "eule") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#2b2a63" stroke="#8d6346" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="chalk" style="font-size:20px">1 000 000</text><text x="${px + 62}" y="${py + 63}" text-anchor="middle" class="chalk" style="font-size:16px">HT ZT T H Z E</text>
         <svg x="${px + 62}" y="${py - 54}" width="60" height="60" viewBox="0 0 100 100">${birdArt(r)}</svg>`;
-      else if (r.world === "loewe") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#d9822b" stroke-width="5"/><text x="${px + 62}" y="${py + 52}" text-anchor="middle" class="board" style="font-size:34px">A a M m</text>
+      else if (r.world === "loewe") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#d9822b" stroke-width="5"/><text x="${px + 62}" y="${py + 52}" text-anchor="middle" class="board" style="font-size:${r.k ? 30 : 34}px">A a M m</text>
         <svg x="${px + 70}" y="${py - 56}" width="56" height="56" viewBox="0 0 100 100">${ART.leo ? shade3d(ART.leo) : ""}</svg>`;
       else if (r.world === "werk") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#c98a1d" stroke-width="5"/><text x="${px + 62}" y="${py + 36}" text-anchor="middle" style="font-family:NeugierLA,cursive;font-size:30px;font-weight:400;fill:#17324a">Aa Bb</text><text x="${px + 62}" y="${py + 68}" text-anchor="middle" class="board" style="font-size:21px">3 · 4 = 12</text>
         <svg x="${px + 76}" y="${py - 54}" width="52" height="52" viewBox="0 0 100 100">${ART.leo ? shade3d(ART.leo) : ""}</svg>`;
@@ -11947,13 +11948,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       else if (r.world === "nemo") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#219ebc" stroke-width="5"/><text x="${px + 62}" y="${py + 33}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-die">die</tspan> Katze</text><text x="${px + 62}" y="${py + 62}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-der">der</tspan> Hund</text>
         <text x="${px + 106}" y="${py - 2}" text-anchor="middle" class="emo" font-size="40">🦈</text>` + ["A", "B", "C"].map((c, i) => `<rect x="${px + 2 + i * 26}" y="${py - 30}" width="22" height="24" rx="4" fill="${["#e63946", "#ffb703", "#2a9d8f"][i]}"/><text x="${px + 13 + i * 26}" y="${py - 12}" text-anchor="middle" class="flagt">${c}</text>`).join("");
       else s += `<rect x="${px + 14}" y="${py}" width="88" height="80" rx="6" fill="#fff" stroke="${r.line}" stroke-width="4"/>` + (r.lynx || r.mouse ? critSVG(r, px + 26, py + 6, 64) : `<text x="${px + 58}" y="${py + 58}" text-anchor="middle" class="emo" font-size="50">${r.emo}</text>`);
+      // im vollen Erdgeschoss: Bild etwas kleiner, ohne Klassentier darüber (das ist schon auf dem Schild)
+      if (r.k) s = s.slice(0, s0) + `<g transform="translate(${px} ${py}) scale(${r.k * 0.98}) translate(${-px} ${-py})">` + s.slice(s0).replace(/\s*<svg x="[^"]*" y="[^"]*" width="\d+" height="\d+" viewBox="0 0 100 100">[\s\S]*?<\/svg>`?$/, "").replace(/<svg x="[^"]*" y="[^"]*" width="\d+" height="\d+" viewBox="0 0 100 100">[\s\S]*?<\/svg>\s*$/, "") + `</g>`;
       s += `</g>`;
     });
     // Decken und Böden als Schnitt, Lisenen-Spitzen unter dem Obergeschoss, Pfosten vor dem Erdgeschoss
     s += `<rect x="22" y="410" width="946" height="22" fill="#b8b1a6"/><rect x="22" y="640" width="1276" height="22" fill="#b8b1a6"/><rect x="22" y="860" width="1276" height="20" fill="#9a938a"/>
       <rect x="968" y="410" width="120" height="22" fill="#b8b1a6"/><rect x="${ST.down - 60}" y="640" width="120" height="22" fill="#d9d2c6"/>
       <rect x="22" y="200" width="16" height="680" fill="#cfc8bc"/><rect x="952" y="200" width="16" height="210" fill="#cfc8bc"/><rect x="952" y="432" width="16" height="54" fill="#cfc8bc"/><rect x="1282" y="190" width="16" height="296" fill="#cfc8bc"/><rect x="1282" y="662" width="16" height="218" fill="#cfc8bc"/>`;
-    [380, 670].forEach(x => { s += `<rect x="${x - 5}" y="454" width="10" height="186" fill="#b3bcc3"/><rect x="${x - 12}" y="560" width="24" height="80" rx="6" fill="url(#padG)"/>`; });
+    [283, 498, 713].forEach(x => { s += `<rect x="${x - 4}" y="488" width="8" height="152" fill="#b3bcc3"/><rect x="${x - 6}" y="560" width="12" height="80" rx="5" fill="url(#padG)"/>`; });
     s += `<rect x="928" y="454" width="22" height="186" fill="url(#colG)"/>`;
     [["OG", 1044, 410], ["EG", 1125, 640], ["KG", 1125, 860]].forEach(([t, x, y]) => { s += `<rect x="${x - 26}" y="${y + 1}" width="52" height="20" rx="6" fill="#1b2a4a"/><text x="${x}" y="${y + 17}" text-anchor="middle" class="flrt">${t}</text>`; });
     s += fasciaBits() + treeBits();
@@ -12047,7 +12050,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       s += `<path d="M952 196 V432 M1306 196 V432" stroke="#ddd6c9" stroke-width="4"/>`;
     } else if (part === "eg") {
       s += `<rect x="22" y="432" width="946" height="220" fill="#b8b1a6"/><rect x="22" y="432" width="946" height="14" fill="#cbc3b6"/>`;
-      [[44, 486, 144, 128, "loewe"], [208, 486, 144, 128], [400, 486, 120, 128, "werk"], [541, 486, 119, 128], [690, 486, 120, 128]].forEach(([x, y, w, h, id]) => { s += win(x, y, w, h, id && room(id)); });
+      [[44, 486, 144, 128, "werk"], [208, 486, 144, 128, "loewe"], [400, 486, 120, 128, "otter"], [541, 486, 119, 128], [690, 486, 120, 128]].forEach(([x, y, w, h, id]) => { s += win(x, y, w, h, id && room(id)); });
       // Sonnensegel, Pfosten mit Polstern, weiße Säule, Bank
       s += `<polygon points="22,452 560,446 610,474 22,494" fill="#2f5fd0"/><path d="M22 494 L610 474" stroke="#1f47a8" stroke-width="3"/>`;
       [380, 670].forEach(x => { s += `<rect x="${x - 5}" y="454" width="10" height="198" fill="#b3bcc3"/><rect x="${x - 12}" y="566" width="24" height="86" rx="6" fill="#2f5fd0"/><path d="M${x - 4} 574 V644" stroke="rgba(255,255,255,.4)" stroke-width="3"/>`; });
