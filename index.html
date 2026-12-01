@@ -8139,10 +8139,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       L.speakNow = () => speak(`${x.w}. Welches Wort in Schreibschrift ist richtig geschrieben?`); return;
     }
   }
-  const LA_PAIRS = LA_ABC.map(k => [k, k === "ß" ? null : k.toUpperCase()]);
+  // Reihenfolge auf der Karte: oben die Vokale, darunter die häufigen Buchstaben, unten die seltenen
+  const LA_ROWS = [["🅰️ Vokale", "aeiouäöü"], ["⭐ Häufige Buchstaben", "nrstdhlmcgbkwf"], ["🔍 Seltene Buchstaben", "zpvjßyxq"]];
+  const LA_PAIRS = LA_ROWS.flatMap(r => [...r[1]]).map(k => [k, k === "ß" ? null : k.toUpperCase()]);
   const LA_COL = ["#e63946", "#f77f00", "#e0a400", "#2a9d8f", "#3a86ff", "#7b4fc9", "#d1495b", "#43aa8b"];
   const LAABC = LA_PAIRS.map(([k, K], i) => ({
-    id: "la_" + (k === "ß" ? "sz" : k === "ä" ? "ae" : k === "ö" ? "oe" : k === "ü" ? "ue" : k), name: K ? `${K} ${k} in Schreibschrift` : "ß in Schreibschrift", icon: K ? K + k : "ß", color: LA_COL[i % LA_COL.length],
+    id: "la_" + (k === "ß" ? "sz" : k === "ä" ? "ae" : k === "ö" ? "oe" : k === "ü" ? "ue" : k), name: K ? `${K} ${k}` : "ß", group: LA_ROWS.findIndex(r => r[1].includes(k)), icon: K ? K + k : "ß", iconFont: "NeugierLA, cursive", color: LA_COL[i % LA_COL.length],
     task: () => K ? `${K} und ${k}` : "ß",
     intro: (d) => (d === "leicht" ? `Spur ${K ? "das " + k + " und das " + K : "das ß"} nach und finde ${K ? "sie" : "es"} in der Schreibschrift.` : d === "mittel" ? "Druckschrift und Schreibschrift: Welche Buchstaben gehören zusammen?" : "Lies und schreib Wörter mit diesem Buchstaben."),
     ex: () => `${drFont((K || "") + " " + k)} → ${laFont((K || "") + " " + k)}`,
@@ -9149,7 +9151,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "loewelesen", world: "loewe", name: "Lese-Inseln", title: "Lese-Inseln", sub: "Erstlesen und Anlauttabelle", icon: "📖", ready: true, levels: LOEWELESEN, award: "Lese-Löwe", hunter: "Lese", noExpert: true,
       bonusPlan: [["silben", "mittel", 2], ["woerter", "mittel", 2], ["bogen", "mittel", 2], ["anlaut", "leicht", 1], ["anlaut", "mittel", 1], ["saetze", "leicht", 2]] },
     // ---- Lernwerkstatt (neben der Löwenklasse): Schreibschrift und Einmaleins ----
-    { id: "laabc", world: "werk", name: "Schreibschrift-Buchstaben", title: "Schreibschrift-Inseln", sub: "Jeder Buchstabe in Schreibschrift", icon: "✒️", ready: true, levels: LAABC, award: "Schreibschrift-Profi", hunter: "Schreibschrift", noExpert: true,
+    { id: "laabc", world: "werk", rows: LA_ROWS.map(r => [r[0], r[1].length]), name: "Schreibschrift-Buchstaben", title: "Schreibschrift-Inseln", sub: "Jeder Buchstabe in Schreibschrift", icon: "✒️", ready: true, levels: LAABC, award: "Schreibschrift-Profi", hunter: "Schreibschrift", noExpert: true,
       bonusPlan: [["la_a", "mittel", 1], ["la_e", "mittel", 1], ["la_m", "schwer", 1], ["la_s", "mittel", 1], ["la_t", "schwer", 1], ["la_f", "mittel", 1], ["la_k", "mittel", 1], ["la_z", "mittel", 1]] },
     { id: "lawort", world: "werk", name: "Schreibschrift-Wörter", title: "Wörter-Inseln", sub: "Lesen und übertragen", icon: "📜", ready: true, levels: LAWORT, award: "Schreibschrift-Leser", hunter: "Wörter", noExpert: true,
       bonusPlan: [["lesen", "mittel", 2], ["druck2la", "mittel", 2], ["la2druck", "mittel", 2], ["luecke", "mittel", 2], ["satz", "mittel", 2]] },
@@ -10377,7 +10379,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     else if (n.draw === "savanne") drawSavanne(g, r, n, P);
     else {
       sv("ellipse", { cx: 0, cy: r * 0.2, rx: r * 0.34, ry: r * 0.08, fill: "rgba(10,60,30,.2)" }, g);
-      const ic = sv("text", { x: 0, y: -r * 0.18, "text-anchor": "middle", "dominant-baseline": "central", "font-size": r * (n.iconScale || 0.82) }, g); ic.textContent = n.icon;
+      const ic = sv("text", { x: 0, y: -r * 0.18, "text-anchor": "middle", "dominant-baseline": "central", "font-size": r * (n.iconScale || 0.82) }, g); ic.textContent = n.icon; if (n.iconFont) { ic.setAttribute("style", `font-family:${n.iconFont};font-weight:400`); ic.setAttribute("fill", "#17324a"); }
     }
     if (n.fog) {
       const fc = sv("g", { class: "fogc" }, g);
@@ -10918,6 +10920,32 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
 
   /* ---------- Kapitelkarte: Inselroute ---------- */
+  // Karte in Bereichen: rows = [[Überschrift, Anzahl Inseln], …]. Jeder Bereich bekommt eigene Reihen (links nach rechts),
+  // Start oben links, Schatzinsel unten. Punkte: 0 = Start, 1…n = Inseln, n + 1 = Schatzinsel.
+  function rowsLayout(rows, P) {
+    const per = P ? 4 : 8, W0 = P ? 600 : 1440, x0 = P ? 82 : 250, dx = P ? 145 : 150, rowH = P ? 210 : 196, headH = 74, pts = [null], zones = [], edges = [];
+    let y = P ? 250 : 110;
+    rows.forEach(([label, cnt]) => {
+      const lines = Math.ceil(cnt / per), pr = Math.ceil(cnt / lines), zy = y; y += headH;   // gleich lange Reihen (14 → 7 + 7)
+      for (let i = 0; i < cnt; i++) {
+        const r = Math.floor(i / pr), c = i % pr, inRow = Math.min(pr, cnt - r * pr);
+        const xs = x0 + c * dx + (per - inRow) * dx / 2;
+        pts.push({ x: Math.round(xs), y: Math.round(y + r * rowH + 40) });
+        if (c > 0) edges.push([pts.length - 2, pts.length - 1]);
+      }
+      y += lines * rowH; zones.push({ x: 14, y: zy, w: W0 - 28, h: y - zy - 18, label });
+      y += 24;
+    });
+    pts[0] = P ? { x: 300, y: 110 } : { x: 110, y: pts[1].y };
+    if (!P) { const lc0 = rows[rows.length - 1][1], first = pts.length - lc0; pts.slice(first).forEach(q => { q.x -= 0; }); }
+    edges.unshift([0, 1]);
+    const last = pts.length - 1;
+    pts.push(P ? { x: 300, y: y + 110 } : { x: 110, y: pts[last].y });
+    const lc = rows[rows.length - 1][1], lpr = Math.ceil(lc / Math.ceil(lc / per));
+    edges.push([P ? last : last - ((lc - 1) % lpr), pts.length - 1]);
+    if (!P) zones.forEach(z => { z.x = 200; z.w = W0 - 214; });
+    return { w: W0, h: y + (P ? 230 : 40), pts, zones, edges };
+  }
   function snake(N, P) {
     // Querformat mit vielen Inseln: zwei lange Reihen auf einer breiteren Karte. Hochformat: drei Spalten, bei vielen Reihen höher.
     const wide = !P && N > 10, cols = P ? 3 : (wide ? Math.ceil(N / 2) : 5), rows = Math.ceil(N / cols);
@@ -10935,14 +10963,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderMap() {
     $("mapTitle").textContent = `${CH.icon} ${CH.title || CH.name + "-Inseln"}`;
     show("scrMap");
-    const P = portrait(), n = CH.levels.length, lay = snake(n + (CH.noExpert ? 2 : 3), P), k = P ? 1.15 : 1;
+    const P = portrait(), n = CH.levels.length, lay = CH.rows ? rowsLayout(CH.rows, P) : snake(n + (CH.noExpert ? 2 : 3), P), k = P ? 1.15 : 1;
     const firstOpen = CH.levels.findIndex((_, li) => !islandDone(CH, li));
     const open = bonusOpen(CH), pc = perfectCount(CH);
     const pol = isBird(), eu = W.id === "eule", sc = W.id === "schach", nodes = [{ ...lay.pts[0], r: 44 * k, icon: W.start, label: "Start", grass: eu ? "#d9cdf2" : sc ? "#f6e7c8" : pol ? "#c6eba6" : "#cfe8f2", aria: "Start", tap: (i) => swimTo(i) }];
     CH.levels.forEach((lv, li) => {
       const st = DK.reduce((a, d) => a + (S.stars[skey(CH, li, d)] || 0), 0);
-      nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${DK.length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
-        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: eu ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
+      nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, iconFont: lv.iconFont, iconScale: lv.iconFont ? 0.7 : undefined, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${DK.length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
+        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : eu ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
         tap: (i) => { S.at = S.at || {}; S.at[CH.id] = i; save(); swimTo(i, () => islandSheet(li)); } });
     });
     nodes.push({ ...lay.pts[n + 1], r: 64 * k, icon: S.bonus[CH.id] ? "👑" : "🎁", grass: "#e9c46a", label: "Schatzinsel", fog: !open, fogIcon: "🔒",
@@ -10952,10 +10980,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (!CH.noExpert) nodes.push({ ...lay.pts[n + 2], r: 62 * k, icon: "⚓", grass: "#b8c0ff", label: "Experten-Insel", sub: xs ? `⭐ ${xs}/3${xs >= 2 ? " · 🏆" : ""}` : "Für Profis!", subGold: xs >= 2,
       badge: xs >= 2 ? "🏆" : "", deco: [[-0.56, -0.22, "🌴", 0.42]], aria: "Experten-Insel: die schwersten Aufgaben, Schatz statt Münzen", tap: (i) => swimTo(i, () => expertSheet()) });
     const edges = [];
-    for (let k = 0; k < n + 1; k++) edges.push([k, k + 1, k < n ? (islandDone(CH, k) ? "done" : "") : (S.bonus[CH.id] ? "done" : "")]);
+    if (lay.edges) lay.edges.forEach(([a, b]) => edges.push([a, b, b <= n && b > 0 ? (islandDone(CH, b - 1) ? "done" : "") : (S.bonus[CH.id] ? "done" : "")]));
+    else for (let k = 0; k < n + 1; k++) edges.push([k, k + 1, k < n ? (islandDone(CH, k) ? "done" : "") : (S.bonus[CH.id] ? "done" : "")]);
     if (!CH.noExpert) edges.push([n + 1, n + 2, xs >= 2 ? "done" : ""]);
     const at = Math.min((S.at && S.at[CH.id]) || 0, nodes.length - 1);
-    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol ? 4 : 0 });
+    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, zones: lay.zones, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol && !CH.rows ? 4 : 0 });
+    if (CH.rows && P) { const sg = $("chapMap").querySelector("svg.sea"); if (sg) sg.style.maxHeight = "none"; }   // im Hochformat: ganze Breite, nach unten scrollen
     $("certBtn").hidden = !CH.levels.every((_, li) => islandDone(CH, li));
     setCoins(false);
   }
