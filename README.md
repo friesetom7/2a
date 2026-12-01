@@ -9,8 +9,8 @@ Lernspiel für die Klasse 2a mit Hai Nemo: https://friesetom7.github.io/2a/
 - Rechtschreib-Inseln (doppelte Mitlaute, ck, tz, ie, Verlängern, Ableiten, Sp/St, V-Wörter, -er, Satzzeichen)
 - Adjektiv-Inseln
 - Pollys Klasse: Zahlen, Rechnen bis 100, Verdoppeln und Halbieren, Zauberwort MAL (Einführung)
-- Löwenklasse: Hören und Sehen, Buchstaben, Lese-Inseln (mit Anlauttabelle)
-- Lernwerkstatt: Schreibschrift (alle Buchstaben, Wörter) und Einmaleins (alle Reihen)
+- Löwenklasse: Hören und Sehen, Buchstaben (Schreibschrift nur als erster Blick), Lese-Inseln (mit Anlauttabelle)
+- Lernwerkstatt (eigener Raum mit Benno, dem Biber): Schreibschrift trainieren (alle Buchstaben, Wörter) und Einmaleins (alle Reihen)
 - Otterklasse: Zahlen und Rechnen bis 20
 
 Jede Insel hat drei Stufen (leicht, mittel, schwer), jedes Kapitel eine Schatzinsel und eine Experten-Insel.

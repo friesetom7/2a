@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Die Neugierburg</title>
+<title>Neugierburg</title>
 <style>
 /* Layout: one-screen ocean app. Top bar (back, coins), then one screen at a time:
    start → home (chapters) → chapter map (islands × difficulty) → intro → play → result. */
@@ -1245,6 +1245,15 @@ body.loewe #scrPlay .stage { background: rgba(255, 252, 240, .25); }
 body.loewe .head, body.loewe .lwshow { color: #5a2f05; text-shadow: 0 2px 0 rgba(255, 255, 255, .75); }
 body.loewe .taskrow .task { background: rgba(110, 60, 10, .45); }
 .qroom.loewe-r { background: linear-gradient(160deg, #ffe0a3, #f4a261 60%, #c8741a); --edge: #8a4b0f; }
+/* Lernwerkstatt: eigenes Türkis, Bennos Biberbau */
+body.werk .sky { display: block; }
+body.werk .rays, body.werk #bubbles { display: none; }
+body.werk { --deep: #0f4c4a; --sea: #2a8c86; --shallow: #9fe0d4; --shadow: rgba(8, 45, 42, 0.33);
+  background: #2a8c86; background-image: linear-gradient(180deg, #c9f1ea 0%, #74c7bd 30%, #2a8c86 66%, #0f4c4a 100%); background-attachment: fixed; }
+body.werk #scrPlay .stage { background: rgba(255, 252, 240, .2); }
+body.werk .taskrow .task { background: rgba(8, 60, 56, .45); }
+body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #b8e2b0 58%, #7cbf6a 72%, #5e9e48 100%); border-color: #e6fbf6; outline-color: #5fb8ad; }
+.tank .biberteich { position: absolute; left: 26%; right: 26%; bottom: 9%; height: 12%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #bfe8ff, #4aa3d8 70%); opacity: .85; }
 .qroom.werk-r { background: linear-gradient(160deg, #fff1c9, #f9d48b 60%, #c98a1d); --edge: #7a520f; }
 .qroom.otter-r { background: linear-gradient(160deg, #c9f2ec, #86cfc6 60%, #3c9d91); --edge: #1f6159; }
 /* Schreibschrift (Lateinische Ausgangsschrift) für ganze Wörter: Schrift „Playwrite DE LA“, Copyright 2023 The Playwrite Project Authors
@@ -1371,7 +1380,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
 
   <!-- START -->
   <section class="screen start center" id="scrStart">
-    <h1 class="vh">Die Neugierburg</h1>
+    <h1 class="vh">Neugierburg</h1>
     <div class="st-stage">
     <div class="schoolwrap st-pic" id="startPic" aria-hidden="true"></div>
     <div class="st-cards">
@@ -1408,7 +1417,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <button class="padgo" id="mvIn">🚪 Rein!</button>
       <button class="padb" id="mvD" aria-label="Treppe runter">▼</button><button class="padb" id="mvR" aria-label="Nach rechts">▶</button>
     </div>
-    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">✒️</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
+    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
   </section>
 
   <!-- HOME -->
@@ -1753,14 +1762,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Löwenklasse (1. Klasse): Vorläuferfähigkeiten und erste Buchstaben mit Lino, dem Löwen
     loewe: { id: "loewe", name: "Linos Spielplatz", room: "Löwenklasse", hero: "Lino", emo: "🦁", goes: "läuft", go: "laufen", place: "Savanne", inPlace: "in deiner Savanne", forPlace: "für deine Savanne",
       shopTitle: "🦁 Linos Savanne", chest: "Linos Schatzkiste", start: "🌻", art: "leo", klasse: "die Löwenklasse", conf: ["⭐", "✨", "🦁", "🌻", "🔤", "🎉"], buyConf: ["✨", "⭐"] },
-    // Lernwerkstatt neben der Löwenklasse: Schreibschrift und Einmaleins üben – mit Lino; die Münzen landen in Linos Savanne
-    werk: { id: "werk", name: "Linos Lernwerkstatt", room: "Lernwerkstatt", hero: "Lino", emo: "🦁", goes: "läuft", go: "laufen", place: "Savanne", inPlace: "in deiner Savanne", forPlace: "für deine Savanne",
-      shopTitle: "🦁 Linos Savanne", chest: "Linos Werkstatt-Truhe", start: "✒️", art: "leo", klasse: "die Lernwerkstatt", conf: ["⭐", "✨", "✒️", "✖️", "🦁", "🎉"], buyConf: ["✨", "⭐"] },
+    // Lernwerkstatt: eigener Raum für alle Klassen – Schreibschrift richtig trainieren und das Einmaleins; mit Benno, dem Biber, Belohnung: Bennos Biberbau
+    werk: { id: "werk", name: "Lernwerkstatt", room: "Lernwerkstatt", hero: "Benno", emo: "🦫", goes: "läuft", go: "laufen", place: "Biberbau", inPlace: "in deinem Biberbau", forPlace: "für deinen Biberbau",
+      shopTitle: "🦫 Bennos Biberbau", chest: "Bennos Werkzeugkiste", start: "✏️", art: "benno", klasse: "die Lernwerkstatt", conf: ["⭐", "✨", "✒️", "✖️", "🪵", "🎉"], buyConf: ["✨", "⭐", "🪵"] },
     // Otterklasse (1. Klasse): Zahlenraum bis 20 mit Olli, dem Otter; Belohnung: Ollis Bach
     otter: { id: "otter", name: "Ollis Spielplatz", room: "Otterklasse", hero: "Olli", emo: "🦦", goes: "schwimmt", go: "schwimmen", place: "Bach", inPlace: "in deinem Bach", forPlace: "für deinen Bach",
       shopTitle: "🦦 Ollis Bach", chest: "Ollis Schatzkiste", start: "🪨", art: "olli", klasse: "die Otterklasse", conf: ["🦦", "⭐", "✨", "💧", "🐟", "🎉"], buyConf: ["💧", "✨", "⭐"] }
   };
-  const savW = () => W.id === "loewe" || W.id === "werk";   // die Lernwerkstatt teilt sich Linos Savanne
+  const savW = () => W.id === "loewe";
   let W = WORLDS.nemo;
   const isPolly = () => W.id === "polly";
   const worldOf = (ch) => ch.world || "nemo";
@@ -1781,7 +1790,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const birdHTML = (sz) => `<span class="pi" style="width:${sz};height:${sz}">${artSVG(W.art || "polly")}</span>`;
   function setWorld(id) {
     W = WORLDS[id] || WORLDS.nemo;
-    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter");
+    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter"); document.body.classList.toggle("werk", W.id === "werk");
     document.querySelectorAll(".mascot").forEach(m => { m.innerHTML = isBird() ? birdHTML("1.05em") : W.emo; m.classList.toggle("polly-m", isBird()); });
     $("homeTitle").textContent = W.room; $("aquaTitle").textContent = W.shopTitle;
     $("mapHint").textContent = `Tippe auf eine Insel – ${W.hero} ${W.goes} hin!`;
@@ -1791,7 +1800,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
 
   /* ---------- state ---------- */
   const KEY = "nemo-spielplatz-v2";
-  const fresh = () => ({ name: "", coins: 0, total: 0, stars: {}, perfect: {}, bonus: {}, expert: {}, aqua: [], jungle: [], wald: [], savanne: [], schatz: [], bach: [] });
+  const fresh = () => ({ name: "", coins: 0, total: 0, stars: {}, perfect: {}, bonus: {}, expert: {}, aqua: [], jungle: [], wald: [], savanne: [], schatz: [], bach: [], biber: [] });
   let S = fresh();
   // Datenschutz:
   //  - Ohne Schulserver (z. B. GitHub-Version) speichert das Spiel NICHTS: alles nur im Arbeitsspeicher, jedes Öffnen beginnt bei 0.
@@ -7900,7 +7909,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const build = () => { const w = pick(words); return { kind: "build", w }; };
     if (d === "leicht") out.push(anlautPick(6), find("up"), trace("print", Lt.K), anlautPick(6), find("lo"), trace("print", Lt.k));
     else if (d === "mittel") out.push(posQ(), gap(), trace("print", Lt.k), posQ(), find("both"), syls.length >= 3 ? syl() : gap(), gap());
-    else out.push(trace("la", Lt.k), words.length ? read() : posQ(), words.length && i >= 4 ? build() : gap(), trace("print", Lt.K), syls.length >= 3 ? syl() : anlautPick(8), words.length ? read() : find("both"), trace("la", Lt.K));
+    else out.push(words.length ? read() : posQ(), words.length && i >= 4 ? build() : gap(), trace("print", Lt.K), syls.length >= 3 ? syl() : anlautPick(8), words.length ? read() : find("both"), trace("la", Lt.k));
     return out.map((x, n) => Object.assign(x, { li: i, lab: Lt.k + d + n + (x.w || x.t || x.ch || "") }));
   }
   function lwRender(x, stage, d) {
@@ -7973,9 +7982,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const BUCH = LETTERS.map((Lt, i) => ({
     id: "b_" + Lt.k, name: `${Lt.K} ${Lt.k} wie ${Lt.key}`, icon: pix(Lt.key), color: ["#e63946", "#f77f00", "#2a9d8f", "#3a86ff", "#9b5de5", "#e76f51", "#43aa8b", "#1f6fd1", "#d1495b", "#6a994e", "#8d6346"][i],
     task: () => `Das ${Lt.K}`,
-    intro: (d) => `${Lt.K} wie ${Lt.key}! ` + (d === "leicht" ? `Hör den Laut, finde das ${Lt.K} und spur es nach.` : d === "mittel" ? `Wo hörst du das ${Lt.K}? Welcher Buchstabe fehlt?` : `Schreibschrift, Lesen und Schreiben mit dem ${Lt.K}.`),
+    intro: (d) => `${Lt.K} wie ${Lt.key}! ` + (d === "leicht" ? `Hör den Laut, finde das ${Lt.K} und spur es nach.` : d === "mittel" ? `Wo hörst du das ${Lt.K}? Welcher Buchstabe fehlt?` : `Lesen und Schreiben mit dem ${Lt.K} – und ein erster Blick auf die Schreibschrift.`),
     ex: () => `${lwFont(Lt.K + " " + Lt.k)} ${pix(Lt.key)} ${Lt.key}`,
-    say: (d) => `${Lt.K} wie ${Lt.key}. ` + (d === "leicht" ? `Hör den Laut, finde das ${Lt.k} und spur es nach.` : d === "mittel" ? `Wo hörst du das ${Lt.k}? Welcher Buchstabe fehlt?` : `Schreibschrift, Lesen und Schreiben.`),
+    say: (d) => `${Lt.K} wie ${Lt.key}. ` + (d === "leicht" ? `Hör den Laut, finde das ${Lt.k} und spur es nach.` : d === "mittel" ? `Wo hörst du das ${Lt.k}? Welcher Buchstabe fehlt?` : `Lesen und Schreiben. Und zum Schluss ein erster Blick auf die Schreibschrift.`),
     build(d) { return lwItems(i, d === "experte" ? "schwer" : d); },
     render: lwRender,
     explain: (x) => ({ html: `<p class="lwexp">${lwFont(Lt.K + " " + Lt.k)} <span class="lw-big">${pix(Lt.key)}</span></p><p><b>${Lt.K}</b> wie <b>${Lt.key}</b>. Sprich das Wort langsam – am Anfang hörst du das ${Lt.K}.</p>`
@@ -8151,7 +8160,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     ["Der Hund schläft.", "Hund", ["Katze", "Maus"]], ["Die Sonne scheint.", "Sonne", ["Mond", "Wolke"]], ["Der Fisch schwimmt.", "Fisch", ["Vogel", "Hase"]],
     ["Die Katze trinkt Milch.", "Katze", ["Hund", "Kuh"]], ["Mama backt einen Kuchen.", "Kuchen", ["Brot", "Pizza"]], ["Das Auto ist rot.", "Auto", ["Bus", "Taxi"]],
     ["Die Biene fliegt zur Blume.", "Biene", ["Käfer", "Raupe"]], ["Im Winter fällt Schnee.", "Schnee", ["Regen", "Sonne"]], ["Opa liest ein Buch.", "Buch", ["Brille", "Uhr"]],
-    ["Der Frosch hüpft ins Wasser.", "Frosch", ["Ente", "Fisch"]], ["Lino isst eine Banane.", "Banane", ["Apfel", "Birne"]], ["Wir bauen ein Zelt.", "Zelt", ["Haus", "Hütte"]],
+    ["Der Frosch hüpft ins Wasser.", "Frosch", ["Ente", "Fisch"]], ["Benno isst eine Banane.", "Banane", ["Apfel", "Birne"]], ["Wir bauen ein Zelt.", "Zelt", ["Haus", "Hütte"]],
     ["Die Rakete fliegt zum Mond.", "Rakete", ["Ufo", "Stern"]], ["Der Igel sucht Äpfel.", "Igel", ["Maus", "Fuchs"]], ["Die Kinder spielen Fußball.", "Fußball", ["Würfel", "Puppe"]],
     ["Die Schnecke ist langsam.", "Schnecke", ["Raupe", "Wurm"]], ["Der Teddy sitzt auf dem Sofa.", "Teddy", ["Puppe", "Jojo"]], ["Am Himmel ist ein Regenbogen.", "Regenbogen", ["Wolke", "Sonne"]]
   ].filter(q => [q[1]].concat(q[2]).every(w => PIX[w]));
@@ -9724,6 +9733,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <path d="M50 65 V68 M50 68 Q45 74 40 70.5 M50 68 Q55 74 60 70.5" fill="none" stroke="#3b2416" stroke-width="2.3" stroke-linecap="round"/>
     <path d="M36 64 L19 60 M36 68 L19 70 M64 64 L81 60 M64 68 L81 70" stroke="#5e3a24" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M40 90 Q50 84 60 90 Q55 97 50 97 Q45 97 40 90 Z" fill="#8ecae6" ${OL}/>`;
+  // Benno, der Biber (Lernwerkstatt) – mit Bleistift hinter dem Ohr
+  ART.benno = `<ellipse cx="50" cy="90" rx="24" ry="7" fill="#7a4b2c" ${OL}/><path d="M40 88 h20" stroke="#5e3a24" stroke-width="1.6"/>
+    <circle cx="25" cy="27" r="8.5" fill="#8d5a3b" ${OL}/><circle cx="75" cy="27" r="8.5" fill="#8d5a3b" ${OL}/><circle cx="25" cy="27" r="3.8" fill="#5e3a24"/><circle cx="75" cy="27" r="3.8" fill="#5e3a24"/>
+    <ellipse cx="50" cy="52" rx="34" ry="32" fill="#a0673e" ${OL}/><ellipse cx="50" cy="63" rx="22" ry="17" fill="#e8c9a0" ${OL}/>
+    <circle cx="37" cy="46" r="4.6" fill="#1b2a4a"/><circle cx="63" cy="46" r="4.6" fill="#1b2a4a"/><circle cx="38.6" cy="44.4" r="1.5" fill="#fff"/><circle cx="64.6" cy="44.4" r="1.5" fill="#fff"/>
+    <ellipse cx="50" cy="56" rx="7" ry="4.6" fill="#3b2416"/><path d="M50 60 V63 M43 63 Q50 67 57 63" fill="none" stroke="#3b2416" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="44" y="64" width="12" height="10" rx="2" fill="#fff" ${OL}/><path d="M50 64 V74" stroke="#17324a" stroke-width="1.4"/>
+    <circle cx="31" cy="58" r="3.8" fill="#ff9f80" opacity=".5"/><circle cx="69" cy="58" r="3.8" fill="#ff9f80" opacity=".5"/>
+    <g transform="rotate(-38 80 20)"><rect x="66" y="16" width="28" height="7" rx="1.5" fill="#ffd166" ${OL}/><path d="M94 16 L101 19.5 L94 23 Z" fill="#f4d7b0" ${OL}/><rect x="62" y="16" width="5" height="7" rx="1.5" fill="#f4acb7" ${OL}/></g>`;
   ART.hopsi = `<path d="M21 92 Q21 80 30 80 H70 Q79 80 79 92 Z" fill="#e63946" ${OL}/><path d="M32 86 H68" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
     <path d="M70 80 Q70 64 58 54 Q54 50 58 46 Q67 53 75 51 L83 45 Q86 40 82 36 L64 19 L65 6 L54 14 Q28 18 26 54 Q25 68 28 80 Z" fill="#fff3d6" ${OL}/>
     <path d="M52 15 Q34 24 31 52 Q30 62 31 70" fill="none" stroke="#c08552" stroke-width="7" stroke-linecap="round"/><path d="M47 22 q-9 4 -11 14 M42 34 q-7 5 -8 14" fill="none" stroke="#9c6644" stroke-width="2.4" stroke-linecap="round"/>
@@ -9964,6 +9982,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     .map(id => SHOP.find(w => w.id === id)).filter(Boolean)
     .map(w => Object.assign({}, w, { id: "o_" + w.id, w: "otter" }));
   SHOP_O.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
+  // Bennos Biberbau (Lernwerkstatt): Waldsachen und Tiere aus Eddies Laden als eigene Kopien (S.biber)
+  const SHOP_W = SHOP_E.map(w => Object.assign({}, w, { id: "w_" + w.id, w: "werk" }));
+  SHOP_W.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
   const treasureOf = (ch) => TREASURES.find(t => t.ch === (ch.treasureAs || ch.rulesAs || ch.id));
   const SHOP_CATS = [["tiere", "🐟 Meerestiere"], ["deko", "🌿 Pflanzen & Deko"], ["schatz", "💰 Schätze"]];
   const SHOP_CATS_P = [["voegel", "🦜 Vögel"], ["tiere", "🐸 Dschungel-Tiere"], ["deko", "🌺 Pflanzen & Deko"], ["schatz", "💰 Schätze"]];
@@ -10047,15 +10068,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   Object.assign(ART, PALAST_ART);
   // Nemo sammelt im Aquarium (S.aqua), Polly im Dschungel (S.jungle), Eddie im Wald (S.wald), Lino in der Savanne (S.savanne). Die Münzen gelten in allen Welten.
-  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O : SHOP;
+  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O : W.id === "werk" ? SHOP_W : SHOP;
   const treasW = () => TREASURES.filter(t => (t.w || "nemo") === W.id);
-  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "loewe" || w.w === "werk") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } return S.aqua; };
+  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } return S.aqua; };
   const invW = () => invOf({ w: W.id });
   const MAX_EACH = 5;
   const countOf = (w) => (invOf(w) || []).filter(a => a.id === w.id).length;
   const owned = (w) => countOf(w) > 0;
   const aquaCount = () => shopW().filter(owned).length;
-  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || TREASURES.find(w => w.id === id);
+  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || SHOP_W.find(w => w.id === id) || TREASURES.find(w => w.id === id);
   const maxOf = (w) => w.max || MAX_EACH;
   let newbie = null, editMode = false;
   function renderStat() {
@@ -10089,9 +10110,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   function renderTank() {
     if (W.id === "schach") return renderPalast();
-    const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), inv = invW();
+    const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), wk = W.id === "werk", inv = invW();
     t.classList.toggle("edit", editMode);
     t.innerHTML = sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
+      : wk ? `<div class="sun"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("w_tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("w_eiche")}</div><div class="biberteich"></div><div class="ground wald"></div>`
       : eu ? `<div class="moon"></div><div class="stars"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("eiche")}</div><div class="ground wald"></div>` : pol ? `<div class="sun"></div><div class="hills"></div><div class="item bgplant" style="left:1%">${artSVG("palme")}</div><div class="item bgplant" style="right:2%">${artSVG("bananen")}</div><div class="ground"></div>`
       : `<div class="rays"></div><div class="item bgplant" style="left:2%">${artSVG("seegras")}</div><div class="item bgplant" style="right:3%">${artSVG("seegras")}</div><div class="gravel"></div>`;
     for (let i = 0; i < (pol || eu || sa ? 4 : 6); i++) {
@@ -10125,7 +10147,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : pol || eu ? "22%" : "34%";
       nm.style.animationDelay = nm.firstChild.style.animationDelay = "-3s"; t.appendChild(nm);
     }
-    if (!inv.length) t.appendChild(el("div", "empty", sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
+    if (!inv.length) t.appendChild(el("div", "empty", sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
   }
   // Einrichten: Sachen mit dem Finger verschieben
   function makeDraggable(it, a, w) {
@@ -10152,7 +10174,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderShop() {
     const box = $("shop"); box.innerHTML = "";
     box.appendChild(el("div", "shop-title", "🛒 Laden – tippe zweimal zum Kaufen"));
-    (W.id === "eule" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Wassertiere"], ["deko", "🌿 Pflanzen & Deko"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
+    (W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Wassertiere"], ["deko", "🌿 Pflanzen & Deko"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
       box.appendChild(el("div", "head s", title));
       const grid = el("div", "shop");
       shopW().filter(w => w.c === cat).forEach(w => {
@@ -10754,7 +10776,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     updateFoot(); freiHello();
     show("scrHome");
     const P = portrait(), A = CHAPTERS.find(c => c.id === "vorlaeufer"), B = CHAPTERS.find(c => c.id === "buchstaben"), C = CHAPTERS.find(c => c.id === "loewelesen");
-    const pos = P ? { hof: [310, 2480], sav: [180, 2080], a: [430, 1670], b: [200, 1250], c: [430, 840], wk: [190, 420], w: 600, h: 2670, r0: 96 } : { hof: [170, 290], sav: [480, 470], a: [810, 290], b: [1150, 460], c: [1490, 290], wk: [1820, 470], w: 2000, h: 670, r0: 98 };
+    const pos = P ? { hof: [310, 2050], sav: [180, 1650], a: [430, 1240], b: [200, 830], c: [420, 420], w: 600, h: 2240, r0: 96 } : { hof: [170, 290], sav: [480, 470], a: [810, 290], b: [1150, 460], c: [1490, 290], w: 1680, h: 670, r0: 98 };
     const Lv = invOf({ w: "loewe" }), canBuy = SHOP_L.some(w => !owned(w) && S.coins >= w.p);
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtL = i; save(); swimTo(i, renderMap); };
@@ -10769,42 +10791,43 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (Lv.length ? `🦒 ${Lv.length} ${Lv.length === 1 ? "Sache" : "Sachen"} in der Savanne` : "Sammle Münzen! 🪙"),
         items: Lv.slice(-10).map(a => a.id), next: canBuy, aria: "Linos Savanne mit dem Laden", aqua: true, tap: (i) => { S.homeAtL = i; swimTo(i, renderAqua); } },
       { x: pos.c[0], y: pos.c[1], r: pos.r0, icon: "📖", grass: "#cdeac0", label: "Lese-Inseln", big: true, sub: starTotal(C) ? chapSub(C) : "✨ Neu!", subGold: !starTotal(C), next: !!starTotal(B) && !starTotal(C),
-        deco: [[0.56, -0.26, "🗂️", 0.34], [-0.58, -0.2, "🌻", 0.36]], aria: "Lese-Inseln: Silben, Wörter, Sätze und Lesen mit der Anlauttabelle", ch: C, tap: enter(C) },
-      { x: pos.wk[0], y: pos.wk[1], r: pos.r0 * 0.82, icon: "✒️", grass: "#ffe8a3", label: "Lernwerkstatt", big: true, sub: "Schreibschrift · 1×1", aria: "Tür zur Lernwerkstatt nebenan: Schreibschrift und Einmaleins",
-        deco: [[-0.55, -0.28, "✖️", 0.32]], tap: (i) => { S.homeAtL = i; save(); swimTo(i, () => enterWorld("werk")); } }
+        deco: [[0.56, -0.26, "🗂️", 0.34], [-0.58, -0.2, "🌻", 0.36]], aria: "Lese-Inseln: Silben, Wörter, Sätze und Lesen mit der Anlauttabelle", ch: C, tap: enter(C) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 3, ""], [3, 1, dn(A)], [1, 2, dn(B)], [2, 4, dn(C)], [4, 5, "faint"]], at: S.homeAtL == null ? 0 : S.homeAtL, label: "Linos Savanne und Inseln", seed: 13, nemo: 64, wrapBig: true, clouds: 2, savDeco: 8 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 3, ""], [3, 1, dn(A)], [1, 2, dn(B)], [2, 4, dn(C)]], at: S.homeAtL == null ? 0 : S.homeAtL, label: "Linos Savanne und Inseln", seed: 13, nemo: 64, wrapBig: true, clouds: 2, savDeco: 8 });
     setCoins(false);
   }
-  // Karte der Lernwerkstatt: Schreibschrift-Buchstaben, Schreibschrift-Wörter und Einmaleins (Münzen → Linos Savanne)
+  // Karte der Lernwerkstatt (eigener Raum, für alle Klassen): Bereich Schreibschrift (Buchstaben, Wörter) und Bereich Einmaleins; Belohnung: Bennos Biberbau
   function renderHomeWerk() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
-    $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Was möchtest du üben?` : S.name ? `Hallo ${S.name}! Was möchtest du üben?` : "Was möchtest du üben?";
+    $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Was möchtest du trainieren?` : S.name ? `Hallo ${S.name}! Was möchtest du trainieren?` : "Was möchtest du trainieren?";
     updateFoot(); freiHello();
     show("scrHome");
     const P = portrait(), A = CHAPTERS.find(c => c.id === "laabc"), B = CHAPTERS.find(c => c.id === "lawort"), C = CHAPTERS.find(c => c.id === "malreihen");
-    const pos = P ? { hof: [310, 2050], sav: [180, 1650], a: [430, 1240], b: [190, 830], c: [420, 420], w: 600, h: 2240, r0: 96 } : { hof: [170, 290], sav: [480, 470], a: [810, 290], b: [1150, 470], c: [1480, 290], w: 1660, h: 670, r0: 98 };
-    const Lv = invOf({ w: "loewe" }), canBuy = SHOP_L.some(w => !owned(w) && S.coins >= w.p);
+    const pos = P ? { hof: [150, 1830], bau: [450, 1830], a: [160, 1380], b: [440, 1380], c: [300, 640], w: 600, h: 2020, r0: 92,
+                      zones: [{ x: 14, y: 1180, w: 572, h: 400, label: "✒️ Schreibschrift" }, { x: 120, y: 420, w: 360, h: 420, label: "✖️ Einmaleins" }] }
+                  : { hof: [170, 250], bau: [240, 560], a: [540, 330], b: [840, 330], c: [1190, 330], w: 1380, h: 720, r0: 96,
+                      zones: [{ x: 370, y: 120, w: 630, h: 420, label: "✒️ Schreibschrift" }, { x: 1040, y: 120, w: 300, h: 420, label: "✖️ Einmaleins" }] };
+    const Bv = invOf({ w: "werk" }), canBuy = SHOP_W.some(w => !owned(w) && S.coins >= w.p);
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtW = i; save(); swimTo(i, renderMap); };
     const nodes = [
       { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.8, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
         deco: [[-0.55, -0.26, "🌳", 0.44]], tap: (i) => { S.homeAtW = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
-      { x: pos.sav[0], y: pos.sav[1], r: pos.r0 * 0.9, icon: "🦒", draw: "savanne", subGold: canBuy, label: "Linos Savanne", big: true,
-        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (Lv.length ? `🦒 ${Lv.length} ${Lv.length === 1 ? "Sache" : "Sachen"} in der Savanne` : "Sammle Münzen! 🪙"),
-        items: Lv.slice(-10).map(a => a.id), next: canBuy, aria: "Linos Savanne mit dem Laden", aqua: true, tap: (i) => { S.homeAtW = i; swimTo(i, renderAqua); } },
+      { x: pos.bau[0], y: pos.bau[1], r: pos.r0 * 0.9, icon: "🦫", grass: "#a8d5a2", subGold: canBuy, label: "Bennos Biberbau", big: true,
+        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (Bv.length ? `🪵 ${Bv.length} ${Bv.length === 1 ? "Sache" : "Sachen"} im Biberbau` : "Sammle Münzen! 🪙"),
+        deco: [[-0.55, -0.28, "🪵", 0.36], [0.56, -0.24, "🌲", 0.4]], items: Bv.slice(-10).map(a => a.id), next: canBuy, aria: "Bennos Biberbau mit dem Laden", aqua: true, tap: (i) => { S.homeAtW = i; swimTo(i, renderAqua); } },
       { x: pos.a[0], y: pos.a[1], r: pos.r0, icon: "✒️", grass: "#ffe8a3", label: "Schreibschrift-Buchstaben", big: true, sub: starTotal(A) ? chapSub(A) : "✨ Hier geht's los!", subGold: !starTotal(A), next: !starTotal(A),
         deco: [[0.56, -0.26, "🖋️", 0.34], [-0.58, -0.2, "📝", 0.3]], aria: "Schreibschrift-Inseln: jeder Buchstabe in Schreibschrift", ch: A, tap: enter(A) },
       { x: pos.b[0], y: pos.b[1], r: pos.r0, icon: "📜", grass: "#ffd6a5", label: "Schreibschrift-Wörter", big: true, sub: starTotal(B) ? chapSub(B) : "Lesen und übertragen",
         deco: [[-0.55, -0.28, "📖", 0.36], [0.58, -0.2, "✏️", 0.3]], aria: "Wörter-Inseln: Schreibschrift lesen und in Druckschrift übertragen", ch: B, tap: enter(B) },
-      { x: pos.c[0], y: pos.c[1], r: pos.r0, icon: "✖️", grass: "#cdeac0", label: "Einmaleins", big: true, sub: starTotal(C) ? chapSub(C) : "Alle Reihen 1 bis 10",
+      { x: pos.c[0], y: pos.c[1], r: pos.r0, icon: "✖️", grass: "#cdeac0", label: "Einmaleins", big: true, sub: starTotal(C) ? chapSub(C) : "Alle Reihen 1 bis 10", subGold: !starTotal(C),
         deco: [[0.56, -0.26, "🔢", 0.34], [-0.58, -0.2, "⭐", 0.28]], aria: "Einmaleins-Inseln: jede Reihe von 1 bis 10", ch: C, tap: enter(C) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, dn(A)], [2, 3, dn(B)], [3, 4, dn(C)]], at: S.homeAtW == null ? 0 : S.homeAtW, label: "Lernwerkstatt", seed: 17, nemo: 64, wrapBig: true, clouds: 2, savDeco: 6 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: [[0, 1, ""], [0, 2, dn(A)], [2, 3, dn(B)], P ? [3, 4, dn(C)] : [3, 4, dn(C)]], at: S.homeAtW == null ? 0 : S.homeAtW, label: "Lernwerkstatt", seed: 17, nemo: 64, wrapBig: true, clouds: 2 });
     setCoins(false);
   }
   // Karte der Otterklasse: Ollis Bach mit dem Laden, Zahlen bis 20, Rechnen bis 20
@@ -11778,7 +11801,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
      Das Schulhaus der Klasse 2a als Zeichentrick (nach einem Foto der Schule).
      Unten unter dem Vordach: Nemos Klasse (Deutsch). Oben im Neubau: Pollys Klasse (Mathe) – hinauf über die Außentreppe am Altbau.
      Jedes Kind sucht sich eine Figur aus und läuft damit durch das Schulhaus in den Raum. Im Raum geht es wie gewohnt über die Inseln. */
-  // Die Neugierburg-Helden: eigene Figuren mit eigenen Namen und Kräften (Haut, Haare, Frisur, Anzug, Umhang, Maske, Abzeichen, Extra)
+  // Neugierburg-Helden: eigene Figuren mit eigenen Namen und Kräften (Haut, Haare, Frisur, Anzug, Umhang, Maske, Abzeichen, Extra)
   const KIDS = [   // abwechselnd Junge und Mädchen: 4 Jungen, 4 Mädchen (g = Mädchen)
     { name: "Blitzfuchs", say: "der Blitzfuchs", power: "rennt schneller als der Wind", skin: "#f6d3b3", hair: "#a0411d", style: "short", suit: "#f77f00", cape: "#ffd166", mask: "#7a2e0e", logo: "bolt", extra: "fox" },
     { name: "Sternenkapitänin", g: 1, say: "die Sternenkapitänin", power: "lässt die Sterne leuchten", skin: "#f1c9a5", hair: "#e3b04b", style: "pony", suit: "#1f3c88", cape: "#62d3e3", mask: "#62d3e3", logo: "star", extra: "stars" },
@@ -11873,7 +11896,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <rect x="46.4" y="77" width="3.4" height="5" rx="1" fill="#fff" stroke="#9aa5b4" stroke-width=".8"/><rect x="50.2" y="77" width="3.4" height="5" rx="1" fill="#fff" stroke="#9aa5b4" stroke-width=".8"/>
     <path d="M36 70 L13 65 M36 74 L13 77 M64 70 L87 65 M64 74 L87 77" stroke="#4a5568" stroke-width="1.6" stroke-linecap="round"/>`;
   const mouseSVG = (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 -8 100 108">${MOUSE}</svg>`;
-  const birdArt = (r) => { const a = ART[r.world === "eule" ? "eddie" : r.world === "otter" ? "olli" : "polly"]; return a ? shade3d(a) : ""; };
+  const birdArt = (r) => { const a = ART[r.world === "eule" ? "eddie" : r.world === "otter" ? "olli" : r.world === "werk" ? "benno" : "polly"]; return a ? shade3d(a) : ""; };
   const critSVG = (r, x, y, w) => r.lynx ? lynxSVG(x, y, w) : mouseSVG(x, y, w);
   // Die Klassen und die Lernwerkstatt. Räume ohne Welt sind angelegt und noch leer.
   const FLOORS = { og: 410, eg: 640, kg: 860 }, FLOOR_NAME = { og: "Obergeschoss", eg: "Erdgeschoss", kg: "Keller" };
@@ -11881,7 +11904,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "polly", floor: "og", x: 740, name: "Pollys Klasse", world: "polly", door: "#ffd166", line: "#e0a400" },
     { id: "eule", floor: "og", x: 450, name: "Eulenklasse", art: "der", emo: "🦉", world: "eule", door: "#b9a6e8", line: "#6f4fa0" },
     { id: "maus", floor: "og", x: 160, name: "Mausklasse", art: "der", emo: "🐭", mouse: true, door: "#c3cad1", line: "#8a939c" },
-    { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, name: "Lernwerkstatt", art: "der", emo: "✒️", world: "werk", door: "#f9d48b", line: "#c98a1d" },
+    { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, name: "Lernwerkstatt", art: "der", emo: "🦫", world: "werk", door: "#f9d48b", line: "#c98a1d" },
     { id: "loewe", floor: "eg", x: 335, k: .84, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
     { id: "otter", floor: "eg", x: 550, k: .84, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
     { id: "nemo", floor: "eg", x: 765, k: .84, name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
@@ -11930,7 +11953,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         <rect x="${x - 26}" y="${t + 16}" width="52" height="44" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 27}" cy="${t + 82}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>
         ${r.world ? "" : `<g transform="translate(${x - 4} ${t + 96})"><path d="M0 -6 L26 -14" stroke="#8d6346" stroke-width="2"/><rect x="-18" y="-6" width="44" height="26" rx="5" fill="#fff" stroke="#e0a400" stroke-width="2"/><text x="4" y="12" text-anchor="middle" class="soon">bald</text></g>`}
         <g transform="translate(${x + (r.sx || 0)} ${t - 32}) scale(${r.k || 1}) translate(${-x} ${-(t - 32)})"><rect x="${x - 118}" y="${t - 52}" width="236" height="40" rx="20" fill="#fff" stroke="${r.line}" stroke-width="4"/>
-        ${r.world === "polly" || r.world === "eule" || r.world === "otter" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
+        ${r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
         <text x="${x + (r.name.length >= 12 ? 24 : 18)}" y="${t - 24}" text-anchor="middle" class="signt"${r.name.length >= 12 ? ` textLength="${Math.min(174, r.name.length * 14.3)}" lengthAdjust="spacingAndGlyphs"` : ""}>${r.name}</text></g>`;
       // Bild an der Wand: was in der Klasse gelernt wird (bei den leeren Klassen: das Klassentier)
       const px = r.k ? x + 56 : x + 62, py = t + 22;
@@ -12027,7 +12050,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
      Aus jedem Fenster schaut das Klassentier – die Stockwerke selbst sieht man erst, wenn die Klappen aufgehen. */
   const FLAP_TOP = { og: 200, eg: 432, kg: 650 };
   const FDOOR = 869;   // Haupteingang außen: im Neubau ganz rechts, wo früher das schmale Fenster ohne Klassentier war
-  const peek = (r, x, y) => r.world === "polly" || r.world === "eule" || r.world === "otter" ? `<svg x="${x - 34}" y="${y - 60}" width="68" height="68" viewBox="0 0 100 100">${birdArt(r)}</svg>`
+  const peek = (r, x, y) => r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" ? `<svg x="${x - 34}" y="${y - 60}" width="68" height="68" viewBox="0 0 100 100">${birdArt(r)}</svg>`
     : r.lynx || r.mouse ? critSVG(r, x - 28, y - 54, 56) : `<text x="${x}" y="${y - 8}" text-anchor="middle" class="emo" font-size="44">${r.world === "nemo" ? "🦈" : r.emo}</text>`;
   function win(x, y, w, h, room) {
     let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bfe2f2"/>` + (room ? peek(room, x + w / 2, y + h) : "");
@@ -12160,7 +12183,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   // Umgebung als eigenes Bild hinter dem Schnitt (Schulhaus-Ansicht im Spiel)
   const sceneSVG = (gid) => `<svg viewBox="0 0 1400 960" class="school scene" aria-hidden="true">${sceneBits(gid)}</svg>`;
-  // Schriftzug „Die Neugierburg“ als geschwungenes Band über dem Schulhaus (Startbild)
+  // Schriftzug „Neugierburg“ als geschwungenes Band über dem Schulhaus (Startbild)
   function burgBanner() {
     const arc = "M150 -6 Q700 -262 1250 -6", cols = ["#e63946", "#f77f00", "#e0a400", "#2b9348", "#1f6fd1", "#7b2cbf"];
     const word = "Neugierburg".split("").map((c, i) => `<tspan fill="${cols[i % cols.length]}">${c}</tspan>`).join("");
@@ -12174,13 +12197,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <path d="${arc}" fill="none" stroke="#ffd75e" stroke-width="164"/>
       <path d="${arc}" fill="none" stroke="#fff4dc" stroke-width="140"/>
       <path id="burgArc" d="M150 28 Q700 -228 1250 28" fill="none"/>
-      <text font-size="118" font-weight="900" letter-spacing="2" text-anchor="middle" stroke="#17324a" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="font-family: var(--font)"><textPath href="#burgArc" startOffset="50%"><tspan fill="#17324a" font-size="84">Die </tspan>${word}</textPath></text>
+      <text font-size="118" font-weight="900" letter-spacing="2" text-anchor="middle" stroke="#17324a" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="font-family: var(--font)"><textPath href="#burgArc" startOffset="50%">${word}</textPath></text>
       ${tower(118, -40, 1.05, false)}${tower(1282, -40, 1.05, true)}${star(400, -164, 1.3)}${star(1000, -166, 1.1)}
     </g>`;
   }
   // ganze Außenansicht als ein Bild (Startbildschirm): Insel mit Umgebung, Schule von außen, Polly auf dem Dach
   function outsideSVG() {
-    let s = `<svg viewBox="-280 -350 1960 1458" class="school outside" role="img" aria-label="Die Neugierburg: unsere Schule mit dem Schriftzug Die Neugierburg">`;
+    let s = `<svg viewBox="-280 -350 1960 1458" class="school outside" role="img" aria-label="Neugierburg: unsere Schule mit dem Schriftzug Neugierburg">`;
     s += sceneBits("stSky", false) + skyBits() + gableBits() + facadePart("kg") + facadePart("eg") + facadePart("og") + fasciaBits() + treeBits();
     s += `<svg x="560" y="76" width="84" height="84" viewBox="0 0 100 100" class="roofpolly">${ART.polly ? shade3d(ART.polly) : ""}</svg>`;
     return s + burgBanner() + `</svg>`;
@@ -12399,9 +12422,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (S.fig == null && !window.__NO_FIGPICK) return openFigPick(true);
     speak((who ? `Hallo ${who}! ` : "") + (inside ? "Lauf mit deinem Superhelden durch die Schule! Nemos Klasse ist im Erdgeschoss, da übst du Deutsch. Pollys Klasse ist oben, da übst du Mathe."
-      : "Da ist unsere Schule, die Neugierburg. Tippe auf Rein, dann gehen wir hinein!"));
+      : "Da ist unsere Schule: Neugierburg. Tippe auf Rein, dann gehen wir hinein!"));
   }
-  function enterWorld(id) { setWorld(id); tone(id === "polly" ? [660, 880, 990] : [520, 660], 0.08); if (id === "loewe" && S.homeAtL == null) speak("Hallo! Ich bin Lino, der Löwe. Willkommen in der Löwenklasse! Hier hörst du genau hin und lernst die ersten Buchstaben."); if (id === "werk" && S.homeAtW == null) speak("Willkommen in der Lernwerkstatt! Hier übst du die Schreibschrift und das Einmaleins.");
+  function enterWorld(id) { setWorld(id); tone(id === "polly" ? [660, 880, 990] : [520, 660], 0.08); if (id === "loewe" && S.homeAtL == null) speak("Hallo! Ich bin Lino, der Löwe. Willkommen in der Löwenklasse! Hier hörst du genau hin und lernst die ersten Buchstaben."); if (id === "werk" && S.homeAtW == null) speak("Hallo! Ich bin Benno, der Biber. Willkommen in der Lernwerkstatt! Hier trainierst du die Schreibschrift und das Einmaleins.");
     if (id === "otter" && S.homeAtO == null) speak("Hallo! Ich bin Olli, der Otter. Willkommen in der Otterklasse! Hier entdeckst du die Zahlen bis 20.");
     if (id === "schach" && S.homeAtS == null) speak("Willkommen in der Schachschule! Ich bin Hopsi, das Schachpferd."); renderHome(); }
 
