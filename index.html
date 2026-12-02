@@ -1295,8 +1295,21 @@ body.otter .tank { background: #4ca7d6; border-color: #eefbe6; outline-color: #7
 .g-lab { font: 900 20px var(--font); fill: #17324a; } .g-grid { stroke: #d6e4f0; stroke-width: 1.2; }
 .gpar3 { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; } .gpar3 svg { width: min(170px, 29vw); }
 .gvopt { font-size: 15px; padding: 6px 10px; } .gvopt svg { width: 90px; }
+.g-rul { font: 700 13px var(--font); fill: #17324a; } .g-lab.sm { font-size: 15px; }
+.gsvg.zk { width: min(520px, 94vw); } .gsvg.geo { width: min(560px, 94vw); } .gsvg.zm { width: min(460px, 94vw); }
+.zk-kreis { transition: r .8s ease; } .zk-kreis.ok { stroke: #2b9348; stroke-width: 5; }
+.zk-ctr { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 10px; } .zk-ctr input { width: min(300px, 50vw); accent-color: #0f766e; } .zk-b { width: 56px; height: 56px; font-size: 34px; }
+.zk-pt { cursor: pointer; } .zk-pt:hover { fill: rgba(31,111,209,.2); }
 .gdreh .spin { transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
 .gdrehrg { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); margin-bottom: 8px; } .gdrehrg input { width: min(280px, 60vw); accent-color: #d1495b; }
+.sa-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; max-width: 900px; margin: 0 auto 10px; text-align: left; }
+.sa-c { background: #fffdf5; border: 2px solid #e5d6b3; border-radius: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.45; color: #17324a; } .sa-c h4 { margin: 0 0 4px; font-size: 15px; }
+.sa-c.pr { background: #fff3d6; } .sa-c.pr div, .sa-c.ki div { display: flex; justify-content: space-between; gap: 8px; } .sa-c b { white-space: nowrap; } .sa-c.tb { background: #eef6ff; } .sa-c.tb p { margin: 0; } .sa-c.ks { background: #f1f1f1; }
+.sa-q { max-width: 760px; margin: 0 auto 6px; text-align: left; font-size: clamp(17px, 2.4vw, 22px) !important; line-height: 1.35; } .sa-tipp { width: fit-content; margin: 0 auto 10px; background: #d8f3dc; color: #1b4332; font-weight: 800; border-radius: 999px; padding: 4px 14px; font-size: 14px; }
+.sa-chips .chip { font-size: 17px; } .sa-how { font-size: .62em; opacity: .85; margin: 0 4px; } .sa-calc { font-size: clamp(26px, 5vw, 40px); font-weight: 900; } .sa-opt { font-size: 17px; text-align: left; }
+.sa-tlist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .sa-tlist span { background: #d8f3dc; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; }
+.gsvg.sa-zs { width: min(520px, 94vw); }
+.sa-panel { width: 100%; box-sizing: border-box; } @media (max-width: 600px) { .sa-panel { grid-template-columns: 1fr; max-width: 92vw; } }
 /* Lernwerkstatt: eigenes Türkis, Bennos Biberbau */
 body.werk .sky { display: block; }
 body.werk .rays, body.werk #bubbles { display: none; }
@@ -1535,7 +1548,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.13 · Mathe-Start, Daten, Geometrie</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.14 · Sachrechnen, Zirkel, Geodreieck</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -10255,6 +10268,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       kreis: () => { if (L3) { const part = ["mittelpunkt", "radius", "durchmesser", "linie"][rint(0, 3)]; return { kind: "gkteil", part, lab: part + rint(0, 9) }; }
         if (M) { const r = rint(2, 12), toD = rint(0, 1) === 1; return { kind: "gkrd", r, toD, lab: r + "k" + toD }; }
         const r = rint(2, 4); return { kind: "gkgrid", r, lab: "g" + r + rint(0, 99) }; },
+      zirkel: () => { if (d === "schwer") { const kind = ["kette", "blume", "ziel", "acht", "reihe2"][rint(0, 4)]; return { kind: "gzmitte", fig: kind, lab: kind + rint(0, 9) }; }
+        if (L3) { const r = rint(2, 8); return { kind: "gzirkel", r: r * 10, show: `r = ${r} cm`, say: `Radius ${r} Zentimeter`, lab: "z" + r }; }
+        if (rint(0, 1)) { const dd = rint(2, 8) * 2; return { kind: "gzirkel", r: dd * 5, show: `d = ${dd} cm`, say: `Durchmesser ${dd} Zentimeter`, isD: true, lab: "d" + dd }; }
+        const mm = rint(21, 89); if (mm % 10 === 0) return null; return { kind: "gzirkel", r: mm, show: `r = ${mm} mm`, say: `Radius ${mm} Millimeter`, lab: "m" + mm }; },
+      geodreieck: () => { if (L3) { const c = rint(2, 7); return { kind: "ggmess", mm: c * 10, lab: "g" + c }; }
+        if (M) { const mm = rint(15, 69); if (mm % 10 === 0) return null; return { kind: "ggmess", mm, lab: "g" + mm }; }
+        const a = [90, 90, 55, 65, 75, 105, 115, 125][rint(0, 7)], rot = rint(-25, 25); return { kind: "ggwinkel", a, rot, lab: a + "w" + rot }; },
       dreh: () => { const k = [2, 3, 4, 5, 6, 8][rint(0, 5)], motif = ["blatt", "fluegel", "zacke", "kreis", "pfeil"][rint(0, 4)], col = KUNST_COL[rint(0, 5)];
         if (L3) { const yes = rint(0, 2) > 0; return { kind: "gdreh", k: yes ? k : Math.max(3, k), odd: !yes, motif, col, lab: k + motif + yes }; }
         if (M) { const kk = [2, 3, 4, 6][rint(0, 3)]; return { kind: "gdrehw", k: kk, motif, col, lab: kk + motif }; }
@@ -10363,6 +10383,71 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       choiceTask(stage, { opts: rs.map((r, i) => ({ label: "ABC"[i], cls: "numopt", correct: r === x.r, wrongText: `Zähle die Kästchen vom Mittelpunkt bis zur Kreislinie. Bei ${"ABC"[i]} sind es ${r}.` })), factor: f, okText: `Radius ${x.r} cm: ${x.r} Kästchen vom Mittelpunkt bis zum Rand.`, okSpeak: "Richtig!" });
       L.speakNow = () => speak(`Welcher Kreis hat den Radius ${x.r} Zentimeter? Ein Kästchen ist ein Zentimeter.`); return;
     }
+    if (x.kind === "gzirkel") {
+      // Zirkel auf dem Lineal einstellen (1 cm = 40 Punkte), dann den Kreis zeichnen
+      task(`Stelle den Zirkel ein und zeichne den Kreis: ${x.show}`);
+      const PX = 40, X0 = 40, Y0 = 318; let mm = 30;
+      const box = el("div", "gwrap zirkel");
+      let tk = ""; for (let i = 0; i <= 110; i++) { const x0 = X0 + i * PX / 10, h = i % 10 === 0 ? 18 : i % 5 === 0 ? 12 : 7; tk += `<path d="M${x0} ${Y0} V${Y0 + h}" stroke="#17324a" stroke-width="${i % 10 ? 1 : 1.8}"/>`; if (i % 10 === 0) tk += `<text x="${x0}" y="${Y0 + 34}" text-anchor="middle" class="g-rul">${i / 10}</text>`; }
+      box.innerHTML = `<svg viewBox="0 0 520 380" class="gsvg zk" role="img" aria-label="Zirkel und Lineal"><rect x="1" y="1" width="518" height="378" rx="14" fill="#fffdf5" stroke="#e5d6b3" stroke-width="2"/>
+        <g class="zk-paper"><circle cx="260" cy="130" r="4" fill="#17324a"/><text x="268" y="124" class="g-lab sm">M</text><circle class="zk-kreis" cx="260" cy="130" r="0" fill="none" stroke="#1f6fd1" stroke-width="3.5"/><text x="380" y="30" class="g-rul" text-anchor="middle">(verkleinert)</text></g>
+        <rect x="${X0 - 18}" y="${Y0}" width="${110 * PX / 10 + 36}" height="46" rx="5" fill="#fff6c9" stroke="#c9a96e" stroke-width="2"/>${tk}<text x="${X0 + 112 * PX / 10 - 4}" y="${Y0 + 34}" class="g-rul">cm</text>
+        <g class="zk-c"></g></svg>`;
+      const svg = box.querySelector("svg"), cg = box.querySelector(".zk-c");
+      const drawC = () => { const px = X0 + mm * PX / 10, hx = (X0 + px) / 2, hy = Y0 - 34 - Math.max(0, 120 - mm * 1.2);
+        cg.innerHTML = `<path d="M${X0} ${Y0} L${hx} ${hy}" stroke="#6c757d" stroke-width="7" stroke-linecap="round"/><path d="M${X0} ${Y0} l-3 -10 h6 Z" fill="#17324a"/>
+          <path d="M${px} ${Y0} L${hx} ${hy}" stroke="#adb5bd" stroke-width="7" stroke-linecap="round"/><path d="M${px} ${Y0} l-4 -14 h8 Z" fill="#f2b705" stroke="#17324a" stroke-width="1.5"/>
+          <circle cx="${hx}" cy="${hy}" r="9" fill="#495057"/><rect x="${hx - 4}" y="${hy - 30}" width="8" height="22" rx="3" fill="#495057"/>`; };
+      drawC(); stage.appendChild(box);
+      const ctr = el("div", "zk-ctr"), mi = el("button", "lg-btn lg-minus zk-b", "−"), rg = el("input"), pl = el("button", "lg-btn lg-plus zk-b", "+");
+      rg.type = "range"; rg.min = 0; rg.max = 100; rg.step = 1; rg.value = mm; rg.setAttribute("aria-label", "Zirkel öffnen oder schließen");
+      const setMM = (v) => { mm = Math.max(0, Math.min(100, v)); rg.value = mm; drawC(); };
+      rg.addEventListener("input", () => setMM(+rg.value)); mi.addEventListener("click", () => setMM(mm - 1)); pl.addEventListener("click", () => setMM(mm + 1));
+      ctr.appendChild(mi); ctr.appendChild(rg); ctr.appendChild(pl); stage.appendChild(ctr);
+      const ok = el("button", "big-btn", "✏️ Kreis zeichnen"); stage.appendChild(ok);
+      ok.addEventListener("click", () => { if (L.locked) return; const k = box.querySelector(".zk-kreis");
+        k.setAttribute("r", (mm * 1.4).toFixed(1));
+        if (mm === x.r) { L.locked = true; k.classList.add("ok"); award(ok, f); hint(praise() + ` Radius ${Math.floor(x.r / 10)} cm${x.r % 10 ? " " + (x.r % 10) + " mm" : ""}${x.isD ? ` – die Hälfte vom Durchmesser ${x.r / 5} cm` : ""}.`, true); speak("Super, der Kreis hat genau den richtigen Radius!"); done(1800); }
+        else { k.classList.remove("ok"); miss(ok, (x.isD ? `Der Radius ist die Hälfte vom Durchmesser: ${x.r / 5} cm : 2 = ${x.r / 10} cm. ` : "") + `Die Bleistiftspitze muss bei ${Math.floor(x.r / 10)} cm${x.r % 10 ? " und " + (x.r % 10) + " mm" : ""} stehen. Gerade steht sie bei ${Math.floor(mm / 10)} cm${mm % 10 ? " " + (mm % 10) + " mm" : ""}.`); } });
+      L.speakNow = () => speak(`Stelle den Zirkel auf ${x.say} ein. Die Nadel steht auf der Null. Schiebe die Bleistiftspitze an die richtige Stelle. Dann zeichne den Kreis.`); return;
+    }
+    if (x.kind === "gzmitte") {
+      // Muster aus Kreisen: Wo sind die Mittelpunkte? (Gitterpunkte antippen)
+      const C = 30, F = { kette: [[[4, 5], 2], [[7, 5], 2], [[10, 5], 2]], blume: [[[7, 5], 2], [[5, 5], 2], [[9, 5], 2], [[7, 3], 2], [[7, 7], 2]], ziel: [[[7, 5], 1], [[7, 5], 2], [[7, 5], 3], [[7, 5], 4]],
+        acht: [[[5, 5], 3], [[9, 5], 3]], reihe2: [[[3, 3], 2], [[7, 3], 2], [[11, 3], 2], [[5, 7], 2], [[9, 7], 2]] }[x.fig];
+      const cen = [...new Set(F.map(([p]) => p.join(",")))]; task(`Wo sind die Mittelpunkte? Tippe alle ${cen.length === 1 ? "an (es kann auch nur einer sein!)" : "an"}.`);
+      let inner = ""; for (let i = 0; i <= 14; i++) inner += `<path d="M${10 + i * C} 10 V${10 + 10 * C}" class="g-grid"/>`; for (let j = 0; j <= 10; j++) inner += `<path d="M10 ${10 + j * C} H${10 + 14 * C}" class="g-grid"/>`;
+      F.forEach(([[cx, cy], r], i) => { inner += `<circle cx="${10 + cx * C}" cy="${10 + cy * C}" r="${r * C}" fill="${["#e63946", "#1f6fd1", "#f2b705", "#2b9348", "#9b5de5"][i % 5]}" fill-opacity=".28" stroke="${["#e63946", "#1f6fd1", "#f2b705", "#2b9348", "#9b5de5"][i % 5]}" stroke-width="3"/>`; });
+      for (let i = 1; i < 14; i++) for (let j = 1; j < 10; j++) inner += `<circle cx="${10 + i * C}" cy="${10 + j * C}" r="11" fill="transparent" class="zk-pt" data-p="${i},${j}"/>`;
+      const box = el("div", "gwrap", `<svg viewBox="0 0 440 320" class="gsvg zm" role="img" aria-label="Kreismuster im Gitter"><rect x="1" y="1" width="438" height="318" rx="14" fill="#fffdf5"/>${inner}</svg>`);
+      stage.appendChild(box); const cnt = el("div", "gcount", `Gefunden: 0 von ${cen.length}`); stage.appendChild(cnt); const got = new Set();
+      box.addEventListener("click", (e) => { const t = e.target.closest(".zk-pt"); if (!t || L.locked) return; const key = t.dataset.p;
+        if (cen.includes(key)) { if (got.has(key)) return; got.add(key); t.setAttribute("r", 7); t.setAttribute("fill", "#17324a"); tone([520 + got.size * 60], 0.05); cnt.textContent = `Gefunden: ${got.size} von ${cen.length}`;
+          if (got.size === cen.length) { L.locked = true; award(cnt, f); hint(praise() + ` Alle Mittelpunkte gefunden!${x.fig === "ziel" ? " Alle Kreise haben denselben Mittelpunkt." : ""}`, true); speak("Super, alle Mittelpunkte gefunden!"); done(1700); } }
+        else miss(t, "Der Mittelpunkt ist überall gleich weit von der Kreislinie entfernt. Such die Mitte eines Kreises!"); });
+      L.speakNow = () => speak("Diese Figur ist mit dem Zirkel gezeichnet. Wo hat die Zirkelnadel gesteckt? Tippe alle Mittelpunkte an."); return;
+    }
+    if (x.kind === "ggmess" || x.kind === "ggwinkel") {
+      // Geodreieck: lange Kante mit cm-Skala (0 in der Mitte), Mittellinie, zwei Parallelen
+      const P = 34, gx = 280, gy = 262, geo = () => { let t = ""; for (let i = -70; i <= 70; i++) { const x0 = gx + i * P / 10, h = i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 6; t += `<path d="M${x0} ${gy} V${gy + h}" stroke="#17324a" stroke-width="${i % 10 ? .9 : 1.6}"/>`; if (i % 10 === 0) t += `<text x="${x0}" y="${gy + 30}" text-anchor="middle" class="g-rul">${Math.abs(i / 10)}</text>`; }
+        return `<g class="geodreieck"><path d="M${gx - 252} ${gy} L${gx + 252} ${gy} L${gx} ${gy - 252} Z" fill="rgba(186,230,253,.55)" stroke="#0369a1" stroke-width="2.5"/>${t}<path d="M${gx} ${gy} V${gy - 248}" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 5"/>${[50, 100].map(o => `<path d="M${gx - 252 + o} ${gy - o} H${gx + 252 - o}" stroke="#0369a1" stroke-width="1" opacity=".55"/>`).join("")}</g>`; };
+      if (x.kind === "ggmess") {
+        task("Miss die Strecke mit dem Geodreieck!");
+        const len = x.mm * P / 10;
+        const box = el("div", "gwrap", `<svg viewBox="0 0 560 310" class="gsvg geo" role="img" aria-label="Strecke und Geodreieck"><rect x="1" y="1" width="558" height="308" rx="14" fill="#fffdf5"/>${geo()}<path d="M${gx} ${gy - 2} H${gx + len}" stroke="#e63946" stroke-width="5" stroke-linecap="round"/><circle cx="${gx}" cy="${gy - 2}" r="5" fill="#e63946"/><circle cx="${gx + len}" cy="${gy - 2}" r="5" fill="#e63946"/><text x="${gx - 6}" y="${gy - 14}" text-anchor="end" class="g-lab">A</text><text x="${gx + len + 6}" y="${gy - 14}" class="g-lab">B</text></svg>`);
+        stage.appendChild(box); const col = mathRow(stage, null), cm = Math.floor(x.mm / 10), r = x.mm % 10;
+        padTask(col, { layout: eqLayout([{ t: [{ t: "AB =", c: "tag" }, { a: cm }, { t: "cm", c: "tag" }].concat(r ? [{ a: r }, { t: "mm", c: "tag" }] : []) }]), say: "Lege die Null des Geodreiecks an den Punkt A. Wie lang ist die Strecke?", factor: f,
+          why: (k) => k === 0 ? "Zähle die langen Striche von der Null bis B: Das sind die Zentimeter." : "Zähle die kleinen Striche nach dem letzten ganzen Zentimeter: Das sind die Millimeter.", okText: `AB = ${cm} cm${r ? ` ${r} mm = ${x.mm} mm` : ""}`, okSay: `${cm} Zentimeter${r ? ` und ${r} Millimeter` : ""}.` });
+        return;
+      }
+      task("Lege das Geodreieck an: Welcher Winkel ist das?");
+      const [c, sn] = GV(-x.a), leg2 = `<path d="M${gx} ${gy} L${(gx + c * 235).toFixed(1)} ${(gy + sn * 235).toFixed(1)}" stroke="#e63946" stroke-width="5" stroke-linecap="round"/>`;
+      stage.appendChild(el("div", "gwrap", `<svg viewBox="0 0 560 310" class="gsvg geo" role="img" aria-label="Winkel mit Geodreieck"><rect x="1" y="1" width="558" height="308" rx="14" fill="#fffdf5"/><g transform="rotate(${x.rot} ${gx} ${gy})">${geo()}<path d="M${gx} ${gy} H${gx + 240}" stroke="#e63946" stroke-width="5" stroke-linecap="round"/>${leg2}<circle cx="${gx}" cy="${gy}" r="5" fill="#17324a"/></g></svg>`));
+      const kind = x.a === 90 ? "r" : x.a < 90 ? "s" : "st";
+      choiceTask(stage, { opts: [["r", "📐 rechter Winkel"], ["s", "kleiner als ein rechter Winkel (spitz)"], ["st", "größer als ein rechter Winkel (stumpf)"]].map(([k, t]) => ({ label: t, correct: k === kind, wrongText: "Schau auf die gestrichelte Mittellinie: Liegt der rote Schenkel genau darauf, ist es ein rechter Winkel." })), factor: f,
+        okText: kind === "r" ? "Der Schenkel liegt genau auf der Mittellinie: rechter Winkel (90°)." : kind === "s" ? "Der Schenkel bleibt vor der Mittellinie: spitzer Winkel, kleiner als 90°." : "Der Schenkel geht über die Mittellinie hinaus: stumpfer Winkel, größer als 90°.", okSpeak: "Richtig!" });
+      L.speakNow = () => speak("Das Geodreieck liegt mit der langen Kante auf einem Schenkel, die Null liegt am Scheitel. Liegt der andere Schenkel auf der Mittellinie?"); return;
+    }
     if (x.kind === "gdreh" || x.kind === "gdrehw" || x.kind === "gdrehn") {
       const fig = gRotFig(x.k, x.motif, x.odd, x.col), wrap = el("div", "gwrap gdreh", `<svg viewBox="-100 -100 200 200" class="gsvg dreh" role="img" aria-label="Figur zum Drehen"><circle r="96" fill="#fffdf5" stroke="#e5d6b3" stroke-width="2"/><g class="ghost" opacity=".25">${fig}</g><g class="spin">${fig}</g><circle r="3" fill="#17324a"/></svg>`);
       stage.appendChild(wrap);
@@ -10395,6 +10480,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       gvname: ["Quadrat: 4 gleiche Seiten, 4 rechte Winkel. Rechteck: 4 rechte Winkel. Raute: 4 gleiche Seiten. Parallelogramm: 2 Paare paralleler Seiten. Trapez: 1 Paar paralleler Seiten.", "Achte auf Seiten, Winkel und parallele Seiten."],
       gvrat: ["Prüfe jede Eigenschaft im Rätsel einzeln.", "Prüfe jede Eigenschaft."], gkteil: ["Mittelpunkt M in der Mitte. Radius r: von M bis zum Rand. Durchmesser d: durch M von Rand zu Rand. d = 2 · r.", "Der Durchmesser ist doppelt so lang wie der Radius."],
       gkrd: ["d = 2 · r und r = d : 2.", "Der Durchmesser ist doppelt so lang wie der Radius."], gkgrid: ["Zähle die Kästchen vom Mittelpunkt bis zur Kreislinie.", "Zähle vom Mittelpunkt bis zum Rand."],
+      gzirkel: ["Nadel auf die Null, Bleistiftspitze auf den Radius. Beim Durchmesser zuerst halbieren: r = d : 2. 1 cm = 10 mm.", "Nadel auf die Null, Bleistift auf den Radius."], gzmitte: ["Wo die Zirkelnadel steckt, ist der Mittelpunkt. Alle Punkte der Kreislinie sind gleich weit davon entfernt.", "Such die Mitte jedes Kreises."],
+      ggmess: ["Lege die Null des Geodreiecks genau an den Anfangspunkt. Lange Striche: Zentimeter. Kurze Striche: Millimeter.", "Null an den Anfangspunkt legen."], ggwinkel: ["Lange Kante auf einen Schenkel, Null an den Scheitel. Liegt der andere Schenkel auf der Mittellinie, ist es ein rechter Winkel.", "Prüfe mit der Mittellinie."],
       gdreh: ["Drehsymmetrisch: Die Figur passt schon nach einer Teildrehung (weniger als eine ganze Drehung) wieder genau auf sich.", "Passt sie vor der ganzen Drehung wieder auf sich?"], gdrehw: ["Hat eine Figur 4 gleiche Teile, passt sie nach einer Vierteldrehung wieder.", "Zähle die gleichen Teile."], gdrehn: ["So viele gleiche Teile, so oft passt die Figur bei einer ganzen Drehung auf sich.", "Zähle die gleichen Teile."] }[x.kind] || ["Schau genau hin.", "Schau genau hin."];
     return { html: `<p>${T[0]}</p>`, say: T[1] };
   }
@@ -10406,7 +10493,200 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     gLevel("parallel", "Parallele Geraden", "🛤️", "#2b9348", ["Parallel heißt: überall gleicher Abstand – wie Schienen.", "Welches Paar ist parallel?", "Wie viele Paare paralleler Seiten hat das Viereck?"], gSvg(gLine(60, 30, 10, 44, "#1f6fd1", 4) + gLine(60, 52, 10, 44, "#e63946", 4), 120, 80, "mini")),
     gLevel("vierecke", "Besondere Vierecke", "🔷", "#f77f00", ["Quadrat, Rechteck oder Trapez?", "Quadrat, Rechteck, Raute, Parallelogramm oder Trapez?", "Viereck-Rätsel: Wer bin ich?"], gSvg(gPoly(gQuad("parallelogramm", 18, 0), 60, 40, "#ffd6a5"), 120, 80, "mini")),
     gLevel("kreis", "Der Kreis", "⭕", "#9b5de5", ["Mittelpunkt, Radius, Durchmesser, Kreislinie.", "Der Durchmesser ist doppelt so lang wie der Radius.", "Welcher Kreis hat den richtigen Radius?"], "d = 2 · r"),
+    gLevel("zirkel", "Kreise mit dem Zirkel", "🧭", "#0f766e", ["Stelle den Radius am Lineal ein und zeichne den Kreis.", "Achtung: Manchmal ist der Durchmesser gegeben – oder der Radius in Millimetern.", "Wie sind die Muster entstanden? Finde alle Mittelpunkte."], `<svg viewBox="0 0 120 80" width="96" aria-hidden="true"><circle cx="60" cy="40" r="30" fill="none" stroke="#1f6fd1" stroke-width="4"/><path d="M60 40 L60 4 L84 30" stroke="#495057" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="40" r="4" fill="#17324a"/></svg>`),
+    gLevel("geodreieck", "Das Geodreieck", "📐", "#0369a1", ["Miss Strecken: Lege die Null an den Anfang.", "Miss genau: Zentimeter und Millimeter.", "Prüfe Winkel mit der Mittellinie: rechter, spitzer oder stumpfer Winkel?"], "AB = 4 cm 7 mm"),
     gLevel("dreh", "Drehsymmetrie", "🌀", "#d1495b", ["Passt die Figur nach einer Teildrehung wieder genau auf sich?", "Nach welcher Drehung passt sie zum ersten Mal wieder?", "Wie oft passt sie bei einer ganzen Drehung?"], `<svg viewBox="-100 -100 200 200" width="56" height="56" aria-hidden="true">${gRotFig(4, "fluegel", false, "#d1495b")}</svg>`)
+  ];
+  /* ---------- Eulenklasse: Sachrechnen – Tipps zum Lösen ----------
+     Wie im Buch: Ein Ausflugsort mit Preistafel, Imbiss, Tagebuch und Kassenprotokoll. Die Aufgaben beziehen sich auf diese Angaben.
+     Tipps: 1 Lesen und Erzählen · 2 Wichtige Daten · 3 Schrittweise vorgehen · 4 Hilfsmittel (Skizze, Tabelle, Zeitstrahl) · 5 Überprüfen */
+  const SA_TIPP = { 1: "Lesen und Erzählen", 2: "Wichtige Daten", 3: "Schrittweise vorgehen", 4: "Hilfsmittel: Skizze oder Tabelle", 5: "Überprüfen" };
+  const SA_SC = [
+    { ort: "Schwimmbad Sonnenwelle", hin: "ins Schwimmbad", im: "im Schwimmbad", emo: "🏊", pr: { erw: 650, kind: 400, gruppe: 350, xN: "Schließfach", x: 100 },
+      kiosk: [["Pommes", 280, "🍟"], ["Eis", 150, "🍦"], ["Wasser", 120, "💧"], ["Brezel", 190, "🥨"]], kid: "Jonas", fam: "Mama, Papa, meine Schwester Lea (11 Jahre) und ich (9 Jahre)", erw: 2, kind: 2, essen: [0, 2],
+      ks: { tag: "14. Juni", xN: "Fahrräder" }, feld: ["Schwimmbecken", 25, 12] },
+    { ort: "Tierpark Waldhaus", hin: "in den Tierpark", im: "im Tierpark", emo: "🦒", pr: { erw: 1200, kind: 750, gruppe: 600, xN: "Futtertüte", x: 200 },
+      kiosk: [["Bratwurst", 320, "🌭"], ["Apfelschorle", 180, "🧃"], ["Eis", 160, "🍦"], ["Popcorn", 240, "🍿"]], kid: "Mia", fam: "Oma, Opa, mein Bruder Paul (7 Jahre) und ich (10 Jahre)", erw: 2, kind: 2, essen: [0, 1],
+      ks: { tag: "3. Mai", xN: "Autos auf dem Parkplatz" }, feld: ["Ziegengehege", 18, 11] },
+    { ort: "Minigolf Seeblick", hin: "zum Minigolf", im: "beim Minigolf", emo: "⛳", pr: { erw: 500, kind: 350, gruppe: 300, xN: "Ersatzball", x: 50 },
+      kiosk: [["Waffel", 220, "🧇"], ["Saft", 140, "🧃"], ["Eis", 130, "🍦"], ["Laugenstange", 160, "🥖"]], kid: "Emil", fam: "Papa, Tante Sara, meine Cousine Ida (8 Jahre) und ich (10 Jahre)", erw: 2, kind: 2, essen: [0, 1],
+      ks: { tag: "9. August", xN: "Fahrräder" }, feld: ["Minigolfplatz", 32, 15] }
+  ];
+  const KA = { Pommes: "eine Portion Pommes", Eis: "ein Eis", Wasser: "ein Wasser", Brezel: "eine Brezel", Bratwurst: "eine Bratwurst", Apfelschorle: "eine Apfelschorle", Popcorn: "eine Tüte Popcorn", Waffel: "eine Waffel", Saft: "einen Saft", Laugenstange: "eine Laugenstange" };
+  const eur = (c) => `${Math.floor(c / 100)},${String(c % 100).padStart(2, "0")} €`;
+  const hm = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} Uhr`;
+  const mAns = (c) => [{ a: Math.floor(c / 100) }, { t: "€", c: "tag" }].concat(c % 100 ? [{ a: c % 100 }, { t: "ct", c: "tag" }] : []);
+  const mSay = (c) => `${Math.floor(c / 100)} Euro${c % 100 ? " " + (c % 100) : ""}`;
+  const dauer = (m) => [{ a: Math.floor(m / 60) }, { t: "h", c: "tag" }].concat(m % 60 ? [{ a: m % 60 }, { t: "min", c: "tag" }] : []);
+  // eine Szene mit zufälligen Werten für Uhrzeiten und Kassenprotokoll
+  function saScene(d) {
+    const b = SA_SC[rint(0, SA_SC.length - 1)], sc = JSON.parse(JSON.stringify(b));
+    const step = d === "leicht" ? 60 : 5;
+    sc.ab = rint(8, 10) * 60 + (step === 60 ? 0 : rint(0, 11) * 5); sc.an = rint(15, 17) * 60 + (step === 60 ? 0 : rint(0, 11) * 5);
+    const big = sc.ort.startsWith("Tierpark");
+    sc.ks.erw = big ? rint(800, 1600) : rint(120, 480); sc.ks.kind = big ? rint(600, 1400) : rint(100, 420); sc.ks.x = rint(40, 180);
+    if (sc.ks.erw === sc.ks.kind) sc.ks.kind++;
+    return sc;
+  }
+  function saPanel(sc, only) {
+    const k = sc.kiosk, e0 = k[sc.essen[0]][0], e1 = k[sc.essen[1]][0];
+    const cards = {
+      preise: `<div class="sa-c pr"><h4>📋 ${sc.ort}</h4><div>Erwachsene <b>${eur(sc.pr.erw)}</b></div><div>Kinder bis 14 Jahre <b>${eur(sc.pr.kind)}</b></div><div>Gruppen ab 10 Personen, pro Person <b>${eur(sc.pr.gruppe)}</b></div><div>${sc.pr.xN} <b>${eur(sc.pr.x)}</b></div></div>`,
+      kiosk: `<div class="sa-c ki"><h4>🍽️ Imbiss</h4>${k.map(([n, p, e]) => `<div>${e} ${n} <b>${eur(p)}</b></div>`).join("")}</div>`,
+      tb: `<div class="sa-c tb"><h4>📔 Tagebuch</h4><p>Am Samstag waren wir ${sc.im}: ${sc.fam}. Um ${hm(sc.ab)} sind wir losgefahren. Jeder hat ${sc.pr.xN === "Futtertüte" ? "eine Futtertüte" : sc.pr.xN === "Ersatzball" ? "einen Ersatzball" : "ein Schließfach"} bekommen. Zum Essen hatte jeder ${KA[e0]} und ${KA[e1]}. Um ${hm(sc.an)} waren wir wieder zu Hause. <i>– ${sc.kid}</i></p></div>`,
+      ks: `<div class="sa-c ks"><h4>🧾 Kassenprotokoll vom ${sc.ks.tag}</h4><div>Besucher:</div><div>${fmtN(sc.ks.erw)} Erwachsene</div><div>${fmtN(sc.ks.kind)} Kinder</div><div>${sc.ks.xN}: ${sc.ks.x}</div></div>`
+    };
+    return el("div", "sa-panel", (only || ["preise", "kiosk", "tb", "ks"]).map(c => cards[c]).join(""));
+  }
+  const saTipp = (n) => el("div", "sa-tipp", `🧭 Tipp ${n}: ${SA_TIPP[n]}`);
+  function saItems(id, d) {
+    const L3 = d === "leicht", M = d === "mittel";
+    const mk = {
+      daten: () => { const sc = saScene(d);
+        if (L3) { const t = rint(0, 2);
+          if (t === 0) { const n = rint(12, 28); return { kind: "sdat", sc, q: `Die Klasse 4b geht mit ${n} Kindern ${sc.hin}. Wie viel kostet der Eintritt für alle?`, need: [`${n} Kinder`, `Gruppen: ${eur(sc.pr.gruppe)}`], other: [`Kinder: ${eur(sc.pr.kind)}`, `Klasse 4b`, `${sc.pr.xN}: ${eur(sc.pr.x)}`], lab: "d0" + n }; }
+          if (t === 1) { const n = rint(3, 9); return { kind: "sdat", sc, q: `${sc.kid}s Opa war schon ${n}-mal ${sc.im}. Wie viel hat er insgesamt für den Eintritt bezahlt?`, need: [`${n}-mal`, `Erwachsene: ${eur(sc.pr.erw)}`], other: [`Kinder: ${eur(sc.pr.kind)}`, `Gruppen: ${eur(sc.pr.gruppe)}`, `${fmtN(sc.ks.erw)} Erwachsene`], lab: "d1" + n }; }
+          const [a, b] = [0, 1].map(i => sc.kiosk[i]); return { kind: "sdat", sc, q: `Papa kauft ${KA[a[0]]} und ${KA[b[0]]}. Er bezahlt mit einem 10-Euro-Schein. Wie viel bekommt er zurück?`, need: [`${a[0]}: ${eur(a[1])}`, `${b[0]}: ${eur(b[1])}`, "10 €"], other: [`${sc.kiosk[2][0]}: ${eur(sc.kiosk[2][1])}`, `${sc.kiosk[3][0]}: ${eur(sc.kiosk[3][1])}`], lab: "d2" + a[0] }; }
+        if (M) { const Q = [[`Wie viele Kinder waren am ${sc.ks.tag} ${sc.im}?`, "ks"], [`Um wie viel Uhr ist ${sc.kid} losgefahren?`, "tb"], [`Was kostet ${KA[sc.kiosk[2][0]]}?`, "kiosk"], [`Wie viel kostet der Eintritt pro Person für eine Gruppe?`, "preise"],
+            [`Wer war mit ${sc.kid} ${sc.im}?`, "tb"], [`Wie viele ${sc.ks.xN} wurden am ${sc.ks.tag} gezählt?`, "ks"], [`Was kostet ${sc.pr.xN === "Futtertüte" ? "eine Futtertüte" : sc.pr.xN === "Ersatzball" ? "ein Ersatzball" : "ein Schließfach"}?`, "preise"]][rint(0, 6)];
+          return { kind: "swo", sc, q: Q[0], src: Q[1], lab: Q[0] }; }
+        const Q = [[`Am ${sc.ks.tag} waren einige Besucher ${sc.im}. Wie viele Personen waren es?`, true, "Im Kassenprotokoll stehen die Erwachsenen und die Kinder."], [`${sc.kid}s Familie war für ihren Ausflug lange unterwegs. Wie lange dauerte der Ausflug?`, true, "Im Tagebuch stehen Abfahrt und Ankunft."],
+          [`Wie viel kostet der Eintritt für ${sc.kid}s Familie?`, true, "Im Tagebuch steht, wer dabei war, auf der Preistafel stehen die Preise."], [`Frau Klein kauft Eis für ihre Kinder. Wie viel muss sie bezahlen?`, false, "Es fehlt, wie viele Kinder Frau Klein hat."],
+          [`Die Klasse 3a geht ${sc.hin}. Wie viel kostet der Eintritt für die Klasse?`, false, "Es fehlt, wie viele Kinder in der Klasse 3a sind."], [`Herr Bauer kommt um 10:15 Uhr ${sc.im} an. Wann geht er wieder nach Hause?`, false, "Es fehlt, wie lange Herr Bauer bleibt."]][rint(0, 5)];
+        return { kind: "sloes", sc, q: Q[0], yes: Q[1], why: Q[2], lab: Q[0] }; },
+      einschritt: () => { const sc = saScene(d), T = L3 ? ["besucher", "oft", "gruppe"] : M ? ["mehr", "zurueck", "gruppe"] : ["familie", "essen", "zurueck2"], t = T[rint(0, 2)];
+        if (t === "besucher") return { kind: "scalc", sc, q: `Am ${sc.ks.tag} waren einige Besucher ${sc.im}. Wie viele Personen waren es?`, typ: "n", v: sc.ks.erw + sc.ks.kind, rech: `${fmtN(sc.ks.erw)} + ${fmtN(sc.ks.kind)} = ${fmtN(sc.ks.erw + sc.ks.kind)}`, tipp: 2, lab: t + sc.ks.erw };
+        if (t === "mehr") { const a = sc.ks.erw, b = sc.ks.kind, [g, k] = a > b ? ["Erwachsene", "Kinder"] : ["Kinder", "Erwachsene"]; return { kind: "scalc", sc, q: `Am ${sc.ks.tag} waren mehr ${g} als ${k} ${sc.im}. Wie viele ${g} waren es mehr?`, typ: "n", v: Math.abs(a - b), rech: `${fmtN(Math.max(a, b))} − ${fmtN(Math.min(a, b))} = ${fmtN(Math.abs(a - b))}`, tipp: 2, lab: t + a }; }
+        if (t === "oft") { const n = rint(3, 9); return { kind: "scalc", sc, q: `${sc.kid}s Opa war schon ${n}-mal ${sc.im}. Wie viel hat er insgesamt für den Eintritt bezahlt?`, typ: "m", v: n * sc.pr.erw, rech: `${n} · ${eur(sc.pr.erw)} = ${eur(n * sc.pr.erw)}`, tipp: 2, lab: t + n }; }
+        if (t === "gruppe") { const n = rint(L3 ? 10 : 18, L3 ? 20 : 30); return { kind: "scalc", sc, q: `Die Klasse 4a geht mit ${n} Personen ${sc.hin}. Wie viel kostet der Eintritt für alle?`, typ: "m", v: n * sc.pr.gruppe, rech: `${n} · ${eur(sc.pr.gruppe)} = ${eur(n * sc.pr.gruppe)} (Gruppenpreis, weil es mehr als 10 Personen sind)`, tipp: 2, lab: t + n }; }
+        if (t === "zurueck") { const [a, b] = vlPick(sc.kiosk, 2), s0 = a[1] + b[1], sch = s0 < 500 ? 5 : 10; return { kind: "scalc", sc, q: `${sc.kid}s Papa kauft ${KA[a[0]]} und ${KA[b[0]]}. Er bezahlt mit einem ${sch}-Euro-Schein. Wie viel bekommt er zurück?`, typ: "m", v: sch * 100 - s0, rech: `${eur(a[1])} + ${eur(b[1])} = ${eur(s0)} · ${sch},00 € − ${eur(s0)} = ${eur(sch * 100 - s0)}`, tipp: 3, lab: t + a[0] + b[0] }; }
+        if (t === "familie") { const v = sc.erw * sc.pr.erw + sc.kind * sc.pr.kind; return { kind: "scalc", sc, q: `Wie viel hat der Eintritt für ${sc.kid}s Familie gekostet? Lies im Tagebuch nach, wer dabei war.`, typ: "m", v, rech: `${sc.erw} · ${eur(sc.pr.erw)} + ${sc.kind} · ${eur(sc.pr.kind)} = ${eur(v)}`, tipp: 3, lab: t + sc.ort }; }
+        if (t === "essen") { const p0 = sc.kiosk[sc.essen[0]], p1 = sc.kiosk[sc.essen[1]], n = sc.erw + sc.kind, v = n * (p0[1] + p1[1]); return { kind: "scalc", sc, q: `Wie viel hat das Essen für ${sc.kid}s Familie gekostet? Lies im Tagebuch nach.`, typ: "m", v, rech: `${n} · ${eur(p0[1])} + ${n} · ${eur(p1[1])} = ${eur(v)}`, tipp: 3, lab: t + sc.ort }; }
+        const n = rint(2, 4), [a] = vlPick(sc.kiosk, 1), v = 2000 - n * a[1]; return { kind: "scalc", sc, q: `Lena kauft ${n}-mal ${a[0]} für ihre Freundinnen und bezahlt mit einem 20-Euro-Schein. Wie viel bekommt sie zurück?`, typ: "m", v, rech: `${n} · ${eur(a[1])} = ${eur(n * a[1])} · 20,00 € − ${eur(n * a[1])} = ${eur(v)}`, tipp: 3, lab: "z2" + n + a[0] };
+      },
+      schritte: () => { const sc = saScene(d), a = rint(1, 2), c = rint(1, 3), E = a * sc.pr.erw, K = c * sc.pr.kind, X = (a + c) * sc.pr.x, geld = Math.ceil((E + K + X + 1) / 1000) * 1000 + (rint(0, 1) ? 1000 : 0);
+        const wer = `${a === 1 ? "Frau Kuhn" : "Herr und Frau Kuhn"} ${c === 1 ? "und ihr Sohn Tim (10 Jahre)" : `und ihre ${c} Kinder (8, 10${c > 2 ? " und 12" : ""} Jahre)`}`;
+        if (L3) return { kind: "sschritt", sc, q: `${wer} gehen ${sc.hin}. Wie viel kostet der Eintritt?`, lines: [["① Erwachsene", `${a} · ${eur(sc.pr.erw)}`, E], ["② Kinder", `${c} · ${eur(sc.pr.kind)}`, K], ["③ Zusammen", `${eur(E)} + ${eur(K)}`, E + K]], lab: "s" + a + c + sc.ort };
+        if (M) return { kind: "sschritt", sc, q: `${wer} gehen ${sc.hin}. Alle bezahlen den Eintritt und jeder ${sc.pr.xN === "Futtertüte" ? "eine Futtertüte" : sc.pr.xN === "Ersatzball" ? "einen Ersatzball" : "ein Schließfach"}. Wie viel kostet das zusammen?`, lines: [["① Eintritt Erwachsene", `${a} · ${eur(sc.pr.erw)}`, E], ["② Eintritt Kinder", `${c} · ${eur(sc.pr.kind)}`, K], [`③ ${sc.pr.xN}`, `${a + c} · ${eur(sc.pr.x)}`, X], ["④ Zusammen", "① + ② + ③", E + K + X]], lab: "m" + a + c + sc.ort };
+        return { kind: "sschritt", sc, q: `${wer} gehen ${sc.hin}. ${a === 1 ? "Sie hat" : "Sie haben"} ${geld / 100} € dabei. Davon bezahlen sie den Eintritt und für jeden ${sc.pr.xN === "Futtertüte" ? "eine Futtertüte" : sc.pr.xN === "Ersatzball" ? "einen Ersatzball" : "ein Schließfach"}. Wie viel Geld bleibt übrig?`, own: true, lines: [["① Eintritt", "Erwachsene und Kinder", E + K], [`② ${sc.pr.xN}`, `${a + c} · ${eur(sc.pr.x)}`, X], ["③ Zusammen", "① + ②", E + K + X], ["④ Übrig", `${geld / 100},00 € − ③`, geld - E - K - X]], lab: "x" + a + c + sc.ort };
+      },
+      zeit: () => { const sc = saScene(d);
+        if (d === "schwer") { const f = rint(5, 9) * 5; return { kind: "szeit", sc, q: `Die Fahrt ${sc.hin} dauerte hin und zurück je ${f} Minuten. Wie lange war die Familie ${sc.im}?`, v: sc.an - sc.ab - 2 * f, rech: `${hm(sc.ab)} bis ${hm(sc.an)}: ${Math.floor((sc.an - sc.ab) / 60)} h ${(sc.an - sc.ab) % 60} min · minus 2 · ${f} min`, lab: "t" + sc.ab + f }; }
+        return { kind: "szeit", sc, q: `${sc.kid}s Familie war für ihren Ausflug lange unterwegs. Wie lange dauerte der Ausflug?`, v: sc.an - sc.ab, rech: `${hm(sc.ab)} bis ${hm(sc.an)}`, lab: "t" + sc.ab + sc.an }; },
+      skizze: () => { const sc = saScene(d), [nm, l0, b0] = sc.feld, l = l0 + rint(-3, 3), b = b0 + rint(-2, 2);
+        if (d === "schwer") { const p = sc.pr.kind, ns = [1, 2, 3, 5, 10], miss = vlPick([2, 3, 4], 2).sort(); return { kind: "stab", sc, p, ns, miss, lab: "tab" + p + miss.join() }; }
+        const r = L3 ? 1 : rint(2, 4); return { kind: "sskizze", sc, nm, l, b, r, sketch: L3, lab: nm + l + b + r }; },
+      pruefen: () => { const sc = saScene(d);
+        if (d === "schwer") { const n = rint(18, 29), v = n * sc.pr.gruppe; return { kind: "spruef3", sc, q: `Die Klasse 4c geht mit ${n} Personen ${sc.hin}. Welches Ergebnis kann stimmen?`, opts: [v, v * 10, Math.round(v / 10 / 10) * 10], v, ub: `Überschlag: ${Math.round(n / 10) * 10} · ${Math.round(sc.pr.gruppe / 100)} € = ${Math.round(n / 10) * 10 * Math.round(sc.pr.gruppe / 100)} €`, lab: "p3" + n }; }
+        const [a] = vlPick(sc.kiosk, 1), n = rint(2, 4), ok = rint(0, 1) === 1, wrong = L3 ? n * a[1] * 10 : n * a[1] + (rint(0, 1) ? 1000 : -Math.min(n * a[1] - 50, 300));
+        return { kind: "spruef", sc, q: `Ben hat gerechnet: ${n} · ${a[0]} kosten zusammen <b>${eur(ok ? n * a[1] : wrong)}</b>. Kann das stimmen?`, yes: ok, rech: `${n} · ${eur(a[1])} = ${eur(n * a[1])}`, ub: `Überschlag: ${n} · ungefähr ${Math.round(a[1] / 100)} € = ungefähr ${n * Math.round(a[1] / 100)} €`, lab: "p" + n + a[0] + ok }; },
+      geschichte: () => { const sc = saScene(d), n = rint(3, 8);
+        const S = [[`${n} · ${eur(sc.pr.kind)}`, `Wie viel kostet der Eintritt für ${n} Kinder?`], [`${n} · ${eur(sc.pr.erw)}`, `Wie viel kostet der Eintritt für ${n} Erwachsene?`], [`${eur(sc.pr.erw)} − ${eur(sc.pr.kind)}`, "Wie viel mehr bezahlt ein Erwachsener als ein Kind?"],
+          [`${eur(sc.pr.erw)} + ${eur(sc.pr.kind)}`, "Wie viel bezahlen ein Erwachsener und ein Kind zusammen?"], [`${fmtN(sc.ks.erw)} + ${fmtN(sc.ks.kind)}`, `Wie viele Besucher waren am ${sc.ks.tag} ${sc.im}?`], [`10,00 € − ${eur(sc.kiosk[0][1])}`, `Wie viel bekommt man zurück, wenn man ${KA[sc.kiosk[0][0]]} mit einem 10-Euro-Schein bezahlt?`],
+          [`20,00 € − ${n} · ${eur(sc.pr.kind)}`, `Wie viel Geld bleibt von 20 € übrig, wenn ${n} Kinder Eintritt bezahlen?`], [`2 · ${eur(sc.pr.erw)} + 2 · ${eur(sc.pr.kind)}`, "Wie viel kostet der Eintritt für 2 Erwachsene und 2 Kinder?"]];
+        const pool = L3 ? S.slice(0, 5) : M ? S.slice(0, 6) : S, pick = vlPick(pool, 3); return { kind: "sgesch", sc, calc: pick[0][0], opts: pick.map(p => p[1]), right: 0, lab: pick[0][0] }; }
+    };
+    return gen(6, () => mk[id]());
+  }
+  function saRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; }, sc = x.sc;
+    const qCard = (q, tp) => { const c = el("div", "card mq sa-q", `${sc.emo} ${q}`); stage.appendChild(c); if (tp) stage.appendChild(saTipp(tp)); };
+    if (x.kind === "sdat") {
+      task("Welche Angaben brauchst du?"); stage.appendChild(saPanel(sc)); qCard(x.q, 2);
+      const all = shuffle(x.need.concat(x.other)), box = el("div", "chips sa-chips"), sel = new Set();
+      all.forEach(t => { const c = el("button", "chip", t); c.addEventListener("click", () => { if (L.locked) return; c.classList.toggle("on"); c.classList.remove("miss"); sel.has(t) ? sel.delete(t) : sel.add(t); }); box.appendChild(c); });
+      stage.appendChild(box); const ok = el("button", "big-btn", "Fertig ✓"); stage.appendChild(ok);
+      ok.addEventListener("click", () => { if (L.locked) return; const extra = [...sel].filter(t => !x.need.includes(t)), missing = x.need.filter(t => !sel.has(t));
+        if (!extra.length && !missing.length) { L.locked = true; award(ok, f); hint(praise() + " Genau diese Angaben brauchst du.", true); speak("Richtig! Genau diese Angaben brauchst du."); done(1600); }
+        else { [...box.children].forEach(c => { if (extra.includes(c.textContent)) { c.classList.remove("on"); c.classList.add("miss"); sel.delete(c.textContent); } }); miss(box, extra.length ? `„${extra[0]}“ brauchst du für diese Frage nicht.` : "Es fehlt noch eine wichtige Angabe. Lies die Frage noch einmal genau."); } });
+      L.speakNow = () => speak(x.q + " Tippe alle Angaben an, die du zum Lösen brauchst."); return;
+    }
+    if (x.kind === "swo") {
+      task("Wo findest du die Angabe?"); stage.appendChild(saPanel(sc)); qCard(x.q, 1);
+      const SRC = { preise: "📋 Preistafel", kiosk: "🍽️ Imbiss", tb: "📔 Tagebuch", ks: "🧾 Kassenprotokoll" };
+      choiceTask(stage, { opts: Object.keys(SRC).map(k => ({ label: SRC[k], correct: k === x.src, wrongText: "Lies die Frage genau: Geht es um Preise, ums Essen, um den Ausflug der Familie oder um alle Besucher?" })), factor: f, okText: `Die Angabe steht hier: ${SRC[x.src]}.`, okSpeak: "Richtig!" });
+      L.speakNow = () => speak(x.q + " Wo findest du die Angabe?"); return;
+    }
+    if (x.kind === "sloes") {
+      task("Kannst du die Frage beantworten?"); stage.appendChild(saPanel(sc)); qCard(x.q, 2);
+      choiceTask(stage, { opts: [[true, "✅ Ja, alle Angaben sind da"], [false, "❌ Nein, es fehlt eine Angabe"]].map(([k, t]) => ({ label: t, correct: k === x.yes, wrongText: x.yes ? "Schau noch einmal auf die Infotafeln – die Angaben stehen dort." : "Such die Angabe auf den Tafeln. Findest du sie wirklich?" })), factor: f, okText: x.why, okSpeak: x.why });
+      L.speakNow = () => speak(x.q + " Kannst du die Frage mit den Angaben beantworten?"); return;
+    }
+    if (x.kind === "scalc") {
+      task("Löse die Sachaufgabe!"); stage.appendChild(saPanel(sc)); qCard(x.q, x.tipp);
+      const col = mathRow(stage, null);
+      padTask(col, { maxLen: 5, layout: eqLayout([{ t: [{ t: "Antwort:", c: "tag" }].concat(x.typ === "m" ? mAns(x.v) : [{ a: x.v }]) }]), say: x.q, factor: f,
+        why: (k) => k === 0 ? `Such die wichtigen Angaben auf den Tafeln. Rechne: ${x.rech.split(" = ")[0]}.` : "Schau auf die Cent hinter dem Komma.", okText: x.rech, okSay: x.typ === "m" ? `${mSay(x.v)}.` : `${x.v}.` });
+      return;
+    }
+    if (x.kind === "sschritt") {
+      task("Schritt für Schritt!"); stage.appendChild(saPanel(sc, ["preise"])); qCard(x.q, 3);
+      const col = mathRow(stage, null);
+      padTask(col, { maxLen: 4, layout: eqLayout(x.lines.map(([nm, how, v]) => ({ t: [{ t: nm, c: "tag" }, { t: how, c: "sa-how" }, "="].concat(mAns(v)) }))), say: x.q + " Rechne Schritt für Schritt.", factor: f,
+        why: (k) => { const map = []; x.lines.forEach((ln, i) => { map.push(i); if (ln[2] % 100) map.push(i); }); const ln = x.lines[map[k] || 0]; return `${ln[0]}: ${ln[1]}. Euro vor dem Komma, Cent dahinter – einzeln eintragen.`; }, okText: `Übrig bzw. zusammen: ${eur(x.lines[x.lines.length - 1][2])}`, okSay: `${mSay(x.lines[x.lines.length - 1][2])}.` });
+      return;
+    }
+    if (x.kind === "szeit") {
+      task("Wie lange?"); stage.appendChild(saPanel(sc, ["tb"])); qCard(x.q, 4);
+      const a = sc.ab, b = sc.an, w = 500, pos = (t) => 20 + (t - Math.floor(a / 60) * 60) / ((Math.ceil(b / 60) - Math.floor(a / 60)) * 60) * (w - 40);
+      let ticks = ""; for (let h = Math.floor(a / 60); h <= Math.ceil(b / 60); h++) ticks += `<path d="M${pos(h * 60)} 40 V56" stroke="#17324a" stroke-width="2"/><text x="${pos(h * 60)}" y="74" text-anchor="middle" class="g-rul">${h}:00</text>`;
+      stage.appendChild(el("div", "gwrap", `<svg viewBox="0 0 ${w} 84" class="gsvg sa-zs" role="img" aria-label="Zeitstrahl"><path d="M20 48 H${w - 20}" stroke="#17324a" stroke-width="3"/>${ticks}<circle cx="${pos(a)}" cy="48" r="7" fill="#2b9348"/><circle cx="${pos(b)}" cy="48" r="7" fill="#e63946"/><text x="${pos(a)}" y="26" text-anchor="middle" class="g-rul">Abfahrt ${hm(a)}</text><text x="${pos(b)}" y="26" text-anchor="middle" class="g-rul">zurück ${hm(b)}</text></svg>`));
+      const col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout([{ t: [{ t: "Dauer:", c: "tag" }].concat(dauer(x.v)) }]), say: x.q, factor: f, why: () => "Rechne zuerst bis zur nächsten vollen Stunde, dann die ganzen Stunden, dann die restlichen Minuten. 1 h = 60 min.", okText: `${x.rech} → ${Math.floor(x.v / 60)} h${x.v % 60 ? " " + (x.v % 60) + " min" : ""}`, okSay: `${Math.floor(x.v / 60)} Stunden${x.v % 60 ? " und " + (x.v % 60) + " Minuten" : ""}.` });
+      return;
+    }
+    if (x.kind === "sskizze") {
+      const U = 2 * (x.l + x.b), q = `Das ${x.nm} ist ${x.l} m lang und ${x.b} m breit. ${sc.kid} geht ${x.r === 1 ? "einmal" : x.r + "-mal"} außen herum. Wie weit geht ${sc.kid === "Mia" ? "sie" : "er"}?`;
+      task("Zeichne eine Skizze im Kopf!"); qCard(q, 4);
+      if (x.sketch) stage.appendChild(el("div", "gwrap", gSvg(`<rect x="60" y="45" width="180" height="${Math.round(180 * x.b / x.l)}" fill="#cdeac0" stroke="#17324a" stroke-width="4"/><text x="150" y="35" text-anchor="middle" class="g-lab">${x.l} m</text><text x="250" y="${45 + Math.round(90 * x.b / x.l) + 6}" class="g-lab">${x.b} m</text><path d="M60 45 h180 v${Math.round(180 * x.b / x.l)} h-180 Z" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="8 6"/>`, 300, 70 + Math.round(180 * x.b / x.l))));
+      const col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout(x.r === 1 ? [{ t: [x.l, "+", x.b, "+", x.l, "+", x.b, "=", { a: U }, { t: "m", c: "tag" }] }] : [{ t: [{ t: "1 Runde", c: "tag" }, { a: U }, { t: "m", c: "tag" }] }, { t: [{ t: `${x.r} Runden`, c: "tag" }, x.r, MAL, { ref: 0 }, "=", { a: U * x.r }, { t: "m", c: "tag" }] }]), say: q, factor: f,
+        why: (k) => k === 0 ? "Einmal herum: zwei lange und zwei kurze Seiten. Zeichne dir das Rechteck auf!" : `Nimm eine Runde ${x.r}-mal.`, okText: x.r === 1 ? `${x.l} + ${x.b} + ${x.l} + ${x.b} = ${U} m` : `${x.r} · ${U} m = ${U * x.r} m`, okSay: `${U * x.r} Meter.` });
+      return;
+    }
+    if (x.kind === "stab") {
+      task("Ergänze die Tabelle!"); stage.appendChild(saPanel(sc, ["preise"])); qCard(`Eintritt für Kinder ${sc.im}: Wie viel kosten ${x.ns.slice(1).join(", ")} Kinder?`, 4);
+      const col = mathRow(stage, null);
+      padTask(col, { maxLen: 4, layout: eqLayout(x.ns.map((n, i) => ({ t: [{ t: `${n} ${n === 1 ? "Kind" : "Kinder"}`, c: "tag" }].concat(x.miss.includes(i) || i === 4 ? mAns(n * x.p) : [eur(n * x.p)]) }))), say: "Ergänze die Tabelle. Wie viel kostet der Eintritt für mehrere Kinder?", factor: f,
+        why: () => `1 Kind kostet ${eur(x.p)}. Für 2 Kinder das Doppelte, für 10 Kinder das Zehnfache.`, okText: `10 Kinder: 10 · ${eur(x.p)} = ${eur(10 * x.p)}`, okSay: "Die Tabelle stimmt!" });
+      return;
+    }
+    if (x.kind === "spruef") {
+      task("Kann das stimmen?"); stage.appendChild(saPanel(sc, ["kiosk"])); stage.appendChild(el("div", "card mq sa-q", `🧒 ${x.q}`)); stage.appendChild(saTipp(5));
+      choiceTask(stage, { opts: [[true, "✅ Ja, das kann stimmen"], [false, "❌ Nein, das kann nicht stimmen"]].map(([k, t]) => ({ label: t, correct: k === x.yes, wrongText: x.ub })), factor: f, okText: `${x.rech}. ${x.ub}`, okSpeak: x.yes ? "Richtig, das stimmt!" : "Richtig, das kann nicht stimmen!" });
+      L.speakNow = () => speak(x.q.replace(/<[^>]+>/g, "") + " Überlege mit einem Überschlag."); return;
+    }
+    if (x.kind === "spruef3") {
+      task("Welches Ergebnis kann stimmen?"); stage.appendChild(saPanel(sc, ["preise"])); qCard(x.q, 5);
+      choiceTask(stage, { opts: shuffle(x.opts.slice()).map(v => ({ label: eur(v), cls: "numopt", correct: v === x.v, wrongText: x.ub })), factor: f, okText: x.ub, okSpeak: "Richtig!" });
+      L.speakNow = () => speak(x.q + " Mach zuerst einen Überschlag."); return;
+    }
+    if (x.kind === "sgesch") {
+      task("Welche Frage passt zur Rechnung?"); stage.appendChild(saPanel(sc, ["preise", "kiosk", "ks"]));
+      stage.appendChild(el("div", "rcard read qt", `<span class="sa-calc">${x.calc}</span>`));
+      choiceTask(stage, { opts: x.opts.map((t, i) => ({ label: t, cls: "sa-opt", correct: i === x.right, wrongText: "Prüfe: Welche Zahlen stehen in der Rechnung, und was bedeuten sie auf den Tafeln?" })), factor: f, okText: `${x.calc} passt zu: ${x.opts[x.right]}`, okSpeak: "Richtig!" });
+      L.speakNow = () => speak("Welche Frage passt zu dieser Rechnung?"); return;
+    }
+  }
+  function saExplain(x) {
+    const T = { sdat: ["Tipp 2: Lies die Frage. Welche Zahlen brauchst du wirklich? Andere Zahlen auf den Tafeln stören nur.", "Welche Zahlen brauchst du wirklich?"], swo: ["Tipp 1: Lies genau. Preise stehen auf der Preistafel, Essen beim Imbiss, der Ausflug im Tagebuch, alle Besucher im Kassenprotokoll.", "Lies die Frage genau."],
+      sloes: ["Manchmal fehlt eine Angabe. Dann kann man die Frage nicht beantworten.", "Fehlt eine Angabe?"], scalc: ["Tipp 2 und 3: Schreib die wichtigen Angaben auf und rechne Schritt für Schritt. Euro vor dem Komma, Cent dahinter.", "Schreib die wichtigen Angaben auf."],
+      sschritt: ["Tipp 3: Stell dir Zwischenfragen. Was rechne ich zuerst? Was danach?", "Was rechne ich zuerst?"], szeit: ["Tipp 4: Ein Zeitstrahl hilft. Erst bis zur vollen Stunde, dann die Stunden, dann die Minuten.", "Ein Zeitstrahl hilft."],
+      sskizze: ["Tipp 4: Zeichne eine Skizze. Einmal herum sind zwei lange und zwei kurze Seiten.", "Zeichne eine Skizze."], stab: ["Tipp 4: In einer Tabelle siehst du: doppelt so viele Kinder kosten doppelt so viel.", "Doppelt so viele, doppelt so teuer."],
+      spruef: ["Tipp 5: Überprüfe mit einem Überschlag. Runde die Preise und rechne im Kopf.", "Mach einen Überschlag."], spruef3: ["Tipp 5: Runde und rechne ungefähr. Welches Ergebnis liegt in der Nähe?", "Runde und rechne ungefähr."],
+      sgesch: ["Schau, welche Zahlen in der Rechnung stehen und wo sie auf den Tafeln vorkommen.", "Welche Zahlen stehen in der Rechnung?"] }[x && x.kind] || ["Lies genau.", "Lies genau."];
+    return { html: `<p>${T[0]}</p><div class="sa-tlist">${Object.entries(SA_TIPP).map(([k, v]) => `<span>🧭 ${k}: ${v}</span>`).join("")}</div>`, say: T[1] };
+  }
+  const saLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
+    build(d) { return saItems(id, d === "experte" ? "schwer" : d); }, render: saRender, explain: saExplain });
+  const SACHRECHNEN = [
+    saLevel("daten", "Wichtige Daten", "🔎", "#2a9d8f", ["Tipp 2: Welche Angaben brauchst du für die Frage?", "Tipp 1: Wo findest du die Angabe – Preistafel, Imbiss, Tagebuch oder Kassenprotokoll?", "Kann man die Frage beantworten – oder fehlt eine Angabe?"], "📋 🍽️ 📔 🧾"),
+    saLevel("einschritt", "Sachaufgaben lösen", "🧮", "#3a86ff", ["Finde die Angaben auf den Tafeln und rechne.", "Wie viel mehr? Wie viel zurück?", "Lies im Tagebuch nach, wer dabei war – und rechne."], "12 · 3,50 € = 42,00 €"),
+    saLevel("schritte", "Schritt für Schritt", "🪜", "#e76f51", ["Tipp 3: Erst die Erwachsenen, dann die Kinder, dann zusammen.", "Mit Extras: Rechne jeden Teil einzeln.", "Wie viel Geld bleibt übrig? Vier Schritte."], "① ② ③ ④"),
+    saLevel("zeit", "Wie lange?", "⏱️", "#9b5de5", ["Volle Stunden: Wie lange dauerte der Ausflug?", "Mit Minuten: Der Zeitstrahl hilft.", "Ohne Fahrzeit: Wie lange waren sie dort?"], "9:45 → 16:20 = 6 h 35 min"),
+    saLevel("skizze", "Skizze und Tabelle", "✏️", "#f77f00", ["Tipp 4: Die Skizze zeigt den Weg einmal außen herum.", "Mehrere Runden – stell dir die Skizze vor.", "Tipp 4: Ergänze die Tabelle."], "25 m + 12 m + 25 m + 12 m"),
+    saLevel("pruefen", "Überprüfen", "✅", "#43aa8b", ["Tipp 5: Kann das Ergebnis stimmen?", "Überschlag: Runde und rechne im Kopf.", "Welches Ergebnis kann stimmen?"], "3 · 1,50 € ≈ 4,50 € – nicht 45 €!"),
+    saLevel("geschichte", "Rechnung und Frage", "💬", "#d1495b", ["Welche Frage passt zur Rechnung?", "Plus, minus, mal – welche Frage passt?", "Rechnungen mit zwei Schritten."], "4 · 4,00 € → Eintritt für 4 Kinder")
   ];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
@@ -10457,6 +10737,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["strich", "schwer", 1], ["runden", "schwer", 2], ["schaubild", "schwer", 1], ["saeulen", "schwer", 1], ["balken", "schwer", 1], ["zeichnen", "mittel", 1]] },
     { id: "geometrie", world: "eule", name: "Geometrie & Kunst", title: "Formen-Inseln", sub: "Linien, Vierecke, Kreis, Drehsymmetrie", icon: "📐", ready: true, levels: GEOMETRIE, award: "Formen-Künstler", hunter: "Formen", noExpert: true,
       bonusPlan: [["senkrecht", "schwer", 1], ["parallel", "schwer", 2], ["vierecke", "schwer", 2], ["kreis", "mittel", 2], ["dreh", "schwer", 2]] },
+    { id: "sachrechnen", world: "eule", name: "Sachrechnen", title: "Sach-Inseln", sub: "Tipps zum Lösen", icon: "🧭", ready: true, levels: SACHRECHNEN, award: "Sachrechen-Profi", hunter: "Sach", noExpert: true,
+      bonusPlan: [["daten", "schwer", 1], ["einschritt", "schwer", 1], ["schritte", "schwer", 1], ["zeit", "schwer", 1], ["pruefen", "schwer", 1], ["geschichte", "schwer", 1]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
       bonusPlan: [["kern", "schwer", 2], ["geteilt", "mittel", 2], ["geteilt", "schwer", 1], ["luecke", "schwer", 2], ["kniff", "schwer", 1], ["gross", "mittel", 2], ["sach", "schwer", 1]] },
     // ---- Schachschule (auf der kleinen Schach-Insel vor der Schule, mit dem Schachpferd Hopsi) ----
@@ -12337,8 +12619,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Eddie fliegen?` : S.name ? `Hallo ${S.name}! Wohin soll Eddie fliegen?` : "Wohin soll Eddie fliegen?";
     updateFoot(); freiHello();
     show("scrHome");
-    const P = portrait(), mc = CHAPTERS.find(c => c.id === "million"), wc = CHAPTERS.find(c => c.id === "eddiewerk"), rc = CHAPTERS.find(c => c.id === "eulerechnen"), dc = CHAPTERS.find(c => c.id === "daten"), gc = CHAPTERS.find(c => c.id === "geometrie");
-    const pos = P ? { tree: [300, 2380], m: [170, 1990], wk: [430, 1600], soon: [170, 1210], dt: [430, 820], geo: [190, 420], w: 600, h: 2580, r0: 96 } : { tree: [150, 460], m: [400, 260], wk: [640, 470], soon: [880, 260], dt: [1120, 470], geo: [1360, 260], w: 1520, h: 680, r0: 96 };
+    const P = portrait(), mc = CHAPTERS.find(c => c.id === "million"), wc = CHAPTERS.find(c => c.id === "eddiewerk"), rc = CHAPTERS.find(c => c.id === "eulerechnen"), dc = CHAPTERS.find(c => c.id === "daten"), gc = CHAPTERS.find(c => c.id === "geometrie"), sa = CHAPTERS.find(c => c.id === "sachrechnen");
+    const pos = P ? { tree: [300, 2760], m: [170, 2370], wk: [430, 1980], soon: [170, 1590], dt: [430, 1200], geo: [170, 810], sa: [420, 420], w: 600, h: 2960, r0: 96 } : { tree: [140, 470], m: [370, 260], wk: [590, 470], soon: [810, 260], dt: [1030, 470], geo: [1250, 260], sa: [1470, 470], w: 1620, h: 690, r0: 92 };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtE = i; save(); swimTo(i, renderMap); };
     const E = invOf({ w: "eule" }), canBuy = SHOP_E.some(w => !owned(w) && S.coins >= w.p);
@@ -12355,10 +12637,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.dt[0], y: pos.dt[1], r: pos.r0, icon: "📊", grass: "#ffe5a8", label: "Daten & Diagramme", big: true, sub: starTotal(dc) ? chapSub(dc) : "✨ Neu!", subGold: !starTotal(dc), next: !starTotal(dc) && !!starTotal(rc),
         deco: [[-0.55, -0.3, "🌲", 0.42], [0.56, -0.26, "📝", 0.32]], aria: "Daten-Inseln: Strichlisten, Runden, Säulen- und Balkendiagramme", ch: dc, tap: enter(dc) },
       { x: pos.geo[0], y: pos.geo[1], r: pos.r0, icon: "📐", grass: "#f7c6d9", label: "Geometrie & Kunst", big: true, sub: starTotal(gc) ? chapSub(gc) : "✨ Neu!", subGold: !starTotal(gc), next: !starTotal(gc) && !!starTotal(dc),
-        deco: [[-0.55, -0.3, "🎨", 0.4], [0.56, -0.26, "⭕", 0.3]], aria: "Formen-Inseln: senkrecht, parallel, Vierecke, Kreis und Drehsymmetrie", ch: gc, tap: enter(gc) }
+        deco: [[-0.55, -0.3, "🎨", 0.4], [0.56, -0.26, "⭕", 0.3]], aria: "Formen-Inseln: senkrecht, parallel, Vierecke, Kreis und Drehsymmetrie", ch: gc, tap: enter(gc) },
+      { x: pos.sa[0], y: pos.sa[1], r: pos.r0, icon: "🧭", grass: "#c7f0d8", label: "Sachrechnen", big: true, sub: starTotal(sa) ? chapSub(sa) : "✨ Neu!", subGold: !starTotal(sa), next: !starTotal(sa) && !!starTotal(gc),
+        deco: [[-0.55, -0.3, "📋", 0.38], [0.56, -0.26, "🧾", 0.32]], aria: "Sach-Inseln: Sachrechnen mit Tipps zum Lösen", ch: sa, tap: enter(sa) }
     ];
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, islandsDoneCount(rc) ? "done" : ""], [3, 4, islandsDoneCount(dc) ? "done" : ""], [4, 5, islandsDoneCount(gc) ? "done" : ""]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, islandsDoneCount(rc) ? "done" : ""], [3, 4, islandsDoneCount(dc) ? "done" : ""], [4, 5, islandsDoneCount(gc) ? "done" : ""], [5, 6, islandsDoneCount(sa) ? "done" : ""]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
     setCoins(false);
   }
 

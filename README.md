@@ -12,7 +12,7 @@ Lernspiel für die Klasse 2a mit Hai Nemo: https://friesetom7.github.io/2a/
 - Löwenklasse: Hören und Sehen, Buchstaben (Schreibschrift nur als erster Blick), Lese-Inseln (mit Anlauttabelle)
 - Lernwerkstatt (eigener Raum mit Benno, dem Biber): Schreibschrift trainieren (alle Buchstaben, Wörter) und Einmaleins (alle Reihen)
 - Otterklasse: Mathe-Start (Vorläuferfähigkeiten), Zahlen und Rechnen bis 20, Ollis Bach
-- Eulenklasse: Zahlen bis 1 Million, Eddies Werkstatt (Einmaleins), Rechnen bis 1 Million (Plus/Minus bis schriftlich, Mal und Geteilt mit glatten Zahlen), Daten & Diagramme, Geometrie & Kunst
+- Eulenklasse: Zahlen bis 1 Million, Eddies Werkstatt (Einmaleins), Rechnen bis 1 Million (Plus/Minus bis schriftlich, Mal und Geteilt mit glatten Zahlen), Daten & Diagramme, Geometrie & Kunst (mit Zirkel und Geodreieck), Sachrechnen
 
 Jede Insel hat drei Stufen (leicht, mittel, schwer), jedes Kapitel eine Schatzinsel und eine Experten-Insel.
 Das Spiel startet jedes Mal bei 0 und speichert keine Daten der Spieler.
