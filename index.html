@@ -1379,15 +1379,18 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .ot-wort { font-size: clamp(36px, 7vw, 56px); font-weight: 900; }
 .ot-vgl { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; } .ot-vgl svg.zfeld { width: min(300px, 44vw); }
 .ot-fam { display: flex; gap: 8px; justify-content: center; }
+.vlarrow { font-size: clamp(40px, 8vw, 58px); min-width: 96px; min-height: 86px; display: inline-flex; align-items: center; justify-content: center; }
+.vlpic { font-size: clamp(30px, 6vw, 42px); min-width: 120px; min-height: 80px; }
+.vlauftrag { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 10px 14px; font-size: clamp(40px, 8vw, 58px); line-height: 1; } .vlauftrag b { font-size: 1.15em; }
 .vlopt { min-width: 96px; min-height: 96px; display: inline-flex; align-items: center; justify-content: center; } .vlemo { font-size: clamp(40px, 8vw, 60px); line-height: 1.1; } .vlemo.sm { font-size: clamp(22px, 4vw, 30px); }
 .vltxt { font-size: clamp(18px, 3.4vw, 24px); }
 .vlseq { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: clamp(34px, 7vw, 52px); background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 10px 16px; margin: 0 auto 10px; max-width: 94%; }
 .vlseq .q, .vltrain .q { color: #e63946; font-weight: 900; } 
-.vllage { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; } .vlside { font-weight: 900; font-size: 15px; text-align: center; color: #17324a; background: #fffaf0; border-radius: 12px; padding: 6px 8px; }
+.vllage { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; } .vlside { font-weight: 900; font-size: 15px; text-align: center; color: #17324a; background: #fffaf0; border-radius: 12px; padding: 6px 8px; }
 .vlgrid { display: grid; grid-template-columns: repeat(3, clamp(64px, 14vw, 96px)); grid-auto-rows: clamp(64px, 14vw, 96px); background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 6px; gap: 4px; }
 .vlcell { display: flex; align-items: center; justify-content: center; font-size: clamp(36px, 8vw, 58px); border-radius: 12px; } .vlgrid.tap .vlcell { background: rgba(58,134,255,.08); cursor: pointer; } .vlgrid.tap .vlcell:nth-child(5) { background: none; cursor: default; }
 .vlsize { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex-wrap: wrap; } .vlsz { position: relative; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 16px; min-width: 76px; min-height: 96px; display: flex; align-items: flex-end; justify-content: center; padding: 8px; cursor: pointer; }
-.vlsz span { line-height: 1; } .vlsz.on { border-color: #2a9d8f; background: #e3f7f2; } .vlsz.on::after { content: attr(data-k); position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 13px; background: #2a9d8f; color: #fff; font: 900 15px/26px var(--font); text-align: center; }
+.vlsz span { line-height: 1; } .vlsz.on { border-color: #2a9d8f; background: #e3f7f2; } .vlsz.zeig { animation: gpop .5s; box-shadow: 0 0 0 5px #ffd166; } .vlsz.on::after { content: attr(data-k); position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 13px; background: #2a9d8f; color: #fff; font: 900 15px/26px var(--font); text-align: center; }
 .vlpaar { display: flex; flex-direction: column; gap: 8px; align-items: center; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 10px 16px; margin: 0 auto 10px; width: fit-content; max-width: 96%; } .vlpaar .r { display: flex; font-size: clamp(30px, 6vw, 44px); }
 .vldc { display: flex; justify-content: center; gap: 30px; margin-bottom: 10px; } .vldc.blitz.zu svg { filter: blur(14px); opacity: .2; transition: filter .3s, opacity .3s; }
 .vltrain { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: clamp(34px, 6vw, 48px); margin-bottom: 10px; flex-wrap: wrap; } .vltrain span { background: #fffaf0; border: 3px solid #e9cf98; border-radius: 12px; min-width: 1.4em; text-align: center; font-weight: 900; color: #17324a; }
@@ -2016,7 +2019,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (t && /[0-9A-Za-zÄÖÜäöüß)]$/.test(t)) t += ".";
     return t;
   }
+  let sayPrefix = "";   // wird einmal vor den nächsten Vorlese-Text gesetzt (Erklärung zu Beginn einer Insel)
   function speak(text) {
+    if (sayPrefix) { text = sayPrefix + " " + text; sayPrefix = ""; }
     try {
       speechSynthesis.cancel();
       if (localVoicesOnly && !voice) return; // keine Online-Stimme als Ersatz
@@ -8991,10 +8996,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (x.kind === "ovg" && x.words) {
       const D = otDing(x.ding), rel = x.lv > x.rv ? "l" : x.lv < x.rv ? "r" : "g"; task(`Wo sind mehr ${D[2]}?`);
       const v = el("div", "ot-vgl"); v.appendChild(objEl({ n: x.lv, emo: D[0] })); v.appendChild(objEl({ n: x.rv, emo: D[0] })); stage.appendChild(v);
-      choiceTask(stage, { opts: [["l", "⬅️ Hier sind mehr"], ["g", "🟰 Gleich viele"], ["r", "Hier sind mehr ➡️"]].map(([k, t]) => ({ label: t, correct: k === rel,
+      choiceTask(stage, { opts: [["l", "⬅️"], ["g", "🟰"], ["r", "➡️"]].map(([k, t]) => ({ label: t, cls: "vlarrow", correct: k === rel,
         wrongText: `Zähle beide Seiten: links ${x.lv}, rechts ${x.rv}.` + (rel === "g" ? " Das ist gleich viel!" : "") })), factor: f,
         okText: rel === "g" ? `${x.lv} = ${x.rv}: gleich viele` : `${Math.max(x.lv, x.rv)} ist mehr als ${Math.min(x.lv, x.rv)}`, okSpeak: rel === "g" ? "Gleich viele!" : `${Math.max(x.lv, x.rv)} ist mehr als ${Math.min(x.lv, x.rv)}.` });
-      L.speakNow = () => speak(`Wo sind mehr ${D[2]}? Links oder rechts? Oder gleich viele?`); return;
+      L.speakNow = () => speak(`Wo sind mehr ${D[2]}? Pfeil nach links: links sind mehr. Pfeil nach rechts: rechts sind mehr. Gleichheitszeichen: gleich viele.`); return;
     }
     if (x.kind === "ovg") {
       task("Größer, kleiner oder gleich?");
@@ -9020,8 +9025,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
   }
+  // Otterklasse: Aufgabe zu Beginn automatisch vorlesen
+  // Bei der ersten Aufgabe einer Insel wird vorher die Erklärung der Insel gesprochen.
+  const otSay = (render) => (x, stage, d) => { render(x, stage, d); const k = L.pos;
+    setTimeout(() => { if (L.pos !== k || L.locked || !stage.isConnected) return;
+      if (k === 0 && L.lv && L.lv.say) sayPrefix = L.lv.say(L.d);
+      if (L.speakNow) L.speakNow(); else speak($("taskText").textContent); }, 450); };
   const otLevel = (id, name, icon, color, intro, ex, items, render) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
-    build(d) { return items(id, d === "experte" ? "schwer" : d); }, render,
+    build(d) { return items(id, d === "experte" ? "schwer" : d); }, render: otSay(render),
     explain: (x) => otExplain(x) });
   function otExplain(x) {
     if (!x) return { html: "", say: "" };
@@ -9130,7 +9141,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     return { html: `<div class="zf">${zfHTML(P ? { a: x.a, b: x.b, rows: x.a + x.b > 10 ? 2 : 1 } : { a: x.a, x: x.b, rows: x.a > 10 ? 2 : 1 })}</div><p>${x.a} ${opS(x.op)} ${x.b} = <b>${r}</b></p>`, say: `${x.a} ${opW(x.op)} ${x.b} gleich ${r}.` };
   }
   const r20Level = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
-    build(d) { return r20Items(id, d === "experte" ? "schwer" : d); }, render: r20Render,
+    build(d) { return r20Items(id, d === "experte" ? "schwer" : d); }, render: otSay(r20Render),
     explain: (x) => x && x.kind === "rfreund" ? { html: `<div class="zf">${zfHTML({ a: x.a, b: x.T - x.a, rows: x.T === 20 ? 2 : 1 })}</div><p>${x.a} + ${x.T - x.a} = ${x.T}</p>`, say: `${x.a} und ${x.T - x.a} sind ${x.T}.` }
       : x && x.kind === "rfam" ? { html: `<p>Drei Zahlen, vier Aufgaben: zwei Plus-Aufgaben (Tauschaufgaben) und zwei Minus-Aufgaben (Umkehraufgaben).</p>`, say: "Drei Zahlen, vier Aufgaben." }
       : x && x.kind === "ranalog" ? { html: `<p>${x.a} ${opS(x.op)} ${x.b} = ${P2(x)} – und mit 10 mehr: ${10 + x.a} ${opS(x.op)} ${x.b} = <b>${10 + P2(x)}</b>.</p>`, say: "Die kleine Aufgabe hilft: Das Ergebnis ist genau 10 mehr." }
@@ -9872,15 +9883,17 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       lage: () => { const refs = [["🪨", "Stein"], ["📦", "Kiste"], ["🌳", "Baum"], ["🏠", "Haus"]], obs = [["🐸", "der Frosch"], ["🐞", "der Marienkäfer"], ["🐟", "der Fisch"], ["🦆", "die Ente"]], R0 = refs[rint(0, 3)], O0 = obs[rint(0, 3)];
         const dirs = L3 ? ["oben", "unten"] : ["oben", "unten", "links", "rechts"], dir = dirs[rint(0, dirs.length - 1)];
         return { kind: "vlage", ref: R0, ob: O0, dir, tap: d === "schwer", lab: R0[1] + O0[1] + dir }; },
-      groesse: () => { const e = vlPick(["🐟", "🍎", "🌳", "🐻", "⭐", "🏠", "🦆", "🎈"], 1)[0], n = L3 ? 3 : M ? 4 : 5; return { kind: "vgross", e, n, desc: d === "schwer", lab: e + n + rint(0, 99) }; },
-      paare: () => { const a = rint(L3 ? 2 : 4, L3 ? 5 : 7), b = Math.max(1, a + [-1, 0, 1, -2, 2][rint(0, L3 ? 2 : 4)]); return { kind: "vpaar", a, b, spread: d === "schwer", lab: a + "/" + b + rint(0, 9) }; },
+      groesse: (k) => { const e = vlPick(["🐟", "🍎", "🌳", "🐻", "⭐", "🏠", "🦆", "🎈"], 1)[0], n = L3 ? 3 : M ? 4 : 5; return { kind: "vgross", e, n, desc: d === "schwer", demo: L3 && k === 0, lab: e + n + rint(0, 99) + k }; },
+      paare: (k) => { const a = rint(L3 ? 2 : 4, L3 ? 5 : 7), b = Math.max(1, a + [-1, 0, 1, -2, 2][rint(0, L3 ? 2 : 4)]); return { kind: "vpaar", a, b, spread: d === "schwer", lab: a + "/" + b + rint(0, 9) + k }; },
       wuerfel: () => { if (d === "schwer") { const a = rint(1, 6), b = rint(1, 6); return { kind: "vwvgl", a, b, lab: a + "v" + b }; } const n = rint(1, 6); return { kind: "vwuerfel", n, blitz: M, lab: "w" + n + rint(0, 9) }; },
       reihe: () => { if (d === "schwer") { const s = rint(4, 10), k = rint(2, 4); return { kind: "vreihe", seq: Array.from({ length: k }, (_, i) => s - i), ans: s - k, back: true, lab: "r" + s + k }; }
         const s = rint(1, L3 ? 3 : 6), k = L3 ? 3 : 5, seq = Array.from({ length: k }, (_, i) => s + i), gap = L3 ? k : rint(1, k - 2); return { kind: "vreihe", seq, gap, ans: L3 ? s + k : seq[gap], lab: "r" + s + gap }; },
       ziffer: () => { const n = rint(L3 ? 1 : 3, L3 ? 5 : 10); return { kind: "vziffer", n, rev: d === "schwer", e: vlPick(["🐟", "🍎", "⭐", "🐞", "🌸"], 1)[0], lab: "z" + n + rint(0, 9) }; }
     };
-    return gen(6, () => mk[id]());
+    return gen(6, (k) => mk[id](k));
   }
+  // Namen für das Vorlesen: [Einzahl, Mehrzahl, Artikel im 4. Fall]
+  const VL_NAME = { "🐟": ["Fisch", "Fische", "den"], "🍎": ["Apfel", "Äpfel", "den"], "🌳": ["Baum", "Bäume", "den"], "🐻": ["Bären", "Bären", "den"], "⭐": ["Stern", "Sterne", "den"], "🏠": ["Haus", "Häuser", "das"], "🦆": ["Ente", "Enten", "die"], "🎈": ["Luftballon", "Luftballons", "den"] };
   function vlRender(x, stage, d) {
     const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
     if (x.kind === "vsort") {
@@ -9902,43 +9915,68 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       L.speakNow = () => speak("Schau dir das Muster an. Was kommt als Nächstes?"); return;
     }
     if (x.kind === "vlage") {
+      // ohne Lesen: Auftrag wird vorgelesen, Antworten und Aufträge nur mit Pfeilen
       const [re, rn] = x.ref, [oe, on] = x.ob, art = (w) => w === "Kiste" ? "der Kiste" : w === "Stein" ? "dem Stein" : w === "Baum" ? "dem Baum" : "dem Haus";
       const akk = (w) => w === "Kiste" ? "die Kiste" : w === "Haus" ? "das Haus" : "den " + w;
-      const POS = { oben: 1, unten: 7, links: 3, rechts: 5 }, TXT = { oben: `über ${art(rn)}`, unten: `unter ${art(rn)}`, links: `links neben ${art(rn)}`, rechts: `rechts neben ${art(rn)}` },
+      const POS = { oben: 1, unten: 7, links: 3, rechts: 5 }, ARR = { oben: "⬆️", unten: "⬇️", links: "⬅️", rechts: "➡️" },
+        TXT = { oben: `über ${art(rn)}`, unten: `unter ${art(rn)}`, links: `links neben ${art(rn)}`, rechts: `rechts neben ${art(rn)}` },
         WOHIN = { oben: `über ${akk(rn)}`, unten: `unter ${akk(rn)}`, links: `links neben ${akk(rn)}`, rechts: `rechts neben ${akk(rn)}` };
       const grid = el("div", "vlgrid" + (x.tap ? " tap" : ""));
       for (let i = 0; i < 9; i++) { const c = el("div", "vlcell", i === 4 ? `<span>${re}</span>` : !x.tap && i === POS[x.dir] ? `<span>${oe}</span>` : ""); c.dataset.i = i; grid.appendChild(c); }
-      const wrap = el("div", "vllage"); wrap.appendChild(el("span", "vlside", "⬅️<br>links")); wrap.appendChild(grid); wrap.appendChild(el("span", "vlside", "➡️<br>rechts")); stage.appendChild(wrap);
+      const wrap = el("div", "vllage");
+      if (x.tap) wrap.appendChild(el("div", "vlauftrag", `<span>${oe}</span><b>${ARR[x.dir]}</b>`));
+      wrap.appendChild(grid); stage.appendChild(wrap);
+      const Sat = `${on[0].toUpperCase() + on.slice(1)} ist ${TXT[x.dir]}.`, Obj = on === "die Ente" ? "die Ente" : "den " + on.split(" ")[1];
       if (x.tap) {
-        const W0 = on.split(" ")[1]; task(`Setze ${on === "die Ente" ? "die Ente" : "den " + W0} ${WOHIN[x.dir]}!`);
+        task(`${oe} ${ARR[x.dir]} ${re}`);
         grid.addEventListener("click", (e) => { const c = e.target.closest(".vlcell"); if (!c || L.locked || c.dataset.i === "4") return;
-          const want = POS[x.dir], i = +c.dataset.i;
-          if (i === want) { c.innerHTML = `<span>${oe}</span>`; L.locked = true; award(c, f); hint(praise() + ` ${on[0].toUpperCase() + on.slice(1)} ist ${TXT[x.dir]}.`, true); speak(`${on} ist ${TXT[x.dir]}.`); done(1500); }
-          else miss(c, `Noch nicht. ${TXT[x.dir][0].toUpperCase() + TXT[x.dir].slice(1)} – ${x.dir === "links" ? "⬅️ auf dieser Seite" : x.dir === "rechts" ? "➡️ auf dieser Seite" : x.dir === "oben" ? "⬆️ darüber" : "⬇️ darunter"}.`); });
-        L.speakNow = () => speak(`Setze ${on === "die Ente" ? "die Ente" : "den " + W0} ${WOHIN[x.dir]}. Tippe auf den richtigen Platz.`); return;
+          const i = +c.dataset.i;
+          if (i === POS[x.dir]) { c.innerHTML = `<span>${oe}</span>`; L.locked = true; award(c, f); hint(praise() + ` ${oe} ${ARR[x.dir]} ${re}`, true); speak(Sat); done(1500); }
+          else { miss(c, `${oe} ${ARR[x.dir]}`); speak(`Noch nicht. Setze ${Obj} ${WOHIN[x.dir]}.`); } });
+        L.speakNow = () => speak(`Setze ${Obj} ${WOHIN[x.dir]}. Schau auf den Pfeil und tippe auf den richtigen Platz.`); return;
       }
-      task(`Wo ist ${on}?`);
-      choiceTask(stage, { opts: (d === "leicht" ? ["oben", "unten"] : ["oben", "unten", "links", "rechts"]).map(k => ({ label: TXT[k], cls: "vltxt", correct: k === x.dir, wrongText: "Schau genau, wo das Tier im Verhältnis zum " + (rn === "Kiste" ? "Kasten" : rn) + " ist. Die Pfeile zeigen links und rechts." })), factor: f,
-        okText: `${on[0].toUpperCase() + on.slice(1)} ist ${TXT[x.dir]}.`, okSpeak: `${on} ist ${TXT[x.dir]}.` });
-      L.speakNow = () => speak(`Wo ist ${on}?`); return;
+      task(`Wo ist ${oe}?`);
+      choiceTask(stage, { opts: (d === "leicht" ? ["oben", "unten"] : ["oben", "unten", "links", "rechts"]).map(k => ({ label: ARR[k], cls: "vlarrow", correct: k === x.dir, wrongText: `Schau genau: Wo ist ${oe}?` })), factor: f,
+        okText: `${oe} ${ARR[x.dir]} ${re}`, okSpeak: Sat });
+      L.speakNow = () => speak(`Wo ist ${on}? Tippe auf den Pfeil, der zeigt, wo ${on} ist.`); return;
     }
     if (x.kind === "vgross") {
-      task(x.desc ? "Tippe vom größten zum kleinsten!" : "Tippe vom kleinsten zum größten!");
-      const sizes = Array.from({ length: x.n }, (_, i) => 26 + i * (x.n > 4 ? 13 : 17)), order = shuffle(sizes.map((s, i) => i)), want = x.desc ? sizes.map((s, i) => x.n - 1 - i) : sizes.map((s, i) => i);
-      const row = el("div", "vlsize"); let k = 0;
-      order.forEach(i => { const b = el("button", "vlsz", `<span style="font-size:${sizes[i]}px">${x.e}</span>`); b.addEventListener("click", () => { if (L.locked || b.classList.contains("on")) return;
+      const [sg, pl, ar] = VL_NAME[x.e] || ["Bild", "Bilder", "das"], end = ar === "den" ? "en" : "e", sup = (w) => `${ar} ${w}${end} ${sg}`;
+      task(x.desc ? `${x.e} groß ➜ klein` : `${x.e} klein ➜ groß`);
+      const sizes = Array.from({ length: x.n }, (_, i) => 28 + i * (x.n > 4 ? 14 : x.n > 3 ? 18 : 24)), order = shuffle(sizes.map((s, i) => i)), want = x.desc ? sizes.map((s, i) => x.n - 1 - i) : sizes.map((s, i) => i);
+      const row = el("div", "vlsize"), btns = []; let k = 0, demo = !!x.demo, tmr = null;
+      const clear = () => { btns.forEach(b => { b.classList.remove("on", "zeig"); delete b.dataset.k; }); k = 0; };
+      let say = "";
+      const stopDemo = (talk) => { if (!demo) return; demo = false; clearTimeout(tmr); clear(); hint("Jetzt du! 👆"); if (talk) speak("Jetzt bist du dran! " + say); };
+      order.forEach(i => { const b = el("button", "vlsz", `<span style="font-size:${sizes[i]}px">${x.e}</span>`); b.dataset.i = i; btns.push(b); b.addEventListener("click", () => { if (L.locked) return; stopDemo(false); if (b.classList.contains("on")) return;
         if (i === want[k]) { k++; b.classList.add("on"); b.dataset.k = k; tone([400 + k * 60], 0.05); if (k === x.n) { L.locked = true; award(b, f); hint(praise() + (x.desc ? " Von groß nach klein!" : " Von klein nach groß!"), true); speak("Richtig geordnet!"); done(1400); } }
-        else miss(b, x.desc ? "Such das größte, das noch übrig ist." : "Such das kleinste, das noch übrig ist."); }); row.appendChild(b); });
-      stage.appendChild(row); L.speakNow = () => speak(x.desc ? "Tippe zuerst das größte an, dann immer das nächst kleinere." : "Tippe zuerst das kleinste an, dann immer das nächst größere."); return;
+        else { miss(b, x.desc ? "👆 Das größte zuerst!" : "👆 Das kleinste zuerst!"); speak(x.desc ? `Such ${sup("größt")}, der noch übrig ist.`.replace(" der noch", ar === "den" ? " der noch" : ar === "die" ? " die noch" : " das noch") : `Such ${sup("kleinst")}, der noch übrig ist.`.replace(" der noch", ar === "den" ? " der noch" : ar === "die" ? " die noch" : " das noch")); } }); row.appendChild(b); });
+      stage.appendChild(row);
+      const nx = (w) => `${ar} nächst ${w}${ar === "den" ? "en" : "e"}`;
+      say = x.desc ? `Tippe zuerst auf ${sup("größt")}. Dann immer auf ${nx("kleiner")}. Zum Schluss auf ${sup("kleinst")}.` : `Tippe zuerst auf ${sup("kleinst")}. Dann immer auf ${nx("größer")}. Zum Schluss auf ${sup("größt")}.`;
+      if (demo) { // Vormachen: erst die Erklärung anhören, dann tippt Olli der Reihe nach und sagt dazu, was er tut – dann ist das Kind dran
+        hint(`👀 Schau zu!`);
+        const talking = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
+        const step = (m) => { if (!demo || !row.isConnected) return;
+          if (talking() && m > 0) { tmr = setTimeout(() => step(m), 250); return; }
+          if (m < x.n) { const b = btns.find(q => +q.dataset.i === want[m]); b.classList.add("on", "zeig"); b.dataset.k = m + 1; tone([400 + (m + 1) * 60], 0.05);
+            speak(m === 0 ? `Zuerst ${sup(x.desc ? "größt" : "kleinst")}.` : m === x.n - 1 ? `Zum Schluss ${sup(x.desc ? "kleinst" : "größt")}.` : `Dann ${ar === "den" ? "der" : ar} nächste.`); tmr = setTimeout(() => step(m + 1), 1300); }
+          else tmr = setTimeout(() => stopDemo(true), 1200); };
+        let waited = 0; const wait = () => { if (!demo || !row.isConnected) return; waited += 300; if (waited < 1200 || (talking() && waited < 20000)) { tmr = setTimeout(wait, 300); return; } step(0); };
+        tmr = setTimeout(wait, 300);
+        L.speakNow = () => speak("Schau zu! Olli zeigt es dir."); return;
+      }
+      L.speakNow = () => speak(say); return;
     }
     if (x.kind === "vpaar") {
-      task("Bekommt jeder Otter einen Fisch?");
+      // nur eine Frage, zwei Antworten: Daumen hoch oder Daumen runter
+      task("🦦 ➜ 🐟 ?");
       const gap = x.spread && x.b < x.a ? 34 : 8, gapO = x.spread && x.b < x.a ? 4 : 8;
       stage.appendChild(el("div", "vlpaar", `<div class="r" style="gap:${gapO}px">${"<span>🦦</span>".repeat(x.a)}</div><div class="r" style="gap:${x.spread ? (x.b < x.a ? gap : 2) : 8}px">${"<span>🐟</span>".repeat(x.b)}</div>`));
-      const rel = x.b === x.a ? "g" : x.b < x.a ? "w" : "m";
-      choiceTask(stage, { opts: [["g", "✅ Ja, jeder bekommt genau einen"], ["w", "😢 Nein, es fehlen Fische"], ["m", "🐟 Es bleiben Fische übrig"]].map(([k, t]) => ({ label: t, cls: "vltxt", correct: k === rel, wrongText: "Verbinde in Gedanken jeden Otter mit einem Fisch. Bleibt jemand übrig?" + (x.spread ? " Achtung: Eine lange Reihe heißt nicht, dass es mehr sind!" : "") })), factor: f,
-        okText: rel === "g" ? `${x.a} Otter, ${x.b} Fische – genau gleich viele.` : rel === "w" ? `${x.a} Otter, aber nur ${x.b} Fische.` : `${x.a} Otter und ${x.b} Fische – ${x.b - x.a} bleib${x.b - x.a === 1 ? "t" : "en"} übrig.`, okSpeak: "Richtig!" });
-      L.speakNow = () => speak("Jeder Otter möchte einen Fisch. Reichen die Fische?"); return;
+      const yes = x.b >= x.a;
+      choiceTask(stage, { opts: [[true, "👍"], [false, "👎"]].map(([k, t]) => ({ label: t, cls: "vlarrow", correct: k === yes, wrongText: x.spread ? "Achtung: Eine lange Reihe heißt nicht, dass es mehr sind! Gib jedem Otter einen Fisch." : "Gib in Gedanken jedem Otter einen Fisch." })), factor: f,
+        okText: yes ? `${x.a} 🦦 · ${x.b} 🐟 👍` : `${x.a} 🦦 · ${x.b} 🐟 👎`, okSpeak: yes ? (x.b > x.a ? "Ja! Jeder Otter bekommt einen Fisch – und es bleiben sogar Fische übrig." : "Ja! Jeder Otter bekommt genau einen Fisch.") : `Nein! Es sind ${x.a} Otter, aber nur ${x.b} Fische. Ein Otter bekommt keinen Fisch.` });
+      L.speakNow = () => speak("Bekommt jeder Otter einen Fisch? Daumen hoch heißt ja. Daumen runter heißt nein."); return;
     }
     if (x.kind === "vwuerfel") {
       task(x.blitz ? "Blitzblick: Wie viele Punkte?" : "Wie viele Punkte hat der Würfel?");
@@ -9952,8 +9990,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       task("Welcher Würfel hat mehr Punkte?");
       stage.appendChild(el("div", "vldc two", vlDice(x.a, 110) + vlDice(x.b, 110)));
       const rel = x.a > x.b ? "l" : x.a < x.b ? "r" : "g";
-      choiceTask(stage, { opts: [["l", "⬅️ Der linke"], ["g", "🟰 Gleich viele"], ["r", "Der rechte ➡️"]].map(([k, t]) => ({ label: t, cls: "vltxt", correct: k === rel, wrongText: `Links sind es ${x.a}, rechts ${x.b}.` })), factor: f, okText: rel === "g" ? `Beide zeigen ${x.a}.` : `${Math.max(x.a, x.b)} ist mehr als ${Math.min(x.a, x.b)}.`, okSpeak: "Richtig!" });
-      L.speakNow = () => speak("Welcher Würfel hat mehr Punkte?"); return;
+      choiceTask(stage, { opts: [["l", "⬅️"], ["g", "🟰"], ["r", "➡️"]].map(([k, t]) => ({ label: t, cls: "vlarrow", correct: k === rel, wrongText: `Links sind es ${x.a}, rechts ${x.b}.` })), factor: f, okText: rel === "g" ? `Beide zeigen ${x.a}.` : `${Math.max(x.a, x.b)} ist mehr als ${Math.min(x.a, x.b)}.`, okSpeak: "Richtig!" });
+      L.speakNow = () => speak("Welcher Würfel hat mehr Punkte? Pfeil nach links: der linke. Pfeil nach rechts: der rechte. Gleichheitszeichen: gleich viele."); return;
     }
     if (x.kind === "vreihe") {
       task(x.back ? "Rückwärts zählen: Welche Zahl kommt jetzt?" : x.gap === x.seq.length ? "Welche Zahl kommt als Nächstes?" : "Welche Zahl fehlt im Zahlenzug?");
@@ -9986,14 +10024,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     return { html: `<p>${T[0]}</p>`, say: T[1] };
   }
   const vlLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
-    build(d) { return vlItems(id, d === "experte" ? "schwer" : d); }, render: vlRender, explain: vlExplain });
+    build(d) { return vlItems(id, d === "experte" ? "schwer" : d); }, render: otSay(vlRender), explain: vlExplain });
   const MATHESTART = [
     vlLevel("sortieren", "Was passt nicht?", "🧺", "#2a9d8f", ["Drei gehören zusammen – eins nicht. Zum Beispiel drei Tiere und ein Apfel.", "Schau auf die Farbe!", "Schau auf die Form – die Farbe ist egal!"], "🐶 🐱 🐰 <b>🍎</b>"),
     vlLevel("formen", "Formen", "🔺", "#e76f51", ["Kreis, Dreieck, Quadrat: Tippe die richtige Form an.", "Jetzt auch das Rechteck – in vielen Farben und Größen.", "Die Formen sind gedreht. Ein Quadrat bleibt ein Quadrat!"], `${vlShape("kreis", "#e63946", 30)} ${vlShape("dreieck", "#1f6fd1", 30)} ${vlShape("quadrat", "#2b9348", 30)}`),
     vlLevel("muster", "Muster", "🔁", "#9b5de5", ["Apfel, Banane, Apfel, Banane … Was kommt dann?", "Muster mit drei Teilen.", "Knifflige Muster: Sprich sie laut mit!"], "🍎🍌🍎🍌🍎 → <b>🍌</b>"),
-    vlLevel("lage", "Oben, unten, links, rechts", "🧭", "#3a86ff", ["Ist das Tier über oder unter dem Stein?", "Oben, unten, links oder rechts?", "Setze das Tier selbst an den richtigen Platz."], "🐸<br>🪨 → über dem Stein"),
-    vlLevel("groesse", "Klein und groß", "📏", "#e0a400", ["Tippe vom kleinsten zum größten.", "Jetzt sind es vier.", "Fünf Stück – vom größten zum kleinsten!"], `<span style="font-size:14px">🐟</span> <span style="font-size:22px">🐟</span> <span style="font-size:32px">🐟</span>`),
-    vlLevel("paare", "Für jeden einen", "🦦", "#43aa8b", ["Jeder Otter möchte einen Fisch. Reicht es?", "Mehr Otter, mehr Fische.", "Vorsicht, Trick: Eine lange Reihe ist nicht immer mehr!"], "🦦🦦🦦<br>🐟🐟🐟 ✅"),
+    vlLevel("lage", "Oben, unten, links, rechts", "🧭", "#3a86ff", ["Ist das Tier oben oder unten? Tippe auf den Pfeil!", "Oben, unten, links oder rechts? Tippe auf den Pfeil!", "Schau auf den Pfeil und setze das Tier an den richtigen Platz."], "🐸<br>🪨 → ⬆️"),
+    vlLevel("groesse", "Klein und groß", "📏", "#e0a400", ["Hier siehst du gleiche Dinge in verschiedenen Größen. Wir ordnen sie: vom kleinsten bis zum größten.", "Jetzt sind es vier. Ordne vom kleinsten bis zum größten.", "Jetzt sind es fünf. Achtung, andersherum: vom größten bis zum kleinsten!"], `<span style="font-size:14px">🐟</span> <span style="font-size:22px">🐟</span> <span style="font-size:32px">🐟</span>`),
+    vlLevel("paare", "Für jeden einen", "🦦", "#43aa8b", ["Oben sind Otter, unten sind Fische. Jeder Otter möchte einen Fisch. Schau genau: Steht unter jedem Otter ein Fisch? Dann tippe auf den Daumen nach oben. Fehlt bei einem Otter der Fisch, tippe auf den Daumen nach unten.", "Mehr Otter und mehr Fische. Bekommt jeder Otter einen Fisch? Daumen hoch oder Daumen runter?", "Vorsicht, Trick! Eine lange Reihe heißt nicht, dass es mehr sind. Gib in Gedanken jedem Otter einen Fisch."], "🦦🦦🦦<br>🐟🐟🐟 👍"),
     vlLevel("wuerfel", "Würfelbilder", "🎲", "#d1495b", ["Wie viele Punkte zeigt der Würfel?", "Blitzblick: Der Würfel verschwindet gleich!", "Welcher Würfel hat mehr?"], vlDice(5, 40)),
     vlLevel("reihe", "Zahlenzug", "🚂", "#f77f00", ["1, 2, 3 … Welche Zahl kommt dann?", "Welche Zahl fehlt im Zug?", "Rückwärts zählen wie bei der Rakete: 5, 4, 3 …"], "🚂 1 2 3 <b>4</b>"),
     vlLevel("ziffer", "Zahl und Menge", "🔢", "#7b4fc9", ["Welches Würfelbild passt zur Zahl?", "Zahlen bis 10: Welches Bild passt?", "Durcheinander! Zähle genau und finde die Zahl."], `<b>4</b> → ${vlDice(4, 34)}`)
