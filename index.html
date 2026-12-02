@@ -12560,7 +12560,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <pattern id="soil" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8b6b4f"/><circle cx="8" cy="10" r="3" fill="#7a5c43"/><circle cx="28" cy="26" r="4" fill="#9a7a5c"/><circle cx="16" cy="34" r="2" fill="#6f523b"/></pattern>
       <pattern id="pave" width="48" height="24" patternUnits="userSpaceOnUse"><rect width="48" height="24" fill="#a9b0b5"/><path d="M0 0.5 H48 M0 12.5 H48 M0.5 0 V12 M24.5 12 V24" stroke="#959ca1" stroke-width="2"/></pattern>
     </defs>
-    <rect width="1290" height="660" fill="url(#skG)"/><rect y="650" width="1400" height="310" fill="url(#soil)"/>`;
+    <rect y="650" width="1400" height="310" fill="url(#soil)"/>`;
     s += skyBits() + `<rect x="1290" y="640" width="120" height="22" fill="url(#pave)"/>` + gableBits();
     /* ---- Altbau mit Treppenhaus ---- */
     s += `<rect x="960" y="190" width="330" height="672" fill="#f2ede4"/>
@@ -12640,59 +12640,57 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (seasonNow() === "fruehling") for (let i = 0; i < 9; i++) s += `<circle cx="${(R() * 90 - 45).toFixed(0)}" cy="${(-150 + R() * 70).toFixed(0)}" r="5" fill="#fff0f6"/>`;
     return s + `</g>`;
   }
-  // Burg Neuerburg auf dem bewaldeten Berg hinter der Schule: hoher, eckiger Bergfried aus rotbraunem Stein mit kleinem Fenster,
-  // daneben der niedrigere Palas mit hell erleuchteten Fenstern. Nach ihr ist die Schule benannt – das Wegschild zeigt hinauf.
+  // Burg Neuerburg ganz hinten auf ihrem bewaldeten Berg, der hinter dem Schuldach aufragt (nach ihr ist die Schule benannt):
+  // eckiger Bergfried aus rotbraunem Stein mit kleinem Fenster, daneben der niedrigere Palas mit hell erleuchteten Fenstern.
+  // Weit weg, darum etwas dunstig. Der Berg verschwindet links hinter dem Dach und rechts hinter dem Giebel, der Schulhof bleibt frei.
   function burgHill() {
     const se = seasonNow(), R = rnd(23), snow = se === "winter";
-    const PAL = {
+    const hex = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+    const mix = (a, b, t) => "#" + hex(a).map((v, k) => Math.round(v + (hex(b)[k] - v) * t).toString(16).padStart(2, "0")).join("");
+    const haze = SE().sky[1];
+    const PAL = ({
       fruehling: ["#3f8f3a", "#4f9a42", "#5fae4e", "#6dbb58", "#86cf6c", "#9ad67f", "#f7b7d2"],
       sommer: ["#24672f", "#2f7d3a", "#2a7035", "#3f9d4a", "#4aa356", "#56b05e", "#367f3f"],
       herbst: ["#4a6e33", "#5f8a3e", "#8aa04a", "#c97b4a", "#d9922f", "#b5432a", "#e0a458"],
       winter: ["#58705f", "#5d7566", "#667f70", "#6f8a79", "#7a9384", "#86a08f", "#93ab9b"]
-    }[se] || ["#2f7d3a", "#3f9d4a", "#56b05e"];
+    }[se] || ["#2f7d3a", "#3f9d4a", "#56b05e"]).map((c) => mix(c, haze, .28));
     const pick = () => PAL[(R() * PAL.length) | 0], f0 = (v) => v.toFixed(0);
-    const PX = 1470, PY = 286, hy = (x) => Math.min(760, x < PX ? PY + (PX - x) ** 2 * .0056 : PY + (x - PX) ** 2 * .0012);
-    const crown = (x, y, r, c) => `<circle cx="${f0(x)}" cy="${f0(y)}" r="${f0(r)}" fill="${c}"/>` + (snow && R() < .5 ? `<ellipse cx="${f0(x - r * .1)}" cy="${f0(y - r * .66)}" rx="${f0(r * .5)}" ry="${f0(r * .2)}" fill="#fff" opacity=".8"/>` : "");
-    let d = "M1180 760"; for (let x = 1180; x <= 1860; x += 20) d += ` L${x} ${f0(hy(x) + 14)}`;
-    let s = `<g class="burghill" aria-hidden="true"><path d="${d} L1860 760 Z" fill="${PAL[0]}"/>`;
-    // Wald: oben die Kronenkante, darunter dichte Reihen
-    for (let row = 0; row < 8; row++) for (let x = 1196 + (row % 2) * 17; x <= 1860; x += 34) {
-      const y = hy(x) + 10 + row * 48 + (R() - .5) * 12; if (y > 740) continue;
-      s += crown(x + (R() - .5) * 10, y, 24 + R() * 16, pick());
+    const PX = 830, PY = -4, hy = (x) => x < PX ? PY + (PX - x) ** 2 * .00044 : PY + (x - PX) ** 2 * .0081;
+    const crown = (x, y, r, c) => `<circle cx="${f0(x)}" cy="${f0(y)}" r="${f0(r)}" fill="${c}"/>` + (snow && R() < .38 ? `<ellipse cx="${f0(x - r * .1)}" cy="${f0(y - r * .62)}" rx="${f0(r * .48)}" ry="${f0(r * .2)}" fill="#fff" opacity=".75"/>` : "");
+    let d = "M120 320"; for (let x = 120; x <= 1100; x += 20) d += ` L${x} ${f0(hy(x) + 8)}`;
+    let s = `<g class="burghill" aria-hidden="true"><path d="${d} L1100 320 Z" fill="${PAL[0]}"/>`;
+    for (let row = 0; row < 11; row++) for (let x = 130 + (row % 2) * 11; x <= 1070; x += 22) {
+      const y = hy(x) + 5 + row * 16 + (R() - .5) * 6; if (y > 230) continue;
+      s += crown(x + (R() - .5) * 6, y, 9 + R() * 6, pick());
     }
     // Baum hinter dem Palas (wie auf dem Foto rechts neben dem Turm)
-    const kx = 1405, kw = 100, kt = 120, kb = 302;
-    s += crown(kx + kw + 16, 206, 25, PAL[2]) + crown(kx + kw + 40, 182, 24, PAL[4 % PAL.length]) + crown(kx + kw + 62, 208, 25, PAL[3]);
-    // Bergfried: eckig, rotbrauner Bruchstein, oben ein kleines Fenster
-    s += `<rect x="${kx}" y="${kt}" width="${kw}" height="${kb - kt}" fill="#8b5646"/><rect x="${kx + kw - 20}" y="${kt}" width="20" height="${kb - kt}" fill="#6f4033" opacity=".55"/>`;
+    const kx = 768, kw = 58, kt = -100, kb = 12, px = kx + kw, pr = px + 72, dy = -62;
+    s += crown(px + 10, 8 + dy, 14, PAL[2]) + crown(px + 24, -6 + dy, 13, PAL[4 % PAL.length]) + crown(px + 37, 8 + dy, 14, PAL[3]);
+    // Bergfried
+    s += `<rect x="${kx}" y="${kt}" width="${kw}" height="${kb - kt}" fill="#956456"/><rect x="${kx + kw - 12}" y="${kt}" width="12" height="${kb - kt}" fill="#7a4d40" opacity=".55"/>`;
     let st = "";
-    for (let y = kt + 16, i = 0; y < kb; y += 16, i++) { st += ` M${kx} ${y} H${kx + kw}`; for (let x = kx + (i % 2 ? 12 : 26); x < kx + kw - 4; x += 28) st += ` M${x} ${y} V${y + 16}`; }
-    s += `<path d="${st}" stroke="#5e3428" stroke-width="2" opacity=".38" fill="none"/>`;
-    for (let i = 0; i < 11; i++) { const row = 1 + ((R() * 9) | 0); s += `<rect x="${f0(kx + 3 + R() * (kw - 26))}" y="${kt + row * 16 + 2}" width="${f0(15 + R() * 8)}" height="12" rx="2" fill="#a46c58" opacity=".75"/>`; }
-    s += `<rect x="${kx - 5}" y="${kt - 10}" width="${kw + 10}" height="14" rx="2" fill="#6e3f31"/>`;
-    s += `<path d="M${kx + 20} ${kt + 50} V${kt + 32} a7 7 0 0 1 14 0 V${kt + 50} Z" fill="#2a1712"/>`;
-    const fx = kx + kw - 16;
-    s += `<path d="M${fx} ${kt - 10} V${kt - 74}" stroke="#4a3a30" stroke-width="4" stroke-linecap="round"/><g class="burgflag"><path d="M${fx + 2} ${kt - 72} q15 -7 30 1 q12 6 26 0 v26 q-14 6 -26 0 q-15 -8 -30 -1 Z" fill="#e63946"/><path d="M${fx + 2} ${kt - 59} q15 -7 30 1 q12 6 26 0 v13 q-14 6 -26 0 q-15 -8 -30 -1 Z" fill="#ffd166"/></g>`;
-    if (snow) s += `<rect x="${kx - 8}" y="${kt - 18}" width="${kw + 16}" height="11" rx="5.5" fill="#fff"/>`;
-    // Palas daneben, niedriger, mit hell erleuchteten Fenstern
-    const px = kx + kw, pr = px + 112;
-    s += `<path d="M${px} ${kb} V222 H${px + 66} V210 H${pr} V${kb} Z" fill="#94604e"/><path d="M${px} 248 H${pr} M${px} 272 H${pr} M${px + 26} 222 V248 M${px + 92} 210 V248 M${px + 50} 248 V272 M${px + 100} 248 V272" stroke="#5e3428" stroke-width="2" opacity=".32" fill="none"/>`;
-    s += `<path d="M${px} 222 H${px + 66} V210 H${pr}" stroke="#6e3f31" stroke-width="7" fill="none" stroke-linejoin="round"/>`;
-    [px + 14, px + 48, px + 82].forEach((x) => { s += `<rect x="${x - 3}" y="229" width="20" height="30" rx="4" fill="#ffe8a3" opacity=".55"/><rect x="${x}" y="232" width="14" height="24" rx="2" fill="#ffc93c" stroke="#5e3428" stroke-width="2"/>`; });
-    if (snow) s += `<path d="M${px - 2} 217 H${px + 66} V205 H${pr + 2}" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (let y = kt + 11, i = 0; y < kb; y += 11, i++) { st += ` M${kx} ${y} H${kx + kw}`; for (let x = kx + (i % 2 ? 7 : 16); x < kx + kw - 3; x += 18) st += ` M${x} ${y} V${y + 11}`; }
+    s += `<path d="${st}" stroke="#6a4034" stroke-width="1.4" opacity=".35" fill="none"/>`;
+    for (let i = 0; i < 8; i++) { const row = 1 + ((R() * 8) | 0); s += `<rect x="${f0(kx + 2 + R() * (kw - 16))}" y="${kt + row * 11 + 1.5}" width="${f0(9 + R() * 5)}" height="8" rx="1.5" fill="#ab7b6b" opacity=".7"/>`; }
+    s += `<rect x="${kx - 3}" y="${kt - 7}" width="${kw + 6}" height="9" rx="1.5" fill="#76493d"/>`;
+    s += `<path d="M${kx + 11} ${kt + 36} V${kt + 24} a4.5 4.5 0 0 1 9 0 V${kt + 36} Z" fill="#3a2119"/>`;
+    const fx = kx + kw - 10;
+    s += `<path d="M${fx} ${kt - 7} V${kt - 50}" stroke="#5a4a40" stroke-width="3" stroke-linecap="round"/><g class="burgflag"><path d="M${fx + 1.5} ${kt - 49} q9 -4 18 1 q8 4 16 0 v17 q-8 4 -16 0 q-9 -5 -18 -1 Z" fill="#e63946"/><path d="M${fx + 1.5} ${kt - 40} q9 -4 18 1 q8 4 16 0 v8 q-8 4 -16 0 q-9 -5 -18 -1 Z" fill="#ffd166"/></g>`;
+    if (snow) s += `<rect x="${kx - 5}" y="${kt - 12}" width="${kw + 10}" height="8" rx="4" fill="#fff"/>`;
+    // Palas
+    s += `<path d="M${px} ${kb} V${18 + dy} H${px + 42} V${10 + dy} H${pr} V${kb} Z" fill="#9c6b5c"/><path d="M${px} ${46 + dy} H${pr} M${px + 18} ${18 + dy} V${46 + dy} M${px + 60} ${10 + dy} V${46 + dy}" stroke="#6a4034" stroke-width="1.4" opacity=".3" fill="none"/>`;
+    s += `<path d="M${px} ${18 + dy} H${px + 42} V${10 + dy} H${pr}" stroke="#76493d" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+    [px + 9, px + 31, px + 53].forEach((x) => { s += `<rect x="${x - 2}" y="${24 + dy}" width="13" height="20" rx="3" fill="#ffe8a3" opacity=".5"/><rect x="${x}" y="${26 + dy}" width="9" height="16" rx="1.5" fill="#ffc93c" stroke="#6a4034" stroke-width="1.4"/>`; });
+    if (snow) s += `<path d="M${px - 1} ${15 + dy} H${px + 42} V${7 + dy} H${pr + 1}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     // vordere Baumkronen verdecken den Fuß der Burg
-    s += crown(kx - 8, 280, 30, PAL[3]) + crown(kx + 10, 260, 22, PAL[5 % PAL.length]);
-    for (let x = kx + 14; x <= 1700; x += 28) s += crown(x + (R() - .5) * 8, Math.max(hy(x) + 32, 300) + (R() - .5) * 8, 22 + R() * 12, pick());
-    // Namensschild am Berg, direkt unter der Burg
-    s += `<g transform="translate(${kx + 58} 418) rotate(-3)"><path d="M-52 20 V74 M52 20 V74" stroke="#6b4226" stroke-width="9" stroke-linecap="round"/>
-      <rect x="-80" y="-30" width="160" height="60" rx="10" fill="#fff8e7" stroke="#6b4226" stroke-width="5"/>
-      <text y="-5" text-anchor="middle" font-size="22" font-weight="900" fill="#17324a">Burg</text><text y="20" text-anchor="middle" font-size="22" font-weight="900" fill="#17324a">Neuerburg</text></g>`;
+    s += crown(kx - 6, 60 + dy, 16, PAL[3]) + crown(kx + 5, 48 + dy, 12, PAL[5 % PAL.length]);
+    for (let x = kx + 10; x <= pr + 22; x += 15) s += crown(x + (R() - .5) * 5, Math.max(hy(x) + 14, 70 + dy) + (R() - .5) * 5, 11 + R() * 6, pick());
     return s + `</g>`;
   }
   // Wolken, Bäume hinter dem Haus, Klettergerüst im Hof
   function skyBits() {
     let s = "";
-    [[640, 70, .9], [820, 40, .7], [1350, 90, .6]].forEach(([x, y, k]) => { s += cloud(x, y, k); });
+    [[470, 64, .8], [1350, 90, .6]].forEach(([x, y, k]) => { s += cloud(x, y, k); });
     const B = SE().back;
     [[150, 150, 54], [300, 140, 64], [450, 150, 50], [590, 142, 60], [740, 152, 46], [860, 156, 42]].forEach(([x, y, r], i) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${B[i]}" opacity=".9"/>`; });
     s += `<g class="climb"><polygon points="1312,642 1400,642 1400,520 1372,470" fill="#3b2a20"/><circle cx="1370" cy="560" r="14" fill="#a9dcf7"/><circle cx="1352" cy="612" r="11" fill="#a9dcf7"/><path d="M1340 590 L1362 590 M1376 540 L1396 540" stroke="#e0a458" stroke-width="6" stroke-linecap="round"/><path d="M1372 476 L1400 540 M1380 500 L1336 640" stroke="#3a86ff" stroke-width="3"/></g>`;
