@@ -12642,7 +12642,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   // Burg Neuerburg ganz hinten auf ihrem bewaldeten Berg, der hinter dem Schuldach aufragt (nach ihr ist die Schule benannt):
   // eckiger Bergfried aus rotbraunem Stein mit kleinem Fenster, daneben der niedrigere Palas mit hell erleuchteten Fenstern.
-  // Weit weg, darum etwas dunstig. Der Berg verschwindet links hinter dem Dach und rechts hinter dem Giebel, der Schulhof bleibt frei.
+  // Weit weg, darum etwas dunstig. Der Berg steigt rechts hinter dem Giebel auf, oben rechts im Bild steht die Burg.
   function burgHill() {
     const se = seasonNow(), R = rnd(23), snow = se === "winter";
     const hex = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
@@ -12653,18 +12653,18 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       sommer: ["#24672f", "#2f7d3a", "#2a7035", "#3f9d4a", "#4aa356", "#56b05e", "#367f3f"],
       herbst: ["#4a6e33", "#5f8a3e", "#8aa04a", "#c97b4a", "#d9922f", "#b5432a", "#e0a458"],
       winter: ["#58705f", "#5d7566", "#667f70", "#6f8a79", "#7a9384", "#86a08f", "#93ab9b"]
-    }[se] || ["#2f7d3a", "#3f9d4a", "#56b05e"]).map((c) => mix(c, haze, .28));
+    }[se] || ["#2f7d3a", "#3f9d4a", "#56b05e"]).map((c) => mix(c, haze, .36));
     const pick = () => PAL[(R() * PAL.length) | 0], f0 = (v) => v.toFixed(0);
-    const PX = 830, PY = -4, hy = (x) => x < PX ? PY + (PX - x) ** 2 * .00044 : PY + (x - PX) ** 2 * .0081;
-    const crown = (x, y, r, c) => `<circle cx="${f0(x)}" cy="${f0(y)}" r="${f0(r)}" fill="${c}"/>` + (snow && R() < .38 ? `<ellipse cx="${f0(x - r * .1)}" cy="${f0(y - r * .62)}" rx="${f0(r * .48)}" ry="${f0(r * .2)}" fill="#fff" opacity=".75"/>` : "");
-    let d = "M120 320"; for (let x = 120; x <= 1100; x += 20) d += ` L${x} ${f0(hy(x) + 8)}`;
-    let s = `<g class="burghill" aria-hidden="true"><path d="${d} L1100 320 Z" fill="${PAL[0]}"/>`;
-    for (let row = 0; row < 11; row++) for (let x = 130 + (row % 2) * 11; x <= 1070; x += 22) {
-      const y = hy(x) + 5 + row * 16 + (R() - .5) * 6; if (y > 230) continue;
-      s += crown(x + (R() - .5) * 6, y, 9 + R() * 6, pick());
+    const PX = 1430, PY = -4, hy = (x) => x < PX ? PY + (PX - x) ** 2 * .003 : PY + (x - PX) ** 2 * .0042;
+    const crown = (x, y, r, c) => `<circle cx="${f0(x)}" cy="${f0(y)}" r="${f0(r)}" fill="${c}"/>` + (snow && y < 320 && R() < .38 ? `<ellipse cx="${f0(x - r * .1)}" cy="${f0(y - r * .62)}" rx="${f0(r * .48)}" ry="${f0(r * .2)}" fill="#fff" opacity=".75"/>` : "");
+    let d = "M1140 720"; for (let x = 1140; x <= 1900; x += 20) d += ` L${x} ${f0(Math.min(720, hy(x) + 8))}`;
+    let s = `<g class="burghill" aria-hidden="true"><defs><linearGradient id="burgDunst" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="650"><stop offset="0" stop-color="${PAL[0]}"/><stop offset="1" stop-color="${mix(PAL[0], haze, .5)}"/></linearGradient></defs><path d="${d} L1900 720 Z" fill="url(#burgDunst)"/>`;
+    for (let row = 0; row < 40; row++) for (let x = 1150 + (row % 2) * 11; x <= 1900; x += 22) {
+      const y = hy(x) + 5 + row * 16 + (R() - .5) * 6; if (y > 700) continue;
+      s += crown(x + (R() - .5) * 6, y, 9 + R() * 6, mix(pick(), haze, Math.min(.5, Math.max(0, (y - 140) / 700))));
     }
     // Baum hinter dem Palas (wie auf dem Foto rechts neben dem Turm)
-    const kx = 768, kw = 58, kt = -100, kb = 12, px = kx + kw, pr = px + 72, dy = -62;
+    const kx = PX - 62, kw = 58, kt = -100, kb = 12, px = kx + kw, pr = px + 72, dy = -62;
     s += crown(px + 10, 8 + dy, 14, PAL[2]) + crown(px + 24, -6 + dy, 13, PAL[4 % PAL.length]) + crown(px + 37, 8 + dy, 14, PAL[3]);
     // Bergfried
     s += `<rect x="${kx}" y="${kt}" width="${kw}" height="${kb - kt}" fill="#956456"/><rect x="${kx + kw - 12}" y="${kt}" width="12" height="${kb - kt}" fill="#7a4d40" opacity=".55"/>`;
@@ -12690,7 +12690,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   // Wolken, Bäume hinter dem Haus, Klettergerüst im Hof
   function skyBits() {
     let s = "";
-    [[470, 64, .8], [1350, 90, .6]].forEach(([x, y, k]) => { s += cloud(x, y, k); });
+    [[470, 64, .8], [820, 46, .7]].forEach(([x, y, k]) => { s += cloud(x, y, k); });
     const B = SE().back;
     [[150, 150, 54], [300, 140, 64], [450, 150, 50], [590, 142, 60], [740, 152, 46], [860, 156, 42]].forEach(([x, y, r], i) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${B[i]}" opacity=".9"/>`; });
     s += `<g class="climb"><polygon points="1312,642 1400,642 1400,520 1372,470" fill="#3b2a20"/><circle cx="1370" cy="560" r="14" fill="#a9dcf7"/><circle cx="1352" cy="612" r="11" fill="#a9dcf7"/><path d="M1340 590 L1362 590 M1376 540 L1396 540" stroke="#e0a458" stroke-width="6" stroke-linecap="round"/><path d="M1372 476 L1400 540 M1380 500 L1336 640" stroke="#3a86ff" stroke-width="3"/></g>`;
@@ -12824,8 +12824,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <clipPath id="${gid}c"><rect x="-700" y="-600" width="2800" height="1256"/></clipPath></defs>
       <rect x="-700" y="-600" width="2800" height="1300" fill="url(#${gid})"/>`;
     // Sonne bzw. Winterwolken
-    if (se !== "winter") s += `<g transform="translate(1560 -110)"><g class="sunspin">${Array.from({ length: 12 }, (_, i) => `<path d="M0 -92 L8 -70 L-8 -70 Z" fill="#ffd166" transform="rotate(${i * 30})"/>`).join("")}</g><circle r="${se === "sommer" ? 62 : 54}" fill="#ffb703"/></g>`;
-    [[-180, -130, 1, se === "winter" ? "#f4f7fa" : null], [260, -190, .8], [1100, -200, .9], [1660, 120, .7], [-240, 260, .7]].forEach(([x, y, k, c]) => { s += cloud(x, y, k, c); });
+    if (se !== "winter") s += `<g transform="translate(60 -165)"><g class="sunspin">${Array.from({ length: 12 }, (_, i) => `<path d="M0 -92 L8 -70 L-8 -70 Z" fill="#ffd166" transform="rotate(${i * 30})"/>`).join("")}</g><circle r="${se === "sommer" ? 62 : 54}" fill="#ffb703"/></g>`;
+    [[-210, 40, 1, se === "winter" ? "#f4f7fa" : null], [300, -200, .8], [1000, -200, .9], [1640, -190, .7], [-240, 260, .7]].forEach(([x, y, k, c]) => { s += cloud(x, y, k, c); });
     // im Hintergrund: die Burg Neuerburg auf ihrem Berg
     s += burgHill();
     // Meer und Wellen
