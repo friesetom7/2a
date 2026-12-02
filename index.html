@@ -1247,6 +1247,36 @@ body.loewe #scrPlay .stage { background: rgba(255, 252, 240, .25); }
 body.loewe .head, body.loewe .lwshow { color: #5a2f05; text-shadow: 0 2px 0 rgba(255, 255, 255, .75); }
 body.loewe .taskrow .task { background: rgba(110, 60, 10, .45); }
 .qroom.loewe-r { background: linear-gradient(160deg, #ffe0a3, #f4a261 60%, #c8741a); --edge: #8a4b0f; }
+/* Otterklasse: eigene Bach- und Flusslandschaft (Wiese, Hügel, Bach) */
+body.otter .sky { display: block; }
+body.otter .rays, body.otter #bubbles, body.otter .sky .fe { display: none; }
+body.otter { --deep: #2c6a3c; --sea: #3d9a5a; --shallow: #c4ecb0; --shadow: rgba(16, 60, 30, 0.32);
+  background: #7fc25e; background-image: linear-gradient(180deg, #d9f2ff 0%, #c2e8f8 14%, #b5e09a 26%, #8fcd6c 52%, #66ad4e 80%, #4d9443 100%); background-attachment: fixed; }
+body.otter .sky::before { content: ""; position: absolute; left: 0; right: 0; top: 9vh; height: 22vh; opacity: .55; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 200' preserveAspectRatio='xMidYMax slice'><path d='M0 150 Q90 80 200 120 Q300 60 420 110 Q520 70 640 115 Q760 66 900 120 V200 H0 Z' fill='%2387c06b'/><path d='M0 175 Q140 130 280 160 Q420 128 560 158 Q720 126 900 160 V200 H0 Z' fill='%236aaa52'/><g fill='%234f8f3e'><circle cx='120' cy='128' r='18'/><circle cx='138' cy='120' r='14'/><circle cx='520' cy='120' r='16'/><circle cx='540' cy='112' r='20'/><circle cx='780' cy='118' r='17'/></g></svg>") center bottom / cover no-repeat; }
+body.otter .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26vh; opacity: .3; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 220' preserveAspectRatio='xMidYMax slice'><path d='M-20 220 Q120 150 300 170 Q470 190 560 120 Q640 60 920 70 V110 Q680 100 610 150 Q520 220 340 210 Q180 200 60 220 Z' fill='%234aa8d8'/><path d='M80 212 Q200 186 320 192 M560 140 Q620 96 760 92' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' opacity='.6'/><g stroke='%23557a2e' stroke-width='4' stroke-linecap='round'><path d='M250 175 v-40 M262 178 v-52 M274 176 v-36 M640 112 v-38 M652 110 v-50'/></g><g fill='%237f5539'><rect x='257' y='120' width='10' height='22' rx='5'/><rect x='647' y='56' width='10' height='22' rx='5'/></g></svg>") center bottom / cover no-repeat; }
+body.otter #scrPlay .stage { background: rgba(255, 252, 240, .22); }
+body.otter .taskrow .task { background: rgba(20, 74, 40, .5); }
+body.otter svg.sea .route { stroke: rgba(122, 86, 40, .6); }
+body.otter svg.sea .route.done { stroke: #fff3b0; }
+body.otter svg.sea .route.faint { stroke: rgba(122, 86, 40, .28); }
+body.otter svg.sea .sub { stroke: #1f5130; }
+svg.sea .rv-flow { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 16 46; opacity: .55; animation: rvflow 3.2s linear infinite; }
+svg.sea .rv-flow.f2 { animation-duration: 4.4s; opacity: .4; }
+@keyframes rvflow { to { stroke-dashoffset: -124; } }
+svg.sea .mtuft { fill: none; stroke: rgba(40, 110, 40, .45); stroke-width: 3; stroke-linecap: round; } svg.sea .mtuft.g2 { stroke: rgba(30, 90, 30, .35); }
+body.otter .tank { background: #4ca7d6; border-color: #eefbe6; outline-color: #7fbf63; box-shadow: 0 12px 30px var(--shadow), inset 0 0 40px rgba(10, 60, 40, .25); }
+.tank .bach-sky { position: absolute; left: 0; right: 0; top: 0; height: 24%; background: radial-gradient(ellipse 18% 30% at 16% 40%, rgba(255,255,255,.85), transparent 70%), radial-gradient(ellipse 14% 26% at 72% 30%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #9fd8f5, #d8f1fb); }
+.tank .bach-far { position: absolute; left: 0; right: 0; top: 10%; height: 21%; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 60 Q50 20 110 46 Q170 8 240 40 Q300 16 360 38 Q384 30 400 36 V100 H0 Z' fill='%239ccf7a'/><g fill='%235e9e48'><circle cx='60' cy='52' r='14'/><circle cx='74' cy='46' r='12'/><circle cx='200' cy='40' r='13'/><circle cx='214' cy='34' r='15'/><circle cx='330' cy='44' r='14'/></g><path d='M0 80 Q100 70 200 78 Q300 86 400 76 V100 H0 Z' fill='%2378b75a'/><path d='M0 96 Q100 88 200 94 Q300 100 400 92 V100 H0 Z' fill='%23c9b27a'/></svg>") center bottom / 100% 100% no-repeat; }
+.tank .bach-water { position: absolute; left: 0; right: 0; top: 30%; bottom: 15%; overflow: hidden; background: linear-gradient(180deg, #7cc8ec 0%, #4aa8d8 30%, #3a92c4 75%, #4f8fae 100%); }
+.tank .bach-water::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 30px 6px at 50% 50%, rgba(255,255,255,.55), transparent 70%) 0 0 / 120px 34px, radial-gradient(ellipse 22px 4px at 50% 50%, rgba(255,255,255,.4), transparent 70%) 40px 17px / 150px 46px; animation: bachbg 7s linear infinite; }
+@keyframes bachbg { to { background-position: 240px 0, 340px 17px; } }
+.tank .bach-water i { position: absolute; left: -10%; right: -10%; height: 3px; top: 20%; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.65) 0 40px, transparent 40px 110px); animation: bachfl 5s linear infinite; }
+.tank .bach-water i.b { top: 62%; opacity: .6; animation-duration: 8s; }
+@keyframes bachfl { to { transform: translateX(110px); } }
+.tank .ground.bachufer { height: 16%; background: radial-gradient(circle at 20% 40%, #9a8c7c 0 6px, transparent 7px) 0 0/46px 26px, radial-gradient(circle at 70% 64%, #c7bba8 0 5px, transparent 6px) 0 0/38px 22px, radial-gradient(circle at 46% 30%, #7a6e62 0 4px, transparent 5px) 0 0/58px 30px, linear-gradient(180deg, #d9c79c, #b89f72); border-top: 6px solid #7fbf63; }
+.tank .tdrift { position: absolute; left: -8%; font-size: 22px; animation: tdrift linear infinite; pointer-events: none; z-index: 1; }
+@keyframes tdrift { from { transform: translateX(0) rotate(0); } to { transform: translateX(120vw) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { svg.sea .rv-flow, .tank .bach-water::before, .tank .bach-water i, .tank .tdrift { animation: none; } }
 /* Lernwerkstatt: eigenes Türkis, Bennos Biberbau */
 body.werk .sky { display: block; }
 body.werk .rays, body.werk #bubbles { display: none; }
@@ -1329,7 +1359,39 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .ot-wort { font-size: clamp(36px, 7vw, 56px); font-weight: 900; }
 .ot-vgl { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; } .ot-vgl svg.zfeld { width: min(300px, 44vw); }
 .ot-fam { display: flex; gap: 8px; justify-content: center; }
-.zflegen { cursor: pointer; } .zf.blitz.zu svg { filter: blur(14px) grayscale(1); opacity: .25; transition: filter .3s, opacity .3s; }
+.vlopt { min-width: 96px; min-height: 96px; display: inline-flex; align-items: center; justify-content: center; } .vlemo { font-size: clamp(40px, 8vw, 60px); line-height: 1.1; } .vlemo.sm { font-size: clamp(22px, 4vw, 30px); }
+.vltxt { font-size: clamp(18px, 3.4vw, 24px); }
+.vlseq { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: clamp(34px, 7vw, 52px); background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 10px 16px; margin: 0 auto 10px; max-width: 94%; }
+.vlseq .q, .vltrain .q { color: #e63946; font-weight: 900; } 
+.vllage { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; } .vlside { font-weight: 900; font-size: 15px; text-align: center; color: #17324a; background: #fffaf0; border-radius: 12px; padding: 6px 8px; }
+.vlgrid { display: grid; grid-template-columns: repeat(3, clamp(64px, 14vw, 96px)); grid-auto-rows: clamp(64px, 14vw, 96px); background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 6px; gap: 4px; }
+.vlcell { display: flex; align-items: center; justify-content: center; font-size: clamp(36px, 8vw, 58px); border-radius: 12px; } .vlgrid.tap .vlcell { background: rgba(58,134,255,.08); cursor: pointer; } .vlgrid.tap .vlcell:nth-child(5) { background: none; cursor: default; }
+.vlsize { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex-wrap: wrap; } .vlsz { position: relative; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 16px; min-width: 76px; min-height: 96px; display: flex; align-items: flex-end; justify-content: center; padding: 8px; cursor: pointer; }
+.vlsz span { line-height: 1; } .vlsz.on { border-color: #2a9d8f; background: #e3f7f2; } .vlsz.on::after { content: attr(data-k); position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 13px; background: #2a9d8f; color: #fff; font: 900 15px/26px var(--font); text-align: center; }
+.vlpaar { display: flex; flex-direction: column; gap: 8px; align-items: center; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; padding: 10px 16px; margin: 0 auto 10px; width: fit-content; max-width: 96%; } .vlpaar .r { display: flex; font-size: clamp(30px, 6vw, 44px); }
+.vldc { display: flex; justify-content: center; gap: 30px; margin-bottom: 10px; } .vldc.blitz.zu svg { filter: blur(14px); opacity: .2; transition: filter .3s, opacity .3s; }
+.vltrain { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: clamp(34px, 6vw, 48px); margin-bottom: 10px; flex-wrap: wrap; } .vltrain span { background: #fffaf0; border: 3px solid #e9cf98; border-radius: 12px; min-width: 1.4em; text-align: center; font-weight: 900; color: #17324a; }
+.vlscat { position: relative; display: block; width: min(300px, 80vw); height: 170px; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; } .vlscat i { position: absolute; font-style: normal; font-size: 30px; }
+.zflegen { cursor: default; }
+.objs { display: inline-flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: #fffaf0; border: 3px solid #e9cf98; border-radius: 18px; align-items: flex-start; max-width: 100%; }
+.ob-row { display: flex; gap: 16px; flex-wrap: wrap; } .ob-g { display: flex; gap: 3px; }
+.ob { position: relative; font-size: clamp(28px, 5.6vw, 42px); line-height: 1.15; width: 1.2em; text-align: center; }
+.ob i { font-style: normal; } .ob.neu { background: rgba(58,134,255,.16); border-radius: 10px; }
+.ob.weg i { opacity: .3; filter: grayscale(1); } .ob.weg::before { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #d62828; font-weight: 900; font-size: .9em; }
+.objs.tap .ob { cursor: pointer; }
+.ob.gez::after, .objs.demo .ob::after { content: attr(data-k); position: absolute; top: -6px; right: -8px; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; background: #2a9d8f; color: #fff; font: 900 14px/22px var(--font); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.objs.demo .ob::after { content: attr(data-n); opacity: 0; animation: obBadge .3s var(--d) forwards; } .objs.demo .ob i { display: inline-block; animation: obHop .45s var(--d) both; }
+@keyframes obBadge { to { opacity: 1; } } @keyframes obHop { 40% { transform: translateY(-8px) scale(1.15); } }
+.obwrap { display: flex; flex-direction: column; align-items: center; gap: 4px; } .ob-tipp { font-size: 14px; opacity: .8; font-weight: 700; }
+.objs.legen { min-height: 84px; min-width: min(320px, 80vw); justify-content: center; } .lg-leer { opacity: .45; font-weight: 800; align-self: center; }
+.lg-ctr { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 10px 0; }
+.lg-btn { width: 74px; height: 74px; border-radius: 50%; border: 0; font-size: 34px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .12s; }
+.lg-plus { background: #2a9d8f; } .lg-minus { background: #e76f51; } .lg-btn:active, .lg-btn.press { transform: translateY(4px) scale(.94); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+.ot-ding { font-size: clamp(32px, 6vw, 48px); }
+.ot-zer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; } .ot-zer-s { font-size: 46px; font-weight: 900; opacity: .5; }
+.ot-tuch { width: 110px; height: 84px; border-radius: 18px 18px 30px 30px; background: repeating-linear-gradient(45deg, #9b5de5 0 12px, #b084ef 12px 24px); display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 34px; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+@media (prefers-reduced-motion: reduce) { .objs.demo .ob::after { animation: none; opacity: 1; } .objs.demo .ob i { animation: none; } }
+ .zf.blitz.zu svg { filter: blur(14px) grayscale(1); opacity: .25; transition: filter .3s, opacity .3s; }
 /* ---- Löwenklasse: Lese-Inseln, Anlauttabelle ---- */
 .anlaut { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; width: min(900px, 100%); }
 .anlaut.small { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 5px; }
@@ -5296,13 +5358,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return { board, field, steps };
     };
     const first = P ? {
-      id: "freunde", name: "Zehner-Freunde", icon: "🤝", color: "#f77f00",
+      id: "freunde", name: "Verliebte Zahlen", icon: "💞", color: "#f77f00",
       task: (d) => d === "schwer" ? "Welche Zahl fehlt?" : "Wie viel fehlt bis zum Zehner?",
       intro: (d) => d === "leicht" ? "Im Zehnerfeld liegen schon rote Punkte. Wie viele Plätze sind noch frei? So viele fehlen bis 10."
-        : d === "mittel" ? "Jetzt mit großen Zahlen: Wie viel fehlt bis zum nächsten Zehner? 38 + 2 = 40 – genau wie 8 + 2 = 10." : "Ohne Bild – und manchmal fehlt die erste Zahl. Die Zehner-Freunde helfen dir!",
+        : d === "mittel" ? "Jetzt mit großen Zahlen: Wie viel fehlt bis zum nächsten Zehner? 38 + 2 = 40 – genau wie 8 + 2 = 10." : "Ohne Bild – und manchmal fehlt die erste Zahl. Die verliebten Zahlen helfen dir!",
       ex: (d) => d === "leicht" ? "7 + <b>3</b> = 10" : "38 + <b>2</b> = 40",
       say: (d) => d === "leicht" ? "Im Zehnerfeld liegen schon rote Punkte. Wie viele Plätze sind noch frei? So viele fehlen bis 10."
-        : d === "mittel" ? "Jetzt mit großen Zahlen. Wie viel fehlt bis zum nächsten Zehner? 38 plus 2 gleich 40, genau wie 8 plus 2 gleich 10." : "Ohne Bild, und manchmal fehlt die erste Zahl. Die Zehner-Freunde helfen dir!",
+        : d === "mittel" ? "Jetzt mit großen Zahlen. Wie viel fehlt bis zum nächsten Zehner? 38 plus 2 gleich 40, genau wie 8 plus 2 gleich 10." : "Ohne Bild, und manchmal fehlt die erste Zahl. Die verliebten Zahlen helfen dir!",
       build(d) { return gen(8, (k) => { const a = zrOf(d) === 20 ? rint(1, 9) : 10 * rint(1, 9) + rint(1, 9), Z = 10 * Math.floor(a / 10) + 10, form = d === "schwer" ? ["b", "a", "eq"][k % 3] : "b";
         return { a, b: Z - a, Z, form, lab: a + form }; }); },
       render(x, stage, d) {
@@ -8752,40 +8814,96 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   ];
   /* ======================= Otterklasse: Zahlenraum bis 20 mit Olli, dem Otter =======================
      Zahlen bis 20: zählen und strukturiert sehen (Fünfer, Zehner), mit Plättchen legen, Zehner und Einer, Nachbarn, Zahlenstrahl,
-     vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, Zehnerfreunde, Analogie (3 + 4 → 13 + 4),
+     vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, verliebte Zahlen, Analogie (3 + 4 → 13 + 4),
      Verdoppeln, über die 10 in zwei Schritten, Rechengeschichten und Aufgabenfamilien. Bilder zuerst, Hilfe nach einem Fehler. */
   const ollyHTML = (sz) => `<span class="pi" style="width:${sz};height:${sz}">${artSVG("olli")}</span>`;
   // Zwanzigerfeld zum Legen: Antippen legt das nächste Plättchen, „−“ nimmt eins weg
+  // Dinge zum Zählen und Legen (am Anfang statt Plättchen): Bild, Einzahl, Mehrzahl, wohin sie gelegt werden
+  const OT_DINGE = [["🐟", "Fisch", "Fische", "ins Netz"], ["🐚", "Muschel", "Muscheln", "in den Eimer"], ["🌰", "Nuss", "Nüsse", "in den Korb"], ["🦆", "Ente", "Enten", "auf den Teich"],
+    ["🍎", "Apfel", "Äpfel", "in den Korb"], ["⭐", "Stern", "Sterne", "an den Himmel"], ["🐞", "Marienkäfer", "Marienkäfer", "auf das Blatt"], ["🪨", "Stein", "Steine", "in den Eimer"]];
+  const otDing = (i) => OT_DINGE[((i || 0) % OT_DINGE.length + OT_DINGE.length) % OT_DINGE.length];
+  // Dinge in Fünfergruppen, zehn in einer Reihe. o.n Stück · o.b = dazu gekommen · o.x = weggenommen · o.demo = Olli zählt vor
+  function objHTML(o) {
+    const n = o.n + (o.b || 0); let s = "";
+    for (let r = 0; r * 10 < n; r++) {
+      s += `<div class="ob-row">`;
+      for (let g = 0; g < 2 && r * 10 + g * 5 < n; g++) {
+        s += `<span class="ob-g">`;
+        for (let i = r * 10 + g * 5; i < Math.min(n, r * 10 + g * 5 + 5); i++) {
+          const weg = o.x && i < o.n && i >= o.n - o.x, neu = i >= o.n;
+          s += `<span class="ob${neu ? " neu" : ""}${weg ? " weg" : ""}" data-n="${i + 1}"${o.demo ? ` style="--d:${(i * .7 + .8).toFixed(1)}s"` : ""}><i>${o.emo}</i></span>`;
+        }
+        s += `</span>`;
+      }
+      s += `</div>`;
+    }
+    return s;
+  }
+  // o.tap: Antippen zum Mitzählen (jedes Ding bekommt seine Zahl; nochmal tippen fängt neu an)
+  function objEl(o) {
+    const d = el("div", "objs" + (o.tap ? " tap" : "") + (o.demo ? " demo" : ""), objHTML(o));
+    if (o.tap) { let k = 0; d.addEventListener("click", (e) => { const t = e.target.closest(".ob"); if (!t || L.locked) return;
+      if (t.dataset.k) { d.querySelectorAll(".ob").forEach(b => { delete b.dataset.k; b.classList.remove("gez"); }); k = 0; tone([300], 0.04); return; }
+      t.dataset.k = ++k; t.classList.add("gez"); tone([440 + k * 22], 0.04); }); }
+    if (!o.tip) return d;
+    const w = el("div", "obwrap"); w.appendChild(d); w.appendChild(el("div", "ob-tipp", o.tip)); return w;
+  }
+  // Legen mit zwei Knöpfen: ➕ eins dazu, ➖ eins weg. o.ding = Dinge statt Plättchen, o.demo = Olli macht es erst vor
   function zfLegen(stage, want, o) {
-    let n = 0; const box = el("div", "zf zflegen"), ctr = el("div", "zmsteps"), cnt = el("b", "zfl-n", "0");
-    const draw = () => { box.innerHTML = zfHTML({ a: n, rows: o.rows || 2 }); cnt.textContent = o.hideCount ? "" : n; };
-    box.addEventListener("click", () => { if (L.locked || n >= (o.rows || 2) * 10) return; n++; tone([480 + n * 18], 0.04); draw(); });
-    const minus = el("button", "opt small", "− 1"); minus.addEventListener("click", () => { if (L.locked || !n) return; n--; tone([360], 0.04); draw(); });
+    let n = 0, demo = !!o.demo, tmr = null; const max = o.ding ? 20 : (o.rows || 2) * 10;
+    const box = el("div", o.ding ? "objs legen" : "zf zflegen"), cnt = el("b", "zfl-n", "0"), ctr = el("div", "lg-ctr");
+    const draw = () => { box.innerHTML = o.ding ? (n ? objHTML({ n, emo: o.ding[0] }) : `<span class="lg-leer">Noch leer</span>`) : zfHTML({ a: n, rows: o.rows || 2 }); cnt.textContent = o.hideCount ? "?" : n; };
+    const minus = el("button", "lg-btn lg-minus", "➖"), plus = el("button", "lg-btn lg-plus", "➕");
+    minus.setAttribute("aria-label", "eins weg"); plus.setAttribute("aria-label", "eins dazu");
+    const stopDemo = () => { if (!demo) return; demo = false; clearTimeout(tmr); n = 0; draw(); plus.classList.remove("press"); hint(`Jetzt du! Lege ${want}${o.ding ? " " + o.ding[2] : ""}.`); };
+    plus.addEventListener("click", () => { if (L.locked) return; stopDemo(); if (n >= max) return; n++; tone([480 + n * 18], 0.04); draw(); });
+    minus.addEventListener("click", () => { if (L.locked) return; stopDemo(); if (!n) return; n--; tone([360], 0.04); draw(); });
     const ok = el("button", "big-btn", "Fertig ✓");
-    ok.addEventListener("click", () => { if (L.locked) return;
+    ok.addEventListener("click", () => { if (L.locked) return; stopDemo();
       if (n === want) { L.locked = true; award(ok, o.factor || 1); hint(praise() + ` ${o.okText || want}`, true); speak(o.okSay || String(want)); done(1500); }
-      else miss(box, n < want ? `Noch zu wenig! Du hast ${n} gelegt.` : `Zu viele! Du hast ${n} gelegt.` + (want > 10 ? " Tipp: Fülle zuerst die obere Reihe – das ist ein Zehner." : "")); });
-    ctr.appendChild(minus); ctr.appendChild(cnt);
+      else miss(box, (n < want ? `Noch zu wenig! ` : `Zu viele! `) + (o.hideCount ? "Zähle nochmal genau nach." : `Du hast ${n} gelegt, es sollen ${want} sein. ` + (n < want ? "Tippe auf ➕." : "Tippe auf ➖."))
+        + (!o.ding && want > 10 && n !== want ? " Tipp: Mach zuerst die obere Reihe voll – das ist ein Zehner." : "")); });
+    ctr.appendChild(minus); ctr.appendChild(cnt); ctr.appendChild(plus);
     draw(); stage.appendChild(box); stage.appendChild(ctr); stage.appendChild(ok);
+    if (demo) { // Vormachen – Nachmachen
+      hint(`Schau zu! Olli tippt ${want}-mal auf ➕.`);
+      const step = () => { if (!demo || !box.isConnected) return;
+        if (n < want) { n++; draw(); plus.classList.add("press"); tone([480 + n * 18], 0.04); setTimeout(() => plus.classList.remove("press"), 260); tmr = setTimeout(step, 750); }
+        else tmr = setTimeout(() => { if (demo && box.isConnected) { hint(`So geht's: ${want}${o.ding ? " " + o.ding[2] : ""}. Jetzt du!`); setTimeout(() => { if (demo && box.isConnected) stopDemo(); }, 1300); } }, 900); };
+      tmr = setTimeout(step, 900);
+    }
   }
   const OT_EMO = ["🐟", "🐚", "🪨", "🌰", "⭐", "🦆"];
   function z20Items(id, d) {
-    const top = d === "leicht" ? 10 : 20, lo = d === "leicht" ? 1 : d === "mittel" ? 6 : 8;
+    const top = d === "leicht" ? 10 : 20, ding = () => rint(0, OT_DINGE.length - 1);
     const mk = {
-      zaehlen: () => { const n = d === "leicht" ? rint(3, 10) : rint(11, 20); return { kind: "ozaehl", n, blitz: d === "schwer", lab: "z" + n }; },
-      legen: () => { const n = d === "leicht" ? rint(2, 10) : rint(11, 20); return { kind: "olegen", n, wort: d === "schwer", lab: "l" + n }; },
+      zaehlen: (k) => d === "leicht" ? { kind: "ozaehl", n: k === 0 ? 4 : rint(2, 6), ding: ding(), demo: k === 0, lab: "z" + k }
+        : d === "mittel" ? (() => { const n = rint(5, 10); return { kind: "ozaehl", n, ding: ding(), lab: "z" + n }; })()
+        : (() => { const n = rint(6, 20); return { kind: "ozaehl", n, blitz: n <= 10 && k % 2 === 1, lab: "z" + n }; })(),
+      legen: (k) => d === "leicht" ? { kind: "olegen", n: k === 0 ? 3 : rint(2, 6), ding: ding(), demo: k === 0, lab: "l" + k }
+        : d === "mittel" ? (() => { const n = rint(4, 10); return { kind: "olegen", n, ding: ding(), hide: true, lab: "l" + n }; })()
+        : (() => { const n = rint(8, 20); return { kind: "olegen", n, lab: "l" + n }; })(),
       zehner: () => { const n = rint(11, 19); return { kind: "oze", n, form: d === "leicht" ? "bild" : d === "mittel" ? "ze" : ["wort", "ze", "rev"][rint(0, 2)], lab: "e" + n }; },
-      nachbarn: () => { const n = d === "leicht" ? rint(2, 9) : rint(11, 19); return { kind: "onb", n, form: d === "schwer" ? rint(0, 1) : 2, lab: "n" + n }; },
+      nachbarn: () => { const n = d === "schwer" ? rint(11, 19) : rint(2, 9); return { kind: "onb", n, ding: d === "leicht" ? ding() : null, form: d === "schwer" ? rint(0, 1) : 2, lab: "n" + n }; },
       strahl: () => { const n = d === "leicht" ? rint(1, 9) : rint(1, 19); return n % 5 === 0 && d !== "leicht" ? null : { kind: "ostr", n, mode: d === "schwer" ? "lesen" : "tap", lab: "s" + n }; },
-      vergleich: () => { if (d === "schwer") { const a = rint(2, 9), b = rint(2, 9), s = a + b; if (s > 20) return null; const c = Math.max(1, s + rint(-2, 2)); return { kind: "ovg", l: `${a} + ${b}`, lv: s, r: String(c), rv: c, lab: `${a}+${b}?${c}` }; }
-        const a = rint(lo, top), b = rint(lo, top); return { kind: "ovg", l: String(a), lv: a, r: String(b), rv: b, pic: d === "leicht", lab: a + "?" + b }; },
-      ordnen: () => { const k = d === "leicht" ? 4 : 5, nums = []; while (nums.length < k) { const v = rint(d === "leicht" ? 0 : 1, top); if (!nums.includes(v)) nums.push(v); } return { kind: "oord", nums, desc: d === "schwer", lab: nums.join() }; },
-      zerlegen: () => { const n = d === "leicht" ? rint(3, 6) : d === "mittel" ? rint(7, 10) : rint(11, 20), a = rint(d === "schwer" ? 2 : 1, n - (d === "schwer" ? 2 : 1)); return { kind: "ozer", n, a, lab: n + "=" + a }; }
+      vergleich: () => { if (d === "leicht") { const a = rint(1, 8), b = rint(1, 8); return { kind: "ovg", l: String(a), lv: a, r: String(b), rv: b, ding: ding(), words: true, lab: a + "?" + b }; }
+        const hi = d === "mittel" ? 10 : 20, a = rint(d === "mittel" ? 1 : 6, hi), b = rint(d === "mittel" ? 1 : 6, hi); return { kind: "ovg", l: String(a), lv: a, r: String(b), rv: b, lab: a + "?" + b }; },
+      ordnen: () => { const k = d === "schwer" ? 5 : 4, nums = []; while (nums.length < k) { const v = rint(d === "leicht" ? 0 : 1, top); if (!nums.includes(v)) nums.push(v); } return { kind: "oord", nums, desc: d === "schwer", lab: nums.join() }; },
+      zerlegen: () => { const n = d === "leicht" ? rint(3, 6) : d === "mittel" ? rint(4, 9) : rint(6, 10), a = rint(1, n - 1); return { kind: "ozer", n, a, ding: d === "schwer" ? null : ding(), hide: d === "mittel", lab: n + "=" + a }; }
     };
-    return gen(id === "ordnen" ? 5 : 7, () => mk[id]());
+    return gen(id === "ordnen" ? 5 : 7, (k) => mk[id](k));
   }
   function z20Render(x, stage, d) {
     const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
+    if (x.kind === "ozaehl" && x.ding != null) {
+      const [emo, sg, pl] = otDing(x.ding), cnt = Array.from({ length: x.n }, (_, i) => i + 1).join(", ");
+      task(`Wie viele ${pl} sind es?`);
+      if (x.demo) stage.appendChild(el("div", "card mq", `${ollyHTML("1.3em")} Schau zu: Olli zählt vor! Jedes Bild bekommt eine Zahl.`));
+      const col = mathRow(stage, objEl({ n: x.n, emo, demo: x.demo, tap: !x.demo, tip: x.demo ? "" : "👆 Tipp jedes Bild beim Zählen an." }));
+      padTask(col, { layout: eqLayout([{ t: [{ t: "Es sind", c: "tag" }, { a: x.n }] }]), say: x.demo ? `Schau zu, Olli zählt vor: ${cnt}. Es sind ${x.n} ${pl}. Jetzt du: Tippe die ${x.n}.` : `Wie viele ${pl} sind es? Tippe beim Zählen jedes Bild an.`, factor: f,
+        why: () => "Zeige auf jedes Bild und zähle laut mit. Jedes Bild nur einmal!", okText: `${x.n} ${x.n === 1 ? sg : pl}`, okSay: `Richtig, ${x.n} ${pl}.` });
+      return;
+    }
     if (x.kind === "ozaehl") {
       task(x.blitz ? "Blitzblick: Wie viele sind es?" : "Wie viele Plättchen sind es?");
       const pic = zfEl({ a: x.n, rows: x.n > 10 ? 2 : 1 }), col = mathRow(stage, pic);
@@ -8796,10 +8914,16 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "olegen") {
-      task(x.wort ? `Leg die Zahl: ${zahlwort(x.n)}` : `Leg ${x.n} Plättchen!`);
-      stage.appendChild(el("div", "rcard read qt", x.wort ? `<span class="ot-wort">${zahlwort(x.n)}</span>` : `<span class="bignum">${x.n}</span>`));
-      zfLegen(stage, x.n, { rows: x.n > 10 ? 2 : 1, factor: f, hideCount: x.wort, okText: `${x.n}${x.n > 10 ? " = 10 + " + (x.n - 10) : ""}`, okSay: `${x.n}.` });
-      L.speakNow = () => speak(`Leg ${x.n} Plättchen. Tippe auf das Feld.`); return;
+      if (x.ding != null) {
+        const D = otDing(x.ding); task(`Lege ${x.n} ${D[2]} ${D[3]}!`);
+        stage.appendChild(el("div", "rcard read qt", `<span class="bignum">${x.n}</span> <span class="ot-ding">${D[0]}</span>`));
+        zfLegen(stage, x.n, { ding: D, demo: x.demo, hideCount: x.hide, factor: f, okText: `${x.n} ${D[2]}`, okSay: `Toll, ${x.n} ${D[2]}.` });
+        L.speakNow = () => speak(x.demo ? `Schau zu! Olli legt ${x.n} ${D[2]}. Dann bist du dran.` : `Lege ${x.n} ${D[2]} ${D[3]}. Plus heißt eins dazu, Minus heißt eins weg.`); return;
+      }
+      task(`Leg ${x.n} Plättchen!`);
+      stage.appendChild(el("div", "rcard read qt", `<span class="bignum">${x.n}</span>`));
+      zfLegen(stage, x.n, { rows: x.n > 10 ? 2 : 1, factor: f, okText: `${x.n}${x.n > 10 ? " = 10 + " + (x.n - 10) : ""}`, okSay: `${x.n}.` });
+      L.speakNow = () => speak(`Leg ${x.n} Plättchen. Plus heißt eins dazu, Minus heißt eins weg.`); return;
     }
     if (x.kind === "oze") {
       const [z, e] = ZE(x.n);
@@ -8820,7 +8944,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (x.kind === "onb") {
       task(x.form === 2 ? "Finde die Nachbarzahlen!" : x.form === 1 ? "Welche Zahl liegt dazwischen?" : "Vorgänger und Nachfolger");
-      const col = mathRow(stage, d === "leicht" ? zfEl({ a: x.n, rows: 1 }) : null);
+      const col = mathRow(stage, x.ding != null ? objEl({ n: x.n, emo: otDing(x.ding)[0] }) : null);
       const line = x.form === 1 ? [x.n - 1, "<", { a: x.n }, "<", x.n + 1] : [{ a: x.n - 1 }, { t: "←", c: "tag" }, x.n, { t: "→", c: "tag" }, { a: x.n + 1 }];
       padTask(col, { layout: eqLayout([{ t: line }]), say: x.form === 1 ? `Welche Zahl liegt zwischen ${x.n - 1} und ${x.n + 1}?` : `Was sind die Nachbarn von ${x.n}?`, factor: f,
         why: (k) => x.form === 1 ? "Zähle von der kleinen Zahl einen Schritt weiter." : k === 0 ? `Eins weniger als ${x.n}.` : `Eins mehr als ${x.n}.`, okText: `${x.n - 1}, ${x.n}, ${x.n + 1}`, okSay: `${x.n - 1}, ${x.n}, ${x.n + 1}.` });
@@ -8843,6 +8967,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       padTask(stage, { layout: eqLayout([{ t: [{ t: "Olli sitzt bei", c: "tag" }, { a: x.n }] }]), say: "Wo sitzt Olli? Welche Zahl ist es?", factor: f, why: (k, v) => `Zähle die Striche von ${x.n > 10 ? 10 : 0} aus.`, okText: String(x.n), okSay: `${x.n}.` });
       return;
     }
+    if (x.kind === "ovg" && x.words) {
+      const D = otDing(x.ding), rel = x.lv > x.rv ? "l" : x.lv < x.rv ? "r" : "g"; task(`Wo sind mehr ${D[2]}?`);
+      const v = el("div", "ot-vgl"); v.appendChild(objEl({ n: x.lv, emo: D[0] })); v.appendChild(objEl({ n: x.rv, emo: D[0] })); stage.appendChild(v);
+      choiceTask(stage, { opts: [["l", "⬅️ Hier sind mehr"], ["g", "🟰 Gleich viele"], ["r", "Hier sind mehr ➡️"]].map(([k, t]) => ({ label: t, correct: k === rel,
+        wrongText: `Zähle beide Seiten: links ${x.lv}, rechts ${x.rv}.` + (rel === "g" ? " Das ist gleich viel!" : "") })), factor: f,
+        okText: rel === "g" ? `${x.lv} = ${x.rv}: gleich viele` : `${Math.max(x.lv, x.rv)} ist mehr als ${Math.min(x.lv, x.rv)}`, okSpeak: rel === "g" ? "Gleich viele!" : `${Math.max(x.lv, x.rv)} ist mehr als ${Math.min(x.lv, x.rv)}.` });
+      L.speakNow = () => speak(`Wo sind mehr ${D[2]}? Links oder rechts? Oder gleich viele?`); return;
+    }
     if (x.kind === "ovg") {
       task("Größer, kleiner oder gleich?");
       const rel = x.lv > x.rv ? ">" : x.lv < x.rv ? "<" : "=";
@@ -8854,10 +8986,16 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (x.kind === "oord") { task(x.desc ? "Ordne von groß nach klein!" : "Ordne von klein nach groß!"); sortTask(stage, x.nums, { desc: x.desc, factor: f }); return; }
     if (x.kind === "ozer") {
-      task(`Zerlege die ${x.n}!`);
-      const b = x.n - x.a, col = mathRow(stage, x.n <= 10 ? zfEl({ a: x.a, b, rows: 1 }) : zfEl({ a: x.a, b }));
-      padTask(col, { layout: eqLayout([{ t: [{ split: [x.a, { a: b }], n: x.n }] }, { t: [x.n, "=", x.a, "+", { ref: 0 }] }]), say: `${x.n} ist ${x.a} und wie viel?`, factor: f,
-        why: (k, v) => numWhy(b, v, `Wie viel fehlt von ${x.a} bis ${x.n}? Schau auf die blauen Plättchen.`), okText: `${x.n} = ${x.a} + ${b}`, okSay: `${x.n} gleich ${x.a} plus ${b}.` });
+      const b = x.n - x.a, D = x.ding != null ? otDing(x.ding) : null;
+      let pic = null, say = `${x.n} ist ${x.a} und wie viel?`;
+      if (D && !x.hide) { task(`${x.n} ${D[2]}: Wie viele sind rechts?`); say = `Olli hat ${x.n} ${D[2]}. ${x.a} sind links. Wie viele sind rechts?`;
+        pic = el("div", "ot-zer"); pic.appendChild(objEl({ n: x.a, emo: D[0] })); pic.appendChild(el("span", "ot-zer-s", "|")); pic.appendChild(objEl({ n: b, emo: D[0] })); }
+      else if (D) { task(`Versteckspiel: Wie viele ${D[2]} sind unter dem Tuch?`); say = `Olli hat ${x.n} ${D[2]}. ${x.a} siehst du. Wie viele sind unter dem Tuch versteckt?`;
+        pic = el("div", "ot-zer"); pic.appendChild(objEl({ n: x.a, emo: D[0] })); pic.appendChild(el("div", "ot-tuch", "🫣<b>?</b>")); stage.appendChild(el("div", "card mq", `${ollyHTML("1.2em")} Olli hat <b>${x.n}</b> ${D[2]}. ${x.a} siehst du.`)); }
+      else task(`Zerlege die ${x.n}!`);
+      const col = mathRow(stage, pic);
+      padTask(col, { layout: eqLayout([{ t: [{ split: [x.a, { a: b }], n: x.n }] }, { t: [x.n, "=", x.a, "+", { ref: 0 }] }]), say, factor: f,
+        why: (k, v) => numWhy(b, v, D && !x.hide ? "Zähle die Bilder rechts." : `Zähle von ${x.a} weiter bis ${x.n}. Nimm deine Finger zu Hilfe!`), okText: `${x.n} = ${x.a} + ${b}`, okSay: `${x.n} gleich ${x.a} plus ${b}.` });
       return;
     }
   }
@@ -8867,6 +9005,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function otExplain(x) {
     if (!x) return { html: "", say: "" };
     const n = x.n || x.r || 0;
+    if ((x.kind === "ozaehl" || x.kind === "olegen") && x.ding != null) return { html: `<div class="objs">${objHTML({ n, emo: otDing(x.ding)[0] })}</div><p>Zähle mit: ${Array.from({ length: n }, (_, i) => i + 1).join(", ")} – das sind <b>${n}</b>.</p>`, say: `Zähle mit: ${Array.from({ length: n }, (_, i) => i + 1).join(", ")}. Das sind ${n}.` };
     if (x.kind === "ozaehl" || x.kind === "olegen" || x.kind === "oze") return { html: `<div class="zf">${zfHTML({ a: n, rows: n > 10 ? 2 : 1 })}</div><p><b>${n}</b>${n > 10 ? ` = 10 + ${n - 10}: ein voller Zehner und ${n - 10} Einer.` : n > 5 ? ` = 5 + ${n - 5}` : ""}</p>`, say: n > 10 ? `${n} ist ein Zehner und ${n - 10} Einer.` : `Das sind ${n}.` };
     if (x.kind === "onb") return { html: `<p>Nachbarzahlen: eins weniger und eins mehr. <b>${n - 1}</b> – ${n} – <b>${n + 1}</b></p>`, say: `Die Nachbarn von ${n} sind ${n - 1} und ${n + 1}.` };
     if (x.kind === "ostr") return { html: `<p>Am Zahlenstrahl stehen die Zahlen der Reihe nach. Zähle die Striche von der 0 oder der 10 aus.</p>`, say: "Zähle die Striche von der 0 oder der 10 aus." };
@@ -8876,15 +9015,16 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     return { html: "<p>Schau dir das Bild genau an.</p>", say: "Schau dir das Bild genau an." };
   }
   const ZAHLEN20 = [
-    otLevel("zaehlen", "Wie viele?", "👀", "#3a86ff", ["Zähle die Plättchen. Fünf in einer Hälfte – das hilft!", "Bis 20: Eine volle Reihe sind 10.", "Blitzblick: Schau ganz schnell hin!"], "●●●●● ●●● → <b>8</b>", z20Items, z20Render),
-    otLevel("legen", "Zahlen legen", "🟡", "#e0a400", ["Leg die Zahl mit Plättchen ins Zehnerfeld.", "Leg Zahlen bis 20: erst die obere Reihe voll machen.", "Lies das Zahlwort und leg die Zahl."], "13 → ●●●●●●●●●● ●●●", z20Items, z20Render),
-    otLevel("zehner", "Zehner und Einer", "🔟", "#2a9d8f", ["Ein voller Zehner und noch ein paar Einer.", "Wie viele Zehner und Einer hat die Zahl?", "Zahlwörter, Zahlendreher und Stellenwerte."], "14 = 1 Z 4 E = 10 + 4", z20Items, z20Render),
-    otLevel("nachbarn", "Nachbarzahlen", "🏠", "#e76f51", ["Welche Zahlen wohnen links und rechts daneben?", "Nachbarzahlen bis 20.", "Vorgänger, Nachfolger und die Zahl dazwischen."], "12 ← <b>13</b> → 14", z20Items, z20Render),
+    otLevel("zaehlen", "Wie viele?", "👀", "#3a86ff", ["Olli zählt dir vor. Dann zählst du: Tippe jedes Bild an und zähle laut mit!", "Mehr Dinge! Sie liegen in Fünfergruppen – das hilft beim Zählen.", "Jetzt mit Plättchen: Fünf in einer Hälfte, zehn in einer Reihe."], "🐟🐟🐟🐟 → <b>4</b>", z20Items, z20Render),
+    otLevel("legen", "Zahlen legen", "🧺", "#e0a400", ["Olli macht es dir vor. ➕ heißt: eins dazu. ➖ heißt: eins weg.", "Lege genau so viele. Die Zahl unten ist versteckt – zähle selbst nach!", "Jetzt mit Plättchen: erst die obere Reihe voll machen."], "3 → 🐚🐚🐚", z20Items, z20Render),
+    otLevel("vergleich", "Wo sind mehr?", "🐊", "#43aa8b", ["Wo sind mehr? Zähle beide Seiten!", "Vergleiche Zahlen bis 10: &lt; kleiner, &gt; größer, = gleich.", "Vergleiche Zahlen bis 20."], "🍎🍎 &lt; 🍎🍎🍎🍎", z20Items, z20Render),
+    otLevel("nachbarn", "Nachbarzahlen", "🏠", "#e76f51", ["Eins weniger, eins mehr: Welche Zahlen wohnen daneben?", "Nachbarzahlen bis 10.", "Nachbarzahlen bis 20 – und die Zahl dazwischen."], "3 ← <b>4</b> → 5", z20Items, z20Render),
     otLevel("strahl", "Zahlenstrahl", "📏", "#7b4fc9", ["Setze Olli auf die richtige Zahl.", "Zahlenstrahl bis 20.", "Wo sitzt Olli? Lies die Zahl ab."], "0 · · · · 5 · · · · 10", z20Items, z20Render),
-    otLevel("vergleich", "Größer oder kleiner?", "🐊", "#43aa8b", ["Wo sind mehr Plättchen? &lt;, &gt; oder =", "Vergleiche Zahlen bis 20.", "Vergleiche eine Aufgabe mit einer Zahl."], "7 &lt; 9 · 15 &gt; 12", z20Items, z20Render),
-    otLevel("ordnen", "Zahlen ordnen", "🪜", "#9b5de5", ["Ordne die Zahlen von klein nach groß.", "Fünf Zahlen bis 20 ordnen.", "Ordne von groß nach klein!"], "3 &lt; 8 &lt; 12 &lt; 17", z20Items, z20Render),
-    otLevel("zerlegen", "Zahlen zerlegen", "✂️", "#d1495b", ["Zerlege kleine Zahlen in zwei Teile.", "Zerlege Zahlen bis 10.", "Zerlege Zahlen bis 20."], "7 = 3 + <b>4</b>", z20Items, z20Render)
+    otLevel("ordnen", "Zahlen ordnen", "🪜", "#9b5de5", ["Ordne die Zahlen von klein nach groß.", "Zahlen bis 20 ordnen.", "Ordne von groß nach klein!"], "3 &lt; 5 &lt; 8 &lt; 9", z20Items, z20Render),
+    otLevel("zerlegen", "Zahlen zerlegen", "✂️", "#d1495b", ["Ein Teil links, ein Teil rechts: Wie viele sind es?", "Versteckspiel: Wie viele sind unter dem Tuch?", "Zahlenhaus: Zerlege Zahlen bis 10."], "🐞🐞 | 🐞🐞🐞 → 5 = 2 + <b>3</b>", z20Items, z20Render),
+    otLevel("zehner", "Zehner und Einer", "🔟", "#2a9d8f", ["Ein voller Zehner und noch ein paar Einer.", "Wie viele Zehner und Einer hat die Zahl?", "Zahlwörter, Zahlendreher und Stellenwerte."], "14 = 1 Z 4 E = 10 + 4", z20Items, z20Render)
   ];
+
 
   /* ---------- Rechnen bis 20 ---------- */
   const R20_STORY = [["🐟", "Fische"], ["🐚", "Muscheln"], ["🪨", "Steine"], ["🦆", "Enten"], ["🐸", "Frösche"], ["🌰", "Nüsse"]];
@@ -8904,7 +9044,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   function r20Render(x, stage, d) {
     const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; }, P = x.op === "+";
-    const field = () => P ? zfEl({ a: x.a, b: x.b, rows: x.a + x.b > 10 ? 2 : 1 }) : zfEl({ a: x.a, x: x.b, rows: x.a > 10 ? 2 : 1 });
+    const field = () => d === "leicht" && x.kind === "rcalc" ? objEl({ n: x.a, b: P ? x.b : 0, x: P ? 0 : x.b, emo: otDing(x.a * 3 + x.b)[0] })
+      : P ? zfEl({ a: x.a, b: x.b, rows: x.a + x.b > 10 ? 2 : 1 }) : zfEl({ a: x.a, x: x.b, rows: x.a > 10 ? 2 : 1 });
     if (x.kind === "rcalc") {
       task("Rechne!");
       const pic = x.pic ? field() : null, col = mathRow(stage, pic);
@@ -8913,7 +9054,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "rfreund") {
-      const b = x.T - x.a; task(x.T === 10 ? "Zehnerfreunde: Was fehlt bis 10?" : "Was fehlt bis 20?");
+      const b = x.T - x.a; task(x.T === 10 ? "Verliebte Zahlen: Was fehlt bis 10?" : "Was fehlt bis 20?");
       const col = mathRow(stage, zfEl({ a: x.a, rows: x.T === 20 ? 2 : 1 }));
       padTask(col, { layout: eqLayout([{ t: [x.a, "+", { a: b }, "=", x.T] }]), say: `${x.a} plus wie viel gleich ${x.T}?`, factor: f, why: (k, v) => numWhy(b, v, "Zähle die leeren Plätze im Feld."), okText: `${x.a} + ${b} = ${x.T}`, okSay: `${x.a} und ${b} sind ${x.T}.` });
       return;
@@ -8975,9 +9116,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       : x ? r20Explain(x) : { html: "", say: "" } });
   const P2 = (x) => x.op === "+" ? x.a + x.b : x.a - x.b;
   const RECHNEN20 = [
-    r20Level("plus10", "Plus bis 10", "➕", "#2a9d8f", ["Rechne Plus mit dem Zehnerfeld.", "Plus bis 10.", "Plus bis 10 im Kopf."], "4 + 3 = <b>7</b>"),
-    r20Level("minus10", "Minus bis 10", "➖", "#e76f51", ["Rechne Minus: Streiche weg.", "Minus bis 10.", "Minus bis 10 im Kopf."], "8 − 3 = <b>5</b>"),
-    r20Level("freunde", "Zehnerfreunde", "💞", "#d1495b", ["Welche Zahl macht die 10 voll?", "Zehnerfreunde – auch mit 0 und 10.", "Was fehlt bis 20?"], "7 + <b>3</b> = 10"),
+    r20Level("plus10", "Plus bis 10", "➕", "#2a9d8f", ["Plus heißt: Es kommen welche dazu. Zähle alle!", "Plus bis 10 mit dem Zehnerfeld.", "Plus bis 10 im Kopf."], "🐟🐟🐟 + 🐟🐟 = <b>5</b>"),
+    r20Level("minus10", "Minus bis 10", "➖", "#e76f51", ["Minus heißt: Es gehen welche weg. Was bleibt übrig?", "Minus bis 10 mit dem Zehnerfeld.", "Minus bis 10 im Kopf."], "🍎🍎🍎🍎 − 1 = <b>3</b>"),
+    r20Level("freunde", "Verliebte Zahlen", "💞", "#d1495b", ["Verliebte Zahlen ergeben zusammen 10. Welche Zahl ist in die andere verliebt?", "Verliebte Zahlen – auch mit 0 und 10.", "Was fehlt bis 20?"], "7 + <b>3</b> = 10"),
     r20Level("analog", "Kleine hilft Großer", "🐣", "#f77f00", ["3 + 4 = 7 – also ist 13 + 4 = 17!", "Plus und Minus: Die kleine Aufgabe hilft.", "Nutze die kleine Aufgabe – auch bei Minus."], "3 + 4 = 7 → 13 + 4 = <b>17</b>"),
     r20Level("doppel", "Verdoppeln", "👯", "#7b4fc9", ["Verdopple: 4 + 4.", "Verdoppeln und fast verdoppeln: 6 + 7 = 6 + 6 + 1.", "Verdopplungen im Kopf."], "6 + 6 = 12 → 6 + 7 = <b>13</b>"),
     r20Level("ueberplus", "Plus über die 10", "🧗", "#3a86ff", ["Erst bis zur 10, dann weiter: 8 + 5 = 8 + 2 + 3.", "Über die 10 in zwei Schritten.", "Über die 10 im Kopf – das Bild hilft, wenn du es brauchst."], "8 + 2 + 3 = <b>13</b>"),
@@ -9673,6 +9814,169 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     });
   }
 
+  /* ---------- Otterklasse: Mathe-Start (mathematische Vorläuferfähigkeiten für den Schulanfang) ----------
+     Sortieren und Klassifizieren, Formen, Muster, Raum-Lage, Größen ordnen (Seriation), Eins-zu-eins-Zuordnung
+     (auch Mengeninvarianz nach Piaget), Würfelbilder (simultan erfassen), Zahlwortreihe vorwärts und rückwärts, Zahl und Menge. */
+  const VL_SHP = { kreis: "Kreis", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" };
+  const VL_ART = { kreis: "den", dreieck: "das", quadrat: "das", rechteck: "das" };
+  const VL_COL = [["#e63946", "rot"], ["#1f6fd1", "blau"], ["#2b9348", "grün"], ["#f2b705", "gelb"]];
+  function vlShape(kind, col, sz, rot) {
+    const s = sz || 64, r = rot || 0, sh = kind === "kreis" ? `<circle cx="50" cy="50" r="34"/>` : kind === "dreieck" ? `<path d="M50 14 L88 82 L12 82 Z"/>` : kind === "quadrat" ? `<rect x="18" y="18" width="64" height="64" rx="3"/>` : `<rect x="8" y="30" width="84" height="42" rx="3"/>`;
+    return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true"><g transform="rotate(${r} 50 50)" fill="${col}" stroke="#17324a" stroke-width="4" stroke-linejoin="round">${sh}</g></svg>`;
+  }
+  const VL_SETS = [["Tiere", ["🐶", "🐱", "🐰", "🐻", "🦊", "🐸", "🐷", "🐮"]], ["Obst", ["🍎", "🍐", "🍌", "🍓", "🍇", "🍒", "🍊", "🍉"]],
+    ["Fahrzeuge", ["🚗", "🚌", "🚲", "🚂", "🚜", "✈️", "🚒", "⛵"]], ["Kleidung", ["👕", "👖", "🧦", "🧢", "👗", "🧤", "👟", "🧣"]]];
+  function vlDice(n, sz) {
+    const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] }[n];
+    return `<svg viewBox="0 0 100 100" width="${sz || 96}" height="${sz || 96}" class="vldice" role="img" aria-label="Würfel"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#17324a" stroke-width="5"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#17324a"/>`).join("")}</svg>`;
+  }
+  const vlPick = (a, k) => shuffle(a.slice()).slice(0, k);
+  function vlItems(id, d) {
+    const L3 = d === "leicht", M = d === "mittel";
+    const mk = {
+      sortieren: () => {
+        if (L3) { const [A, B] = vlPick(VL_SETS, 2), same = vlPick(A[1], 3), odd = vlPick(B[1], 1)[0]; return { kind: "vsort", tiles: same.concat(odd), odd: 3, why: `${same.join(" ")} sind ${A[0] === "Obst" ? "Obst" : A[0]}. ${odd} gehört nicht dazu.`, lab: same.join("") + odd }; }
+        const shapes = Object.keys(VL_SHP).slice(0, 3);
+        if (M) { const sh = vlPick(shapes, 1)[0], [c1, c2] = vlPick(VL_COL, 2); return { kind: "vsort", shp: [0, 1, 2, 3].map(i => [sh, i < 3 ? c1[0] : c2[0], 52 + rint(0, 3) * 6]), odd: 3, why: `Drei sind ${c1[1]}, eins ist ${c2[1]}.`, lab: sh + c1[1] + c2[1] }; }
+        const [s1, s2] = vlPick(shapes, 2), c = vlPick(VL_COL, 1)[0]; return { kind: "vsort", shp: [0, 1, 2, 3].map(i => [i < 3 ? s1 : s2, c[0], 44 + rint(0, 4) * 8]), odd: 3, why: `Drei sind ${VL_SHP[s1] === "Kreis" ? "Kreise" : VL_SHP[s1] + "e"}. Die Farbe ist hier egal – schau auf die Form!`, lab: s1 + s2 + c[1] + rint(0, 99) };
+      },
+      formen: () => { const pool = L3 ? ["kreis", "dreieck", "quadrat"] : Object.keys(VL_SHP), want = vlPick(pool, 1)[0];
+        return { kind: "vform", want, opts: pool.map((k, i) => [k, M || !L3 ? VL_COL[rint(0, 3)][0] : "#f2b705", L3 ? 70 : 50 + rint(0, 4) * 8, d === "schwer" ? [0, 30, 45, 60, 20][rint(0, 4)] : 0]), lab: want + rint(0, 999) }; },
+      muster: () => {
+        const E = vlPick(L3 ? ["🍎", "🍌", "🐟", "⭐", "🌸", "🐞"] : ["🔴", "🔵", "🟡", "🟢", "🍎", "🐟", "⭐", "🌸"], 3);
+        const pat = L3 ? "AB" : M ? ["AAB", "ABB", "ABC"][rint(0, 2)] : ["AABB", "ABCB", "AABC", "ABAC"][rint(0, 3)];
+        const map = { A: E[0], B: E[1], C: E[2] }, len = pat.length * 2 + rint(0, pat.length - 1), seq = Array.from({ length: len }, (_, i) => map[pat[i % pat.length]]), next = map[pat[len % pat.length]];
+        return { kind: "vmuster", seq, next, opts: [...new Set([next, E[0], E[1], E[2]])].slice(0, 3).concat(next).filter((v, i, a) => a.indexOf(v) === i), pat, lab: seq.join("") };
+      },
+      lage: () => { const refs = [["🪨", "Stein"], ["📦", "Kiste"], ["🌳", "Baum"], ["🏠", "Haus"]], obs = [["🐸", "der Frosch"], ["🐞", "der Marienkäfer"], ["🐟", "der Fisch"], ["🦆", "die Ente"]], R0 = refs[rint(0, 3)], O0 = obs[rint(0, 3)];
+        const dirs = L3 ? ["oben", "unten"] : ["oben", "unten", "links", "rechts"], dir = dirs[rint(0, dirs.length - 1)];
+        return { kind: "vlage", ref: R0, ob: O0, dir, tap: d === "schwer", lab: R0[1] + O0[1] + dir }; },
+      groesse: () => { const e = vlPick(["🐟", "🍎", "🌳", "🐻", "⭐", "🏠", "🦆", "🎈"], 1)[0], n = L3 ? 3 : M ? 4 : 5; return { kind: "vgross", e, n, desc: d === "schwer", lab: e + n + rint(0, 99) }; },
+      paare: () => { const a = rint(L3 ? 2 : 4, L3 ? 5 : 7), b = Math.max(1, a + [-1, 0, 1, -2, 2][rint(0, L3 ? 2 : 4)]); return { kind: "vpaar", a, b, spread: d === "schwer", lab: a + "/" + b + rint(0, 9) }; },
+      wuerfel: () => { if (d === "schwer") { const a = rint(1, 6), b = rint(1, 6); return { kind: "vwvgl", a, b, lab: a + "v" + b }; } const n = rint(1, 6); return { kind: "vwuerfel", n, blitz: M, lab: "w" + n + rint(0, 9) }; },
+      reihe: () => { if (d === "schwer") { const s = rint(4, 10), k = rint(2, 4); return { kind: "vreihe", seq: Array.from({ length: k }, (_, i) => s - i), ans: s - k, back: true, lab: "r" + s + k }; }
+        const s = rint(1, L3 ? 3 : 6), k = L3 ? 3 : 5, seq = Array.from({ length: k }, (_, i) => s + i), gap = L3 ? k : rint(1, k - 2); return { kind: "vreihe", seq, gap, ans: L3 ? s + k : seq[gap], lab: "r" + s + gap }; },
+      ziffer: () => { const n = rint(L3 ? 1 : 3, L3 ? 5 : 10); return { kind: "vziffer", n, rev: d === "schwer", e: vlPick(["🐟", "🍎", "⭐", "🐞", "🌸"], 1)[0], lab: "z" + n + rint(0, 9) }; }
+    };
+    return gen(6, () => mk[id]());
+  }
+  function vlRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
+    if (x.kind === "vsort") {
+      task("Was passt nicht dazu?");
+      const tiles = (x.tiles || x.shp).map((t, i) => ({ i, html: x.tiles ? `<span class="vlemo">${t}</span>` : vlShape(t[0], t[1], t[2]) }));
+      choiceTask(stage, { opts: tiles.map(t => ({ label: t.html, cls: "vlopt", correct: t.i === x.odd, wrongText: "Das passt zu den anderen. Schau: Was haben drei gemeinsam?" })), factor: f, okText: x.why, okSpeak: "Richtig, das passt nicht dazu!" });
+      L.speakNow = () => speak("Drei Sachen gehören zusammen. Eine passt nicht dazu. Tippe sie an!"); return;
+    }
+    if (x.kind === "vform") {
+      const nm = VL_SHP[x.want]; task(`Tippe auf ${VL_ART[x.want]} ${nm}!`);
+      choiceTask(stage, { opts: x.opts.map(([k, c, s, r]) => ({ label: vlShape(k, c, s, r), cls: "vlopt", correct: k === x.want, wrongText: `Das ist ${k === "kreis" ? "ein Kreis" : "ein " + VL_SHP[k]}. ` + { kreis: "Ein Kreis ist ganz rund – ohne Ecken.", dreieck: "Ein Dreieck hat 3 Ecken.", quadrat: "Ein Quadrat hat 4 Ecken und 4 gleich lange Seiten.", rechteck: "Ein Rechteck hat 4 Ecken – zwei lange und zwei kurze Seiten." }[x.want] })), factor: f,
+        okText: { kreis: "Der Kreis ist rund.", dreieck: "Das Dreieck hat 3 Ecken.", quadrat: "Das Quadrat hat 4 gleich lange Seiten – auch wenn es auf der Spitze steht.", rechteck: "Das Rechteck hat 2 lange und 2 kurze Seiten." }[x.want], okSpeak: `Richtig, das ist ${VL_ART[x.want] === "den" ? "der" : "das"} ${nm}.` });
+      L.speakNow = () => speak(`Tippe auf ${VL_ART[x.want]} ${nm}.`); return;
+    }
+    if (x.kind === "vmuster") {
+      task("Wie geht das Muster weiter?");
+      stage.appendChild(el("div", "vlseq", x.seq.map(e => `<span>${e}</span>`).join("") + `<span class="q">?</span>`));
+      choiceTask(stage, { opts: x.opts.map(e => ({ label: `<span class="vlemo">${e}</span>`, cls: "vlopt", correct: e === x.next, wrongText: "Sprich das Muster leise mit, zum Beispiel: Apfel, Banane, Apfel, Banane … Was kommt dann?" })), factor: f, okText: `Das Muster geht immer so weiter: ${x.seq.slice(0, x.pat.length).join(" ")} …`, okSpeak: "Super, du hast das Muster erkannt!" });
+      L.speakNow = () => speak("Schau dir das Muster an. Was kommt als Nächstes?"); return;
+    }
+    if (x.kind === "vlage") {
+      const [re, rn] = x.ref, [oe, on] = x.ob, art = (w) => w === "Kiste" ? "der Kiste" : w === "Stein" ? "dem Stein" : w === "Baum" ? "dem Baum" : "dem Haus";
+      const akk = (w) => w === "Kiste" ? "die Kiste" : w === "Haus" ? "das Haus" : "den " + w;
+      const POS = { oben: 1, unten: 7, links: 3, rechts: 5 }, TXT = { oben: `über ${art(rn)}`, unten: `unter ${art(rn)}`, links: `links neben ${art(rn)}`, rechts: `rechts neben ${art(rn)}` },
+        WOHIN = { oben: `über ${akk(rn)}`, unten: `unter ${akk(rn)}`, links: `links neben ${akk(rn)}`, rechts: `rechts neben ${akk(rn)}` };
+      const grid = el("div", "vlgrid" + (x.tap ? " tap" : ""));
+      for (let i = 0; i < 9; i++) { const c = el("div", "vlcell", i === 4 ? `<span>${re}</span>` : !x.tap && i === POS[x.dir] ? `<span>${oe}</span>` : ""); c.dataset.i = i; grid.appendChild(c); }
+      const wrap = el("div", "vllage"); wrap.appendChild(el("span", "vlside", "⬅️<br>links")); wrap.appendChild(grid); wrap.appendChild(el("span", "vlside", "➡️<br>rechts")); stage.appendChild(wrap);
+      if (x.tap) {
+        const W0 = on.split(" ")[1]; task(`Setze ${on === "die Ente" ? "die Ente" : "den " + W0} ${WOHIN[x.dir]}!`);
+        grid.addEventListener("click", (e) => { const c = e.target.closest(".vlcell"); if (!c || L.locked || c.dataset.i === "4") return;
+          const want = POS[x.dir], i = +c.dataset.i;
+          if (i === want) { c.innerHTML = `<span>${oe}</span>`; L.locked = true; award(c, f); hint(praise() + ` ${on[0].toUpperCase() + on.slice(1)} ist ${TXT[x.dir]}.`, true); speak(`${on} ist ${TXT[x.dir]}.`); done(1500); }
+          else miss(c, `Noch nicht. ${TXT[x.dir][0].toUpperCase() + TXT[x.dir].slice(1)} – ${x.dir === "links" ? "⬅️ auf dieser Seite" : x.dir === "rechts" ? "➡️ auf dieser Seite" : x.dir === "oben" ? "⬆️ darüber" : "⬇️ darunter"}.`); });
+        L.speakNow = () => speak(`Setze ${on === "die Ente" ? "die Ente" : "den " + W0} ${WOHIN[x.dir]}. Tippe auf den richtigen Platz.`); return;
+      }
+      task(`Wo ist ${on}?`);
+      choiceTask(stage, { opts: (d === "leicht" ? ["oben", "unten"] : ["oben", "unten", "links", "rechts"]).map(k => ({ label: TXT[k], cls: "vltxt", correct: k === x.dir, wrongText: "Schau genau, wo das Tier im Verhältnis zum " + (rn === "Kiste" ? "Kasten" : rn) + " ist. Die Pfeile zeigen links und rechts." })), factor: f,
+        okText: `${on[0].toUpperCase() + on.slice(1)} ist ${TXT[x.dir]}.`, okSpeak: `${on} ist ${TXT[x.dir]}.` });
+      L.speakNow = () => speak(`Wo ist ${on}?`); return;
+    }
+    if (x.kind === "vgross") {
+      task(x.desc ? "Tippe vom größten zum kleinsten!" : "Tippe vom kleinsten zum größten!");
+      const sizes = Array.from({ length: x.n }, (_, i) => 26 + i * (x.n > 4 ? 13 : 17)), order = shuffle(sizes.map((s, i) => i)), want = x.desc ? sizes.map((s, i) => x.n - 1 - i) : sizes.map((s, i) => i);
+      const row = el("div", "vlsize"); let k = 0;
+      order.forEach(i => { const b = el("button", "vlsz", `<span style="font-size:${sizes[i]}px">${x.e}</span>`); b.addEventListener("click", () => { if (L.locked || b.classList.contains("on")) return;
+        if (i === want[k]) { k++; b.classList.add("on"); b.dataset.k = k; tone([400 + k * 60], 0.05); if (k === x.n) { L.locked = true; award(b, f); hint(praise() + (x.desc ? " Von groß nach klein!" : " Von klein nach groß!"), true); speak("Richtig geordnet!"); done(1400); } }
+        else miss(b, x.desc ? "Such das größte, das noch übrig ist." : "Such das kleinste, das noch übrig ist."); }); row.appendChild(b); });
+      stage.appendChild(row); L.speakNow = () => speak(x.desc ? "Tippe zuerst das größte an, dann immer das nächst kleinere." : "Tippe zuerst das kleinste an, dann immer das nächst größere."); return;
+    }
+    if (x.kind === "vpaar") {
+      task("Bekommt jeder Otter einen Fisch?");
+      const gap = x.spread && x.b < x.a ? 34 : 8, gapO = x.spread && x.b < x.a ? 4 : 8;
+      stage.appendChild(el("div", "vlpaar", `<div class="r" style="gap:${gapO}px">${"<span>🦦</span>".repeat(x.a)}</div><div class="r" style="gap:${x.spread ? (x.b < x.a ? gap : 2) : 8}px">${"<span>🐟</span>".repeat(x.b)}</div>`));
+      const rel = x.b === x.a ? "g" : x.b < x.a ? "w" : "m";
+      choiceTask(stage, { opts: [["g", "✅ Ja, jeder bekommt genau einen"], ["w", "😢 Nein, es fehlen Fische"], ["m", "🐟 Es bleiben Fische übrig"]].map(([k, t]) => ({ label: t, cls: "vltxt", correct: k === rel, wrongText: "Verbinde in Gedanken jeden Otter mit einem Fisch. Bleibt jemand übrig?" + (x.spread ? " Achtung: Eine lange Reihe heißt nicht, dass es mehr sind!" : "") })), factor: f,
+        okText: rel === "g" ? `${x.a} Otter, ${x.b} Fische – genau gleich viele.` : rel === "w" ? `${x.a} Otter, aber nur ${x.b} Fische.` : `${x.a} Otter und ${x.b} Fische – ${x.b - x.a} bleib${x.b - x.a === 1 ? "t" : "en"} übrig.`, okSpeak: "Richtig!" });
+      L.speakNow = () => speak("Jeder Otter möchte einen Fisch. Reichen die Fische?"); return;
+    }
+    if (x.kind === "vwuerfel") {
+      task(x.blitz ? "Blitzblick: Wie viele Punkte?" : "Wie viele Punkte hat der Würfel?");
+      const dc = el("div", "vldc" + (x.blitz ? " blitz" : ""), vlDice(x.n, 120)); stage.appendChild(dc);
+      if (x.blitz) setTimeout(() => { if (dc.isConnected) dc.classList.add("zu"); }, 1500);
+      const opts = [...new Set([x.n, Math.max(1, x.n - 1), Math.min(6, x.n + 1), rint(1, 6)])].slice(0, 3); if (!opts.includes(x.n)) opts[0] = x.n;
+      choiceTask(stage, { opts: opts.map(v => ({ label: String(v), cls: "numopt", correct: v === x.n, wrongText: "Das Würfelbild zeigt eine andere Zahl. Schau nochmal hin!" })), factor: f, onRight: () => dc.classList.remove("zu"), okText: `Das ist die ${x.n}.`, okSpeak: String(x.n) });
+      L.speakNow = () => speak(x.blitz ? "Schau ganz schnell hin! Wie viele Punkte hat der Würfel?" : "Wie viele Punkte hat der Würfel?"); return;
+    }
+    if (x.kind === "vwvgl") {
+      task("Welcher Würfel hat mehr Punkte?");
+      stage.appendChild(el("div", "vldc two", vlDice(x.a, 110) + vlDice(x.b, 110)));
+      const rel = x.a > x.b ? "l" : x.a < x.b ? "r" : "g";
+      choiceTask(stage, { opts: [["l", "⬅️ Der linke"], ["g", "🟰 Gleich viele"], ["r", "Der rechte ➡️"]].map(([k, t]) => ({ label: t, cls: "vltxt", correct: k === rel, wrongText: `Links sind es ${x.a}, rechts ${x.b}.` })), factor: f, okText: rel === "g" ? `Beide zeigen ${x.a}.` : `${Math.max(x.a, x.b)} ist mehr als ${Math.min(x.a, x.b)}.`, okSpeak: "Richtig!" });
+      L.speakNow = () => speak("Welcher Würfel hat mehr Punkte?"); return;
+    }
+    if (x.kind === "vreihe") {
+      task(x.back ? "Rückwärts zählen: Welche Zahl kommt jetzt?" : x.gap === x.seq.length ? "Welche Zahl kommt als Nächstes?" : "Welche Zahl fehlt im Zahlenzug?");
+      const shown = x.back ? x.seq.concat(["?"]) : x.gap === x.seq.length ? x.seq.concat(["?"]) : x.seq.map((v, i) => i === x.gap ? "?" : v);
+      stage.appendChild(el("div", "vltrain", (x.back ? "🚀" : "🚂") + shown.map(v => `<span class="${v === "?" ? "q" : ""}">${v}</span>`).join("")));
+      const opts = [...new Set([x.ans, x.ans + 1, Math.max(0, x.ans - 1)])];
+      choiceTask(stage, { opts: opts.map(v => ({ label: String(v), cls: "numopt", correct: v === x.ans, wrongText: x.back ? "Rückwärts heißt: immer eins weniger. Zähle laut: … " + x.seq.join(", ") : "Zähle laut mit: " + x.seq.slice(0, 3).join(", ") + " …" })), factor: f,
+        okText: x.back ? `${x.seq.join(", ")}, ${x.ans} … Start!` : `${x.seq.map((v, i) => v).concat(x.gap === x.seq.length ? [x.ans] : []).join(", ")}`, okSpeak: x.back ? `${x.ans}!` : String(x.ans) });
+      L.speakNow = () => speak(x.back ? `Wir zählen rückwärts wie bei einer Rakete: ${x.seq.join(", ")}. Was kommt jetzt?` : "Welche Zahl gehört in den Wagen mit dem Fragezeichen?"); return;
+    }
+    if (x.kind === "vziffer") {
+      const grp = (n, e, scatter) => scatter ? `<span class="vlscat">${Array.from({ length: n }, (_, i) => `<i style="left:${(8 + ((i * 37) % 80)).toFixed(0)}%;top:${(8 + ((i * 53 + 11) % 76)).toFixed(0)}%">${e}</i>`).join("")}</span>` : n <= 6 ? vlDice(n, 64) : `<span class="vlemo sm">${e.repeat(5)}<br>${e.repeat(n - 5)}</span>`;
+      if (x.rev) { task("Welche Zahl passt?"); stage.appendChild(el("div", "vldc", grp(x.n, x.e, true)));
+        const opts = [...new Set([x.n, x.n - 1, x.n + 1])];
+        choiceTask(stage, { opts: opts.map(v => ({ label: String(v), cls: "numopt", correct: v === x.n, wrongText: "Zähle genau – tippe dabei mit dem Finger auf jedes Bild." })), factor: f, okText: `Es sind ${x.n}.`, okSpeak: String(x.n) });
+        L.speakNow = () => speak("Wie viele sind es? Welche Zahl passt?"); return; }
+      task(`Welches Bild zeigt ${x.n}?`);
+      stage.appendChild(el("div", "rcard read qt", `<span class="bignum">${x.n}</span>`));
+      const lo = d === "leicht" ? 1 : 3, hi = d === "leicht" ? 6 : 10, vals = [...new Set([x.n, Math.max(lo, x.n - 1), Math.min(hi, x.n + 1), Math.min(hi, x.n + 2)])].slice(0, 3); if (!vals.includes(x.n)) vals[0] = x.n;
+      choiceTask(stage, { opts: vals.map(v => ({ label: grp(v, x.e, false), cls: "vlopt", correct: v === x.n, wrongText: `Das sind ${v}. Gesucht ist die ${x.n}.` })), factor: f, okText: `${x.n} – genau so viele.`, okSpeak: String(x.n) });
+      L.speakNow = () => speak(`Welches Bild zeigt ${x.n}?`); return;
+    }
+  }
+  function vlExplain(x) {
+    if (!x) return { html: "", say: "" };
+    const T = { vsort: ["Suche, was drei Dinge gemeinsam haben: die Art, die Farbe oder die Form.", "Was haben drei gemeinsam?"], vform: ["Kreis: rund, keine Ecke. Dreieck: 3 Ecken. Quadrat: 4 gleich lange Seiten. Rechteck: 2 lange und 2 kurze Seiten.", "Zähle die Ecken!"],
+      vmuster: ["Ein Muster wiederholt sich immer wieder. Sprich es laut mit!", "Sprich das Muster laut mit."], vlage: ["Oben ⬆️ · unten ⬇️ · links ⬅️ · rechts ➡️", "Oben, unten, links, rechts."], vgross: ["Vergleiche immer zwei: Welches ist kleiner?", "Vergleiche immer zwei."],
+      vpaar: ["Verbinde jeden Otter mit einem Fisch. Bleibt einer übrig? Eine lange Reihe heißt nicht, dass es mehr sind!", "Verbinde jeden Otter mit einem Fisch."], vwuerfel: ["Würfelbilder kann man auf einen Blick erkennen: Die 5 sieht aus wie ein X.", "Merk dir die Würfelbilder."],
+      vwvgl: ["Zähle die Punkte auf beiden Würfeln.", "Zähle beide Würfel."], vreihe: ["Vorwärts: immer eins mehr. Rückwärts: immer eins weniger.", "Vorwärts eins mehr, rückwärts eins weniger."], vziffer: ["Zähle jedes Bild genau einmal.", "Zähle jedes Bild genau einmal."] }[x.kind] || ["Schau genau hin.", "Schau genau hin."];
+    return { html: `<p>${T[0]}</p>`, say: T[1] };
+  }
+  const vlLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
+    build(d) { return vlItems(id, d === "experte" ? "schwer" : d); }, render: vlRender, explain: vlExplain });
+  const MATHESTART = [
+    vlLevel("sortieren", "Was passt nicht?", "🧺", "#2a9d8f", ["Drei gehören zusammen – eins nicht. Zum Beispiel drei Tiere und ein Apfel.", "Schau auf die Farbe!", "Schau auf die Form – die Farbe ist egal!"], "🐶 🐱 🐰 <b>🍎</b>"),
+    vlLevel("formen", "Formen", "🔺", "#e76f51", ["Kreis, Dreieck, Quadrat: Tippe die richtige Form an.", "Jetzt auch das Rechteck – in vielen Farben und Größen.", "Die Formen sind gedreht. Ein Quadrat bleibt ein Quadrat!"], `${vlShape("kreis", "#e63946", 30)} ${vlShape("dreieck", "#1f6fd1", 30)} ${vlShape("quadrat", "#2b9348", 30)}`),
+    vlLevel("muster", "Muster", "🔁", "#9b5de5", ["Apfel, Banane, Apfel, Banane … Was kommt dann?", "Muster mit drei Teilen.", "Knifflige Muster: Sprich sie laut mit!"], "🍎🍌🍎🍌🍎 → <b>🍌</b>"),
+    vlLevel("lage", "Oben, unten, links, rechts", "🧭", "#3a86ff", ["Ist das Tier über oder unter dem Stein?", "Oben, unten, links oder rechts?", "Setze das Tier selbst an den richtigen Platz."], "🐸<br>🪨 → über dem Stein"),
+    vlLevel("groesse", "Klein und groß", "📏", "#e0a400", ["Tippe vom kleinsten zum größten.", "Jetzt sind es vier.", "Fünf Stück – vom größten zum kleinsten!"], `<span style="font-size:14px">🐟</span> <span style="font-size:22px">🐟</span> <span style="font-size:32px">🐟</span>`),
+    vlLevel("paare", "Für jeden einen", "🦦", "#43aa8b", ["Jeder Otter möchte einen Fisch. Reicht es?", "Mehr Otter, mehr Fische.", "Vorsicht, Trick: Eine lange Reihe ist nicht immer mehr!"], "🦦🦦🦦<br>🐟🐟🐟 ✅"),
+    vlLevel("wuerfel", "Würfelbilder", "🎲", "#d1495b", ["Wie viele Punkte zeigt der Würfel?", "Blitzblick: Der Würfel verschwindet gleich!", "Welcher Würfel hat mehr?"], vlDice(5, 40)),
+    vlLevel("reihe", "Zahlenzug", "🚂", "#f77f00", ["1, 2, 3 … Welche Zahl kommt dann?", "Welche Zahl fehlt im Zug?", "Rückwärts zählen wie bei der Rakete: 5, 4, 3 …"], "🚂 1 2 3 <b>4</b>"),
+    vlLevel("ziffer", "Zahl und Menge", "🔢", "#7b4fc9", ["Welches Würfelbild passt zur Zahl?", "Zahlen bis 10: Welches Bild passt?", "Durcheinander! Zähle genau und finde die Zahl."], `<b>4</b> → ${vlDice(4, 34)}`)
+  ];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -9755,6 +10059,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "malreihen", world: "werk", name: "Einmaleins", title: "Einmaleins-Inseln", sub: "Alle Reihen von 1 bis 10", icon: "✖️", ready: true, levels: MALREIHEN, award: "Einmaleins-Profi", hunter: "Einmaleins", noExpert: true,
       bonusPlan: MAL_ORDER.map(r => ["r" + r, "schwer", 1]).concat([["r7", "mittel", 1], ["r8", "mittel", 1]]) },
     // ---- Otterklasse (Zahlenraum bis 20) ----
+    { id: "mathestart", world: "otter", name: "Mathe-Start", title: "Start-Inseln", sub: "Fit für Mathe", icon: "🌱", ready: true, levels: MATHESTART, award: "Start-Otter", hunter: "Start", noExpert: true,
+      bonusPlan: [["sortieren", "schwer", 1], ["muster", "schwer", 1], ["lage", "schwer", 1], ["paare", "schwer", 1], ["wuerfel", "mittel", 1], ["reihe", "schwer", 1]] },
     { id: "zahlen20", world: "otter", name: "Zahlen bis 20", title: "Zahlen-Inseln", sub: "Zahlenraum bis 20", icon: "🔢", ready: true, levels: ZAHLEN20, award: "Zahlen-Otter", hunter: "Zahlen", noExpert: true,
       bonusPlan: [["zaehlen", "mittel", 2], ["zehner", "mittel", 2], ["nachbarn", "mittel", 1], ["vergleich", "mittel", 1], ["ordnen", "mittel", 1], ["zerlegen", "mittel", 2]] },
     { id: "rechnen20", world: "otter", name: "Rechnen bis 20", title: "Rechen-Inseln", sub: "Plus und Minus bis 20", icon: "🧮", ready: true, levels: RECHNEN20, award: "Rechen-Otter", hunter: "Rechen", noExpert: true,
@@ -10576,11 +10882,32 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "sternenhirsch", n: "Sternen-Hirsch", art: "der", pr: "Er", ch: "million", k: "deco", z: 132, w: "eule" },
     { id: "goldkiste", n: "Goldene Werkzeugkiste", art: "die", pr: "Sie", ch: "eddiewerk", k: "deco", z: 104, w: "eule" }
   ];
-  // Ollis Bach (Otterklasse): Sachen aus Nemos Laden, die in einen Bach passen – eigene Kopien mit eigenem Inventar (S.bach)
-  const SHOP_O = ["seegras", "steine", "muschel", "goldfisch", "schnecke", "garnele", "krabbe", "flaschenpost", "algenwald", "perle", "anker", "schildkroete", "regenbogenfisch", "steuerrad", "burg", "seeotter", "taucherhelm", "krone", "schatztruhe", "vulkan"]
-    .map(id => SHOP.find(w => w.id === id)).filter(Boolean)
-    .map(w => Object.assign({}, w, { id: "o_" + w.id, w: "otter" }));
+  // Ollis Bach (Otterklasse): ein eigener Laden mit Bachtieren, Ufersachen und Schätzen (eigenes Inventar S.bach)
+  Object.assign(ART, {
+    forelle: `<path d="M18 50 L3 36 L7 50 L3 64 Z" fill="#7a8f5a" ${OL}/><path d="M44 35 Q52 21 63 33" fill="#7a8f5a" ${OL}/><path d="M14 50 Q34 31 64 33 Q88 36 96 50 Q88 64 64 67 Q34 69 14 50 Z" fill="#a9bd7e" ${OL}/><path d="M22 54 Q50 70 88 56 Q70 66 50 65 Q32 63 22 54 Z" fill="#f1f5e4"/><path d="M24 50 Q55 44 88 49" stroke="#f28ab2" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>${[[34, 42], [44, 39], [54, 41], [64, 38], [40, 56], [58, 55], [72, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#3d4a2a"/>`).join("")}<path d="M46 62 Q50 74 40 74" fill="#7a8f5a" ${OL}/>${EYE(82, 45, 5)}<path d="M92 54 Q89 56 92 57" fill="none" ${OL}/>`,
+    ente: `<path d="M4 84 Q20 79 36 84 T68 84 T98 84" stroke="#4aa8d8" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M8 62 Q10 44 38 46 Q58 47 66 57 L82 57 Q90 72 70 80 L28 80 Q8 78 8 62 Z" fill="#efe7d6" ${OL}/><path d="M8 62 L2 52 L14 56 Z" fill="#5c4a3a" ${OL}/><path d="M24 58 Q40 49 58 60 Q42 72 24 64 Z" fill="#8d6e63" ${OL}/><path d="M44 62 Q50 60 56 63" stroke="#1d63d8" stroke-width="4" fill="none"/><path d="M64 58 Q60 46 66 40" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="72" cy="34" r="14" fill="#2d6a4f" ${OL}/>${SHINE(68, 28, 5, 3)}<path d="M84 33 L98 38 L84 44 Z" fill="#ffb703" ${OL}/>${EYE(76, 30, 3.6)}`,
+    seerose: `<path d="M50 70 L72 52 Q94 56 94 70 Q94 88 50 88 Q6 88 6 70 Q6 52 50 52 Z" fill="#52b788" ${OL}/><path d="M50 70 L22 62 M50 70 L32 84 M50 70 L70 84 M50 70 L86 72" stroke="#2d6a4f" stroke-width="2" opacity=".6"/>${[0, 50, 100, 150, 200, 250, 300].map(a => `<ellipse cx="50" cy="40" rx="8" ry="20" fill="#ffafcc" transform="rotate(${a} 50 56) translate(0 0)" ${OL}/>`).join("")}${[25, 75, 125, 175, 225, 275, 325].map(a => `<ellipse cx="50" cy="44" rx="6" ry="14" fill="#ffc8dd" transform="rotate(${a} 50 56)"/>`).join("")}<circle cx="50" cy="56" r="8" fill="#ffd166" ${OL}/>`,
+    schilf: `<path d="M30 99 Q28 62 32 30 M46 99 Q48 52 44 16 M62 99 Q60 64 66 34 M76 99 Q78 76 84 50" stroke="#4f772d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 99 Q18 72 10 40 Q30 64 44 99 Z M56 99 Q74 70 92 60 Q72 80 64 99 Z M24 99 Q30 76 22 58 Q38 78 34 99 Z" fill="#90a955" ${OL}/><rect x="28" y="22" width="8" height="24" rx="4" fill="#7f5539" ${OL}/><rect x="40" y="8" width="8" height="26" rx="4" fill="#7f5539" ${OL}/><rect x="62" y="26" width="8" height="22" rx="4" fill="#7f5539" ${OL}/><path d="M32 22 V16 M44 8 V2 M66 26 V20" stroke="#4f772d" stroke-width="2.5" stroke-linecap="round"/>`,
+    libelle: `<g fill="#bde0fe" fill-opacity=".8" ${OL}><ellipse cx="34" cy="30" rx="26" ry="8" transform="rotate(-18 34 30)"/><ellipse cx="34" cy="52" rx="24" ry="7" transform="rotate(16 34 52)"/><ellipse cx="66" cy="30" rx="22" ry="7" transform="rotate(16 66 30)"/><ellipse cx="66" cy="52" rx="20" ry="6" transform="rotate(-14 66 52)"/></g><path d="M50 42 L94 44" stroke="#1d63d8" stroke-width="7" stroke-linecap="round"/><path d="M60 43 v2 M68 43 v2 M76 43 v2 M84 43 v2" stroke="#9bd0ff" stroke-width="2"/><circle cx="46" cy="42" r="8" fill="#1d63d8" ${OL}/><circle cx="40" cy="38" r="5" fill="#2b9348" ${OL}/><circle cx="40" cy="47" r="5" fill="#2b9348" ${OL}/>`,
+    eisvogel: `<path d="M4 82 Q50 74 96 84" stroke="#7f5539" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 78 Q78 70 84 76" stroke="#7f5539" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 70 L14 88 L24 90 L36 74 Z" fill="#1565c0" ${OL}/><path d="M30 70 Q24 48 44 38 Q60 32 66 44 Q70 60 56 72 Q44 78 30 70 Z" fill="#f77f00" ${OL}/><path d="M30 70 Q20 50 40 40 Q36 60 48 75 Z" fill="#1d8fd1" ${OL}/><path d="M34 52 l4 4 M36 62 l4 3" stroke="#9bd8ff" stroke-width="2.5" stroke-linecap="round"/><circle cx="58" cy="35" r="13" fill="#1d8fd1" ${OL}/><path d="M50 40 Q56 46 64 42" fill="#fff" ${OL}/><path d="M69 32 L97 37 L69 41 Z" fill="#17324a"/>${EYE(61, 32, 3.6)}<path d="M46 76 v6 M52 76 v6" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>`,
+    papierschiff: `<path d="M4 86 Q20 81 36 86 T68 86 T98 86" stroke="#4aa8d8" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M8 62 L92 62 L76 82 L24 82 Z" fill="#f8f9fa" ${OL}/><path d="M30 62 L50 20 L70 62 Z" fill="#e9ecef" ${OL}/><path d="M50 20 L50 62 M8 62 L24 82 M92 62 L76 82" stroke="#adb5bd" stroke-width="2"/><path d="M38 72 H62" stroke="#74c0fc" stroke-width="3" stroke-linecap="round"/>`,
+    muehlrad: `<rect x="2" y="30" width="24" height="68" fill="#d9c5a0" ${OL}/><path d="M-2 32 L14 14 L30 32 Z" fill="#b5432a" ${OL}/><rect x="8" y="46" width="12" height="14" fill="#ffd166" ${OL}/><path d="M26 92 Q60 86 98 94" stroke="#4aa8d8" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="62" cy="56" r="34" fill="none" stroke="#8a5a2b" stroke-width="7"/><circle cx="62" cy="56" r="22" fill="none" stroke="#a9733f" stroke-width="4"/>${[0, 45, 90, 135].map(a => `<path d="M62 22 V90" stroke="#8a5a2b" stroke-width="4" transform="rotate(${a} 62 56)"/>`).join("")}${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="56" y="14" width="12" height="16" rx="2" fill="#c08552" ${OL} transform="rotate(${a} 62 56)"/>`).join("")}<circle cx="62" cy="56" r="7" fill="#5e3a24" ${OL}/><path d="M30 90 q4 -8 8 0 M88 92 q4 -8 8 0" stroke="#9bd8ff" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  });
+  const BACH_ART = ["forelle", "ente", "seerose", "schilf", "libelle", "eisvogel", "papierschiff", "muehlrad"];
+  const anyShop = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_L.find(w => w.id === id);
+  // [Quelle, Name, Preis, Art, Kategorie, Größe, Extras]  –  surf: schwimmt oben auf dem Wasser
+  const SHOP_O = [
+    ["steine", "Kieselsteine", 5, "deco", "deko"], ["schilf", "Schilf", 5, "deco", "deko", 112], ["grasbuesche", "Ufergras", 6, "deco", "deko"], ["seerose", "Seerose", 8, "float", "deko", 68, { surf: 1 }],
+    ["schnecke", "Wasserschnecke", 8, "deco", "tiere"], ["blumen", "Uferblumen", 10, "deco", "deko"], ["forelle", "Forelle", 12, "swim", "tiere", 84], ["libelle", "Libelle", 14, "float", "tiere", 64],
+    ["frosch", "Frosch", 15, "deco", "tiere"], ["muschel", "Flussmuschel", 15, "deco", "tiere"], ["papierschiff", "Papierschiff", 18, "swim", "deko", 70, { surf: 1 }], ["zitronenfalter", "Zitronenfalter", 20, "float", "tiere"],
+    ["ente", "Stockente", 22, "swim", "tiere", 84, { surf: 1 }], ["baumstumpf", "Baumstumpf", 24, "deco", "deko"], ["marienkaefer", "Marienkäfer", 26, "float", "tiere"], ["eisvogel", "Eisvogel", 40, "deco", "tiere", 76],
+    ["igel", "Igel", 45, "deco", "tiere"], ["seeotter", "Otter-Freund", 75, "float", "tiere", 92, { surf: 1 }], ["wasserfall", "Wasserfall", 90, "deco", "schatz"], ["muehlrad", "Mühlrad", 120, "deco", "schatz", 124], ["schatztruhe", "Schatzkiste", 180, "deco", "schatz"]
+  ].map(([src, n, p, k, c, z, ex]) => { const o = anyShop(src) || {}; return Object.assign({ id: "o_" + src, n, p, k, c, z: z || o.z || 80, w: "otter" }, ex || {}); })
+    // frühere Sachen aus Ollis Bach bleiben erhalten, werden aber nicht mehr verkauft
+    .concat(["seegras", "goldfisch", "garnele", "krabbe", "flaschenpost", "algenwald", "perle", "anker", "schildkroete", "regenbogenfisch", "steuerrad", "burg", "taucherhelm", "krone", "vulkan"]
+      .map(id => SHOP.find(w => w.id === id)).filter(Boolean).map(w => Object.assign({}, w, { id: "o_" + w.id, w: "otter", c: "alt" })));
   SHOP_O.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
+  const SHOP_O_NEU = SHOP_O.filter(w => w.c !== "alt");
   // Bennos Biberbau (Lernwerkstatt): Waldsachen und Tiere aus Eddies Laden als eigene Kopien (S.biber)
   const SHOP_W = SHOP_E.map(w => Object.assign({}, w, { id: "w_" + w.id, w: "werk" }));
   SHOP_W.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
@@ -10667,7 +10994,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   Object.assign(ART, PALAST_ART);
   // Nemo sammelt im Aquarium (S.aqua), Polly im Dschungel (S.jungle), Eddie im Wald (S.wald), Lino in der Savanne (S.savanne). Die Münzen gelten in allen Welten.
-  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O : W.id === "werk" ? SHOP_W : SHOP;
+  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O_NEU : W.id === "werk" ? SHOP_W : SHOP;
   const treasW = () => TREASURES.filter(t => (t.w || "nemo") === W.id);
   const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } return S.aqua; };
   const invW = () => invOf({ w: W.id });
@@ -10705,17 +11032,20 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const h = tankH(), uid = Date.now() + "-" + Math.floor(Math.random() * 1e6);
     const walk = w.w === "loewe" && w.k === "swim" && w.c !== "voegel" || w.id === "strauss";
     const y = walk ? Math.max(40, Math.round(97 - w.z / h * 100 - Math.random() * 6)) : w.k === "deco" ? Math.max(30, Math.round(97 - w.z / h * 100 - Math.random() * 3)) : w.k === "float" ? Math.round(8 + Math.random() * 30) : Math.round(6 + Math.random() * 46);
-    return { uid, id: w.id, x: Math.round(10 + Math.random() * 80), y, t: Math.round(10 + Math.random() * 9), d: Math.round(Math.random() * 12) };
+    const yy = w.surf ? Math.round(24 + Math.random() * 7) : w.w === "otter" && w.k === "swim" ? Math.round(38 + Math.random() * 30) : y;
+    return { uid, id: w.id, x: Math.round(10 + Math.random() * 80), y: yy, t: Math.round(10 + Math.random() * 9), d: Math.round(Math.random() * 12) };
   }
   function renderTank() {
     if (W.id === "schach") return renderPalast();
     const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), wk = W.id === "werk", inv = invW();
     t.classList.toggle("edit", editMode);
-    t.innerHTML = sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
+    t.innerHTML = W.id === "otter" ? `<div class="bach-sky"></div><div class="bach-far"></div><div class="item bgplant" style="left:0%">${artSVG("eiche")}</div><div class="item bgplant" style="right:1%">${artSVG("schilf")}</div><div class="bach-water"><i></i><i class="b"></i></div><div class="ground bachufer"></div>`
+      : sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
       : wk ? `<div class="sun"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("w_tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("w_eiche")}</div><div class="biberteich"></div><div class="ground wald"></div>`
       : eu ? `<div class="moon"></div><div class="stars"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("eiche")}</div><div class="ground wald"></div>` : pol ? `<div class="sun"></div><div class="hills"></div><div class="item bgplant" style="left:1%">${artSVG("palme")}</div><div class="item bgplant" style="right:2%">${artSVG("bananen")}</div><div class="ground"></div>`
       : `<div class="rays"></div><div class="item bgplant" style="left:2%">${artSVG("seegras")}</div><div class="item bgplant" style="right:3%">${artSVG("seegras")}</div><div class="gravel"></div>`;
     for (let i = 0; i < (pol || eu || sa ? 4 : 6); i++) {
+      if (W.id === "otter") { if (i > 3) continue; const b = el("span", "tdrift", i % 2 ? "🍃" : "🌼"); b.style.top = (34 + i * 11) + "%"; b.style.animationDuration = (14 + i * 3) + "s"; b.style.animationDelay = (-i * 4.5) + "s"; t.appendChild(b); continue; }
       if (sa) { const b = el("span", "tleaf", i % 2 ? "🦋" : "🌾"); b.style.left = (10 + i * 22) + "%"; b.style.animationDuration = (8 + i * 1.6) + "s"; b.style.animationDelay = (-i * 2.4) + "s"; t.appendChild(b); continue; }
       if (eu) { const b = el("span", "tleaf", i % 2 ? "🍂" : "🍃"); b.style.left = (12 + i * 22) + "%"; b.style.animationDuration = (8 + i * 1.7) + "s"; b.style.animationDelay = (-i * 2.6) + "s"; t.appendChild(b); const f = el("i", "ffly"); f.style.left = (8 + i * 24) + "%"; f.style.top = (30 + (i % 2) * 22) + "%"; f.style.animationDelay = (-i * 1.1) + "s"; t.appendChild(f); continue; }
       if (pol) { const b = el("span", "tleaf", i % 2 ? "🍃" : "🪶"); b.style.left = (10 + i * 22) + "%"; b.style.animationDuration = (7 + i * 1.6) + "s"; b.style.animationDelay = (-i * 2.3) + "s"; t.appendChild(b); continue; }
@@ -10743,7 +11073,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     });
     if (!editMode) {
       const nm = el("div", "item swim" + (sa ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
-      nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : pol || eu ? "22%" : "34%";
+      nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : pol || eu ? "22%" : W.id === "otter" ? "46%" : "34%";
       nm.style.animationDelay = nm.firstChild.style.animationDelay = "-3s"; t.appendChild(nm);
     }
     if (!inv.length) t.appendChild(el("div", "empty", sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
@@ -10773,7 +11103,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderShop() {
     const box = $("shop"); box.innerHTML = "";
     box.appendChild(el("div", "shop-title", "🛒 Laden – tippe zweimal zum Kaufen"));
-    (W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Wassertiere"], ["deko", "🌿 Pflanzen & Deko"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
+    (W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
       box.appendChild(el("div", "head s", title));
       const grid = el("div", "shop");
       shopW().filter(w => w.c === cat).forEach(w => {
@@ -10851,8 +11181,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     seaDefs(svg, cfg.pid);
     const rnd = seeded(cfg.seed || 11);
     const free = (x, y, k) => !cfg.nodes.some(n => Math.hypot(n.x - x, n.y - y) < n.r * k);
-    const sav = savW(), jun = W.id === "polly";
-    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun ? "" : "wv w" + k }, svg));
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter";
+    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot ? "" : "wv w" + k }, svg));
+    if (ot) drawBachland(svg, cfg, rnd, free);
     if (jun) {   // Pollys Dschungel: Farne, Palmen, Blüten und Tiere statt Wellen
       for (let i = 0; i < 44; i++) {
         const x = 30 + rnd() * (cfg.w - 60), y = 20 + rnd() * (cfg.h - 40), q = 0.8 + rnd() * 0.7, a = Math.round(rnd() * 50 - 25);
@@ -10885,12 +11216,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         else { sv("ellipse", { cx: x, cy: y + 14, rx: 16, ry: 4, fill: "rgba(90,50,10,.2)" }, dg); const t = sv("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 34, opacity: 0.9 }, dg); t.textContent = kind; }
       }
     }
-    for (let i = 0; i < (sav || jun ? 0 : 38); i++) {
+    for (let i = 0; i < (sav || jun || ot ? 0 : 38); i++) {
       const x = 30 + rnd() * (cfg.w - 60), y = 20 + rnd() * (cfg.h - 40);
       if (!free(x, y, 1.9)) continue;
       sv("path", { d: `M${x - 21} ${y} c4 -6 10 -6 14 0 s10 6 14 0 s10 -6 14 0`, class: "wave" }, wg[i % 3]);
     }
-    for (let i = 0; i < (sav || jun ? 0 : 14); i++) {
+    for (let i = 0; i < (sav || jun || ot ? 0 : 14); i++) {
       const x = 30 + rnd() * (cfg.w - 60), y = 20 + rnd() * (cfg.h - 40), k = 4 + rnd() * 4;
       if (!free(x, y, 1.7)) continue;
       const sp = sv("path", { d: `M${x} ${y - k}L${x + k * .22} ${y - k * .22}L${x + k} ${y}L${x + k * .22} ${y + k * .22}L${x} ${y + k}L${x - k * .22} ${y + k * .22}L${x - k} ${y}L${x - k * .22} ${y - k * .22}Z`, class: "spark" }, svg);
@@ -10934,12 +11265,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const g = sv("g", { class: "isl", transform: `translate(${n.x} ${n.y})`, tabindex: "0", role: "button", "aria-label": n.aria || n.label }, svg);
     const r = n.r, P = cfg.pid, U = (id) => `url(#${P}-${id})`;
     const rnd = seeded(i * 37 + (cfg.seed || 1) * 7 + 11), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
-    const sav = savW(), jun = W.id === "polly";
-    if (sav || jun) {   // Savanne: rote Erde · Dschungel: Lichtung mit Waldboden – mit Schatten statt Lagune und Strand
-      sv("ellipse", { cy: r * 0.16, rx: r * 1.18, ry: r * 0.86, fill: jun ? "rgba(4,30,14,.3)" : "rgba(110,62,12,.22)" }, g);
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter";
+    if (sav || jun || ot) {   // Savanne: rote Erde · Dschungel: Lichtung mit Waldboden · Bach: Lichtung mit Kiesweg – mit Schatten statt Lagune und Strand
+      sv("ellipse", { cy: r * 0.16, rx: r * 1.18, ry: r * 0.86, fill: jun ? "rgba(4,30,14,.3)" : ot ? "rgba(20,70,30,.22)" : "rgba(110,62,12,.22)" }, g);
       if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
-      sv("path", { d: blob(r * 1.02, r * 0.76, r * 0.1, 0.035, 5, ph), fill: jun ? "#6b4a24" : "#a8692a" }, g);
-      sv("path", { d: blob(r * 1.02, r * 0.76, 0, 0.035, 5, ph), fill: U(jun ? "jearth" : "earth"), stroke: jun ? "#8a6232" : "#b77a35", "stroke-width": 3, class: "sand" }, g);
+      sv("path", { d: blob(r * 1.02, r * 0.76, r * 0.1, 0.035, 5, ph), fill: jun ? "#6b4a24" : ot ? "#a08552" : "#a8692a" }, g);
+      sv("path", { d: blob(r * 1.02, r * 0.76, 0, 0.035, 5, ph), fill: ot ? "#e3d3a4" : U(jun ? "jearth" : "earth"), stroke: jun ? "#8a6232" : ot ? "#c2a86c" : "#b77a35", "stroke-width": 3, class: "sand" }, g);
     } else {
     // Lagune, Brandung, Schaum
     sv("ellipse", { cy: r * 0.04, rx: r * 1.46, ry: r * 1.1, fill: U("lagoon") }, g);
@@ -10960,7 +11291,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     sv("path", { d: gp, fill: sav ? "#d9c25a" : (n.grass || "#86cf7d"), stroke: "rgba(20,80,40,.22)", "stroke-width": 3 }, g);
     sv("path", { d: gp, fill: U("shade") }, g);
     sv("path", { d: gp, fill: U("shine") }, g);
-    if (n.draw !== "reef" && n.draw !== "jungle" && n.draw !== "wald" && n.draw !== "savanne" && !n.fog) for (let k = 0; k < 4; k++) {
+    if (n.draw !== "reef" && n.draw !== "jungle" && n.draw !== "wald" && n.draw !== "savanne" && n.draw !== "bach" && !n.fog) for (let k = 0; k < 4; k++) {
       const a = (k / 4 + rnd() * 0.15) * Math.PI * 2, tx = Math.cos(a) * r * 0.55, ty = -r * 0.1 + Math.sin(a) * r * 0.33, q = r / 90;
       sv("path", { d: `M${tx - 5 * q} ${ty}L${tx - 2 * q} ${ty - 9 * q}M${tx} ${ty}L${tx + q} ${ty - 12 * q}M${tx + 5 * q} ${ty}L${tx + 4 * q} ${ty - 8 * q}`, stroke: "rgba(20,95,45,.5)", "stroke-width": 2.4 * q, "stroke-linecap": "round", fill: "none" }, g);
     }
@@ -10974,6 +11305,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     else if (n.draw === "jungle") drawJungle(g, r, n, P);
     else if (n.draw === "wald") drawWald(g, r, n, P);
     else if (n.draw === "savanne") drawSavanne(g, r, n, P);
+    else if (n.draw === "bach") drawBachIsl(g, r, n, P);
     else {
       sv("ellipse", { cx: 0, cy: r * 0.2, rx: r * 0.34, ry: r * 0.08, fill: "rgba(10,60,30,.2)" }, g);
       const ic = sv("text", { x: 0, y: -r * 0.18, "text-anchor": "middle", "dominant-baseline": "central", "font-size": r * (n.iconScale || 0.82) }, g); ic.textContent = n.icon; if (n.iconFont) { ic.setAttribute("style", `font-family:${n.iconFont};font-weight:400`); ic.setAttribute("fill", "#17324a"); }
@@ -11055,6 +11387,71 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     });
   }
   // Linos Savanne auf der Karte: große Akazie, Wasserloch und Giraffe – darum herum die gekauften Sachen
+  // Wiese mit Bach für die Otterklasse: geschwungener Bach mit Ufer, Strömung, Steinen, Schilf, Seerosen und Enten; auf der Wiese Bäume, Büsche und Blumen
+  function drawBachland(svg, cfg, rnd, free) {
+    const W0 = cfg.w, H0 = cfg.h, land = W0 >= H0, bw = cfg.riverW || (land ? 78 : 70);
+    const pts = cfg.river || (land ? [0, .18, .36, .54, .72, .9, 1].map((t, i) => [t * W0, H0 * (0.5 + (i % 2 ? 0.14 : -0.1))]) : [0, .16, .32, .5, .68, .84, 1].map((t, i) => [W0 * (0.5 + (i % 2 ? 0.2 : -0.16)), t * H0]));
+    const ext = [[2 * pts[0][0] - pts[1][0], 2 * pts[0][1] - pts[1][1]], ...pts, [2 * pts[pts.length - 1][0] - pts[pts.length - 2][0], 2 * pts[pts.length - 1][1] - pts[pts.length - 2][1]]];
+    const cr = (i, t) => { const [p0, p1, p2, p3] = [ext[i - 1], ext[i], ext[i + 1], ext[i + 2]], t2 = t * t, t3 = t2 * t;
+      return [0, 1].map(k => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)); };
+    const samp = []; for (let i = 1; i < ext.length - 2; i++) for (let k = 0; k < 14; k++) samp.push(cr(i, k / 14)); samp.push(pts[pts.length - 1]);
+    let d = `M${pts[0][0].toFixed(0)} ${pts[0][1].toFixed(0)}`;
+    for (let i = 1; i < ext.length - 2; i++) { const p0 = ext[i - 1], p1 = ext[i], p2 = ext[i + 1], p3 = ext[i + 2];
+      d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(0)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(0)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(0)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(0)} ${p2[0].toFixed(0)} ${p2[1].toFixed(0)}`; }
+    const nearRiver = (x, y, k) => samp.some(([a, b]) => Math.hypot(a - x, b - y) < bw * k);
+    const ok = (x, y, k, rk) => free(x, y, k) && !nearRiver(x, y, rk);
+    const g0 = sv("g", { "aria-hidden": "true" }, svg);
+    // Grasbüschel auf der Wiese
+    for (let i = 0; i < 70; i++) { const x = 20 + rnd() * (W0 - 40), y = 20 + rnd() * (H0 - 40), q = 0.8 + rnd() * 0.6; if (!ok(x, y, 1.6, 0.9)) continue;
+      sv("path", { d: `M${x - 8 * q} ${y} q1 -9 -3 -15 M${x - 2 * q} ${y} q0 -13 3 -19 M${x + 4 * q} ${y} q1 -9 7 -13`, class: "mtuft" + (i % 3 ? "" : " g2") }, g0); }
+    // der Bach
+    const rv = sv("g", { class: "river" }, g0);
+    sv("path", { d, fill: "none", stroke: "rgba(40,100,40,.25)", "stroke-width": bw + 46, "stroke-linecap": "round", "stroke-linejoin": "round" }, rv);
+    sv("path", { d, fill: "none", stroke: "#d8c48e", "stroke-width": bw + 24, "stroke-linecap": "round", "stroke-linejoin": "round" }, rv);
+    sv("path", { d, fill: "none", stroke: "#3f9bcf", "stroke-width": bw, "stroke-linecap": "round", "stroke-linejoin": "round" }, rv);
+    sv("path", { d, fill: "none", stroke: "#78c6ec", "stroke-width": bw * 0.5, "stroke-linecap": "round", opacity: 0.75 }, rv);
+    [[-0.24, ""], [0.2, " f2"], [0, ""]].forEach(([o, c]) => sv("path", { d, class: "rv-flow" + c, transform: `translate(${land ? 0 : o * bw} ${land ? o * bw : 0})` }, rv));
+    // Steine im Bach, Schilf am Ufer, Seerosen und Tiere auf dem Wasser
+    const nrm = (i) => { const a = samp[Math.max(0, i - 1)], b = samp[Math.min(samp.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+    for (let i = 3; i < samp.length - 3; i += 5) {
+      const [x, y] = samp[i], [nx, ny] = nrm(i), side = (i / 5) % 2 ? 1 : -1, kind = Math.floor(i / 5) % 6;
+      if (kind === 0 || kind === 3) { const sx = x + nx * bw * 0.28 * side, sy = y + ny * bw * 0.28 * side; if (free(sx, sy, 1.3)) { sv("ellipse", { cx: sx, cy: sy + 3, rx: 11, ry: 6, fill: "rgba(10,60,90,.3)" }, rv); sv("ellipse", { cx: sx, cy: sy, rx: 10, ry: 7, fill: "#9aa3ab", stroke: "#6c757d", "stroke-width": 2 }, rv); } }
+      const bx = x + nx * (bw / 2 + 16) * side, by = y + ny * (bw / 2 + 16) * side;
+      if (free(bx, by, 1.35)) { const rg = sv("g", { transform: `translate(${bx.toFixed(0)} ${by.toFixed(0)})` }, g0);
+        sv("path", { d: "M-8 6 Q-9 -14 -6 -30 M0 6 Q1 -20 -1 -40 M8 6 Q7 -12 10 -26", stroke: "#557a2e", "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, rg);
+        sv("path", { d: "M-6 6 Q-20 -6 -22 -20 Q-10 -6 -2 6 Z M4 6 Q16 -8 22 -14 Q14 -2 10 6 Z", fill: "#8fb153" }, rg);
+        [[-6, -36], [-1, -46], [10, -32]].forEach(([cx, cy], k) => { if (k < 2 || i % 2) sv("rect", { x: cx - 3.5, y: cy, width: 7, height: 14, rx: 3.5, fill: "#7f5539" }, rg); }); }
+      if (kind === 1 || kind === 4) { const lx = x - nx * bw * 0.18 * side, ly = y - ny * bw * 0.18 * side; if (free(lx, ly, 1.3)) { const lg = sv("g", { transform: `translate(${lx.toFixed(0)} ${ly.toFixed(0)})` }, rv);
+        sv("path", { d: "M0 0 L12 -6 A13 9 0 1 1 13 2 Z", fill: "#52b788", stroke: "#2d6a4f", "stroke-width": 1.5 }, lg); if (kind === 1) { sv("circle", { cx: -2, cy: -1, r: 4, fill: "#ffafcc" }, lg); sv("circle", { cx: -2, cy: -1, r: 1.8, fill: "#ffd166" }, lg); } } }
+      if (kind === 2 || kind === 5) { const ex = x + nx * bw * 0.1, ey = y + ny * bw * 0.1; if (free(ex, ey, 1.4)) { const t = sv("text", { x: ex, y: ey, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 26 }, rv); t.textContent = kind === 2 ? "🦆" : "🐟"; } }
+    }
+    // Bäume, Büsche und Blumen auf der Wiese
+    const tree = (x, y, k) => { const tg = sv("g", { transform: `translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})` }, g0);
+      sv("ellipse", { cx: 4, cy: 2, rx: 26, ry: 7, fill: "rgba(20,70,20,.25)" }, tg); sv("path", { d: "M-5 2 L-4 -26 L4 -26 L5 2 Z", fill: "#8a5a2b", stroke: "#5e3a24", "stroke-width": 2 }, tg);
+      [[-12, -34, 16, "#4f9a42"], [12, -36, 17, "#4f9a42"], [0, -50, 20, "#5fae4e"], [-4, -40, 14, "#6dbb58"]].forEach(([cx, cy, rr, c]) => sv("circle", { cx, cy, r: rr, fill: c, stroke: "#2f6b2f", "stroke-width": 2 }, tg)); };
+    const deco = ["tree", "🌼", "tree", "bush", "🦋", "tree", "🍄", "🌷", "tree", "🐞", "bush", "🐸", "tree", "🌼", "🐝", "tree"];
+    for (let i = 0, made = 0; i < 260 && made < (cfg.bachDeco || 14); i++) {
+      const x = 40 + rnd() * (W0 - 80), y = 60 + rnd() * (H0 - 100); if (!ok(x, y, 2.0, 1.25)) continue;
+      const kind = deco[made % deco.length]; made++;
+      if (kind === "tree") tree(x, y, 0.8 + rnd() * 0.5);
+      else if (kind === "bush") [[-10, 0, 12], [8, -2, 13], [0, -10, 12]].forEach(([dx, dy, rr]) => sv("circle", { cx: x + dx, cy: y + dy, r: rr, fill: "#6dbb58", stroke: "#3d7f35", "stroke-width": 2 }, g0));
+      else { const t = sv("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 26, opacity: 0.95 }, g0); t.textContent = kind; }
+    }
+  }
+  // Ollis Bach auf der Karte: kleiner Bachlauf mit Olli, Seerose und Schilf – darum herum die gekauften Sachen
+  function drawBachIsl(g, r, n, P) {
+    sv("path", { d: `M${-r * 0.78} ${r * 0.12} Q${-r * 0.3} ${-r * 0.16} ${r * 0.1} ${r * 0.08} Q${r * 0.5} ${r * 0.3} ${r * 0.8} ${r * 0.02}`, fill: "none", stroke: "#d8c48e", "stroke-width": r * 0.42, "stroke-linecap": "round" }, g);
+    sv("path", { d: `M${-r * 0.78} ${r * 0.12} Q${-r * 0.3} ${-r * 0.16} ${r * 0.1} ${r * 0.08} Q${r * 0.5} ${r * 0.3} ${r * 0.8} ${r * 0.02}`, fill: "none", stroke: "#3f9bcf", "stroke-width": r * 0.3, "stroke-linecap": "round" }, g);
+    sv("path", { d: `M${-r * 0.6} ${r * 0.06} q${r * 0.12} -${r * 0.06} ${r * 0.24} 0 M${r * 0.22} ${r * 0.16} q${r * 0.12} ${r * 0.05} ${r * 0.24} 0`, stroke: "#fff", "stroke-width": 3, fill: "none", opacity: 0.8, "stroke-linecap": "round" }, g);
+    sv("image", { href: artURI("schilf"), x: r * 0.42, y: -r * 0.78, width: r * 0.6, height: r * 0.6 }, g);
+    sv("image", { href: artURI("seerose"), x: -r * 0.66, y: -r * 0.12, width: r * 0.36, height: r * 0.36 }, g);
+    sv("image", { href: artURI("olli"), x: -r * 0.42, y: -r * 0.88, width: r * 0.8, height: r * 0.8 }, g);
+    (n.items || []).slice(0, 10).forEach((id, k, arr) => {
+      const a = (-200 + (220 / Math.max(1, arr.length - 1)) * k) * Math.PI / 180, sz = r * 0.42;
+      const im = sv("image", { href: artURI(id), x: Math.cos(a) * r * 1.5 - sz / 2, y: Math.sin(a) * r * 1.12 - r * 0.1 - sz / 2, width: sz, height: sz, class: "reef-item" }, g);
+      im.style.animationDelay = (-k * 0.4) + "s";
+    });
+  }
   function drawSavanne(g, r, n, P) {
     sv("ellipse", { cx: r * 0.34, cy: r * 0.2, rx: r * 0.34, ry: r * 0.11, fill: "#4fb3d9", stroke: "#c4823c", "stroke-width": 4 }, g);
     sv("path", { d: `M${r * 0.18} ${r * 0.19} q${r * 0.08} -${r * 0.04} ${r * 0.16} 0`, stroke: "#fff", "stroke-width": 3, fill: "none", opacity: 0.8 }, g);
@@ -11435,25 +11832,28 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Olli schwimmen?` : S.name ? `Hallo ${S.name}! Wohin soll Olli schwimmen?` : "Wohin soll Olli schwimmen?";
     updateFoot(); freiHello();
     show("scrHome");
-    const P = portrait(), A = CHAPTERS.find(c => c.id === "zahlen20"), B = CHAPTERS.find(c => c.id === "rechnen20");
-    const pos = P ? { hof: [310, 1650], bach: [180, 1250], a: [430, 840], b: [200, 420], w: 600, h: 1840, r0: 96 } : { hof: [170, 290], bach: [480, 470], a: [810, 290], b: [1150, 460], w: 1330, h: 670, r0: 98 };
-    const O = invOf({ w: "otter" }), canBuy = SHOP_O.some(w => !owned(w) && S.coins >= w.p);
+    const P = portrait(), S0 = CHAPTERS.find(c => c.id === "mathestart"), A = CHAPTERS.find(c => c.id === "zahlen20"), B = CHAPTERS.find(c => c.id === "rechnen20");
+    const pos = P ? { hof: [170, 2000], bach: [430, 1650], s: [170, 1270], a: [430, 870], b: [170, 450], w: 600, h: 2180, r0: 96, river: [[300, 0], [300, 360], [470, 640], [210, 1060], [460, 1460], [260, 1820], [330, 2180]] }
+                  : { hof: [140, 520], bach: [400, 330], s: [660, 540], a: [920, 270], b: [1190, 520], w: 1330, h: 720, r0: 96, river: [[-20, 250], [240, 300], [400, 360], [560, 420], [800, 380], [1060, 430], [1350, 360]] };
+    const O = invOf({ w: "otter" }), canBuy = SHOP_O.some(w => w.c !== "alt" && !owned(w) && S.coins >= w.p);
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtO = i; save(); swimTo(i, renderMap); };
     const nodes = [
       { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.8, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
         deco: [[-0.55, -0.26, "🌳", 0.44]], tap: (i) => { S.homeAtO = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
-      { x: pos.bach[0], y: pos.bach[1], r: pos.r0 * 0.9, icon: "🦦", draw: "reef", grass: "#9ad1d4", subGold: canBuy, label: "Ollis Bach", big: true,
-        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (O.length ? `💧 ${O.length} ${O.length === 1 ? "Sache" : "Sachen"} im Bach` : "Sammle Münzen! 🪙"),
+      { x: pos.bach[0], y: pos.bach[1], r: pos.r0 * 0.9, icon: "🦦", draw: "bach", grass: "#a8dc8a", subGold: canBuy, label: "Ollis Bach", big: true,
+        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (O.length ? `💧 ${O.length} ${O.length === 1 ? "Sache" : "Sachen"} am Bach` : "Sammle Münzen! 🪙"),
         items: O.slice(-10).map(a => a.id), next: canBuy, aria: "Ollis Bach mit dem Laden", aqua: true, tap: (i) => { S.homeAtO = i; swimTo(i, renderAqua); } },
-      { x: pos.a[0], y: pos.a[1], r: pos.r0, icon: "🔢", grass: "#cdeac0", label: "Zahlen bis 20", big: true, sub: starTotal(A) ? chapSub(A) : "✨ Hier geht's los!", subGold: !starTotal(A), next: !starTotal(A),
+      { x: pos.s[0], y: pos.s[1], r: pos.r0, icon: "🌱", grass: "#d8f3c4", label: "Mathe-Start", big: true, sub: starTotal(S0) ? chapSub(S0) : "✨ Hier geht's los!", subGold: !starTotal(S0), next: !starTotal(S0),
+        deco: [[0.58, -0.24, "🧺", 0.32], [-0.6, -0.2, "🎲", 0.3]], aria: "Start-Inseln: Fit für Mathe", ch: S0, tap: enter(S0) },
+      { x: pos.a[0], y: pos.a[1], r: pos.r0, icon: "🔢", grass: "#cdeac0", label: "Zahlen bis 20", big: true, sub: starTotal(A) ? chapSub(A) : "Zählen, legen, vergleichen", subGold: !!starTotal(S0) && !starTotal(A), next: !!starTotal(S0) && !starTotal(A),
         deco: [[0.56, -0.26, "🪨", 0.34], [-0.58, -0.2, "🐟", 0.3]], aria: "Zahlen-Inseln: Zahlenraum bis 20", ch: A, tap: enter(A) },
       { x: pos.b[0], y: pos.b[1], r: pos.r0, icon: "🧮", grass: "#ffd6a5", label: "Rechnen bis 20", big: true, sub: starTotal(B) ? chapSub(B) : "Plus und Minus", subGold: !!starTotal(A) && !starTotal(B), next: !!starTotal(A) && !starTotal(B),
         deco: [[-0.55, -0.28, "🐚", 0.36], [0.58, -0.2, "💧", 0.3]], aria: "Rechen-Inseln: Plus und Minus bis 20", ch: B, tap: enter(B) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, dn(A)], [2, 3, dn(B)]], at: S.homeAtO == null ? 0 : S.homeAtO, label: "Otter-Inseln", seed: 19, nemo: 64, wrapBig: true, clouds: 2 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""], [2, 3, dn(S0)], [3, 4, dn(A)]], at: S.homeAtO == null ? 0 : S.homeAtO, label: "Ollis Bachtal", seed: 19, nemo: 64, wrapBig: true, clouds: 0, river: pos.river, bachDeco: P ? 16 : 14 });
     setCoins(false);
   }
   function renderHomeSchach() {
@@ -12031,9 +12431,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "rechnen:zehnerdazu": { k: "tipp", t: "Nur die Zehner ändern sich", s: "Rechnest du <b>ganze Zehner</b> dazu oder weg, ändern sich nur die Zehner. Die <b>Einer bleiben gleich</b>.",
       ex: [["🦘", "34 + 20 = *5*4", "3 + 2 = 5 Zehner"], ["🦘", "76 − 30 = *4*6", "7 − 3 = 4 Zehner"]], v: PIs + " Am Zahlenstrahl hüpfst du in großen Zehnersprüngen.",
       say: "Nur die Zehner ändern sich. Rechnest du ganze Zehner dazu oder weg, ändern sich nur die Zehner. Die Einer bleiben gleich. 34 plus 20 gleich 54. 76 minus 30 gleich 46." },
-    "plus10:freunde": { k: "merk", t: "Zehner-Freunde", s: "Zwei Zahlen, die zusammen <b>10</b> ergeben, sind Zehner-Freunde. Sie bringen dich zum nächsten Zehner: 38 + 2 = 40, weil 8 + 2 = 10.",
+    "plus10:freunde": { k: "merk", t: "Verliebte Zahlen", s: "Zwei Zahlen, die zusammen <b>10</b> ergeben, sind verliebte Zahlen. Sie bringen dich zum nächsten Zehner: 38 + 2 = 40, weil 8 + 2 = 10.",
       ex: [["", "1 + 9"], ["", "2 + 8"], ["", "3 + 7"], ["", "4 + 6"], ["", "5 + 5"]], v: "38 + 2 = 40 · 67 + 3 = 70",
-      say: "Zehner-Freunde. Zwei Zahlen, die zusammen 10 ergeben, sind Zehner-Freunde: 1 und 9, 2 und 8, 3 und 7, 4 und 6, 5 und 5. Sie bringen dich zum nächsten Zehner: 38 plus 2 gleich 40." },
+      say: "Verliebte Zahlen. Zwei Zahlen, die zusammen 10 ergeben, sind verliebte Zahlen: 1 und 9, 2 und 8, 3 und 7, 4 und 6, 5 und 5. Sie bringen dich zum nächsten Zehner: 38 plus 2 gleich 40." },
     "plus10:zerlegen": { k: "tipp", t: "Zerlegen", s: "Zerlege die zweite Zahl: Ein Teil bringt dich <b>bis zum Zehner</b>, der <b>Rest</b> kommt danach.",
       ex: [["", "38 + 5", "Aufgabe"], ["🪺", "5 = *2* + *3*", "zerlegen"]], v: "38 + 2 = 40 · 40 + 3 = 43",
       say: "Zerlegen. Zerlege die zweite Zahl: Ein Teil bringt dich bis zum Zehner, der Rest kommt danach. 38 plus 5: 5 gleich 2 plus 3." },
