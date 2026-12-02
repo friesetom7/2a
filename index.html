@@ -868,7 +868,18 @@ body.schach { --deep: #174d33; --sea: #3a9d68; --shallow: #a6e3ad; --shadow: rgb
 body.schach #scrPlay .stage { background: rgba(255, 252, 240, .2); }
 body.schach .taskrow .task { background: rgba(10, 60, 40, .4); }
 .qroom.schach-r { background: linear-gradient(160deg, #b9ecae, #3a9d68 60%, #1f6f47); --edge: #134a30; }
-.facade .flap .chesshot { pointer-events: auto; cursor: pointer; }
+.facade .flap .chesshot, .facade .flap .posthot { pointer-events: auto; cursor: pointer; }
+.posthot .postring { opacity: 0; transition: opacity .2s; } .posthot:hover .postring, .posthot:focus-visible .postring { opacity: 1; } .posthot:focus { outline: none; }
+.posthot .postflag { transform-box: fill-box; transform-origin: 0% 100%; animation: postFlag 3s ease-in-out infinite; } @keyframes postFlag { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-14deg); } 90% { transform: rotate(8deg); } }
+.post-pop[hidden] { display: none; } .post-card { max-width: 560px; width: min(560px, 92vw); text-align: center; }
+.post-top { display: flex; align-items: center; gap: 10px; font-size: 22px; margin-bottom: 8px; } .post-top b { flex: 1; text-align: left; } .post-ico { font-size: 34px; }
+.post-q { font-size: 21px; font-weight: 900; margin: 6px 0 14px; } .post-sm { font-size: 15px; opacity: .7; font-weight: 700; }
+.post-kl { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; } .post-k { width: 86px; height: 86px; border-radius: 22px; border: 0; background: #ffd166; font: 900 44px/1 var(--font); color: #17324a; box-shadow: 0 5px 0 #c9971c; cursor: pointer; }
+.post-sym { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; } .post-s { border: 3px solid #e5d6b3; background: #fffdf5; border-radius: 20px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.post-s span { font-size: 46px; line-height: 1.1; } .post-s small { font-size: 13px; font-weight: 800; opacity: .75; } .post-s.on { border-color: #2a9d8f; background: #e3f7f2; box-shadow: 0 0 0 4px rgba(42,157,143,.3); }
+.post-card textarea { width: 100%; box-sizing: border-box; font: 600 18px/1.4 var(--font); border: 3px solid #e5d6b3; border-radius: 16px; padding: 12px; resize: vertical; }
+.post-hinweis { font-size: 14px; font-weight: 700; opacity: .8; margin: 8px 0 12px; } .post-done p { font-size: 22px; font-weight: 900; } .post-brief { font-size: 70px; animation: postIn 1s ease both; }
+@keyframes postIn { from { transform: translate(0, -30px) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .chesshot:focus { outline: none; } .chesshot:focus-visible .chessring { stroke: #fff; }
 .chessring { animation: chring 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes chring { 0%, 100% { opacity: .15; transform: scale(.94); } 50% { opacity: .95; transform: scale(1.04); } }
@@ -13910,6 +13921,57 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     return s;
   }
+  // Briefkasten auf dem Schulhof (nur in der Schulversion): Wünsche und Ideen der Kinder für den Kreator – anonym, ohne Namen
+  const POST_AT = [1066, 650];
+  function postBits() {
+    const [x, y] = POST_AT;
+    return `<g class="posthot" role="button" tabindex="0" aria-label="Briefkasten: Wünsche und Ideen für Neugierburg"><rect x="${x - 70}" y="${y - 150}" width="140" height="170" fill="transparent"/>
+      <ellipse cx="${x}" cy="${y + 6}" rx="40" ry="10" fill="rgba(0,0,0,.18)"/><rect x="${x - 6}" y="${y - 70}" width="12" height="76" rx="4" fill="#6b4226"/>
+      <path d="M${x - 46} ${y - 70} V${y - 118} Q${x - 46} ${y - 146} ${x} ${y - 146} Q${x + 46} ${y - 146} ${x + 46} ${y - 118} V${y - 70} Z" fill="#1f6fd1" stroke="#17324a" stroke-width="4"/>
+      <rect x="${x - 26}" y="${y - 126}" width="52" height="8" rx="4" fill="#17324a"/><rect x="${x - 22}" y="${y - 106}" width="44" height="28" rx="4" fill="#fff" stroke="#17324a" stroke-width="3"/><path d="M${x - 22} ${y - 106} L${x} ${y - 90} L${x + 22} ${y - 106}" fill="none" stroke="#17324a" stroke-width="3"/>
+      <g class="postflag"><path d="M${x + 46} ${y - 104} H${x + 58} V${y - 150}" fill="none" stroke="#17324a" stroke-width="4"/><path d="M${x + 58} ${y - 150} h22 v14 h-22 Z" fill="#e63946" stroke="#17324a" stroke-width="3"/></g>
+      <ellipse class="postring" cx="${x}" cy="${y - 70}" rx="64" ry="92" fill="none" stroke="#ffd60a" stroke-width="6"/></g>`;
+  }
+  const POST_WISH = [["mathe+", "🔢", "⬆️", "mehr Mathe"], ["mathe-", "🔢", "⬇️", "weniger Mathe"], ["deutsch+", "🔤", "⬆️", "mehr Deutsch"], ["deutsch-", "🔤", "⬇️", "weniger Deutsch"]];
+  function openPost() {
+    let pop = $("postPop"); if (!pop) { pop = el("div", "overlay post-pop", `<div class="card post-card" id="postCard" role="dialog" aria-modal="true" aria-label="Briefkasten"></div>`); pop.id = "postPop"; document.body.appendChild(pop); }
+    const card = $("postCard"), close = () => { pop.hidden = true; try { speechSynthesis.cancel(); } catch (e) {} };
+    pop.hidden = false; pop.onclick = (e) => { if (e.target === pop) close(); };
+    const head = `<div class="post-top"><span class="post-ico">📮</span><b>Briefkasten</b><button class="iconbtn post-x" aria-label="Schließen">✕</button></div>`;
+    const wire = () => { card.querySelector(".post-x").onclick = close; };
+    const sent = () => { card.innerHTML = head + `<div class="post-done"><div class="post-brief">✉️</div><p>Danke! Dein Brief ist im Briefkasten.</p></div><div class="btnrow"><button class="big-btn" id="postOk">Fertig ✓</button></div>`; wire(); $("postOk").onclick = close; tone([523, 659, 784], 0.08); speak("Danke! Dein Brief ist im Briefkasten."); };
+    const send = (klasse, wunsch, text, btn) => { btn.disabled = true;
+      api("post_einwerfen", { klasse, wunsch, text }).then(sent).catch(() => { btn.disabled = false; hint("Der Briefkasten ist gerade nicht erreichbar. Versuch es später noch einmal."); speak("Der Briefkasten ist gerade nicht erreichbar."); }); };
+    // 1. Klasse wählen
+    card.innerHTML = head + `<p class="post-q">In welche Klasse gehst du?</p><div class="post-kl">${[1, 2, 3, 4].map(k => `<button class="post-k" data-k="${k}">${k}</button>`).join("")}</div>`;
+    wire(); speak("Hier ist der Briefkasten. Du kannst dir etwas für Neugierburg wünschen. In welche Klasse gehst du?");
+    card.querySelectorAll(".post-k").forEach(b => b.addEventListener("click", () => { const k = +b.dataset.k; tone([600], 0.05); (k <= 2 ? step12 : step34)(k); }));
+    // 2a. Klasse 1 und 2: Symbole – mehr oder weniger Mathe, mehr oder weniger Deutsch
+    function step12(k) {
+      const sel = new Set();
+      card.innerHTML = head + `<p class="post-q">Was wünschst du dir? <span class="post-sm">(Klasse ${k})</span></p><div class="post-sym">${POST_WISH.map(([id, a, b, t]) => `<button class="post-s" data-id="${id}" aria-label="${t}"><span>${a}${b}</span><small>${t}</small></button>`).join("")}</div>
+        <div class="btnrow"><button class="iconbtn" id="postBack" aria-label="Zurück">⬅️</button><button class="big-btn" id="postSend" disabled>✉️ Einwerfen</button></div>`;
+      wire(); $("postBack").onclick = openPost;
+      speak("Tippe an, was du dir wünschst: mehr Mathe, weniger Mathe, mehr Deutsch oder weniger Deutsch. Dann tippe auf den Brief.");
+      card.querySelectorAll(".post-s").forEach(b => b.addEventListener("click", () => { const id = b.dataset.id, fach = id.slice(0, -1);
+        if (sel.has(id)) { sel.delete(id); b.classList.remove("on"); }
+        else { [...sel].filter(q => q.startsWith(fach)).forEach(q => { sel.delete(q); card.querySelector(`[data-id="${q}"]`).classList.remove("on"); }); sel.add(id); b.classList.add("on"); speak(POST_WISH.find(w => w[0] === id)[3]); }
+        $("postSend").disabled = !sel.size; }));
+      $("postSend").onclick = (e) => send(k, [...sel], "", e.currentTarget);
+    }
+    // 2b. Klasse 3 und 4: freies Textfeld
+    function step34(k) {
+      card.innerHTML = head + `<p class="post-q">Deine Wünsche und Ideen für Neugierburg <span class="post-sm">(Klasse ${k})</span></p>
+        <textarea id="postText" maxlength="400" rows="6" placeholder="Was gefällt dir? Was soll es noch geben? Was ist zu leicht oder zu schwer?"></textarea>
+        <p class="post-hinweis">🔒 Schreib bitte keinen Namen. Dein Brief kommt ohne Namen an.</p>
+        <div class="btnrow"><button class="iconbtn" id="postBack" aria-label="Zurück">⬅️</button><button class="big-btn" id="postSend" disabled>✉️ Einwerfen</button></div>`;
+      wire(); $("postBack").onclick = openPost; const ta = $("postText");
+      ta.addEventListener("input", () => { $("postSend").disabled = ta.value.trim().length < 3; });
+      setTimeout(() => { try { ta.focus(); } catch (e) {} }, 60);
+      speak("Schreib deine Wünsche und Ideen für Neugierburg auf. Schreib bitte keinen Namen.");
+      $("postSend").onclick = (e) => send(k, [], ta.value.trim().slice(0, 400), e.currentTarget);
+    }
+  }
   // Kleine Schach-Insel im Meer vor der Schule: ein Schachbrett zum Antippen – dort ist die Schachschule.
   // Sie gehört zur untersten Klappe und ragt unten über das Bild hinaus (deshalb dort overflow: visible).
   const ISLE = [1085, 950], CHESS_AT = [ISLE[0] - 152, ISLE[1] + 16];   // CHESS_AT: hier landet der Held auf der Schach-Insel
@@ -13939,7 +14001,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (se === "winter") s += `<path d="M0 650 Q200 640 400 650 T800 650 T1200 650 T1400 648 V660 H0 Z" fill="#fff"/>`;
     return s;
   }
-  const facadeSVG = (part) => `<svg viewBox="0 0 1400 960" class="school fac" aria-hidden="true">${facadePart(part)}</svg>`;
+  const facadeSVG = (part) => `<svg viewBox="0 0 1400 960" class="school fac" aria-hidden="true">${facadePart(part)}${part === "eg" && SCHOOL ? postBits() : ""}</svg>`;
   // die Umgebung rund um die Schule (liegt hinter dem Schulhaus und reicht weit über das Bild hinaus)
   function sceneBits(gid, withTree = true) {
     const se = seasonNow(), P = SE(), R = rnd(7);
@@ -14034,6 +14096,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     kidAt(hero.x, FLOORS[hero.floor]);
     if (!inside) { $("schKidOut").innerHTML = kidSVG(S.fig == null ? 0 : S.fig); kidOutAt(outX, outY); $("schFac").addEventListener("click", () => goIn()); }
     wrap.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => goRoom(d.dataset.room)));
+    const ph = wrap.querySelector(".facade .posthot");
+    if (ph) { ph.addEventListener("click", (e) => { e.stopPropagation(); openPost(); }); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openPost(); } }); }
     const hot = wrap.querySelector(".facade .chesshot");
     if (hot) { hot.addEventListener("click", (e) => { e.stopPropagation(); goChess(); }); hot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); goChess(); } }); }
     schInfo();
