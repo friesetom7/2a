@@ -1406,7 +1406,8 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .objs.legen { min-height: 84px; min-width: min(320px, 80vw); justify-content: center; } .lg-leer { opacity: .45; font-weight: 800; align-self: center; }
 .lg-ctr { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 10px 0; }
 .lg-btn { width: 74px; height: 74px; border-radius: 50%; border: 0; font-size: 34px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .12s; }
-.lg-plus { background: #2a9d8f; } .lg-minus { background: #e76f51; } .lg-btn:active, .lg-btn.press { transform: translateY(4px) scale(.94); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+.lg-plus { background: #2a9d8f; } .lg-minus { background: #e76f51; } .lg-btn { color: #fff; font: 900 46px/1 var(--font); }
+.lg-ctr .zfl-n { color: #17324a; text-shadow: none; background: #fffaf0; border-radius: 14px; padding: 2px 16px; min-width: 1.6em; } .lg-btn:active, .lg-btn.press { transform: translateY(4px) scale(.94); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
 .ot-ding { font-size: clamp(32px, 6vw, 48px); }
 .ot-zer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; } .ot-zer-s { font-size: 46px; font-weight: 900; opacity: .5; }
 .ot-tuch { width: 110px; height: 84px; border-radius: 18px 18px 30px 30px; background: repeating-linear-gradient(45deg, #9b5de5 0 12px, #b084ef 12px 24px); display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 34px; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
@@ -8873,7 +8874,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     let n = 0, demo = !!o.demo, tmr = null; const max = o.ding ? 20 : (o.rows || 2) * 10;
     const box = el("div", o.ding ? "objs legen" : "zf zflegen"), cnt = el("b", "zfl-n", "0"), ctr = el("div", "lg-ctr");
     const draw = () => { box.innerHTML = o.ding ? (n ? objHTML({ n, emo: o.ding[0] }) : `<span class="lg-leer">Noch leer</span>`) : zfHTML({ a: n, rows: o.rows || 2 }); cnt.textContent = o.hideCount ? "?" : n; };
-    const minus = el("button", "lg-btn lg-minus", "➖"), plus = el("button", "lg-btn lg-plus", "➕");
+    const minus = el("button", "lg-btn lg-minus", "−"), plus = el("button", "lg-btn lg-plus", "+");
     minus.setAttribute("aria-label", "eins weg"); plus.setAttribute("aria-label", "eins dazu");
     const stopDemo = () => { if (!demo) return; demo = false; clearTimeout(tmr); n = 0; draw(); plus.classList.remove("press"); hint(`Jetzt du! Lege ${want}${o.ding ? " " + o.ding[2] : ""}.`); };
     plus.addEventListener("click", () => { if (L.locked) return; stopDemo(); if (n >= max) return; n++; tone([480 + n * 18], 0.04); draw(); });
@@ -8881,12 +8882,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const ok = el("button", "big-btn", "Fertig ✓");
     ok.addEventListener("click", () => { if (L.locked) return; stopDemo();
       if (n === want) { L.locked = true; award(ok, o.factor || 1); hint(praise() + ` ${o.okText || want}`, true); speak(o.okSay || String(want)); done(1500); }
-      else miss(box, (n < want ? `Noch zu wenig! ` : `Zu viele! `) + (o.hideCount ? "Zähle nochmal genau nach." : `Du hast ${n} gelegt, es sollen ${want} sein. ` + (n < want ? "Tippe auf ➕." : "Tippe auf ➖."))
+      else miss(box, (n < want ? `Noch zu wenig! ` : `Zu viele! `) + (o.hideCount ? "Zähle nochmal genau nach." : `Du hast ${n} gelegt, es sollen ${want} sein. ` + (n < want ? "Tippe auf Plus." : "Tippe auf Minus."))
         + (!o.ding && want > 10 && n !== want ? " Tipp: Mach zuerst die obere Reihe voll – das ist ein Zehner." : "")); });
     ctr.appendChild(minus); ctr.appendChild(cnt); ctr.appendChild(plus);
     draw(); stage.appendChild(box); stage.appendChild(ctr); stage.appendChild(ok);
     if (demo) { // Vormachen – Nachmachen
-      hint(`Schau zu! Olli tippt ${want}-mal auf ➕.`);
+      hint(`Schau zu! Olli tippt ${want}-mal auf Plus.`);
       const step = () => { if (!demo || !box.isConnected) return;
         if (n < want) { n++; draw(); plus.classList.add("press"); tone([480 + n * 18], 0.04); setTimeout(() => plus.classList.remove("press"), 260); tmr = setTimeout(step, 750); }
         else tmr = setTimeout(() => { if (demo && box.isConnected) { hint(`So geht's: ${want}${o.ding ? " " + o.ding[2] : ""}. Jetzt du!`); setTimeout(() => { if (demo && box.isConnected) stopDemo(); }, 1300); } }, 900); };
@@ -9036,7 +9037,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   const ZAHLEN20 = [
     otLevel("zaehlen", "Wie viele?", "👀", "#3a86ff", ["Olli zählt dir vor. Dann zählst du: Tippe jedes Bild an und zähle laut mit!", "Mehr Dinge! Sie liegen in Fünfergruppen – das hilft beim Zählen.", "Jetzt mit Plättchen: Fünf in einer Hälfte, zehn in einer Reihe."], "🐟🐟🐟🐟 → <b>4</b>", z20Items, z20Render),
-    otLevel("legen", "Zahlen legen", "🧺", "#e0a400", ["Olli macht es dir vor. ➕ heißt: eins dazu. ➖ heißt: eins weg.", "Lege genau so viele. Die Zahl unten ist versteckt – zähle selbst nach!", "Jetzt mit Plättchen: erst die obere Reihe voll machen."], "3 → 🐚🐚🐚", z20Items, z20Render),
+    otLevel("legen", "Zahlen legen", "🧺", "#e0a400", ["Olli macht es dir vor. Plus heißt: eins dazu. Minus heißt: eins weg.", "Lege genau so viele. Die Zahl unten ist versteckt – zähle selbst nach!", "Jetzt mit Plättchen: erst die obere Reihe voll machen."], "3 → 🐚🐚🐚", z20Items, z20Render),
     otLevel("vergleich", "Wo sind mehr?", "🐊", "#43aa8b", ["Wo sind mehr? Zähle beide Seiten!", "Vergleiche Zahlen bis 10: &lt; kleiner, &gt; größer, = gleich.", "Vergleiche Zahlen bis 20."], "🍎🍎 &lt; 🍎🍎🍎🍎", z20Items, z20Render),
     otLevel("nachbarn", "Nachbarzahlen", "🏠", "#e76f51", ["Eins weniger, eins mehr: Welche Zahlen wohnen daneben?", "Nachbarzahlen bis 10.", "Nachbarzahlen bis 20 – und die Zahl dazwischen."], "3 ← <b>4</b> → 5", z20Items, z20Render),
     otLevel("strahl", "Zahlenstrahl", "📏", "#7b4fc9", ["Setze Olli auf die richtige Zahl.", "Zahlenstrahl bis 20.", "Wo sitzt Olli? Lies die Zahl ab."], "0 · · · · 5 · · · · 10", z20Items, z20Render),
