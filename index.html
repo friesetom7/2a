@@ -1395,6 +1395,12 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .zmall { background: #fff; border-radius: 22px; padding: 12px 18px; box-shadow: 0 6px 0 #d9e2ea; text-align: center; } .zmall-t { font-weight: 900; color: #1b2a4a; font-size: 20px; margin-bottom: 4px; }
 .zmall-row { font-size: clamp(28px, 5vw, 40px); letter-spacing: 2px; line-height: 1.25; } .zmall-row.g { display: flex; align-items: center; gap: 10px; justify-content: flex-start; }
 .zmall-dots { display: inline-flex; gap: 5px; background: #f1f5f9; border-radius: 12px; padding: 6px 8px; } .zmall-dots i { width: 14px; height: 14px; border-radius: 50%; background: #1b2a4a; display: block; }
+.zg-wrap { display: flex; justify-content: center; margin-bottom: 10px; } .zg-pic { width: min(560px, 92vw); height: auto; border-radius: 18px; box-shadow: 0 8px 20px var(--shadow); background: #fff; } .zg-wrap.sm .zg-pic { width: min(320px, 80vw); }
+.zg-text { max-width: 640px; margin: 0 auto 10px; font-size: clamp(17px, 2.3vw, 21px); line-height: 1.45; text-align: left; } .zg-mal { margin-top: 8px; font-size: 22px; text-align: center; color: #7b4fc9; }
+.zg-act { background: #ffd166; } .zg-pic .zg-coin, .zg-pic .zg-sack, .zg-pic .zg-heap { cursor: pointer; } .zg-pic .zg-coin.on circle { fill: #fff3b0; }
+.zg-pic .zg-mampf { transition: transform 1.2s ease-in, opacity 1.2s; } .zg-pic .zg-mampf.weg { transform: translate(420px, -200px) !important; opacity: 0; }
+.zg-order { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .zg-ob { position: relative; background: #fffdf5; border: 3px solid #e5d6b3; border-radius: 16px; padding: 6px; cursor: pointer; width: min(220px, 44vw); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.zg-ob .zg-pic.mini { width: 100%; box-shadow: none; } .zg-ob small { font-weight: 800; font-size: 13px; } .zg-ob.on { border-color: #2a9d8f; background: #e3f7f2; } .zg-ob.on::after { content: attr(data-k); position: absolute; top: -10px; left: -10px; width: 30px; height: 30px; border-radius: 15px; background: #2a9d8f; color: #fff; font: 900 17px/30px var(--font); text-align: center; }
 .zm-merk { background: #fff8e1; border-radius: 14px; padding: 8px 12px; } .zm-xp svg.taler { width: min(360px, 80vw); }
 /* ---- Adjektive ---- */
 .adj-shape { width: clamp(110px, 20vw, 160px); height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)); }
@@ -8700,7 +8706,122 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         + (a && b ? `<div class="zm-xp">${talerSVG(Array(a).fill(b)).outerHTML}</div><p>${zmSatz(a, b)}: ${Array(a).fill(b).join(" + ")} = ${a * b}</p><p><b>${a} ${MAL} ${b} = ${a * b}</b> – zuerst die Zahl der Säckchen, dann wie viele in jedem sind.</p>` : ""),
         say: `Sind in jeder Gruppe gleich viele, darf ich mal rechnen. ${a && b ? `${a} mal ${b} heißt: ${a} mal die ${b}. Das sind ${a * b}.` : ""}` };
     } });
+  /* ---------- Schatz-Inseln: Die Geschichte „Polly und das Zauberwort MAL“ (aus der Einführungsstunde) ----------
+     Leicht: Bilderbuch zum Vorlesen und Mitmachen (Krraaa!, Truhe öffnen, „Hau ab, Mampf!“, Säckchen auskippen, in Fünferschritten zählen).
+     Mittel: Fragen zur Geschichte. Schwer: Bilder ordnen und Lückensätze. So können auch Kinder anderer Klassen die Einführung nachholen. */
+  const pollyPic = (x, y, s, flip) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 100 100"${flip ? ` transform="translate(${2 * x + s} 0) scale(-1 1)"` : ""}>${ART.polly ? shade3d(ART.polly) : ""}</svg>`;
+  const gullPic = (x, y, s, cls) => `<g class="${cls || ""}" transform="translate(${x} ${y}) scale(${s / 100})"><path d="M10 52 Q34 20 52 46 Q66 18 94 34 Q70 40 60 58 Q48 72 26 66 Z" fill="#9aa5b1" stroke="#17324a" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="60" rx="26" ry="14" fill="#fff" stroke="#17324a" stroke-width="3"/><circle cx="26" cy="54" r="12" fill="#fff" stroke="#17324a" stroke-width="3"/><circle cx="22" cy="51" r="2.6" fill="#17324a"/><path d="M14 56 L2 60 L14 62 Z" fill="#ffb703" stroke="#17324a" stroke-width="2"/></g>`;
+  const coinPic = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 9}" fill="#ffd60a" stroke="#c9971f" stroke-width="2.2"/>`;
+  const sackPic = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${(s || 40) / 40})"><path d="M-16 -8 Q-24 22 0 22 Q24 22 16 -8 Z" fill="#c1121f" stroke="#17324a" stroke-width="2.5"/><path d="M-10 -10 Q0 -4 10 -10 L8 -18 Q0 -12 -8 -18 Z" fill="#9d0208" stroke="#17324a" stroke-width="2"/><path d="M-12 -9 H12" stroke="#ffd166" stroke-width="3"/></g>`;
+  const chestPic = (x, y, open) => `<g transform="translate(${x} ${y})"><rect x="-44" y="-10" width="88" height="46" rx="6" fill="#8a5a2b" stroke="#17324a" stroke-width="3"/><rect x="-44" y="4" width="88" height="7" fill="#ffd166"/>`
+    + (open ? `<path d="M-44 -10 L-40 -52 H40 L44 -10" fill="#6b4226" stroke="#17324a" stroke-width="3"/>${sackPic(-24, -16, 26)}${sackPic(-8, -20, 26)}${sackPic(8, -16, 26)}${sackPic(24, -20, 26)}` : `<path d="M-44 -10 Q0 -40 44 -10 Z" fill="#a0522d" stroke="#17324a" stroke-width="3"/><rect x="-6" y="-6" width="12" height="14" rx="2" fill="#ffd166" stroke="#17324a" stroke-width="2"/>`) + `</g>`;
+  const ZG_SC = {
+    schiff: () => `<rect width="400" height="240" fill="#bde0fe"/><path d="M0 170 Q50 160 100 170 T200 170 T300 170 T400 170 V240 H0 Z" fill="#3a86ff"/><path d="M110 170 L290 170 L270 206 L130 206 Z" fill="#8a5a2b" stroke="#17324a" stroke-width="3"/>
+      <path d="M200 170 V58" stroke="#5e3a24" stroke-width="6"/><path d="M204 64 L270 150 H204 Z" fill="#fff8e7" stroke="#17324a" stroke-width="3"/><text x="232" y="132" font-size="26" text-anchor="middle">🐟</text><path d="M200 58 h30 l-6 9 l6 9 h-30" fill="#17324a"/>
+      <text x="150" y="168" font-size="34" text-anchor="middle">👩‍🦰</text>${pollyPic(150, 98, 50)}<path d="M0 200 Q50 190 100 200 T200 200 T300 200 T400 200" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="350" cy="44" r="22" fill="#ffd60a"/>`,
+    insel: (o) => `<rect width="400" height="240" fill="#bde0fe"/><path d="M0 190 H400 V240 H0 Z" fill="#3a86ff"/><ellipse cx="200" cy="196" rx="190" ry="34" fill="#f2d49b"/><text x="330" y="176" font-size="70" text-anchor="middle">🌴</text>
+      ${chestPic(190, 166, o && o.open)}<text x="96" y="184" font-size="40" text-anchor="middle">👩‍🦰</text>${pollyPic(60, 96, 56)}<text x="250" y="140" font-size="22" font-weight="900" fill="#17324a">${o && o.open ? "" : "Klonk!"}</text>`,
+    zaehlen: () => { let s = `<rect width="400" height="240" fill="#bde0fe"/><path d="M0 200 H400 V240 H0 Z" fill="#3a86ff"/><ellipse cx="200" cy="200" rx="200" ry="40" fill="#f2d49b"/>${pollyPic(24, 70, 80)}`;
+      [[140, 180], [170, 196], [205, 178], [236, 200], [262, 182], [298, 196], [322, 176], [150, 206], [190, 212], [228, 186], [280, 210], [318, 206], [345, 192], [176, 172], [248, 168], [210, 200], [300, 170], [266, 196], [158, 190], [336, 212]].forEach(([x, y], i) => { s += `<g class="zg-coin" data-i="${i}">${coinPic(x, y, 10)}</g>`; });
+      return s + `<text x="240" y="70" font-size="22" font-weight="900" fill="#17324a" text-anchor="middle">eins, zwei, drei …</text>`; },
+    mampf: () => `<rect width="400" height="240" fill="#bde0fe"/><path d="M0 170 Q50 150 100 170 T200 170 T300 170 T400 170 V240 H0 Z" fill="#3a86ff"/><ellipse cx="160" cy="214" rx="170" ry="36" fill="#f2d49b"/>${pollyPic(80, 100, 90)}
+      ${gullPic(230, 30, 110, "zg-mampf")}<text x="300" y="34" font-size="22" font-weight="900" fill="#d62828">KRÄÄH!</text><text x="70" y="90" font-size="24" font-weight="900" fill="#17324a">13? 31?</text>`,
+    otti: (o) => { let s = `<rect width="400" height="240" fill="#bde0fe"/><ellipse cx="200" cy="206" rx="200" ry="40" fill="#f2d49b"/>${pollyPic(14, 90, 74)}<text x="352" y="214" font-size="64" text-anchor="middle">🐢</text>`;
+      const done = (o && o.done) || [];
+      [0, 1, 2, 3].forEach(i => { const x = 120 + i * 58; s += done.includes(i) ? `<g>${[0, 1, 2, 3, 4].map(k => coinPic(x - 14 + (k % 3) * 14 + (k > 2 ? 7 : 0), 204 - (k > 2 ? 15 : 0), 7)).join("")}</g>` : `<g class="zg-sack" data-i="${i}" role="button" aria-label="Säckchen ${i + 1} auskippen"><rect x="${x - 26}" y="150" width="52" height="70" fill="transparent"/>${sackPic(x, 186, 46)}</g>`; });
+      return s; },
+    haeufchen: (o) => { let s = `<rect width="400" height="240" fill="#bde0fe"/><ellipse cx="200" cy="206" rx="200" ry="44" fill="#f2d49b"/>`;
+      [0, 1, 2, 3].forEach(i => { const x = 70 + i * 86; s += `<g class="zg-heap" data-i="${i}"><rect x="${x - 40}" y="140" width="80" height="90" fill="transparent"/><ellipse cx="${x}" cy="210" rx="34" ry="9" fill="#e3bd7c"/>${[0, 1, 2, 3, 4].map(k => coinPic(x - 18 + (k % 3) * 18 + (k > 2 ? 9 : 0), 200 - (k > 2 ? 18 : 0), 9)).join("")}${o && o.lab && o.lab[i] ? `<text x="${x}" y="160" font-size="26" font-weight="900" text-anchor="middle" fill="#7b4fc9">${o.lab[i]}</text>` : ""}</g>`; });
+      return s + `${pollyPic(150, 6, 70)}`; },
+    flut: () => `<rect width="400" height="240" fill="#ffc8a2"/><circle cx="320" cy="70" r="30" fill="#ff8c42"/><path d="M0 150 Q50 128 100 150 T200 150 T300 150 T400 150 V240 H0 Z" fill="#3a86ff"/><path d="M120 150 L280 150 L262 184 L138 184 Z" fill="#8a5a2b" stroke="#17324a" stroke-width="3"/>
+      <path d="M200 150 V50" stroke="#5e3a24" stroke-width="6"/><path d="M204 56 L262 132 H204 Z" fill="#fff8e7" stroke="#17324a" stroke-width="3"/>${chestPic(166, 136, false)}${pollyPic(220, 92, 46)}<text x="80" y="120" font-size="28" font-weight="900" fill="#17324a">20 Taler!</text>`,
+    schule: () => `<rect width="400" height="240" fill="#bde0fe"/><path d="M0 200 Q100 180 200 196 T400 186 V240 H0 Z" fill="#7fc25e"/><rect x="250" y="120" width="120" height="80" fill="#ebe6de" stroke="#17324a" stroke-width="3"/><path d="M240 120 L310 80 L380 120 Z" fill="#b5432a" stroke="#17324a" stroke-width="3"/><text x="310" y="176" font-size="34" text-anchor="middle">🏫</text>
+      ${pollyPic(120, 40, 70)}${chestPic(156, 128, false).replace('translate(156 128)', 'translate(156 128) scale(.5)')}${gullPic(20, 70, 70, "zg-mampf")}`
+  };
+  const ZG_ORDER = ["schiff", "insel", "zaehlen", "mampf", "otti", "haeufchen", "flut", "schule"];
+  const ZG_NAME = { schiff: "Polly auf dem Piratenschiff", insel: "Die Schatztruhe", zaehlen: "Polly zählt", mampf: "Mampf kommt", otti: "Oma Otti hilft", haeufchen: "Gleiche Häufchen", flut: "Zurück vor der Flut", schule: "Polly fliegt zur Schule" };
+  const zgSvg = (name, o, cls) => `<svg viewBox="0 0 400 240" class="zg-pic ${cls || ""}" role="img" aria-label="${ZG_NAME[name] || "Bild zur Geschichte"}"><clipPath id="zgc-${name}"><rect width="400" height="240" rx="18"/></clipPath><g clip-path="url(#zgc-${name})">${ZG_SC[name](o)}</g></svg>`;
+  const ZG_SUMMARY = "Polly, der Papagei, soll auf der Schatzinsel Goldtaler zählen. Sie zählt kreuz und quer – da kreischt die freche Möwe Mampf, und Polly verzählt sich. Oma Otti, die Schildkröte, hilft: Jedes Säckchen auf ein eigenes Häufchen! In jedem Häufchen sind 5 Taler, alle gleich groß. Dann darf Polly das Zauberwort MAL benutzen: 4 mal 5 heißt viermal die Fünf, also 20 Taler. Weil es noch viel mehr Truhen gibt, fliegt Polly zu unserer Schule – und Mampf fliegt heimlich hinterher.";
+  const ZG_PAGES = [
+    { sc: "schiff", t: "Weit draußen auf dem Meer schaukelt das Piratenschiff „Die flinke Flunder“. Am Steuer steht Kapitänin Rosalinde Rumpelbart. Auf ihrer Schulter sitzt Polly, der bunteste Papagei der sieben Meere. Polly kann zählen – bis zwanzig!", act: "krraaa" },
+    { sc: "insel", t: "„Land in Sicht! Die Schatzinsel!“, ruft die Kapitänin. Sie buddelt und buddelt im Sand. Klonk! Eine Schatztruhe!", act: "open" },
+    { sc: "zaehlen", t: "„Polly, zähl bitte die Goldtaler! Aber beeil dich – bevor die Flut kommt!“ Polly zählt kreuz und quer durcheinander. Zähl mit! Tippe die Taler an.", act: "count" },
+    { sc: "mampf", t: "Schwupp! Da saust Mampf heran, die frechste Möwe der Insel. Mampf kreischt Polly direkt ins Ohr. Polly erschrickt – die Zahl purzelt ihr aus dem Kopf. „Wo war ich? Bei dreizehn? Oder bei einunddreißig?“ Ruf mit: Hau ab, Mampf!", act: "mampf" },
+    { sc: "otti", t: "Da schiebt sich ein runzeliger Kopf aus dem Sand: Oma Otti, die Schildkröte. „Mach es anders“, sagt sie. „Kipp jedes Säckchen auf ein eigenes Häufchen. Ein Säckchen, ein Häufchen.“ Tippe die Säckchen an!", act: "sacks" },
+    { sc: "haeufchen", t: "„Schau genau hin“, sagt Oma Otti. „Fällt dir etwas auf?“ Wie viele Taler sind in jedem Häufchen?", act: "q", q: [["4", false], ["5", true], ["6", false]], ok: "In jedem Häufchen sind 5 Taler. Alle Häufchen sind gleich groß!" },
+    { sc: "haeufchen", t: "„Wenn überall gleich viele sind, darfst du das Zauberwort benutzen“, flüstert Oma Otti. „Es heißt: MAL.“ – „Soll ich ein Bild malen?“, fragt Polly. „Nein! 4 Häufchen mit je 5 Talern: Das ist 4 mal 5. Viermal die Fünf.“ Tippe die Häufchen an und zähle in Fünferschritten!", act: "five" },
+    { sc: "flut", t: "„Es sind zwanzig Goldtaler!“, ruft Polly. Krraaa! Gerade noch vor der Flut tragen sie die Truhe aufs Schiff. Wie viel ist 4 mal 5?", act: "q", q: [["9", false], ["20", true], ["45", false]], ok: "4 · 5 = 20, denn 5 + 5 + 5 + 5 = 20." },
+    { sc: "schule", t: "Am Abend ruft die Kapitänin: „Polly, auf der Insel liegen noch hunderte Truhen!“ So viele schafft Polly nicht allein. Sie fliegt mit einer Truhe los – direkt zu unserer Schule, zu den klügsten Rechenkindern der Welt. Aber hinter ihr fliegt heimlich jemand hinterher …", act: "end" }
+  ];
+  function zgItems(d) {
+    if (d === "leicht") return ZG_PAGES.map((p, k) => Object.assign({ kind: "zgpage", k, lab: ["Krraaa", "Truhe", "Zählen", "Mampf", "Säckchen", "5 Taler", "5, 10, 15, 20", "4 · 5", "Schule"][k] }, p));
+    if (d === "mittel") {
+      const Q = [["insel", "Was soll Polly auf der Schatzinsel zählen?", ["Goldtaler", "Muscheln", "Fische"]], ["mampf", "Warum verzählt sich Polly?", ["Mampf kreischt ihr ins Ohr.", "Die Kapitänin ruft sie.", "Ein Wal springt aus dem Wasser."]],
+        ["otti", "Wer hilft Polly?", ["🐢 Oma Otti, die Schildkröte", "🦀 Kalle, die Krabbe", "🐬 Dodo, der Delfin"]], ["otti", "Was rät Oma Otti?", ["Jedes Säckchen auf ein eigenes Häufchen kippen.", "Alle Taler auf einen großen Haufen werfen.", "Einfach schneller zählen."]],
+        ["haeufchen", "Wann darf Polly das Zauberwort MAL benutzen?", ["Wenn in jedem Häufchen gleich viele sind.", "Wenn es ganz viele Taler sind.", "Wenn Mampf weggeflogen ist."]], ["haeufchen", "Was heißt „4 mal 5“?", ["Viermal die Fünf: 5 + 5 + 5 + 5", "4 + 5", "Eine 4 und eine 5 nebeneinander: 45"]],
+        ["schule", "Wohin fliegt Polly am Ende?", ["Zu unserer Schule.", "Zurück zum Schiff.", "Auf eine andere Insel."]]];
+      return Q.map(([sc, q, o], k) => ({ kind: "zgfrage", sc, q, opts: o, first: k === 0, lab: q.replace(/\?$/, "") }));
+    }
+    const C = shuffle([["Polly kann zählen bis ___.", ["zwanzig", "hundert", "drei"]], ["Mampf ist eine freche ___.", ["Möwe", "Krabbe", "Katze"]], ["Oma Otti ist schon ___ Jahre alt.", ["150", "15", "5"]],
+      ["Sind in jeder Gruppe ___ viele, darf ich MAL rechnen.", ["gleich", "ganz", "zu"]], ["MAL schreibe ich als ___.", ["Punkt ·", "Komma ,", "Kreis ○"]], ["4 mal 5 heißt: viermal die ___.", ["Fünf", "Vier", "Neun"]]]).slice(0, 3);
+    const ords = [0, 1, 2].map(() => { const pick = shuffle(ZG_ORDER.map((_, i) => i)).slice(0, 4).sort((a, b) => a - b); return pick.map(i => ZG_ORDER[i]); });
+    return ords.map((o, k) => ({ kind: "zgorder", o, first: k === 0, lab: "Bilder ordnen " + (k + 1) })).concat(C.map(([t, o], k) => ({ kind: "zgcloze", t, opts: o, lab: t.replace("___", "…") })));
+  }
+  function zgRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; }, say = (t) => { L.speakNow = () => speak(t); const k = L.pos; setTimeout(() => { if (L.pos === k && stage.isConnected) speak(t); }, 400); };
+    if (x.kind === "zgpage") {
+      task(`📖 Polly und das Zauberwort MAL (${x.k + 1}/${ZG_PAGES.length})`);
+      const pic = el("div", "zg-wrap", zgSvg(x.sc, {})), txt = el("div", "card zg-text", x.t), row = el("div", "btnrow zg-row"); stage.appendChild(pic); stage.appendChild(txt); stage.appendChild(row);
+      const next = (lbl) => { row.innerHTML = ""; const b = el("button", "big-btn", lbl || "Weiter ▶"); b.addEventListener("click", () => { if (!L.locked) done(150); }); row.appendChild(b); };
+      const act = (lbl, fn) => { const b = el("button", "big-btn zg-act", lbl); b.addEventListener("click", () => { if (L.locked) return; fn(b); }); row.appendChild(b); };
+      say(x.t.replace(/Tippe .*$/, ""));
+      if (x.act === "krraaa") act("🦜 Krraaa!", () => { tone([880, 660, 990], 0.06); speak("Krraaa!"); next(); });
+      else if (x.act === "open") act("🔓 Truhe öffnen", () => { pic.innerHTML = zgSvg("insel", { open: true }); tone([523, 659, 784], 0.07); speak("In der Truhe liegen Säckchen aus rotem Samt. In jedem Säckchen klimpert es."); txt.innerHTML += "<br><b>In der Truhe liegen Säckchen aus rotem Samt. In jedem klimpert es.</b>"; next(); });
+      else if (x.act === "count") { let c = 0; pic.addEventListener("click", (e) => { const g = e.target.closest(".zg-coin"); if (!g || g.classList.contains("on") || c >= 7) return; c++; g.classList.add("on"); g.insertAdjacentHTML("beforeend", `<text x="${g.querySelector("circle").getAttribute("cx")}" y="${+g.querySelector("circle").getAttribute("cy") + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#17324a">${c}</text>`); tone([440 + c * 40], 0.04); speak(String(c));
+          if (c === 7) setTimeout(() => { hint("Schwupp! Wer kommt denn da?"); next("Weiter ▶"); }, 500); }); hint("👆 Tippe die Taler an und zähle mit!"); }
+      else if (x.act === "mampf") act("🪶 Hau ab, Mampf!", () => { pic.querySelector(".zg-mampf").classList.add("weg"); tone([300, 600], 0.06); speak("Hau ab, Mampf!"); next(); });
+      else if (x.act === "sacks") { const doneS = []; const wire = () => pic.querySelectorAll(".zg-sack").forEach(s0 => s0.addEventListener("click", () => { doneS.push(+s0.dataset.i); pic.innerHTML = zgSvg("otti", { done: doneS }); tone([500 + doneS.length * 60], 0.05); speak(doneS.length === 1 ? "Ein Häufchen." : doneS.length < 4 ? "Noch ein Häufchen." : "Vier Häufchen!"); if (doneS.length === 4) next(); else wire(); }));
+        pic.innerHTML = zgSvg("otti", { done: doneS }); wire(); hint("👆 Tippe die Säckchen an!"); }
+      else if (x.act === "five") { let c = 0; const lab = []; const wire = () => pic.querySelectorAll(".zg-heap").forEach(h => h.addEventListener("click", () => { const i = +h.dataset.i; if (lab[i]) return; c++; lab[i] = c * 5; pic.innerHTML = zgSvg("haeufchen", { lab }); tone([500 + c * 80], 0.06); speak(String(c * 5));
+          if (c === 4) { txt.innerHTML += `<div class="zg-mal">5 + 5 + 5 + 5 = 20<br><b>4 · 5 = 20</b></div>`; speak("Fünf, zehn, fünfzehn, zwanzig! Vier mal fünf ist zwanzig."); next(); } else wire(); }));
+        pic.innerHTML = zgSvg("haeufchen", { lab }); wire(); hint("👆 Tippe ein Häufchen nach dem anderen an!"); }
+      else if (x.act === "q") { row.remove(); choiceTask(stage, { opts: x.q.map(([t, c]) => ({ label: t, cls: "numopt", correct: c, wrongText: "Schau noch einmal genau auf das Bild." })), factor: 1, okText: x.ok, okSpeak: x.ok }); }
+      else if (x.act === "end") act("🪶 Hau ab, Mampf!", () => { pic.querySelector(".zg-mampf").classList.add("weg"); speak("Hau ab, Mampf! Jetzt hilfst du Polly. Merk dir: Sind in jeder Gruppe gleich viele, darf ich mal rechnen.");
+        txt.innerHTML = `<b>Jetzt hilfst du Polly!</b> Auf den nächsten Inseln zählst du ihre Schätze mit dem Zauberwort.<p class="zm-merk">Sind in jeder Gruppe gleich viele, darf ich <b>MAL</b> rechnen. MAL schreibe ich als Punkt: <b class="malpunkt">·</b></p>`; next("Fertig ✓"); });
+      return;
+    }
+    if (x.kind === "zgfrage") {
+      task("Fragen zur Geschichte");
+      if (x.first) { const c = el("div", "card zg-text", `<b>📖 Kurz erzählt:</b> ${ZG_SUMMARY}`); stage.appendChild(c); }
+      stage.appendChild(el("div", "zg-wrap sm", zgSvg(x.sc, x.sc === "otti" ? { done: [0, 1, 2, 3] } : {}))); stage.appendChild(el("div", "card mq", x.q));
+      choiceTask(stage, { opts: x.opts.map((t, i) => ({ label: t, correct: i === 0, wrongText: "Erinnere dich an die Geschichte. Tippe auf 🔊, dann hörst du sie noch einmal kurz." })), factor: 2, okText: x.opts[0], okSpeak: x.opts[0].replace(/[🐢🦀🐬]/gu, "") });
+      say((x.first ? "Hier ist die Geschichte noch einmal kurz: " + ZG_SUMMARY + " Jetzt die Frage: " : "") + x.q);
+      L.speakNow = () => speak(ZG_SUMMARY + " " + x.q); return;
+    }
+    if (x.kind === "zgorder") {
+      task("Bring die Bilder in die richtige Reihenfolge!");
+      if (x.first) stage.appendChild(el("div", "card zg-text", `<b>📖 Kurz erzählt:</b> ${ZG_SUMMARY}`));
+      const box = el("div", "zg-order"); let k = 0;
+      shuffle(x.o.slice()).forEach(n => { const b = el("button", "zg-ob", zgSvg(n, n === "otti" ? { done: [0, 1, 2, 3] } : {}, "mini") + `<small>${ZG_NAME[n]}</small>`); b.addEventListener("click", () => { if (L.locked || b.classList.contains("on")) return;
+        if (n === x.o[k]) { k++; b.classList.add("on"); b.dataset.k = k; tone([420 + k * 70], 0.05); if (k === x.o.length) { L.locked = true; award(b, 3); hint(praise() + " Genau so war es!", true); speak("Genau so war die Geschichte!"); done(1500); } }
+        else miss(b, "Was ist vorher passiert? Denk an die Geschichte: Schiff, Truhe, Zählen, Mampf, Oma Otti, Häufchen, Flut, Schule."); }); box.appendChild(b); });
+      stage.appendChild(box); say((x.first ? ZG_SUMMARY + " " : "") + "Tippe die Bilder in der richtigen Reihenfolge an. Was ist zuerst passiert?"); return;
+    }
+    if (x.kind === "zgcloze") {
+      task("Ergänze den Satz aus der Geschichte!");
+      stage.appendChild(el("div", "card mq", x.t.replace("___", "<span class=\"gap\">___</span>")));
+      choiceTask(stage, { opts: x.opts.map((t, i) => ({ label: t, correct: i === 0, wrongText: "Erinnere dich an die Geschichte von Polly." })), factor: 3, okText: x.t.replace("___", x.opts[0]), okSpeak: x.t.replace("___", x.opts[0].replace(/[·,○]/g, "")) });
+      say(x.t.replace("___", "Lücke")); return;
+    }
+  }
+  const ZG_LEVEL = { id: "geschichte", name: "Pollys Geschichte", icon: "📖", color: "#c1121f", task: () => "Polly und das Zauberwort MAL",
+    intro: (d) => ["Hör dir die Geschichte von Polly an und mach mit!", "Fragen zur Geschichte: Was weißt du noch?", "Bilder ordnen und Sätze ergänzen."][DK.indexOf(d)] || "Bilder ordnen und Sätze ergänzen.",
+    ex: () => "🦜 Polly · 🐢 Oma Otti · 🪶 Mampf", say: (d) => ["Hör dir die Geschichte von Polly an und mach mit!", "Was weißt du noch von Pollys Geschichte?", "Bring die Bilder in die richtige Reihenfolge."][DK.indexOf(d)] || "",
+    build(d) { return zgItems(d === "experte" ? "schwer" : d); }, render: zgRender,
+    explain: () => ({ html: `<p>${ZG_SUMMARY}</p><p class="zm-merk">Sind in jeder Gruppe gleich viele, darf ich <b>MAL</b> rechnen. MAL schreibe ich als Punkt: <b class="malpunkt">·</b></p>`, say: ZG_SUMMARY }) };
   const ZAUBERMAL = [
+    ZG_LEVEL,
     zmLevel("gleich", "Gleich viele?", "🪶", "#8d99ae", ["Sind in jedem Häufchen gleich viele Taler? Nur dann geht das Zauberwort.", "Schau genau: Manchmal fehlt nur ein Taler!", "Mehr Häufchen – war Mampf da?"], "👍 Zauberwort geht · 👎 Mampf war da"),
     zmLevel("satz", "Der Schatz-Satz", "💬", "#e0a400", ["Sag den Schatz-Satz: „3 Säckchen mit je 4 Talern“.", "Erst die Häufchen zählen, dann die Taler in einem.", "Vorsicht: Die Sätze sehen sich ähnlich!"], "3 Säckchen mit je 4 Talern"),
     zmLevel("plus", "Plus-Aufgabe", "➕", "#2a9d8f", ["Zähle alle Taler zusammen: 4 + 4 + 4.", "Schreib die ganze Plusaufgabe.", "Viele Häufchen – die Plusaufgabe wird lang!"], "4 + 4 + 4 = <b>12</b>"),
