@@ -18,3 +18,5 @@ Jede Insel hat drei Stufen (leicht, mittel, schwer), jedes Kapitel eine Schatzin
 Das Spiel startet jedes Mal bei 0 und speichert keine Daten der Spieler.
 
 Die Schreibschrift für ganze Wörter nutzt die Schrift „Playwrite DE LA“ (Copyright 2023 The Playwrite Project Authors, SIL Open Font License 1.1), eingebettet in index.html.
+
+- Burg Neuerburg (hinter der Schule): Die echte Neuerburg und das Mittelalter, Aufgaben für Klasse 1 bis 4 wählbar

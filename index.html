@@ -867,6 +867,7 @@ body.schach { --deep: #174d33; --sea: #3a9d68; --shallow: #a6e3ad; --shadow: rgb
   background: #3a9d68; background-image: linear-gradient(180deg, #c8f0c0 0%, #7fd28a 30%, #3fa663 66%, #1f6f47 100%); background-attachment: fixed; }
 body.schach #scrPlay .stage { background: rgba(255, 252, 240, .2); }
 body.schach .taskrow .task { background: rgba(10, 60, 40, .4); }
+.qroom.burg-r { background: linear-gradient(160deg, #e8cfb8, #9c6b5c 60%, #6e3f31); --edge: #4a2a20; }
 .qroom.schach-r { background: linear-gradient(160deg, #b9ecae, #3a9d68 60%, #1f6f47); --edge: #134a30; }
 .facade .flap .chesshot, .facade .flap .posthot { pointer-events: auto; cursor: pointer; }
 .posthot .postring { opacity: 0; transition: opacity .2s; } .posthot:hover .postring, .posthot:focus-visible .postring { opacity: 1; } .posthot:focus { outline: none; }
@@ -1321,6 +1322,18 @@ body.otter .tank { background: #4ca7d6; border-color: #eefbe6; outline-color: #7
 .sa-tlist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .sa-tlist span { background: #d8f3dc; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; }
 .gsvg.sa-zs { width: min(520px, 94vw); }
 .sa-panel { width: 100%; box-sizing: border-box; } @media (max-width: 600px) { .sa-panel { grid-template-columns: 1fr; max-width: 92vw; } }
+.diffs.klassen, .sheet .diffs.klassen { grid-template-columns: repeat(4, minmax(0, 1fr)); } .diff.k1 { background: #2a9d8f; box-shadow: 0 5px 0 #1d6f65; } .diff.k2 { background: #3a86ff; box-shadow: 0 5px 0 #2560c0; } .diff.k3 { background: #f77f00; box-shadow: 0 5px 0 #b35c00; } .diff.k4 { background: #9b5de5; box-shadow: 0 5px 0 #6c3bb0; }
+.badge.k1 { background: #2a9d8f; } .badge.k2 { background: #3a86ff; } .badge.k3 { background: #f77f00; } .badge.k4 { background: #9b5de5; }
+.bu-fact { max-width: 720px; margin: 0 auto 10px; display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; background: #fff8e7; } .bu-fact.big { font-size: clamp(19px, 2.8vw, 24px); } .bu-ico { font-size: 1.5em; line-height: 1; }
+.bu-q { max-width: 720px; margin: 0 auto 10px; } .bu-picw { display: flex; justify-content: center; margin-bottom: 10px; } .bu-plan { width: min(400px, 88vw); height: auto; border-radius: 18px; box-shadow: 0 6px 16px var(--shadow); } .bu-plan.sm { width: min(260px, 70vw); }
+.bu-pic { width: min(220px, 60vw); height: auto; border-radius: 16px; } .bu-picopt .bu-pic, .bu-picopt .bu-wap { width: min(150px, 36vw); height: auto; } .bu-wap { width: 90px; height: auto; }
+.bu-bigopt { font-size: clamp(46px, 9vw, 64px); min-width: 110px; } .bu-long { font-size: 16px; text-align: left; max-width: 640px; }
+.bu-ord { display: flex; flex-direction: column; gap: 8px; max-width: 560px; margin: 0 auto; } .bu-ob { position: relative; text-align: left; padding: 12px 14px 12px 50px; border-radius: 14px; border: 3px solid #e5d6b3; background: #fffdf5; font: 800 16px var(--font); color: #17324a; cursor: pointer; }
+.bu-ob.on { border-color: #2a9d8f; background: #e3f7f2; } .bu-ob.on::before { content: attr(data-k); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 14px; background: #2a9d8f; color: #fff; font: 900 16px/28px var(--font); text-align: center; }
+.bu-multi { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin: 0 auto 12px; } .bu-mo { border: 3px solid #e5d6b3; background: #fffdf5; border-radius: 16px; padding: 10px 14px; font: 800 17px var(--font); color: #17324a; cursor: pointer; } .bu-mo.emo { font-size: 48px; padding: 6px 16px; }
+.bu-mo.on { border-color: #2a9d8f; background: #e3f7f2; box-shadow: 0 0 0 4px rgba(42,157,143,.3); } .bu-mo.miss { border-color: #e63946; opacity: .6; }
+.burghot { position: absolute; z-index: 3; border: 0; background: transparent; cursor: pointer; padding: 0; } .burghot span { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; background: #fff8e7; color: #17324a; border: 3px solid #6b4226; border-radius: 12px; padding: 2px 10px; font: 900 clamp(11px, 1.4vw, 16px) var(--font); box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.burghot:hover span, .burghot:focus-visible span { background: #ffd166; } .burghot:focus { outline: none; }
 /* Lernwerkstatt: eigenes Türkis, Bennos Biberbau */
 body.werk .sky { display: block; }
 body.werk .rays, body.werk #bubbles { display: none; }
@@ -1557,7 +1570,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <button class="padgo" id="mvIn">🚪 Rein!</button>
       <button class="padb" id="mvD" aria-label="Treppe runter">▼</button><button class="padb" id="mvR" aria-label="Nach rechts">▶</button>
     </div>
-    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
+    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
   </section>
 
   <!-- HOME -->
@@ -1565,7 +1578,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.14 · Sachrechnen, Zirkel, Geodreieck</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.15 · Burg Neuerburg und Mittelalter</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -1686,7 +1699,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     leicht: { icon: "🪶", label: "Leicht", mult: 1 },
     mittel: { icon: "🪵", label: "Mittel", mult: 1.5 },
     schwer: { icon: "🪨", label: "Schwer", mult: 2 },
-    experte: { icon: "⚓", label: "Experte", mult: 4 }
+    experte: { icon: "⚓", label: "Experte", mult: 4 },
+    k1: { icon: "1️⃣", label: "Klasse 1", mult: 1 }, k2: { icon: "2️⃣", label: "Klasse 2", mult: 1 }, k3: { icon: "3️⃣", label: "Klasse 3", mult: 1.5 }, k4: { icon: "4️⃣", label: "Klasse 4", mult: 2 }
   };
   // Münzen pro Aufgabe als Text: 1½ statt 1,5
   const multText = (m) => (Math.floor(m) || "") + (m % 1 ? "½" : "");
@@ -1905,6 +1919,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Lernwerkstatt: eigener Raum für alle Klassen – Schreibschrift richtig trainieren und das Einmaleins; mit Benno, dem Biber, Belohnung: Bennos Biberbau
     werk: { id: "werk", name: "Lernwerkstatt", room: "Lernwerkstatt", hero: "Benno", emo: "🦫", goes: "läuft", go: "laufen", place: "Biberbau", inPlace: "in deinem Biberbau", forPlace: "für deinen Biberbau",
       shopTitle: "🦫 Bennos Biberbau", chest: "Bennos Werkzeugkiste", start: "✏️", art: "benno", klasse: "die Lernwerkstatt", conf: ["⭐", "✨", "✒️", "✖️", "🪵", "🎉"], buyConf: ["✨", "⭐", "🪵"] },
+    // Burg Neuerburg (hinter der Schule auf dem Berg): echte Burg und Mittelalter, Klassenstufe 1–4 wählbar; mit Rudi, dem Burgraben
+    burg: { id: "burg", name: "Burg Neuerburg", room: "Burg Neuerburg", hero: "Rudi", emo: "🏰", goes: "fliegt", go: "fliegen", place: "Burghof", inPlace: "auf deinem Burghof", forPlace: "für deinen Burghof",
+      shopTitle: "🏰 Rudis Burghof", chest: "Rudis Schatzkiste", start: "🏰", art: "rudi", klasse: "die Burg", conf: ["⭐", "✨", "🏰", "🛡️", "👑", "🎉"], buyConf: ["✨", "⭐"] },
     // Otterklasse (1. Klasse): Zahlenraum bis 20 mit Olli, dem Otter; Belohnung: Ollis Bach
     otter: { id: "otter", name: "Ollis Spielplatz", room: "Otterklasse", hero: "Olli", emo: "🦦", goes: "schwimmt", go: "schwimmen", place: "Bach", inPlace: "in deinem Bach", forPlace: "für deinen Bach",
       shopTitle: "🦦 Ollis Bach", chest: "Ollis Schatzkiste", start: "🪨", art: "olli", klasse: "die Otterklasse", conf: ["🦦", "⭐", "✨", "💧", "🐟", "🎉"], buyConf: ["💧", "✨", "⭐"] }
@@ -1924,13 +1941,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       btn: (n, pr) => pr ? "🥜 Nochmal knacken" : `🥜 ${n === 1 ? "Nuss" : "Nüsse"} knacken`,
       allTitle: "Alle Nüsse geknackt!", part: (p, n) => `${p} von ${n} Nüssen sind geknackt.`, retry: "Knack die harten Nüsse und versuch es nochmal!" }
   };
-  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo;
+  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo; SHELL.burg = SHELL.polly;
   const SH = () => SHELL[W.id];
   const isBird = () => W.id !== "nemo";
   const birdHTML = (sz) => `<span class="pi" style="width:${sz};height:${sz}">${artSVG(W.art || "polly")}</span>`;
   function setWorld(id) {
     W = WORLDS[id] || WORLDS.nemo;
-    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter"); document.body.classList.toggle("werk", W.id === "werk");
+    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter" || W.id === "burg"); document.body.classList.toggle("burg", W.id === "burg"); document.body.classList.toggle("werk", W.id === "werk");
     document.querySelectorAll(".mascot").forEach(m => { m.innerHTML = isBird() ? birdHTML("1.05em") : W.emo; m.classList.toggle("polly-m", isBird()); });
     $("homeTitle").textContent = W.room; $("aquaTitle").textContent = W.shopTitle;
     $("mapHint").textContent = `Tippe auf eine Insel – ${W.hero} ${W.goes} hin!`;
@@ -10820,6 +10837,164 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     saLevel("pruefen", "Überprüfen", "✅", "#43aa8b", ["Tipp 5: Kann das Ergebnis stimmen?", "Überschlag: Runde und rechne im Kopf.", "Welches Ergebnis kann stimmen?"], "3 · 1,50 € ≈ 4,50 € – nicht 45 €!"),
     saLevel("geschichte", "Rechnung und Frage", "💬", "#d1495b", ["Welche Frage passt zur Rechnung?", "Plus, minus, mal – welche Frage passt?", "Rechnungen mit zwei Schritten."], "4 · 4,00 € → Eintritt für 4 Kinder")
   ];
+  /* ======================= Burg Neuerburg: Burg-Insel und Mittelalter-Insel =======================
+     Statt leicht/mittel/schwer wählen die Kinder ihre Klassenstufe 1–4 (KK). Erst kommt ein kurzer Wissenstext
+     (Klasse 1 und 2: wird automatisch vorgelesen), dann eine Frage. Fakten zur echten Neuerburg bei Niederbreitbach
+     nach KuLaDig (LVR) und „Burgen und Schlösser“. */
+  const KK = ["k1", "k2", "k3", "k4"];
+  const dkOf = (ch) => ch && ch.klassen ? KK : DK;
+  const KL = (d) => ({ k1: 1, k2: 2, k3: 3, k4: 4 }[d] || 2);
+  const JAHR = new Date().getFullYear();
+  // Schemazeichnung einer Burg; hl = hervorgehobener Teil (rot)
+  function burgPlan(hl, small) {
+    const c = (k, base) => k === hl ? "#e63946" : base, sw = (k) => k === hl ? 6 : 3;
+    return `<svg viewBox="0 0 400 260" class="bu-plan${small ? " sm" : ""}" role="img" aria-label="Zeichnung einer Burg"><rect width="400" height="260" rx="18" fill="#dff1fb"/>
+      <path d="M0 214 Q120 196 200 206 T400 200 V260 H0 Z" fill="#8cc56a"/>
+      <path d="M40 230 Q200 250 360 230 L360 246 Q200 262 40 246 Z" fill="${c("graben", "#4aa8d8")}" stroke="#17324a" stroke-width="${sw("graben")}"/>
+      <rect x="60" y="120" width="280" height="96" fill="${c("ringmauer", "#b8a58c")}" stroke="#17324a" stroke-width="${sw("ringmauer")}"/>
+      <path d="M60 120 ${Array.from({ length: 14 }, (_, i) => `h10 v-12 h10 v12`).join(" ")}" fill="${c("zinnen", "#a8957c")}" stroke="#17324a" stroke-width="${sw("zinnen")}"/>
+      <rect x="230" y="40" width="60" height="176" fill="${c("bergfried", "#9c7a64")}" stroke="#17324a" stroke-width="${sw("bergfried")}"/><path d="M226 40 h68 l-34 -30 Z" fill="${c("bergfried", "#7a4d40")}" stroke="#17324a" stroke-width="${sw("bergfried")}"/><rect x="252" y="80" width="14" height="22" rx="7" fill="#2a1712"/>
+      <rect x="90" y="84" width="110" height="80" fill="${c("palas", "#d9c5a0")}" stroke="#17324a" stroke-width="${sw("palas")}"/><path d="M84 84 h122 l-14 -26 h-94 Z" fill="${c("palas", "#b5432a")}" stroke="#17324a" stroke-width="${sw("palas")}"/>${[104, 136, 168].map(x => `<rect x="${x}" y="104" width="16" height="22" rx="3" fill="#ffd166" stroke="#17324a" stroke-width="2"/>`).join("")}
+      <path d="M170 216 V184 a20 20 0 0 1 40 0 V216 Z" fill="${c("tor", "#5e3a24")}" stroke="#17324a" stroke-width="${sw("tor")}"/>
+      <path d="M170 218 L150 246 H230 L210 218 Z" fill="${c("bruecke", "#a0522d")}" stroke="#17324a" stroke-width="${sw("bruecke")}"/><path d="M175 182 L150 238 M205 182 L230 238" stroke="#495057" stroke-width="2.5"/>
+      <g><ellipse cx="310" cy="196" rx="18" ry="7" fill="${c("brunnen", "#6c757d")}" stroke="#17324a" stroke-width="${sw("brunnen")}"/><rect x="292" y="196" width="36" height="16" fill="${c("brunnen", "#8d99ae")}" stroke="#17324a" stroke-width="${sw("brunnen")}"/><path d="M296 196 V174 H324 V196 M310 174 V188" stroke="#5e3a24" stroke-width="3" fill="none"/></g>
+      <text x="44" y="38" font-size="30">☁️</text></svg>`;
+  }
+  // die Neuerburg früher und heute (Ruine)
+  const burgGanz = () => `<svg viewBox="0 0 200 160" class="bu-pic" role="img" aria-label="Burg"><rect width="200" height="160" rx="16" fill="#dff1fb"/><path d="M0 140 Q100 100 200 140 V160 H0 Z" fill="#6dbb58"/><rect x="40" y="70" width="120" height="70" fill="#b8a58c" stroke="#17324a" stroke-width="3"/><path d="M40 70 ${Array.from({ length: 6 }, () => "h10 v-10 h10 v10").join(" ")}" fill="#a8957c" stroke="#17324a" stroke-width="3"/><rect x="110" y="24" width="36" height="116" fill="#9c7a64" stroke="#17324a" stroke-width="3"/><path d="M106 24 h44 l-22 -18 Z" fill="#7a4d40" stroke="#17324a" stroke-width="3"/><path d="M84 140 V118 a14 14 0 0 1 28 0 V140 Z" fill="#5e3a24"/><path d="M128 6 v-12" stroke="#17324a" stroke-width="2"/><path d="M128 -6 h14 v8 h-14" fill="#e63946"/></svg>`;
+  const burgRuine = () => `<svg viewBox="0 0 200 160" class="bu-pic" role="img" aria-label="Ruine"><rect width="200" height="160" rx="16" fill="#dff1fb"/><path d="M0 140 Q100 100 200 140 V160 H0 Z" fill="#6dbb58"/><path d="M40 140 V96 L52 90 L60 104 L74 92 V140 Z" fill="#b8a58c" stroke="#17324a" stroke-width="3"/><path d="M110 140 V40 L122 34 L130 46 L146 30 V140 Z" fill="#9c7a64" stroke="#17324a" stroke-width="3"/><path d="M150 140 V112 L160 118 L166 108 V140 Z" fill="#b8a58c" stroke="#17324a" stroke-width="3"/>${[[84, 134], [96, 138], [176, 136], [30, 138]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#a8957c" stroke="#17324a" stroke-width="2"/>`).join("")}<text x="60" y="132" font-size="20">🌿</text><text x="128" y="136" font-size="18">🌿</text></svg>`;
+  const fuenfeck = () => `<svg viewBox="0 0 200 180" class="bu-pic" role="img" aria-label="Grundriss des Bergfrieds mit fünf Ecken"><rect width="200" height="180" rx="16" fill="#fffdf5"/><path d="M100 18 L170 70 L150 156 H50 L30 70 Z" fill="#c9b49a" stroke="#17324a" stroke-width="4"/>${[[100, 18], [170, 70], [150, 156], [50, 156], [30, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#e63946"/>`).join("")}<text x="100" y="104" text-anchor="middle" font-size="15" font-weight="900" fill="#17324a">Bergfried</text><text x="100" y="122" text-anchor="middle" font-size="12" fill="#17324a">von oben</text></svg>`;
+  const wappen = (c1, c2, emo) => `<svg viewBox="0 0 100 120" class="bu-wap" role="img" aria-label="Wappen"><path d="M10 10 H90 V60 Q90 100 50 114 Q10 100 10 60 Z" fill="${c1}" stroke="#17324a" stroke-width="4"/><path d="M50 10 V114 Q10 100 10 60 V10 Z" fill="${c2}"/><path d="M10 10 H90 V60 Q90 100 50 114 Q10 100 10 60 Z" fill="none" stroke="#17324a" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-size="36">${emo}</text></svg>`;
+  // Aufgaben: q = Frage mit Antworten [Text, richtig], tf = stimmt / stimmt nicht, ord = in die richtige Reihenfolge tippen, num = Zahl eintragen, multi = alle passenden antippen
+  const Q = (f, q, opts, o) => Object.assign({ kind: "bq", f, q, opts }, o || {});
+  const TF = (f, s, yes, why) => ({ kind: "bq", f, q: `Stimmt das? „${s}“`, opts: [["✅ Stimmt", yes], ["❌ Stimmt nicht", !yes]], why });
+  const ORD = (f, q, items) => ({ kind: "bord", f, q, items });
+  const NUM = (f, q, ans, unit, why, o) => Object.assign({ kind: "bnum", f, q, ans, unit, why }, o || {});
+  const MULTI = (f, q, items) => ({ kind: "bmulti", f, q, items });
+  const BURG_Q = {
+    k1: () => [
+      Q("Hoch oben auf einem Berg im Wald steht eine alte Burg. Sie heißt Neuerburg. Unsere Schule hat ihren Namen von dieser Burg.", "Wo steht die Neuerburg?", [["⛰️🌲 Auf einem Berg im Wald", true], ["🏖️ Am Meer", false], ["🏙️ In einer großen Stadt", false]], { pic: burgGanz() }),
+      Q("Eine Burg hat dicke Mauern und einen hohen Turm. Dort wohnten früher Ritter.", "Welches Bild zeigt eine Burg?", [["🏰", true], ["🏠", false], ["⛺", false]], { big: true }),
+      Q("Burgen wurden aus Steinen gebaut. Steine sind hart und stark. So waren die Menschen in der Burg geschützt.", "Woraus ist die Burg gebaut?", [["🪨 Steine", true], ["🧸 Stoff", false], ["🍬 Bonbons", false]]),
+      NUM("Der höchste Turm einer Burg heißt Bergfried. Der Bergfried der Neuerburg ist etwas Besonderes: Er hat fünf Ecken! Zähle die roten Punkte.", "Wie viele Ecken hat der Turm?", 5, "Ecken", "Tippe beim Zählen auf jeden roten Punkt.", { pic: fuenfeck(), opts: [4, 5, 6] }),
+      Q("Früher wohnten auf der Burg Ritter, Mägde, Knechte und ihre Kinder.", "Wer hat früher auf der Burg gewohnt?", [["🛡️ Ritter", true], ["👩‍🚀 Astronauten", false], ["🦖 Dinosaurier", false]]),
+      Q("Die Neuerburg ist sehr, sehr alt. Heute ist sie eine Ruine. Das heißt: Viele Mauern sind kaputt und eingestürzt.", "Welches Bild zeigt die Neuerburg heute?", [[burgRuine(), true], [burgGanz(), false]], { pics: true }),
+      Q("Unten im Tal fließt ein Bach. Er heißt Fockenbach und fließt in den Fluss Wied.", "Was fließt unten im Tal?", [["💧 Ein Bach", true], ["🚂 Ein Zug", false], ["🛣️ Eine Autobahn", false]])
+    ],
+    k2: () => [
+      Q("Die Neuerburg liegt bei Niederbreitbach. Sie steht auf einem steilen Felsen über dem Tal. Unsere Schule ist nach ihr benannt.", "Bei welchem Ort liegt die Neuerburg?", [["Niederbreitbach", true], ["Berlin", false], ["Hamburg", false]], { pic: burgGanz() }),
+      Q("Die Burg wurde vor sehr langer Zeit gebaut: um das Jahr 1170. Das ist über 850 Jahre her!", "Wann wurde die Neuerburg gebaut?", [["um 1170", true], ["2020", false], ["1990", false]]),
+      NUM("Der Bergfried ist der höchste und stärkste Turm der Burg. Der Bergfried der Neuerburg hat 5 Ecken und 3 Stockwerke.", "Wie viele Stockwerke hat der Bergfried?", 3, "Stockwerke", "Lies noch einmal: … und … Stockwerke.", { opts: [2, 3, 5] }),
+      Q("Rund um die Burg lief eine dicke Mauer. Sie heißt Ringmauer, weil sie wie ein Ring um die Burg geht.", "Wie heißt der rote Teil?", [["Ringmauer", true], ["Bergfried", false], ["Graben", false]], { pic: burgPlan("ringmauer") }),
+      Q("Vor der Burg war ein tiefer Graben. So kamen Feinde nur schwer an die Burg heran.", "Wie heißt der rote Teil?", [["Graben", true], ["Ringmauer", false], ["Tor", false]], { pic: burgPlan("graben") }),
+      Q("Heute ist die Neuerburg eine Ruine. Man darf nicht hineingehen. Man kann sie nur von außen anschauen.", "Darf man heute in die Burg hineingehen?", [["Nein, nur von außen anschauen", true], ["Ja, jeden Tag", false]], { pic: burgRuine() }),
+      Q("Im Dorfmuseum in Niederbreitbach steht ein Modell der Burg. Daran sieht man, wie sie früher aussah.", "Wo kann man ein Modell der Burg sehen?", [["🏛️ Im Dorfmuseum", true], ["🦁 Im Zoo", false], ["🏊 Im Schwimmbad", false]])
+    ],
+    k3: () => [
+      Q("Die Neuerburg ist die Ruine einer Höhenburg. Sie liegt etwa 2,5 km östlich von Niederbreitbach, ungefähr 250 Meter hoch auf einem steilen Felsen über dem Fockenbachtal. Der Fockenbach fließt in die Wied.", "Warum baute man Burgen auf hohe, steile Felsen?", [["Man sah Feinde früh und sie kamen schwer hinauf.", true], ["Weil dort mehr Sonne scheint.", false], ["Weil es unten keine Steine gab.", false]], { pic: burgGanz() }),
+      Q("Gebaut wurde die Neuerburg um 1170 von Ludwig II. Er war Landgraf von Thüringen, ein sehr mächtiger Adliger.", "Wer ließ die Neuerburg bauen?", [["Landgraf Ludwig II. von Thüringen", true], ["Die alten Römer", false], ["Die Gemeinde Niederbreitbach", false]]),
+      NUM("Die Burg wurde um das Jahr 1170 gebaut.", `Wie alt ist die Burg ${JAHR} ungefähr?`, JAHR - 1170, "Jahre", `Rechne ${JAHR} − 1170.`),
+      Q("Der Bergfried hat fünf Ecken. Eine Spitze zeigt nach Osten zur Vorburg. Von dort konnten Feinde angreifen, von den anderen Seiten schützte der steile Fels.", "Warum zeigt eine Spitze des Turms zur Angriffsseite?", [["Steine und Geschosse prallen an der Spitze besser ab.", true], ["Damit der Turm schöner aussieht.", false], ["Damit man dort die Fahne aufhängt.", false]], { pic: fuenfeck() }),
+      NUM("In der Vorburg ist eine Zisterne in den Felsen gehauen. Darin sammelte man Regenwasser. Sie ist 11 m lang und 4 m breit.", "Wie viele Meter läuft man einmal um die Zisterne herum?", 30, "m", "Zwei lange und zwei kurze Seiten: 11 + 4 + 11 + 4."),
+      Q("Ein Halsgraben ist ein tiefer Graben, der eine Burg auf einem Bergrücken vom Berg trennt. Vor der Neuerburg war er etwa 5 Meter tief.", "Was ist ein Halsgraben?", [["Ein tiefer Graben, der die Burg vom Berg trennt", true], ["Ein Schal für Ritter", false], ["Ein Weg zum Brunnen", false]], { pic: burgPlan("graben") }),
+      Q("Heute gehört die Ruine der Fürstenfamilie zu Wied. Ein Mann aus Niederbreitbach pachtet sie und kümmert sich um sie.", "Wem gehört die Ruine heute?", [["Der Fürstenfamilie zu Wied", true], ["Unserer Schule", false], ["Dem Land Bayern", false]])
+    ],
+    k4: () => [
+      ORD("Die Geschichte der Neuerburg in Kürze: Um 1170 ließ Landgraf Ludwig II. von Thüringen die Burg bauen. 1250 gab Gräfin Mechthild von Sayn sie an das Erzstift Köln. Ab 1290 hieß ein kölnisches Verwaltungsgebiet „Amt Neuerburg“. Ab dem 17. Jahrhundert verfiel die Burg, bis 1850 wurden die Reste abgetragen. 1945 wurde die Ruine im Krieg beschädigt, ab 1946 wieder aufgebaut.", "Ordne den Zeitstrahl: Was geschah zuerst?",
+        ["um 1170: Bau durch Ludwig II. von Thüringen", "1250: Gräfin Mechthild gibt die Burg an Köln", "ab 1290: Amt Neuerburg", "bis 1850: Reste werden abgetragen", "ab 1946: Wiederaufbau der Ruine"]),
+      NUM("Um 1170 wurde die Burg gebaut, 1250 gab Gräfin Mechthild von Sayn sie an das Erzstift Köln.", "Wie viele Jahre liegen dazwischen?", 80, "Jahre", "Rechne 1250 − 1170."),
+      Q("Ein Jahrhundert sind 100 Jahre. Die Jahre 1101 bis 1200 sind das 12. Jahrhundert.", "In welchem Jahrhundert wurde die Neuerburg gebaut (um 1170)?", [["im 12. Jahrhundert", true], ["im 11. Jahrhundert", false], ["im 17. Jahrhundert", false]]),
+      Q("Ab 1290 war die Neuerburg Mittelpunkt eines Amtes, also eines Verwaltungsgebiets. Der Amtssitz war Niederbreitbach. Das Gebiet entspricht ungefähr der heutigen Verbandsgemeinde Waldbreitbach.", "Was war das „Amt Neuerburg“?", [["Ein Verwaltungsgebiet, das nach der Burg benannt war", true], ["Ein Büro im Bergfried", false], ["Ein Ritterturnier", false]]),
+      NUM("Die Zisterne in der Vorburg ist 11 m lang und 4 m breit.", "Wie viele Quadratmeter Boden hat die Zisterne?", 44, "m²", "Fläche: Länge mal Breite, also 11 · 4."),
+      TF("Erhalten sind heute der fünfeckige Bergfried mit drei Geschossen, die Ringmauer und die Vorburg. Das Wohngebäude ist verschwunden.", "Von der Neuerburg steht heute noch der Bergfried.", true, "Der fünfeckige Bergfried ist erhalten."),
+      TF("Nach 1600 begann der Verfall. Bis 1850 ließ der Fürst zu Wied die Reste der Gebäude abtragen.", "Die Neuerburg wurde nie beschädigt und ist vollständig erhalten.", false, "Sie verfiel, wurde abgetragen und 1945 beschädigt – heute ist sie eine Ruine.")
+    ]
+  };
+  const MA_Q = {
+    k1: () => [
+      MULTI("Das Mittelalter ist sehr lange her. Damals gab es keinen Strom, keine Autos und keine Handys.", "Tippe alles an, was es im Mittelalter schon gab!", [["🕯️", true], ["🐴", true], ["🪣", true], ["📱", false], ["🚗", false], ["💡", false]]),
+      Q("Abends gab es kein elektrisches Licht. Man zündete Kerzen und Fackeln an.", "Womit machte man im Mittelalter Licht?", [["🕯️", true], ["💡", false], ["🔦", false]], { big: true }),
+      Q("Ritter ritten auf Pferden. Andere Leute gingen zu Fuß oder fuhren mit einem Karren.", "Womit reiste ein Ritter?", [["🐴", true], ["🚗", false], ["✈️", false]], { big: true }),
+      Q("Wasser kam nicht aus dem Wasserhahn. Man holte es mit einem Eimer aus dem Brunnen.", "Wo holte man Wasser?", [["Brunnen", true], ["Wasserhahn", false], ["Getränkemarkt", false]], { pic: burgPlan("brunnen", true), say: true, plain: [["🪣 Aus dem Brunnen", true], ["🚰 Aus dem Wasserhahn", false], ["🛒 Aus dem Supermarkt", false]] }),
+      Q("Ein Ritter hatte ein Wappen auf seinem Schild. So erkannte man ihn auch in einer Rüstung.", "Welches Bild ist ein Wappen?", [[wappen("#1f6fd1", "#ffd166", "🦁"), true], ["🚦", false], ["🏁", false]], { pics: true }),
+      Q("Ein Ritter trug eine Rüstung aus Metall, einen Helm und ein Schild.", "Was trägt ein Ritter?", [["🛡️ Schild", true], ["🎒 Schulranzen", false], ["🩱 Badeanzug", false]]),
+      Q("Der Bäcker backte Brot im Ofen. Das Brot war das wichtigste Essen.", "Was backte der Bäcker?", [["🍞", true], ["🍕", false], ["🍟", false]], { big: true })
+    ],
+    k2: () => [
+      MULTI("Im Mittelalter gab es keinen Strom. Man kochte über dem Feuer und schrieb mit einer Feder.", "Tippe alles an, was es im Mittelalter schon gab!", [["🕯️ Kerze", true], ["🪶 Schreibfeder", true], ["🗡️ Schwert", true], ["🐓 Hühner", true], ["📺 Fernseher", false], ["🚲 Fahrrad", false], ["⚽ Fußball aus Leder", false], ["🧊 Kühlschrank", false]]),
+      Q("Der Schmied arbeitete mit Feuer, Hammer und Amboss. Er machte Hufeisen, Nägel und Schwerter.", "Wer machte Hufeisen?", [["⚒️ der Schmied", true], ["🍞 der Bäcker", false], ["🧵 der Weber", false]]),
+      Q("Der Müller mahlte das Korn in der Mühle zu Mehl. Daraus backte der Bäcker Brot.", "Was machte der Müller?", [["Er mahlte Korn zu Mehl.", true], ["Er baute Häuser.", false], ["Er nähte Kleider.", false]]),
+      Q("Über den Burggraben führte eine Zugbrücke. Bei Gefahr zog man sie mit Ketten hoch.", "Wie heißt der rote Teil?", [["Zugbrücke", true], ["Burgtor", false], ["Zinnen", false]], { pic: burgPlan("bruecke") }),
+      Q("Oben auf der Mauer waren Zinnen. Dahinter konnten sich die Wächter verstecken.", "Wie heißt der rote Teil?", [["Zinnen", true], ["Bergfried", false], ["Graben", false]], { pic: burgPlan("zinnen") }),
+      Q("Im Palas wohnte die Familie des Burgherrn. Dort gab es einen großen Saal für Feste.", "Wie heißt der rote Teil?", [["Palas", true], ["Brunnen", false], ["Zugbrücke", false]], { pic: burgPlan("palas") }),
+      Q("Ein Junge, der Ritter werden sollte, kam mit 7 Jahren als Page auf eine fremde Burg. Dort lernte er Reiten und gutes Benehmen.", "Mit wie vielen Jahren wurde ein Junge Page?", [["mit 7 Jahren", true], ["mit 1 Jahr", false], ["mit 30 Jahren", false]])
+    ],
+    k3: () => [
+      ORD("So wurde man Ritter: Mit 7 Jahren kam ein Junge als Page auf eine Burg. Mit 14 Jahren wurde er Knappe und half einem Ritter. Mit etwa 21 Jahren bekam er den Ritterschlag.", "Bring die Ausbildung zum Ritter in die richtige Reihenfolge!", ["Page (mit 7 Jahren)", "Knappe (mit 14 Jahren)", "Ritterschlag (mit etwa 21 Jahren)"]),
+      Q("Im Mittelalter gab es Stände: Ganz oben stand der König. Darunter kamen die Adligen, zum Beispiel Grafen und Ritter, und die Geistlichen, zum Beispiel Bischöfe und Mönche. Die meisten Menschen waren Bauern.", "Welche Gruppe war am größten?", [["die Bauern", true], ["die Könige", false], ["die Ritter", false]]),
+      Q("Die Bauern bestellten die Felder. Einen Teil der Ernte mussten sie dem Grundherrn abgeben. Das nennt man Abgaben.", "Was mussten die Bauern dem Grundherrn geben?", [["einen Teil ihrer Ernte", true], ["ihre Pferde und Rüstungen", false], ["nichts", false]]),
+      Q("In Klöstern lebten Mönche und Nonnen. Sie beteten, arbeiteten und schrieben Bücher mit einer Gänsefeder von Hand ab. Ein Buch abzuschreiben dauerte oft viele Monate.", "Warum waren Bücher im Mittelalter so wertvoll?", [["Sie wurden mühsam von Hand abgeschrieben.", true], ["Sie waren aus Gold.", false], ["Es gab nur ein einziges Buch.", false]]),
+      Q("In den Städten gab es Märkte. Handwerker eines Berufs schlossen sich zu einer Zunft zusammen. Die Zunft legte zum Beispiel Preise und die Ausbildung fest.", "Was ist eine Zunft?", [["Ein Zusammenschluss von Handwerkern eines Berufs", true], ["Ein Turm in der Stadtmauer", false], ["Ein Fest auf der Burg", false]]),
+      TF("Ritter übten den Kampf bei Turnieren. Dabei ritten sie mit stumpfen Lanzen aufeinander zu.", "Bei einem Turnier übten Ritter den Kampf.", true, "Turniere waren Wettkämpfe zum Üben."),
+      TF("Im Winter war es in der Burg kalt und dunkel. Nur wenige Räume hatten einen Kamin.", "In einer Burg war es im Winter immer schön warm.", false, "Nur wenige Räume konnte man heizen – es war oft kalt.")
+    ],
+    k4: () => [
+      NUM("Das Mittelalter ist die Zeit von etwa 500 bis 1500 nach Christus.", "Wie viele Jahre dauerte das Mittelalter ungefähr?", 1000, "Jahre", "Rechne 1500 − 500."),
+      ORD("Zeitalter folgen aufeinander: Zuerst die Steinzeit, dann die Zeit der Römer, dann das Mittelalter, danach die Neuzeit – und dann unsere Zeit heute.", "Ordne die Zeitalter von früher nach heute!", ["Steinzeit", "Römerzeit", "Mittelalter", "Neuzeit", "heute"]),
+      Q("Im Lehnswesen gab der König Land als „Lehen“ an Adlige. Dafür versprachen sie ihm Treue und halfen ihm im Krieg. Die Adligen gaben wiederum Land an Ritter weiter.", "Was bekam ein Adliger vom König als Lehen?", [["Land", true], ["eine Krone", false], ["ein Buch", false]]),
+      NUM("Viele Bauern mussten den „Zehnten“ abgeben: von 10 Säcken Korn einen Sack.", "Ein Bauer erntet 70 Säcke Korn. Wie viele Säcke muss er abgeben?", 7, "Säcke", "Von je 10 Säcken einer: 70 : 10."),
+      NUM("Ein Mönch schrieb jeden Tag 2 Seiten ab.", "Wie viele Tage brauchte er für ein Buch mit 300 Seiten?", 150, "Tage", "Rechne 300 : 2."),
+      TF("Gelehrte im Mittelalter wussten schon, dass die Erde eine Kugel ist. Dass damals alle an eine Scheibe glaubten, ist ein Irrtum aus späterer Zeit.", "Im Mittelalter glaubten alle Menschen, die Erde sei eine Scheibe.", false, "Gelehrte wussten, dass die Erde rund ist."),
+      Q("Woher wissen wir heute etwas über das Mittelalter? Aus alten Urkunden und Büchern, aus Burgruinen wie der Neuerburg und aus Funden im Boden, zum Beispiel Scherben oder Münzen.", "Was ist KEINE Quelle für das Mittelalter?", [["ein Zeichentrickfilm von heute", true], ["eine alte Urkunde", false], ["eine Burgruine", false]])
+    ]
+  };
+  function buItems(set, d) { return (set[d] || set.k2)().map((x, k) => Object.assign({ lab: (x.q || "").replace(/^Stimmt das\? /, "").slice(0, 40), k }, x)); }
+  function buRender(x, stage, d) {
+    const kl = KL(d), f = kl <= 2 ? 1 : kl === 3 ? 1.5 : 2, task = (t) => { $("taskText").textContent = t; };
+    task(x.q.length > 60 ? (x.kind === "bord" ? "Bring in die richtige Reihenfolge!" : x.kind === "bnum" ? "Rechne!" : "Lies und antworte!") : x.q);
+    const card = el("div", "card bu-fact" + (kl <= 2 ? " big" : ""), `<span class="bu-ico">${kl <= 2 ? "👂" : "📜"}</span><span>${x.f}</span>`); stage.appendChild(card);
+    if (x.pic) stage.appendChild(el("div", "bu-picw", x.pic));
+    if (x.q.length > 60) stage.appendChild(el("div", "card mq bu-q", x.q));
+    const sayAll = x.f + " " + x.q.replace(/„|“/g, "");
+    L.speakNow = () => speak(sayAll);
+    if (kl <= 2) { const k = L.pos; setTimeout(() => { if (L.pos === k && stage.isConnected && !L.locked) speak(sayAll); }, 450); }
+    if (x.kind === "bq") {
+      const opts = kl === 1 && x.plain ? x.plain : x.opts;
+      choiceTask(stage, { opts: opts.map(([t, c]) => ({ label: t, cls: x.pics ? "bu-picopt" : x.big ? "bu-bigopt" : t.length > 34 ? "bu-long" : "", correct: c, wrongText: x.why && !c ? x.why : "Lies (oder hör) den Text oben noch einmal genau." })), factor: f,
+        okText: x.why || "", okSpeak: kl <= 2 ? "Richtig!" : "Richtig! " + (x.why || "") });
+      return;
+    }
+    if (x.kind === "bnum") {
+      if (x.opts) { choiceTask(stage, { opts: x.opts.map(v => ({ label: String(v), cls: "numopt", correct: v === x.ans, wrongText: x.why })), factor: f, okText: `${x.ans} ${x.unit}`, okSpeak: `${x.ans} ${x.unit}.` }); return; }
+      const col = mathRow(stage, null);
+      padTask(col, { maxLen: 4, layout: eqLayout([{ t: [{ a: x.ans }, { t: x.unit, c: "tag" }] }]), say: sayAll, factor: f, why: () => x.why, okText: `${x.why.replace(/^Rechne /, "").replace(/\.$/, "")} → ${x.ans} ${x.unit}`, okSay: `${x.ans} ${x.unit === "m²" ? "Quadratmeter" : x.unit === "m" ? "Meter" : x.unit}.` });
+      return;
+    }
+    if (x.kind === "bord") {
+      const box = el("div", "bu-ord"); let k = 0;
+      shuffle(x.items.map((t, i) => [t, i])).forEach(([t, i]) => { const b = el("button", "bu-ob", t); b.addEventListener("click", () => { if (L.locked || b.classList.contains("on")) return;
+        if (i === k) { k++; b.classList.add("on"); b.dataset.k = k; tone([420 + k * 60], 0.05); if (k === x.items.length) { L.locked = true; award(b, f); hint(praise() + " Die Reihenfolge stimmt!", true); speak("Die Reihenfolge stimmt!"); done(1500); } }
+        else miss(b, `Was kommt davor? Als Nächstes kommt Nummer ${k + 1}. Lies den Text oben noch einmal.`); }); box.appendChild(b); });
+      stage.appendChild(box); return;
+    }
+    if (x.kind === "bmulti") {
+      const box = el("div", "bu-multi"), sel = new Set();
+      x.items.forEach(([t, c], i) => { const b = el("button", "bu-mo" + (t.length <= 3 ? " emo" : ""), t); b.addEventListener("click", () => { if (L.locked) return; b.classList.toggle("on"); b.classList.remove("miss"); sel.has(i) ? sel.delete(i) : sel.add(i); if (kl <= 2) speak(t.replace(/^\S+\s/, "")); }); box.appendChild(b); });
+      stage.appendChild(box); const ok = el("button", "big-btn", "Fertig ✓"); stage.appendChild(ok);
+      ok.addEventListener("click", () => { if (L.locked) return; const wrong = [...sel].filter(i => !x.items[i][1]), missing = x.items.map((it, i) => it[1] && !sel.has(i) ? i : -1).filter(i => i >= 0);
+        if (!wrong.length && !missing.length) { L.locked = true; award(ok, f); hint(praise() + " Genau das gab es schon im Mittelalter!", true); speak("Super! Genau das gab es schon im Mittelalter."); done(1500); }
+        else { wrong.forEach(i => { box.children[i].classList.remove("on"); box.children[i].classList.add("miss"); sel.delete(i); }); miss(box, wrong.length ? "Das gab es im Mittelalter noch nicht: Es braucht Strom oder einen Motor." : "Es fehlt noch etwas. Was brauchte man ohne Strom?"); if (kl <= 2) speak(wrong.length ? "Das gab es noch nicht." : "Es fehlt noch etwas."); } });
+      return;
+    }
+  }
+  const buLevel = (id, name, icon, color, set, intro, ex) => ({ id, name, icon, color, task: (d) => name, klassen: true,
+    intro: (d) => intro[KK.indexOf(d)] || intro[1], ex: () => ex, say: (d) => intro[KK.indexOf(d)] || intro[1],
+    build(d) { return buItems(set, KK.includes(d) ? d : d === "leicht" ? "k1" : d === "mittel" ? "k2" : "k4"); }, render: buRender,
+    explain: (x) => ({ html: x ? `<p>${x.f}</p>` : "", say: x ? x.f : "" }) });
+  const BURGLEVELS = [
+    buLevel("neuerburg", "Die echte Neuerburg", "🏰", "#9c6b5c", BURG_Q, ["Hör zu: Was weißt du über unsere Burg?", "Lies und lerne: Wie sah die Neuerburg aus?", "Lies die Sachtexte zur Neuerburg und rechne mit.", "Die Geschichte der Neuerburg: Zeitstrahl, Jahrhunderte, Rechnen."], "🏰 um 1170 · Bergfried mit 5 Ecken"),
+    buLevel("mittelalter", "Im Mittelalter", "⚔️", "#7b4fc9", MA_Q, ["Hör zu: Wie lebten die Menschen früher?", "Berufe und Burgteile im Mittelalter.", "Ritter, Bauern, Mönche: Wer lebte wie?", "Zeitalter, Lehnswesen, Rechnen und Quellen."], "🕯️ 🐴 🛡️ 🪶")
+  ];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -10871,6 +11046,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["senkrecht", "schwer", 1], ["parallel", "schwer", 2], ["vierecke", "schwer", 2], ["kreis", "mittel", 2], ["dreh", "schwer", 2]] },
     { id: "sachrechnen", world: "eule", name: "Sachrechnen", title: "Sach-Inseln", sub: "Tipps zum Lösen", icon: "🧭", ready: true, levels: SACHRECHNEN, award: "Sachrechen-Profi", hunter: "Sach", noExpert: true,
       bonusPlan: [["daten", "schwer", 1], ["einschritt", "schwer", 1], ["schritte", "schwer", 1], ["zeit", "schwer", 1], ["pruefen", "schwer", 1], ["geschichte", "schwer", 1]] },
+    { id: "burg", world: "burg", klassen: true, name: "Burg Neuerburg", title: "Burg-Inseln", sub: "Unsere Burg und das Mittelalter", icon: "🏰", ready: true, levels: BURGLEVELS, award: "Burg-Forscher", hunter: "Burg", noExpert: true,
+      bonusShort: "Gemischte Fragen zur Burg und zum Mittelalter – dann öffnet sich Rudis Schatztruhe!", bonusPlan: [["neuerburg", "k3", 3], ["mittelalter", "k3", 3]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
       bonusPlan: [["kern", "schwer", 2], ["geteilt", "mittel", 2], ["geteilt", "schwer", 1], ["luecke", "schwer", 2], ["kniff", "schwer", 1], ["gross", "mittel", 2], ["sach", "schwer", 1]] },
     // ---- Schachschule (auf der kleinen Schach-Insel vor der Schule, mit dem Schachpferd Hopsi) ----
@@ -11266,10 +11443,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (!Array.isArray(S.savanne)) { S.savanne = []; changed = true; }
     if (changed) save();
   })();
-  const islandDone = (ch, li) => DK.some(d => S.stars[skey(ch, li, d)] > 0);
+  const islandDone = (ch, li) => dkOf(ch).some(d => S.stars[skey(ch, li, d)] > 0);
   const perfectCount = (ch) => ch.levels.filter((_, li) => S.perfect[pkey(ch, li)]).length;
   const bonusOpen = (ch) => ch.levels.length > 0 && perfectCount(ch) === ch.levels.length;
-  const starTotal = (ch) => ch.levels.reduce((a, _, li) => a + DK.reduce((b, d) => b + (S.stars[skey(ch, li, d)] || 0), 0), 0);
+  const starTotal = (ch) => ch.levels.reduce((a, _, li) => a + dkOf(ch).reduce((b, d) => b + (S.stars[skey(ch, li, d)] || 0), 0), 0);
 
   // Bilder für den Laden: eigene Zeichnungen, alle im gleichen Stil, Tiere schauen nach rechts
   const OL = 'stroke="#17324a" stroke-opacity=".72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
@@ -11758,6 +11935,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   SHOP_O.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
   const SHOP_O_NEU = SHOP_O.filter(w => w.c !== "alt");
   // Bennos Biberbau (Lernwerkstatt): Waldsachen und Tiere aus Eddies Laden als eigene Kopien (S.biber)
+  ART.rudi = `<path d="M30 70 L8 90 L22 92 L14 100 L40 80 Z" fill="#2b2d42" ${OL}/><ellipse cx="50" cy="62" rx="26" ry="24" fill="#3d405b" ${OL}/><path d="M34 58 Q50 86 74 66 Q62 92 40 84 Z" fill="#2b2d42"/><circle cx="58" cy="34" r="18" fill="#3d405b" ${OL}/>
+    <path d="M72 32 L96 40 L72 46 Z" fill="#ffb703" ${OL}/>${EYE(62, 30, 4.5)}<path d="M44 20 L48 6 L54 16 L60 4 L64 16 L70 8 L70 22 Z" fill="#ffd60a" stroke="#c9971f" stroke-width="2"/><path d="M42 84 v10 m-4 0 h8 M56 84 v10 m-4 0 h8" stroke="#ffb703" stroke-width="3.5" stroke-linecap="round"/>`;
   const SHOP_W = SHOP_E.map(w => Object.assign({}, w, { id: "w_" + w.id, w: "werk" }));
   SHOP_W.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
   const treasureOf = (ch) => TREASURES.find(t => t.ch === (ch.treasureAs || ch.rulesAs || ch.id));
@@ -12030,7 +12209,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     seaDefs(svg, cfg.pid);
     const rnd = seeded(cfg.seed || 11);
     const free = (x, y, k) => !cfg.nodes.some(n => Math.hypot(n.x - x, n.y - y) < n.r * k);
-    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter";
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg";
     const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot ? "" : "wv w" + k }, svg));
     if (ot) drawBachland(svg, cfg, rnd, free);
     if (jun) {   // Pollys Dschungel: Farne, Palmen, Blüten und Tiere statt Wellen
@@ -12114,7 +12293,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const g = sv("g", { class: "isl", transform: `translate(${n.x} ${n.y})`, tabindex: "0", role: "button", "aria-label": n.aria || n.label }, svg);
     const r = n.r, P = cfg.pid, U = (id) => `url(#${P}-${id})`;
     const rnd = seeded(i * 37 + (cfg.seed || 1) * 7 + 11), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
-    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter";
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg";
     if (sav || jun || ot) {   // Savanne: rote Erde · Dschungel: Lichtung mit Waldboden · Bach: Lichtung mit Kiesweg – mit Schatten statt Lagune und Strand
       sv("ellipse", { cy: r * 0.16, rx: r * 1.18, ry: r * 0.86, fill: jun ? "rgba(4,30,14,.3)" : ot ? "rgba(20,70,30,.22)" : "rgba(110,62,12,.22)" }, g);
       if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
@@ -12484,6 +12663,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "loewe") return renderHomeLoewe();
     if (W.id === "werk") return renderHomeWerk();
     if (W.id === "otter") return renderHomeOtter();
+    if (W.id === "burg") return renderHomeBurg();
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Nemo schwimmen?` : S.name ? `Hallo ${S.name}! Wohin soll Nemo schwimmen?` : "Wohin soll Nemo schwimmen?";
     updateFoot(); freiHello();
@@ -12675,6 +12855,24 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: [[0, 1, ""], [0, 2, dn(A)], [2, 3, dn(B)], P ? [3, 4, dn(C)] : [3, 4, dn(C)]], at: S.homeAtW == null ? 0 : S.homeAtW, label: "Lernwerkstatt", seed: 17, nemo: 64, wrapBig: true, clouds: 2 });
     setCoins(false);
   }
+  // Karte der Burg: zurück zur Schule und die Burg-Inseln (Neuerburg, Mittelalter)
+  function renderHomeBurg() {
+    const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
+    $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Willkommen auf der Neuerburg!` : S.name ? `Hallo ${S.name}! Willkommen auf der Neuerburg!` : "Willkommen auf der Neuerburg!";
+    updateFoot(); freiHello(); show("scrHome");
+    const P = portrait(), B = CHAPTERS.find(c => c.id === "burg");
+    const pos = P ? { hof: [170, 1020], b: [400, 420], w: 600, h: 1200, r0: 110, river: [[600, 760], [380, 820], [160, 760], [0, 820]] } : { hof: [200, 470], b: [860, 330], w: 1200, h: 640, r0: 116, river: [[-20, 560], [300, 600], [620, 560], [960, 600], [1220, 570]] };
+    const enter = (i) => { CH = B; S.homeAtB = i; save(); swimTo(i, renderMap); };
+    const nodes = [
+      { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.75, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
+        deco: [[-0.55, -0.26, "🌳", 0.44]], tap: (i) => { S.homeAtB = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
+      { x: pos.b[0], y: pos.b[1], r: pos.r0, icon: "🏰", grass: "#cdeac0", label: "Burg Neuerburg", big: true, sub: starTotal(B) ? `⭐ ${starTotal(B)}/${B.levels.length * KK.length * 3}` : "✨ Neu: Wähle deine Klasse!", subGold: !starTotal(B), next: !starTotal(B),
+        deco: [[-0.6, -0.24, "🌲", 0.42], [0.6, -0.22, "⚔️", 0.32]], aria: "Burg-Inseln: die echte Neuerburg und das Mittelalter", ch: B, tap: enter }
+    ];
+    if (FREI) freiLock(nodes);
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(B) ? "done" : ""]], at: S.homeAtB == null ? 0 : S.homeAtB, label: "Wiedtal mit der Neuerburg", seed: 23, nemo: 64, wrapBig: true, clouds: 2, river: pos.river, bachDeco: 12 });
+    setCoins(false);
+  }
   // Karte der Otterklasse: Ollis Bach mit dem Laden, Zahlen bis 20, Rechnen bis 20
   function renderHomeOtter() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
@@ -12827,9 +13025,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const open = bonusOpen(CH), pc = perfectCount(CH);
     const pol = isBird(), eu = W.id === "eule", sc = W.id === "schach", nodes = [{ ...lay.pts[0], r: 44 * k, icon: W.start, label: "Start", grass: eu ? "#d9cdf2" : sc ? "#f6e7c8" : pol ? "#c6eba6" : "#cfe8f2", aria: "Start", tap: (i) => swimTo(i) }];
     CH.levels.forEach((lv, li) => {
-      const st = DK.reduce((a, d) => a + (S.stars[skey(CH, li, d)] || 0), 0);
-      nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, iconFont: lv.iconFont, iconScale: lv.iconFont ? 0.7 : undefined, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${DK.length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
-        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : eu ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
+      const st = dkOf(CH).reduce((a, d) => a + (S.stars[skey(CH, li, d)] || 0), 0);
+      nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, iconFont: lv.iconFont, iconScale: lv.iconFont ? 0.7 : undefined, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${dkOf(CH).length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
+        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : eu || W.id === "burg" ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
         tap: (i) => { S.at = S.at || {}; S.at[CH.id] = i; save(); swimTo(i, () => islandSheet(li)); } });
     });
     nodes.push({ ...lay.pts[n + 1], r: 64 * k, icon: S.bonus[CH.id] ? "👑" : "🎁", grass: "#e9c46a", label: "Schatzinsel", fog: !open, fogIcon: "🔒",
@@ -12852,8 +13050,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const lv = CH.levels[li];
     openSheet(c => {
       sheetTop(c, lv.icon, lv.name, `Insel ${li + 1} von ${CH.levels.length}`);
-      const row = el("div", "diffs");
-      DK.forEach(d => {
+      const row = el("div", "diffs" + (CH.klassen ? " klassen" : ""));
+      if (CH.klassen) c.appendChild(el("p", "note", "In welche Klasse gehst du? Die Aufgaben passen zu deiner Klasse."));
+      dkOf(CH).forEach(d => {
         const st = S.stars[skey(CH, li, d)] || 0, m = DIFFS[d].mult;
         const b = el("button", "diff " + d, `<span class="di">${DIFFS[d].icon}</span><span class="dl">${DIFFS[d].label}</span><span class="ds">${st ? "⭐".repeat(st) : "–"}</span><span class="dc">${multText(m)} ${m === 1 ? "Münze" : "Münzen"}</span>`);
         b.setAttribute("aria-label", `${lv.name}, ${DIFFS[d].label}`);
@@ -13681,7 +13880,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("certName").textContent = who || "Du";
     $("certAward").textContent = (CH.award || "Profi") + "!";
     const d = new Date();
-    $("certInfo").textContent = `${S.coins} Münzen · ${starTotal(CH)} von ${CH.levels.length * DK.length * 3} Sternen · ${d.toLocaleDateString("de-DE")}`;
+    $("certInfo").textContent = `${S.coins} Münzen · ${starTotal(CH)} von ${CH.levels.length * dkOf(CH).length * 3} Sternen · ${d.toLocaleDateString("de-DE")}`;
     show("scrCert"); confetti(); sfxWin();
   }
 
@@ -13940,6 +14139,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // vordere Baumkronen verdecken den Fuß der Burg
     s += crown(kx - 6, 60 + dy, 16, PAL[3]) + crown(kx + 5, 48 + dy, 12, PAL[5 % PAL.length]);
     for (let x = kx + 10; x <= pr + 22; x += 15) s += crown(x + (R() - .5) * 5, Math.max(hy(x) + 14, 70 + dy) + (R() - .5) * 5, 11 + R() * 6, pick());
+    s += `<rect class="burgbau" x="${kx - 30}" y="${kt - 80}" width="${pr - kx + 60}" height="${kb - kt + 110}" fill="transparent"/>`;
     return s + `</g>`;
   }
   // Wolken, Bäume hinter dem Haus, Klettergerüst im Hof
@@ -14093,6 +14293,22 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       $("postSend").onclick = (e) => send(k, [], ta.value.trim().slice(0, 400), e.currentTarget);
     }
   }
+  // Die Burg auf dem Berg ist ein Knopf: dorthin fliegt man zu den Burg-Inseln
+  function placeBurgHot(wrap) {
+    const stg = wrap.querySelector(".schstage"), r0 = stg && stg.querySelector(".burgbau"); if (!r0) return;
+    requestAnimationFrame(() => { const a = stg.getBoundingClientRect(), b = r0.getBoundingClientRect(); if (!a.width || !b.width) return;
+      const btn = el("button", "burghot", "<span>🏰 Zur Burg</span>"); btn.setAttribute("aria-label", "Zur Burg Neuerburg fliegen");
+      Object.assign(btn.style, { left: ((b.left - a.left) / a.width * 100) + "%", top: ((b.top - a.top) / a.height * 100) + "%", width: (b.width / a.width * 100) + "%", height: (b.height / a.height * 100) + "%" });
+      btn.addEventListener("click", (e) => { e.stopPropagation(); goBurg(); }); stg.appendChild(btn); });
+  }
+  function goBurg() {
+    if (busy() || entering) return;
+    if (walking) { walking.skip = true; return; }
+    tone([392, 523, 659, 784], 0.07); speak("Auf zur Burg Neuerburg!");
+    entering = true;
+    const kid = $("schKidOut") && $("schKidOut").querySelector(".kid"); if (kid && !reducedMotion()) kid.classList.add("hello");
+    setTimeout(() => { entering = false; if (current === "scrWorld") enterWorld("burg"); }, reducedMotion() ? 0 : 700);
+  }
   // Kleine Schach-Insel im Meer vor der Schule: ein Schachbrett zum Antippen – dort ist die Schachschule.
   // Sie gehört zur untersten Klappe und ragt unten über das Bild hinaus (deshalb dort overflow: visible).
   const ISLE = [1085, 950], CHESS_AT = [ISLE[0] - 152, ISLE[1] + 16];   // CHESS_AT: hier landet der Held auf der Schach-Insel
@@ -14217,6 +14433,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     kidAt(hero.x, FLOORS[hero.floor]);
     if (!inside) { $("schKidOut").innerHTML = kidSVG(S.fig == null ? 0 : S.fig); kidOutAt(outX, outY); $("schFac").addEventListener("click", () => goIn()); }
     wrap.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => goRoom(d.dataset.room)));
+    if (!inside) placeBurgHot(wrap);
     const ph = wrap.querySelector(".facade .posthot");
     if (ph) { ph.addEventListener("click", (e) => { e.stopPropagation(); openPost(); }); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openPost(); } }); }
     const hot = wrap.querySelector(".facade .chesshot");
@@ -14419,6 +14636,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   function enterWorld(id) { setWorld(id); tone(id === "polly" ? [660, 880, 990] : [520, 660], 0.08); if (id === "loewe" && S.homeAtL == null) speak("Hallo! Ich bin Lino, der Löwe. Willkommen in der Löwenklasse! Hier hörst du genau hin und lernst die ersten Buchstaben."); if (id === "werk" && S.homeAtW == null) speak("Hallo! Ich bin Benno, der Biber. Willkommen in der Lernwerkstatt! Hier trainierst du die Schreibschrift und das Einmaleins.");
     if (id === "otter" && S.homeAtO == null) speak("Hallo! Ich bin Olli, der Otter. Willkommen in der Otterklasse! Hier entdeckst du die Zahlen bis 20.");
+    if (id === "burg" && S.homeAtB == null) speak("Krah! Ich bin Rudi, der Burgrabe. Willkommen auf der Neuerburg! Hier lernst du unsere echte Burg und das Mittelalter kennen.");
     if (id === "schach" && S.homeAtS == null) speak("Willkommen in der Schachschule! Ich bin Hopsi, das Schachpferd."); renderHome(); }
 
   /* ---------- Freigabe-Link (nur freie Version) ----------
@@ -14520,6 +14738,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   $("goLoewe").addEventListener("click", () => goRoom("loewe"));
   $("goWerk").addEventListener("click", () => goRoom("werk")); $("goOtter").addEventListener("click", () => goRoom("otter"));
   $("goSchach").addEventListener("click", () => goChess());
+  $("goBurgBtn").addEventListener("click", () => { if (inside) { goOut(); setTimeout(goBurg, reducedMotion() ? 0 : 1000); } else goBurg(); });
   $("goOutBtn").addEventListener("click", () => leaveSchool());
   // Buchstaben auch mit der Tastatur (Smartboard, PC) – nur in Schreib-Aufgaben
   document.addEventListener("keydown", (e) => {
