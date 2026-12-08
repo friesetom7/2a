@@ -1,6 +1,6 @@
 # Nemos Spielplatz
 
-Lernspiel für die Klasse 2a mit Hai Nemo: https://friesetom7.github.io/2a/
+Lernspiel für die Klasse 2a (Neugierburg). Den Link zum Spiel gibt es über den QR-Code der Lehrkraft.
 
 - Nomen-Inseln
 - Lernwörter-Inseln
