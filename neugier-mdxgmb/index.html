@@ -787,6 +787,14 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 .ek-polly { position: absolute; left: -16px; top: -22px; }
 .ek-q { font-size: clamp(22px, 4.6vw, 40px); font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ek-q .slotn { color: var(--ink); min-width: 1.8em; }
+.ek-sub { font-size: clamp(12px, 2vw, 16px); font-weight: 800; color: #bde0fe; }
+.ek-sub:empty { display: none; }
+.ek-q.long { font-size: clamp(17px, 3.4vw, 30px); }
+.ek-q.pts { font-size: clamp(18px, 3.4vw, 30px); display: flex; align-items: center; justify-content: center; gap: 4px; }
+.ek-pts { display: inline-flex; flex-direction: column; gap: 4px; vertical-align: middle; }
+.ek-pr { display: flex; gap: 3px; }
+.ek-pr i { width: clamp(9px, 1.7vw, 14px); aspect-ratio: 1; border-radius: 50%; background: #ff5d5d; border: 2px solid #fff; }
+.ek-pr i.g { margin-left: 6px; }
 .ek-say { min-height: 1.2em; font-size: clamp(11px, 1.8vw, 15px); font-weight: 700; color: #ffe8a3; line-height: 1.2; margin-top: 4px; }
 .ek-kid { position: absolute; width: 11.5%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; transition: left .9s ease, top .9s ease; }
 .ek-kid .ek-pic { width: 100%; aspect-ratio: 92 / 148; display: block; }
@@ -1627,7 +1635,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.16 · Eckenrechnen, Wortarten-Rätsel, Helden freischalten</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.17 · Eckenrechnen für Polly, Eddie und Olli</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -9059,37 +9067,75 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     mittel: { t: [4800, 7800], err: 0.15, txt: "Die Computerkinder rechnen schneller und machen weniger Fehler." },
     schwer: { t: [2900, 5000], err: 0.06, txt: "Die Computerkinder sind Rechenprofis: schnell und fast immer richtig!" } };
   const EK_GOAL = 4, EK_POS = [[13, 25], [87, 25], [87, 76], [13, 76]];
-  const EK_TOPIC = { zwanzig: "Plus und Minus bis 20", hundert: "Plus und Minus bis 100", doppelt: "Verdoppeln und Halbieren", mal: "Malaufgaben", mix: "Kunterbunt" };
+  const EK_TOPIC = { zwanzig: "Plus und Minus bis 20", hundert: "Plus und Minus bis 100", doppelt: "Verdoppeln und Halbieren", mal: "Malaufgaben", mix: "Kunterbunt", polly: "Alles von Polly",
+    ozaehlen: "Wie viele?", oplus10: "Plus bis 10", ominus10: "Minus bis 10", overliebt: "Verliebte Zahlen", olli: "Alles von Olli",
+    e1x1: "Einmaleins", egeteilt: "Geteilt", eplus: "Plus und Minus mit großen Zahlen", erunden: "Runden", egross: "Mal und Geteilt mit Nullen", eddie: "Alles von Eddie" };
+  // Punkte in Fünfergruppen, zehn in einer Reihe (Otterklasse: Wie viele?)
+  const ekDots = (n) => `<span class="ek-pts">${Array.from({ length: Math.ceil(n / 10) }, (_, r) => `<span class="ek-pr">${Array.from({ length: Math.min(10, n - r * 10) }, (_, i) => `<i${i === 5 ? ' class="g"' : ""}></i>`).join("")}</span>`).join("")}</span>`;
+  const ekF = (n) => n > 9999 ? fmtN(n) : String(n), ekPM = (a, b, plus) => plus ? { q: `${ekF(a)} + ${ekF(b)}`, s: `${a} plus ${b}`, a: a + b } : { q: `${ekF(a)} − ${ekF(b)}`, s: `${a} minus ${b}`, a: a - b };
+  // „Alles von …“: Aufgaben aus allen Inseln der Klasse
+  const EK_MIXES = { mix: ["zwanzig", "hundert", "doppelt", "mal"], polly: ["zahlen", "plus10", "minus10", "hundert", "schritte", "doppelt", "mal", "zmal"],
+    olli: ["ozaehlen", "oplus10", "ominus10", "overliebt", "zwanzig", "odoppelt"], eddie: ["e1x1", "egeteilt", "eplus", "erunden", "egross", "emillion"] };
+  const EK_GEN = {
+    zwanzig: () => { if (rint(0, 1)) { const a = rint(2, 15); return ekPM(a, rint(1, 20 - a), true); } const a = rint(6, 20); return ekPM(a, rint(1, a - 1), false); },
+    hundert: () => { const k = rint(0, 3);
+      if (k === 0) { const a = rint(2, 9) * 10 + rint(0, 6); return ekPM(a, rint(1, 9 - a % 10), true); }
+      if (k === 1) { const a = rint(11, 79); return ekPM(a, rint(1, Math.floor((99 - a) / 10)) * 10, true); }
+      if (k === 2) { const a = rint(2, 9) * 10 + rint(3, 9); return ekPM(a, rint(1, a % 10), false); }
+      const a = rint(31, 99); return ekPM(a, rint(1, Math.floor(a / 10) - 1) * 10, false); },
+    doppelt: () => { if (rint(0, 1)) { const n = rint(2, 25); return { q: `Doppelt: ${n}`, s: `Das Doppelte von ${n}`, a: 2 * n }; } const n = rint(1, 25) * 2; return { q: `Hälfte: ${n}`, s: `Die Hälfte von ${n}`, a: n / 2 }; },
+    mal: () => { const k = [1, 2, 5, 10, 2, 5, 10, rint(3, 9)][rint(0, 7)], b = rint(1, 10), sw = rint(0, 1), a = sw ? b : k, c = sw ? k : b; return { q: `${a} ${MAL} ${c}`, s: `${a} mal ${c}`, a: a * c }; },
+    // Pollys Inseln
+    zahlen: () => { const k = rint(0, 3), n = rint(11, 89);
+      if (k === 0) return { q: `1 mehr als ${n}`, s: `1 mehr als ${n}`, a: n + 1 };
+      if (k === 1) return { q: `1 weniger als ${n}`, s: `1 weniger als ${n}`, a: n - 1 };
+      if (k === 2) return { q: `10 mehr als ${n}`, s: `10 mehr als ${n}`, a: n + 10 };
+      const z = rint(1, 9), e = rint(0, 9); return { q: `${z} Z ${e} E`, s: `${z} Zehner und ${e} Einer`, a: z * 10 + e }; },
+    plus10: () => { if (rint(0, 1)) { const a = rint(3, 9); return ekPM(a, rint(11 - a, 9), true); } const a = rint(1, 8) * 10 + rint(3, 9); return ekPM(a, rint(10 - a % 10, 9), true); },
+    minus10: () => { if (rint(0, 1)) { const a = rint(11, 17); return ekPM(a, rint(a - 9, 9), false); } const a = rint(2, 9) * 10 + rint(0, 6); return ekPM(a, rint(a % 10 + 1, 9), false); },
+    schritte: () => { if (rint(0, 1)) { const a = rint(11, 69); return ekPM(a, rint(11, 99 - a), true); } const a = rint(40, 99); return ekPM(a, rint(11, a - 10), false); },
+    zmal: () => { const a = rint(2, 5), b = rint(2, 5); return { q: `${a} ${MAL} ${b}`, s: `${a} mal ${b}`, a: a * b }; },
+    // Otterklasse (bis 20)
+    ozaehlen: () => { const n = rint(3, 20); return { q: ekDots(n), html: true, s: "Wie viele Punkte sind es?", a: n }; },
+    oplus10: () => { const a = rint(1, 8); return ekPM(a, rint(1, 10 - a), true); },
+    ominus10: () => { const a = rint(3, 10); return ekPM(a, rint(1, a - 1), false); },
+    overliebt: () => { const a = rint(1, 9); return { q: `${a} + ? = 10`, s: `${a} plus wie viel gleich 10?`, a: 10 - a }; },
+    odoppelt: () => { const n = rint(1, 10); return { q: `${n} + ${n}`, s: `${n} plus ${n}`, a: 2 * n }; },
+    // Eulenklasse (bis 1 Million)
+    e1x1: () => { const a = rint(2, 10), b = rint(2, 10); return { q: `${a} ${MAL} ${b}`, s: `${a} mal ${b}`, a: a * b }; },
+    egeteilt: () => { const b = rint(2, 10), c = rint(2, 10); return { q: `${b * c} : ${b}`, s: `${b * c} geteilt durch ${b}`, a: c }; },
+    eplus: () => { const k = rint(0, 2), pl = !!rint(0, 1);
+      if (k === 0) { const a = rint(2, 8) * 100, b = rint(1, pl ? 9 - a / 100 : a / 100 - 1) * 100; return ekPM(a, b, pl); }
+      if (k === 1) { const a = rint(11, 89) * 100; return ekPM(a, rint(1, 9) * 100, pl); }
+      const a = rint(11, 89) * 1000; return ekPM(a, rint(1, 9) * 1000, pl); },
+    erunden: () => { const st = [10, 100, 1000][rint(0, 2)], w = { 10: "Zehner", 100: "Hunderter", 1000: "Tausender" }[st];
+      let n = rint(st === 1000 ? 1001 : 101, st === 1000 ? 99999 : 9999); if (n % st === 0) n += 3;
+      return { q: `${fmtN(n)} ≈ ?`, sub: `auf ${w} runden`, s: `Runde ${n} auf ${w}`, a: Math.round(n / st) * st }; },
+    egross: () => { const k = rint(0, 2), a = rint(2, 9), b = rint(2, 9);
+      if (k === 0) return { q: `${a} ${MAL} ${b * 100}`, s: `${a} mal ${b * 100}`, a: a * b * 100 };
+      if (k === 1) return { q: `${a * 10} ${MAL} ${b * 10}`, s: `${a * 10} mal ${b * 10}`, a: a * b * 100 };
+      return { q: `${fmtN(a * b * 100)} : ${a}`, s: `${a * b * 100} geteilt durch ${a}`, a: b * 100 }; },
+    emillion: () => { const n = rint(10, 889) * 1000 + rint(0, 9) * 100, k = rint(0, 2);
+      if (k === 0) return { q: `${fmtN(n)} + 1 000`, s: `${n} plus 1000`, a: n + 1000 };
+      if (k === 1) return { q: `${fmtN(n)} − 100`, s: `${n} minus 100`, a: n - 100 };
+      return { q: `${fmtN(n)} + 10 000`, s: `${n} plus 10000`, a: n + 10000 }; }
+  };
   function ekTask(topic) {
-    const t = topic === "mix" ? ["zwanzig", "hundert", "doppelt", "mal"][rint(0, 3)] : topic;
-    if (t === "zwanzig") {
-      if (rint(0, 1)) { const a = rint(2, 15), b = rint(1, 20 - a); return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
-      const a = rint(6, 20), b = rint(1, a - 1); return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b };
-    }
-    if (t === "hundert") {
-      const k = rint(0, 3);
-      if (k === 0) { const a = rint(2, 9) * 10 + rint(0, 6), b = rint(1, 9 - a % 10); return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
-      if (k === 1) { const a = rint(11, 79), b = rint(1, Math.floor((99 - a) / 10)) * 10; return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
-      if (k === 2) { const a = rint(2, 9) * 10 + rint(3, 9), b = rint(1, a % 10); return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b }; }
-      const a = rint(31, 99), b = rint(1, Math.floor(a / 10) - 1) * 10; return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b };
-    }
-    if (t === "doppelt") {
-      if (rint(0, 1)) { const n = rint(2, 25); return { q: `Doppelt: ${n}`, s: `Das Doppelte von ${n}`, a: 2 * n }; }
-      const n = rint(1, 25) * 2; return { q: `Hälfte: ${n}`, s: `Die Hälfte von ${n}`, a: n / 2 };
-    }
-    const k = [1, 2, 5, 10, 2, 5, 10, rint(3, 9)][rint(0, 7)], b = rint(1, 10), sw = rint(0, 1), a = sw ? b : k, c = sw ? k : b;
-    return { q: `${a} ${MAL} ${c}`, s: `${a} mal ${c}`, a: a * c };
+    const t = EK_MIXES[topic] ? EK_MIXES[topic][rint(0, EK_MIXES[topic].length - 1)] : topic;
+    return (EK_GEN[t] || EK_GEN.zwanzig)();
   }
+  const ekHero = () => W.id === "eule" ? "eddie" : W.id === "otter" ? "olli" : "polly";
   function ekRender(x, stage, d) {
-    const me = L, ai = EK_AI[d] || EK_AI.mittel, alive = () => L === me && current === "scrPlay";
+    const me = L, ai = EK_AI[d] || EK_AI.mittel, alive = () => L === me && current === "scrPlay", slow = { otter: 1.35, eule: 1.1 }[W.id] || 1;
+    const fmt = (v) => String(v).length > 4 ? fmtN(v) : String(v);
     $("taskText").textContent = "Wer zuerst richtig rechnet, geht eine Ecke weiter!";
     const myFig = S.fig != null && KIDS[S.fig] ? S.fig : 0, others = shuffle(KIDS.map((_, k) => k).filter(k => k !== myFig)).slice(0, 3);
     const P = [{ k: myFig, name: S.name || "Du", src: "ich" }].concat(others.map((k, i) => ({ k, name: KIDS[k].name, src: "ki", f: [0.88, 1, 1.14][i] })));
     const room = el("div", "ek-room"), board = el("div", "ek-board"), q = el("div", "ek-q"), ans = el("span", "slotn act ek-slot"), say = el("div", "ek-say");
     room.innerHTML = `<svg class="ek-floor" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="62" fill="#f3e2c3"/>${Array.from({ length: 9 }, (_, i) => `<path d="M0 ${6 + i * 7} H100" stroke="#e5cfa6" stroke-width=".5"/>`).join("")}
       <rect x="2" y="2" width="96" height="58" fill="none" stroke="#c9a46a" stroke-width="1.2" rx="2"/>${EK_POS.map((p, i) => `<rect x="${p[0] - 11}" y="${p[1] * 0.62 - 9}" width="22" height="18" rx="4" fill="${["#ffd166", "#8ecae6", "#b5e48c", "#f4a6c1"][i]}" opacity=".75"/>`).join("")}</svg>`;
-    q.appendChild(el("span", "ek-qt", "")); q.appendChild(el("span", null, " = ")); q.appendChild(ans);
-    board.appendChild(el("div", "ek-polly", `<span class="pi" style="width:34px;height:34px">${artSVG("polly")}</span>`)); board.appendChild(q); board.appendChild(say); room.appendChild(board);
+    const sub = el("div", "ek-sub");
+    board.appendChild(el("div", "ek-polly", `<span class="pi" style="width:34px;height:34px">${artSVG(ekHero())}</span>`)); board.appendChild(q); board.appendChild(sub); board.appendChild(say); room.appendChild(board);
     P.forEach((p, i) => {
       p.home = i; p.step = 0;
       p.el = el("div", "ek-kid" + (p.src === "ich" ? " ek-me" : ""), `<span class="ek-pic">${kidIcon(p.k, "100%")}</span><span class="ek-n">${p.src === "ich" ? "Du" : p.name}</span><span class="ek-dots">${"<i></i>".repeat(EK_GOAL)}</span><span class="ek-bub" hidden></span>`);
@@ -9110,30 +9156,35 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     function round() {
       clear(); cur = ekTask(x.topic); typed = ""; tries = 0; open = true; L.locked = false;
       P.forEach(p => { p.out = false; bub(p, ""); });
-      q.querySelector(".ek-qt").textContent = cur.q; ans.textContent = ""; ans.className = "slotn act ek-slot"; say.textContent = ""; board.classList.remove("got");
+      q.innerHTML = ""; ans.textContent = ""; ans.className = "slotn act ek-slot"; say.textContent = ""; board.classList.remove("got"); sub.textContent = cur.sub || "";
+      const txt = (t) => { const e = el("span"); e.textContent = t; q.appendChild(e); };
+      if (cur.html) { q.appendChild(el("span", "ek-qt", cur.q)); txt(" = "); q.appendChild(ans); }
+      else if (cur.q.includes("?")) { const [l, r] = cur.q.split("?"); txt(l); q.appendChild(ans); txt(r); }
+      else { txt(cur.q + " = "); q.appendChild(ans); }
+      q.classList.toggle("long", cur.q.length > 13 && !cur.html); q.classList.toggle("pts", !!cur.html);
       speak(cur.s + "?");
       P.filter(p => p.src === "ki").forEach(p => {
         later(() => { if (open) bub(p, "🤔", "think"); }, 500 + rint(0, 600));
         later(() => {
           if (!open || p.out) return;
           if (Math.random() < ai.err) {
-            const v = Math.max(0, cur.a + [-1, 1, 10, -10, 2][rint(0, 4)]); if (v === cur.a) return win(p);
-            bub(p, String(v), "bad"); p.out = true; tone([260], 0.05); checkAllOut();
+            const st = cur.a >= 1000 ? 100 : 1, v = Math.max(0, cur.a + [-1, 1, 10, -10, 2][rint(0, 4)] * st); if (v === cur.a) return win(p);
+            bub(p, fmt(v), "bad"); p.out = true; tone([260], 0.05); checkAllOut();
           } else win(p);
-        }, Math.round(rint(ai.t[0], ai.t[1]) * p.f));
+        }, Math.round(rint(ai.t[0], ai.t[1]) * p.f * slow));
       });
     }
     function checkAllOut() {
       if (!open || !P.every(p => p.out)) return;
-      open = false; clear(); say.textContent = `Keiner hatte recht. Das Ergebnis ist ${cur.a}.`; ans.textContent = cur.a; speak(`Das Ergebnis ist ${cur.a}.`);
+      open = false; clear(); say.textContent = `Keiner hatte recht. Das Ergebnis ist ${fmt(cur.a)}.`; ans.textContent = fmt(cur.a); speak(`Das Ergebnis ist ${cur.a}.`);
       later(round, 2200);
     }
     function win(p) {
       if (!open) return; open = false; clear();
-      bub(p, String(cur.a), "good"); ans.textContent = cur.a; ans.className = "slotn ok ek-slot"; board.classList.add("got");
+      bub(p, fmt(cur.a), "good"); ans.textContent = fmt(cur.a); ans.className = "slotn ok ek-slot"; board.classList.add("got");
       p.step++; place();
       if (p.src === "ich") { award(ans, 1); say.textContent = "Richtig! Du gehst eine Ecke weiter."; if (p.step < EK_GOAL) speak("Richtig! Eine Ecke weiter."); }
-      else { tone([330, 290], 0.06); say.textContent = `${p.name} war schneller: ${cur.q} = ${cur.a}`; if (p.step < EK_GOAL) speak(`${KIDS[p.k].say} war schneller.`); }
+      else { tone([330, 290], 0.06); say.textContent = `${p.name} war schneller!`; if (p.step < EK_GOAL) speak(`${KIDS[p.k].say} war schneller.`); }
       if (p.step >= EK_GOAL) return end(p);
       later(round, 1900);
     }
@@ -9154,10 +9205,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         const v = +typed; typed = "";
         if (v === cur.a) return win(mine);
         tries++;
-        if (tries >= 2) { mine.out = true; bub(mine, String(v), "bad"); miss(ans, "Schade! Diesmal bist du raus. Gleich kommt die nächste Aufgabe."); ans.textContent = ""; ans.className = "slotn ek-slot"; return checkAllOut(); }
+        if (tries >= 2) { mine.out = true; bub(mine, fmt(v), "bad"); miss(ans, "Schade! Diesmal bist du raus. Gleich kommt die nächste Aufgabe."); ans.textContent = ""; ans.className = "slotn ek-slot"; return checkAllOut(); }
         miss(ans, "Nicht ganz – rechne nochmal!"); ans.textContent = ""; return;
-      } else { if (typed.length >= 3) return; typed = (typed === "0" ? "" : typed) + k; tone([480 + (+k) * 20], 0.03); }
-      ans.textContent = typed;
+      } else { if (typed.length >= String(cur.a).length + 1) return; typed = (typed === "0" ? "" : typed) + k; tone([480 + (+k) * 20], 0.03); }
+      ans.textContent = fmt(typed);
     });
     L.padAns = () => cur && cur.a; L.ekState = () => ({ open, out: mine.out });
     L.speakNow = () => cur && speak(cur.s + "?");
@@ -9168,14 +9219,31 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     say: (d) => `Eckenrechnen mit ${EK_TOPIC[id]}. Wer zuerst richtig rechnet, geht eine Ecke weiter. ${(EK_AI[d] || EK_AI.schwer).txt}`,
     build() { return [{ kind: "ekspiel", topic: id, lab: id }]; }, render: ekRender,
     score(L) { const p = L.ekPlace || 4; return { stars: p === 1 ? 3 : p === 2 ? 2 : 1, perfect: p === 1 && L.mistakes === 0 }; },
-    explain: () => ({ html: `<p><b>Eckenrechnen</b>: Vier Kinder stehen in den vier Ecken. Polly sagt eine Aufgabe.</p><p>Wer zuerst richtig rechnet, darf <b>eine Ecke weiter</b> gehen. Wer zuerst einmal ganz herum ist, gewinnt!</p><p>Wer zweimal falsch rechnet, muss bei dieser Aufgabe aussetzen.</p>`,
+    explain: () => ({ html: `<p><b>Eckenrechnen</b>: Vier Kinder stehen in den vier Ecken. ${W.hero || "Polly"} sagt eine Aufgabe.</p><p>Wer zuerst richtig rechnet, darf <b>eine Ecke weiter</b> gehen. Wer zuerst einmal ganz herum ist, gewinnt!</p><p>Wer zweimal falsch rechnet, muss bei dieser Aufgabe aussetzen.</p>`,
       say: "Eckenrechnen: Wer zuerst richtig rechnet, darf eine Ecke weiter gehen. Wer zuerst einmal ganz herum ist, gewinnt!" }) });
   const ECKEN = [
     ekLevel("zwanzig", "Plus und Minus bis 20", "🏃", "#2a9d8f", "13 + 4 = <b>17</b> · 15 − 6 = <b>9</b>"),
     ekLevel("hundert", "Plus und Minus bis 100", "💨", "#3a86ff", "34 + 5 = <b>39</b> · 72 − 30 = <b>42</b>"),
     ekLevel("doppelt", "Verdoppeln und Halbieren", "🪞", "#7b4fc9", "Doppelt: 14 → <b>28</b> · Hälfte: 30 → <b>15</b>"),
     ekLevel("mal", "Malaufgaben", "✨", "#e0a400", `5 ${MAL} 4 = <b>20</b> · 2 ${MAL} 7 = <b>14</b>`),
-    ekLevel("mix", "Kunterbunt", "🎲", "#e76f51", "Alles gemischt!")
+    ekLevel("mix", "Kunterbunt", "🎲", "#e76f51", "Alles gemischt!"),
+    ekLevel("polly", "Alles von Polly", "🦜", "#c1121f", `Zahlen, über den Zehner, in Schritten, Verdoppeln, MAL …`)
+  ];
+  const ECKEN_O = [
+    ekLevel("ozaehlen", "Wie viele?", "🔴", "#e63946", "●●●●● ●● → <b>7</b>"),
+    ekLevel("oplus10", "Plus bis 10", "➕", "#2a9d8f", "4 + 3 = <b>7</b>"),
+    ekLevel("ominus10", "Minus bis 10", "➖", "#3a86ff", "9 − 4 = <b>5</b>"),
+    ekLevel("overliebt", "Verliebte Zahlen", "💕", "#d1495b", "7 + <b>3</b> = 10"),
+    ekLevel("zwanzig", "Plus und Minus bis 20", "🧮", "#f77f00", "13 + 4 = <b>17</b>"),
+    ekLevel("olli", "Alles von Olli", "🦦", "#3c9d91", "Zählen, Plus, Minus, verliebte Zahlen …")
+  ];
+  const ECKEN_E = [
+    ekLevel("e1x1", "Einmaleins", "✖️", "#7b4fc9", `7 ${MAL} 8 = <b>56</b>`),
+    ekLevel("egeteilt", "Geteilt", "➗", "#3a86ff", "63 : 9 = <b>7</b>"),
+    ekLevel("eplus", "Plus und Minus mit großen Zahlen", "➕", "#2a9d8f", "4 700 + 500 = <b>5 200</b>"),
+    ekLevel("erunden", "Runden", "≈", "#e0a400", "4 368 ≈ <b>4 400</b> (Hunderter)"),
+    ekLevel("egross", "Mal und Geteilt mit Nullen", "0️⃣", "#e76f51", `30 ${MAL} 40 = <b>1 200</b>`),
+    ekLevel("eddie", "Alles von Eddie", "🦉", "#6f4fa0", "Einmaleins, große Zahlen, Runden …")
   ];
 
   /* ======================= Nemos Klasse: Wortarten-Rätsel =======================
@@ -11318,7 +11386,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["gleich", "mittel", 2], ["satz", "mittel", 1], ["plus", "mittel", 1], ["mal", "mittel", 2], ["bild", "schwer", 1], ["alltag", "mittel", 2]] },
     // Das Klassenspiel Eckenrechnen gegen drei Computerkinder (Stufe = wie schnell und sicher die Computerkinder rechnen)
     { id: "ecken", world: "polly", name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, levels: ECKEN, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
-      bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["mix", "schwer", 1]] },
+      bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["polly", "schwer", 1]] },
     // ---- Eulenklasse (Eddie) ----
     { id: "million", world: "eule", name: "Zahlen bis 1 Million", title: "Millionen-Inseln", sub: "Zahlenraum bis 1 000 000", icon: "🔢", ready: true, levels: MILLION, award: "Millionen-Profi", hunter: "Millionen",
       bonusPlan: [["nachbarzahlen", "schwer", 2], ["nachbartausender", "mittel", 2], ["stellenwert", "schwer", 2], ["zahlwoerter", "leicht", 2], ["plaettchen", "schwer", 2], ["zahlenstrahl", "mittel", 2], ["ordnen", "mittel", 1]] },
@@ -11332,6 +11400,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["daten", "schwer", 1], ["einschritt", "schwer", 1], ["schritte", "schwer", 1], ["zeit", "schwer", 1], ["pruefen", "schwer", 1], ["geschichte", "schwer", 1]] },
     { id: "burg", world: "burg", klassen: true, name: "Burg Neuerburg", title: "Burg-Inseln", sub: "Unsere Burg und das Mittelalter", icon: "🏰", ready: true, levels: BURGLEVELS, award: "Burg-Forscher", hunter: "Burg", noExpert: true,
       bonusShort: "Gemischte Fragen zur Burg und zum Mittelalter – dann öffnet sich Rudis Schatztruhe!", bonusPlan: [["neuerburg", "k3", 3], ["mittelalter", "k3", 3]] },
+    { id: "eulecken", world: "eule", levels: ECKEN_E, name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
+      bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["eddie", "schwer", 1]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
       bonusPlan: [["kern", "schwer", 2], ["geteilt", "mittel", 2], ["geteilt", "schwer", 1], ["luecke", "schwer", 2], ["kniff", "schwer", 1], ["gross", "mittel", 2], ["sach", "schwer", 1]] },
     // ---- Schachschule (auf der kleinen Schach-Insel vor der Schule, mit dem Schachpferd Hopsi) ----
@@ -11374,7 +11444,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "zahlen20", world: "otter", name: "Zahlen bis 20", title: "Zahlen-Inseln", sub: "Zahlenraum bis 20", icon: "🔢", ready: true, levels: ZAHLEN20, award: "Zahlen-Otter", hunter: "Zahlen", noExpert: true,
       bonusPlan: [["zaehlen", "mittel", 2], ["zehner", "mittel", 2], ["nachbarn", "mittel", 1], ["vergleich", "mittel", 1], ["ordnen", "mittel", 1], ["zerlegen", "mittel", 2]] },
     { id: "rechnen20", world: "otter", name: "Rechnen bis 20", title: "Rechen-Inseln", sub: "Plus und Minus bis 20", icon: "🧮", ready: true, levels: RECHNEN20, award: "Rechen-Otter", hunter: "Rechen", noExpert: true,
-      bonusPlan: [["plus10", "schwer", 1], ["minus10", "schwer", 1], ["freunde", "mittel", 1], ["analog", "mittel", 1], ["doppel", "mittel", 1], ["ueberplus", "mittel", 2], ["uebermin", "mittel", 2], ["geschichte", "mittel", 1]] }
+      bonusPlan: [["plus10", "schwer", 1], ["minus10", "schwer", 1], ["freunde", "mittel", 1], ["analog", "mittel", 1], ["doppel", "mittel", 1], ["ueberplus", "mittel", 2], ["uebermin", "mittel", 2], ["geschichte", "mittel", 1]] },
+    { id: "otecken", world: "otter", levels: ECKEN_O, name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
+      bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["olli", "schwer", 1]] },
   ];
   let CH = CHAPTERS[0];
 
@@ -13170,8 +13242,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     updateFoot(); freiHello();
     show("scrHome");
     const P = portrait(), S0 = CHAPTERS.find(c => c.id === "mathestart"), A = CHAPTERS.find(c => c.id === "zahlen20"), B = CHAPTERS.find(c => c.id === "rechnen20");
-    const pos = P ? { hof: [170, 2000], bach: [430, 1650], s: [170, 1270], a: [430, 870], b: [170, 450], w: 600, h: 2180, r0: 96, river: [[300, 0], [300, 360], [470, 640], [210, 1060], [460, 1460], [260, 1820], [330, 2180]] }
-                  : { hof: [140, 520], bach: [400, 330], s: [660, 540], a: [920, 270], b: [1190, 520], w: 1330, h: 720, r0: 96, river: [[-20, 250], [240, 300], [400, 360], [560, 420], [800, 380], [1060, 430], [1350, 360]] };
+    const EO = CHAPTERS.find(c => c.id === "otecken");
+    const pos = P ? { hof: [170, 2400], bach: [430, 2050], s: [170, 1670], a: [430, 1270], b: [170, 850], ek: [430, 430], w: 600, h: 2580, r0: 96, river: [[300, 0], [300, 200], [180, 520], [470, 1040], [210, 1460], [460, 1860], [260, 2220], [330, 2580]] }
+                  : { hof: [140, 520], bach: [400, 330], s: [660, 540], a: [920, 270], b: [1190, 520], ek: [1450, 280], w: 1600, h: 720, r0: 96, river: [[-20, 250], [240, 300], [400, 360], [560, 420], [800, 380], [1060, 430], [1320, 380], [1620, 420]] };
     const O = invOf({ w: "otter" }), canBuy = SHOP_O.some(w => w.c !== "alt" && !owned(w) && S.coins >= w.p);
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtO = i; save(); swimTo(i, renderMap); };
@@ -13186,11 +13259,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.a[0], y: pos.a[1], r: pos.r0, icon: "🔢", grass: "#cdeac0", label: "Zahlen bis 20", big: true, sub: starTotal(A) ? chapSub(A) : "Zählen, legen, vergleichen", subGold: !!starTotal(S0) && !starTotal(A), next: !!starTotal(S0) && !starTotal(A),
         deco: [[0.56, -0.26, "🪨", 0.34], [-0.58, -0.2, "🐟", 0.3]], aria: "Zahlen-Inseln: Zahlenraum bis 20", ch: A, tap: enter(A) },
       { x: pos.b[0], y: pos.b[1], r: pos.r0, icon: "🧮", grass: "#ffd6a5", label: "Rechnen bis 20", big: true, sub: starTotal(B) ? chapSub(B) : "Plus und Minus", subGold: !!starTotal(A) && !starTotal(B), next: !!starTotal(A) && !starTotal(B),
-        deco: [[-0.55, -0.28, "🐚", 0.36], [0.58, -0.2, "💧", 0.3]], aria: "Rechen-Inseln: Plus und Minus bis 20", ch: B, tap: enter(B) }
+        deco: [[-0.55, -0.28, "🐚", 0.36], [0.58, -0.2, "💧", 0.3]], aria: "Rechen-Inseln: Plus und Minus bis 20", ch: B, tap: enter(B) },
+      { x: pos.ek[0], y: pos.ek[1], r: pos.r0, icon: "🏃", grass: "#ffd1dc", label: "Eckenrechnen", big: true, sub: starTotal(EO) ? chapSub(EO) : "✨ Neu!", subGold: !starTotal(EO), next: !!starTotal(B) && !starTotal(EO),
+        deco: [[-0.55, -0.28, "🏁", 0.34], [0.58, -0.2, "🌿", 0.3]], aria: "Eckenrechnen: Rechenspiel gegen drei Computerkinder", ch: EO, tap: enter(EO) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""], [2, 3, dn(S0)], [3, 4, dn(A)]], at: S.homeAtO == null ? 0 : S.homeAtO, label: "Ollis Bachtal", seed: 19, nemo: 64, wrapBig: true, clouds: 0, river: pos.river, bachDeco: P ? 16 : 14 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""], [2, 3, dn(S0)], [3, 4, dn(A)], [4, 5, dn(EO)]], at: S.homeAtO == null ? 0 : S.homeAtO, label: "Ollis Bachtal", seed: 19, nemo: 64, wrapBig: true, clouds: 0, river: pos.river, bachDeco: P ? 16 : 14 });
     setCoins(false);
   }
   function renderHomeSchach() {
@@ -13240,7 +13315,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     updateFoot(); freiHello();
     show("scrHome");
     const P = portrait(), mc = CHAPTERS.find(c => c.id === "million"), wc = CHAPTERS.find(c => c.id === "eddiewerk"), rc = CHAPTERS.find(c => c.id === "eulerechnen"), dc = CHAPTERS.find(c => c.id === "daten"), gc = CHAPTERS.find(c => c.id === "geometrie"), sa = CHAPTERS.find(c => c.id === "sachrechnen");
-    const pos = P ? { tree: [300, 2760], m: [170, 2370], wk: [430, 1980], soon: [170, 1590], dt: [430, 1200], geo: [170, 810], sa: [420, 420], w: 600, h: 2960, r0: 96 } : { tree: [140, 470], m: [370, 260], wk: [590, 470], soon: [810, 260], dt: [1030, 470], geo: [1250, 260], sa: [1470, 470], w: 1620, h: 690, r0: 92 };
+    const ee = CHAPTERS.find(c => c.id === "eulecken");
+    const pos = P ? { tree: [300, 3150], m: [170, 2760], wk: [430, 2370], soon: [170, 1980], dt: [430, 1590], geo: [170, 1200], sa: [420, 810], ek: [170, 420], w: 600, h: 3350, r0: 96 } : { tree: [140, 470], m: [370, 260], wk: [590, 470], soon: [810, 260], dt: [1030, 470], geo: [1250, 260], sa: [1470, 470], ek: [1690, 260], w: 1840, h: 690, r0: 92 };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtE = i; save(); swimTo(i, renderMap); };
     const E = invOf({ w: "eule" }), canBuy = SHOP_E.some(w => !owned(w) && S.coins >= w.p);
@@ -13259,10 +13335,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.geo[0], y: pos.geo[1], r: pos.r0, icon: "📐", grass: "#f7c6d9", label: "Geometrie & Kunst", big: true, sub: starTotal(gc) ? chapSub(gc) : "✨ Neu!", subGold: !starTotal(gc), next: !starTotal(gc) && !!starTotal(dc),
         deco: [[-0.55, -0.3, "🎨", 0.4], [0.56, -0.26, "⭕", 0.3]], aria: "Formen-Inseln: senkrecht, parallel, Vierecke, Kreis und Drehsymmetrie", ch: gc, tap: enter(gc) },
       { x: pos.sa[0], y: pos.sa[1], r: pos.r0, icon: "🧭", grass: "#c7f0d8", label: "Sachrechnen", big: true, sub: starTotal(sa) ? chapSub(sa) : "✨ Neu!", subGold: !starTotal(sa), next: !starTotal(sa) && !!starTotal(gc),
-        deco: [[-0.55, -0.3, "📋", 0.38], [0.56, -0.26, "🧾", 0.32]], aria: "Sach-Inseln: Sachrechnen mit Tipps zum Lösen", ch: sa, tap: enter(sa) }
+        deco: [[-0.55, -0.3, "📋", 0.38], [0.56, -0.26, "🧾", 0.32]], aria: "Sach-Inseln: Sachrechnen mit Tipps zum Lösen", ch: sa, tap: enter(sa) },
+      { x: pos.ek[0], y: pos.ek[1], r: pos.r0, icon: "🏃", grass: "#ffd1dc", label: "Eckenrechnen", big: true, sub: starTotal(ee) ? chapSub(ee) : "✨ Neu!", subGold: !starTotal(ee), next: !starTotal(ee),
+        deco: [[-0.55, -0.3, "🏁", 0.36], [0.56, -0.26, "🌲", 0.4]], aria: "Eckenrechnen: Rechenspiel gegen drei Computerkinder", ch: ee, tap: enter(ee) }
     ];
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, islandsDoneCount(rc) ? "done" : ""], [3, 4, islandsDoneCount(dc) ? "done" : ""], [4, 5, islandsDoneCount(gc) ? "done" : ""], [5, 6, islandsDoneCount(sa) ? "done" : ""]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, islandsDoneCount(mc) ? "done" : ""], [1, 2, islandsDoneCount(wc) ? "done" : ""], [2, 3, islandsDoneCount(rc) ? "done" : ""], [3, 4, islandsDoneCount(dc) ? "done" : ""], [4, 5, islandsDoneCount(gc) ? "done" : ""], [5, 6, islandsDoneCount(sa) ? "done" : ""], [6, 7, islandsDoneCount(ee) ? "done" : ""]], at: S.homeAtE || 0, label: "Eulen-Inseln", seed: 11, nemo: 66, wrapBig: true, clouds: 3 });
     setCoins(false);
   }
 
