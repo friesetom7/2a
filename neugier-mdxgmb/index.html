@@ -912,6 +912,43 @@ body.wasch .aqua-card { background: linear-gradient(180deg, #9a74c6, #b47c4a); }
 .ld-col.on { outline: 4px solid var(--ink); transform: scale(1.12); }
 .ld-mat { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .ld-mat .ld-mopt.on { background: #d9f5df; box-shadow: 0 4px 0 #2b9348; outline: 3px solid var(--good); }
+.chnote { margin-top: 8px; background: #fff8e1; border-radius: 12px; padding: 6px 10px; font-weight: 700; font-size: clamp(14px, 1.9vw, 17px); color: #7a5a00; }
+.qz-wrap { width: min(420px, 86vw); }
+.qz-grid { display: grid; gap: 0; border: 6px solid #8a5a33; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 20px var(--shadow); }
+.qz-c { aspect-ratio: 1; border: 0; padding: 6%; cursor: pointer; display: grid; place-items: center; position: relative; }
+.qz-c.l { background: #f0d9b5; } .qz-c.d { background: #b58863; }
+.qz-c.att::after { content: ""; position: absolute; inset: 0; background: rgba(60, 60, 80, .35); }
+.qz-c.on { box-shadow: inset 0 0 0 4px #2b9348; }
+.qz-c.bad { box-shadow: inset 0 0 0 5px #e63946; background-image: linear-gradient(rgba(230,57,70,.35), rgba(230,57,70,.35)); }
+.qz-c.fix { box-shadow: inset 0 0 0 4px #ffb703; }
+.qz-c .chp { width: 100%; height: 100%; }
+.ld-wrap.stack { grid-template-columns: 1fr; max-width: 900px; }
+.ld-wrap.stack .ld-bilder { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin: 0 auto; width: 100%; }
+.ld-wrap.stack .ld-bilder.six { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+.ld-bilder.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .ld-bilder.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ld-mc .opt { display: flex; gap: 10px; align-items: center; }
+.ld-abc { display: inline-grid; place-items: center; min-width: 30px; height: 30px; border-radius: 50%; background: #7a73a8; color: #fff; font-size: 16px; flex: none; }
+.ld-opt.x { opacity: .45; text-decoration: line-through; }
+mark.ld-wd { background: #ffe08a; border-radius: 6px; padding: 0 3px; font-weight: 800; }
+.ld-text.falsch .ld-sen { display: inline; }
+.ld-sen.ld-out { background: #ffd6d6; text-decoration: line-through; text-decoration-color: #e63946; text-decoration-thickness: 3px; }
+/* Geheimnisvoller Dachboden */
+body.wasch { background-image: linear-gradient(180deg, #f39a7c 0%, #b56aa0 18%, #5e4592 42%, #2e2257 70%, #160f33 100%); }
+body.wasch svg.sea .ds-mote { animation: dsTw 4s ease-in-out infinite; } body.wasch svg.sea .ds-mote:nth-of-type(2n) { animation-delay: -2s; }
+@keyframes dsTw { 50% { opacity: .1; } }
+body.wasch svg.sea .ds-eyes-svg { animation: dsBlink 5s steps(1, end) infinite; }
+@keyframes dsBlink { 0%, 92%, 100% { opacity: 1; } 93%, 96% { opacity: 0; } }
+body.wasch .tank { background: #3a2618; }
+.tank .ds-wall { background: repeating-linear-gradient(90deg, #5c3d27 0 58px, #4b311f 58px 61px) !important; }
+.tank .ground.ds-floor { background: repeating-linear-gradient(90deg, #8a5d3a 0 96px, #74492c 96px 99px), #8a5d3a !important; }
+.tank .ds-light { position: absolute; left: 50%; top: 12%; width: 70%; height: 92%; background: linear-gradient(180deg, rgba(200, 220, 255, .28), rgba(200, 220, 255, 0)); clip-path: polygon(0 0, 16% 0, 100% 100%, 46% 100%); pointer-events: none; }
+.tank .ds-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(15, 6, 24, .72) 100%); pointer-events: none; }
+.tank .ds-frame { position: absolute; top: 16%; left: 9%; width: 54px; height: 68px; border: 7px solid #8a6a2e; border-radius: 6px; background: linear-gradient(160deg, #2f2340, #120c1c); color: #f4d35e; font: 900 34px/54px serif; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,.5); text-shadow: 0 0 10px #f4d35e; }
+.tank .ds-web2::before { content: "🕸️"; position: absolute; top: 2%; left: 3%; font-size: 40px; opacity: .45; transform: scaleX(-1); }
+.tank .ds-eyes { position: absolute; left: 4%; bottom: 25%; display: flex; gap: 10px; animation: dsBlink 6s steps(1, end) infinite; pointer-events: none; }
+.tank .ds-eyes i { width: 9px; height: 6px; border-radius: 50%; background: #ffe066; box-shadow: 0 0 8px #ffe066; }
+.tank .item svg { filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
 .figs .fig-info { grid-column: 1 / -1; margin: 0 0 4px; text-align: center; font-weight: 800; color: var(--ink); font-size: clamp(14px, 2vw, 17px); }
 .figopt.locked { position: relative; background: #eef0f3; box-shadow: 0 5px 0 #c9ced6; cursor: default; }
 .figopt.locked .fo-pic { filter: grayscale(1) brightness(1.15) opacity(.45); }
@@ -1784,7 +1821,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.19 · Waschbärklasse: Rosas Lesedetektive</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.20 · Lesedetektive erweitert, Schach: Sonderzüge und Rätselturm</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -9824,6 +9861,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   Object.assign(MERK, {
     "lesedetektive:spuren": [{ s: "Die Antwort auf eine W-Frage finde ich im ___.", a: "Text", w: ["Wörterbuch", "Fernsehen", "Traum"], tip: "Lies die Frage, dann suche die Stelle im Text.", ic: "🔍" },
       { s: "Wenn etwas nicht im Text steht, kann ich es nicht ___.", a: "wissen", w: ["malen", "lesen", "vergessen"], tip: "Stimmt, stimmt nicht – oder steht nicht im Text.", ic: "🕵️" }],
+    "lesedetektive:quiz": [{ s: "Kenne ich ein Wort nicht, hilft mir der ___ um das Wort herum.", a: "Satz", w: ["Zufall", "Buchdeckel", "Seitenrand"], tip: "Lies den ganzen Satz – was könnte gemeint sein?", ic: "📝" }],
+    "lesedetektive:falsch": [{ s: "Alle Sätze einer Geschichte gehören zum selben ___.", a: "Thema", w: ["Buchstaben", "Wochentag", "Bild"], tip: "Worum geht es in der Geschichte?", ic: "🚫" }],
     "lesedetektive:stolper": [{ s: "Ein Stolperwort merke ich, weil der Satz dann keinen ___ ergibt.", a: "Sinn", w: ["Reim", "Punkt", "Ton"], tip: "Lies den Satz leise mit – wo stolperst du?", ic: "🪨" }],
     "lesedetektive:ordnung": [{ s: "Eine Geschichte hat einen Anfang, einen Hauptteil und einen ___.", a: "Schluss", w: ["Deckel", "Preis", "Bahnhof"], tip: "Anfang – Hauptteil – Schluss", ic: "📖" }],
     "lesedetektive:zeilen": [{ s: "Was nicht direkt im Text steht, erschließe ich aus ___.", a: "Hinweisen im Text", w: ["Zufall", "dem Bild auf dem Cover", "Raten ohne Lesen"], tip: "Detektive sammeln Hinweise und denken nach.", ic: "🧠" },
@@ -9918,33 +9957,51 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     L.openAns = () => o.m + (needWeil && !/weil/.test(o.m) ? " weil" : "");
     setTimeout(() => { try { if (!("ontouchstart" in window)) inp.focus(); } catch (e) {} }, 300);
   }
-  // ---------- Bild-Detektiv: Bild zur Beschreibung finden ----------
-  const LDB = { hut: { rot: "#e63946", blau: "#3a86ff", "grün": "#2a9d8f", gelb: "#ffd166" }, ding: { Lupe: ["🔍", "eine Lupe"], Buch: ["📕", "ein Buch"], Apfel: ["🍎", "einen Apfel"], Laterne: ["🏮", "eine Laterne"], Kerze: ["🕯️", "eine Kerze"] },
-    freund: { Maus: ["🐭", "eine Maus"], Igel: ["🦔", "ein Igel"], Katze: ["🐱", "eine Katze"] }, fenster: { Sonne: "☀️", Mond: "🌙" } };
+  // ---------- Bild-Detektiv: Bild zur Beschreibung finden (jedes falsche Bild unterscheidet sich in genau einem Detail) ----------
+  const LDB = { hut: { rot: "#e63946", blau: "#3a86ff", "grün": "#2a9d8f", gelb: "#ffd166" }, schal: { rot: "#e63946", blau: "#3a86ff", "grün": "#2a9d8f", gelb: "#ffd166" },
+    ding: { Lupe: ["🔍", "eine Lupe", "etwas, mit dem man Spuren vergrößert"], Buch: ["📕", "ein Buch", "etwas zum Lesen"], Apfel: ["🍎", "einen Apfel", "etwas Rundes zum Essen"], Laterne: ["🏮", "eine Laterne", "eine Laterne"], Kerze: ["🕯️", "eine Kerze", "eine Kerze"] },
+    freund: { Maus: ["🐭", "eine Maus", "ein Tier, das gern Käse frisst"], Igel: ["🦔", "ein Igel", "ein Tier mit Stacheln"], Katze: ["🐱", "eine Katze", "ein Tier, das miaut"] },
+    fenster: { Sonne: ["☀️", "#bde0fe"], Mond: ["🌙", "#2b2a63"], Regen: ["🌧️", "#9aa5b1"] }, bild: { Stern: "⭐", Herz: "❤️", Baum: "🌳" } };
+  const LDB_WIE = { rot: "so rot wie eine Tomate", blau: "so blau wie der Himmel", "grün": "so grün wie frisches Gras", gelb: "so gelb wie eine Banane" };
   function ldBildSVG(a) {
     const hat = a.hut ? `<path d="M22 22 Q23 -4 48 -4 Q73 -4 74 22 Z" fill="${LDB.hut[a.hut]}" ${OL}/><rect x="18" y="16" width="60" height="10" rx="5" fill="${LDB.hut[a.hut]}" ${OL}/><path d="M30 6 Q48 0 66 6" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/><circle cx="48" cy="-6" r="6.5" fill="#fff" ${OL}/>` : "";
-    const fx = a.seite === "links" ? 24 : 136;
+    const sch = a.schal ? `<path d="M28 55 Q48 66 68 55 L69 63 Q48 74 27 63 Z" fill="${LDB.schal[a.schal]}" ${OL}/><path d="M58 64 L64 84 L55 85 L52 66 Z" fill="${LDB.schal[a.schal]}" ${OL}/>` : "";
+    const fx = a.seite === "links" ? 20 : 142, F = LDB.fenster[a.fenster];
+    const books = Array.from({ length: a.regal }, (_, i) => `<rect x="${11 + i * 9}" y="${21 - (i % 2) * 2}" width="7" height="${15 + (i % 2) * 2}" rx="1" fill="${["#e63946", "#3a86ff", "#2a9d8f"][i]}" stroke="#17324a" stroke-width=".8"/>`).join("");
     return `<svg viewBox="0 0 160 130" class="ld-bild"><rect width="160" height="130" fill="#f3e6cf"/><rect y="100" width="160" height="30" fill="#c9965b"/><path d="M0 100 H160" stroke="#8a5a33" stroke-width="2"/>
-      <rect x="112" y="10" width="38" height="32" rx="3" fill="${a.fenster === "Mond" ? "#2b2a63" : "#bde0fe"}" stroke="#8a5a33" stroke-width="3"/><text x="131" y="27" text-anchor="middle" dominant-baseline="central" font-size="17">${LDB.fenster[a.fenster]}</text>
-      <svg x="44" y="24" width="72" height="82" viewBox="0 -14 100 114">${ART.rosa}${hat}</svg>
-      <text x="${a.seite === "links" ? 106 : 54}" y="92" text-anchor="middle" dominant-baseline="central" font-size="18">${LDB.ding[a.ding][0]}</text>
-      ${a.freund ? `<text x="${fx}" y="108" text-anchor="middle" dominant-baseline="central" font-size="24">${LDB.freund[a.freund][0]}</text>` : ""}</svg>`;
+      <rect x="6" y="36" width="36" height="4" rx="1" fill="#8a5a33"/>${books}
+      ${a.bild ? `<rect x="62" y="5" width="26" height="22" rx="2" fill="#fff" stroke="#8a5a33" stroke-width="3"/><text x="75" y="16.5" text-anchor="middle" dominant-baseline="central" font-size="12">${LDB.bild[a.bild]}</text>` : ""}
+      <rect x="112" y="8" width="40" height="34" rx="3" fill="${F[1]}" stroke="#8a5a33" stroke-width="3"/><text x="132" y="26" text-anchor="middle" dominant-baseline="central" font-size="17">${F[0]}</text>
+      <svg x="44" y="26" width="72" height="82" viewBox="0 -14 100 114">${ART.rosa}${sch}${hat}</svg>
+      <text x="104" y="94" text-anchor="middle" dominant-baseline="central" font-size="17">${LDB.ding[a.ding][0]}</text>
+      ${a.freund ? `<text x="${fx}" y="110" text-anchor="middle" dominant-baseline="central" font-size="22">${LDB.freund[a.freund][0]}</text>` : ""}</svg>`;
+  }
+  function ldBildSatz(k, t, d) {
+    const ind = d === "schwer" && Math.random() < 0.6;
+    if (k === "hut") return !t.hut ? "Rosa trägt heute keine Mütze." : ind ? `Rosas Mütze ist ${LDB_WIE[t.hut]}.` : `Rosa trägt eine ${t.hut}e Mütze.`;
+    if (k === "schal") return !t.schal ? "Einen Schal trägt Rosa nicht." : ind ? `Um den Hals trägt sie einen Schal, ${LDB_WIE[t.schal]}.` : `Um den Hals trägt sie einen ${t.schal}en Schal.`;
+    if (k === "ding") return `Sie hält ${ind ? LDB.ding[t.ding][2] : LDB.ding[t.ding][1]} in der Pfote.`;
+    if (k === "freund") return !t.freund ? "Kein Tier ist bei ihr." : d === "leicht" ? `Neben ihr sitzt ${LDB.freund[t.freund][1]}.` : `${t.seite === "links" ? "Links" : "Rechts"} neben ihr sitzt ${ind ? LDB.freund[t.freund][2] : LDB.freund[t.freund][1]}.`;
+    if (k === "regal") return d === "schwer" ? (t.regal === 3 ? "Auf dem Regal stehen mehr als zwei Bücher." : t.regal === 1 ? "Auf dem Regal steht nur ein einziges Buch." : "Auf dem Regal stehen genau zwei Bücher.") : `Auf dem Regal ${t.regal === 1 ? "steht ein Buch" : `stehen ${["", "", "zwei", "drei"][t.regal]} Bücher`}.`;
+    if (k === "fenster") return t.fenster === "Mond" ? "Draußen ist es schon Nacht." : t.fenster === "Regen" ? "Draußen regnet es." : "Draußen scheint die Sonne.";
+    if (k === "bild") return !t.bild ? "An der Wand hängt kein Bild." : `An der Wand hängt ein Bild mit einem ${{ Stern: "Stern", Herz: "Herz", Baum: "Baum" }[t.bild]}.`;
+    return "";
   }
   function ldBildItem(d) {
-    const keys = d === "leicht" ? ["hut", "ding"] : d === "mittel" ? ["hut", "ding", "freund"] : ["hut", "ding", "freund", "seite", "fenster"];
+    const keys = d === "leicht" ? ["hut", "ding", "freund"] : d === "mittel" ? ["hut", "schal", "ding", "freund", "seite", "regal"] : ["hut", "schal", "ding", "freund", "seite", "regal", "fenster", "bild"];
     const pick = (o) => { const k = Object.keys(o); return k[rint(0, k.length - 1)]; };
-    const t = { hut: pick(LDB.hut), ding: pick(LDB.ding), freund: pick(LDB.freund), seite: rint(0, 1) ? "links" : "rechts", fenster: pick(LDB.fenster) };
-    if (d === "leicht") { t.freund = null; t.seite = "rechts"; t.fenster = "Sonne"; }
-    if (d === "mittel") { t.seite = "rechts"; t.fenster = "Sonne"; }
-    const alt = (k, v) => { if (k === "seite") return v === "links" ? "rechts" : "links"; const src = k === "hut" ? LDB.hut : k === "ding" ? LDB.ding : k === "freund" ? LDB.freund : LDB.fenster; const ks = Object.keys(src).filter(x => x !== v); return ks[rint(0, ks.length - 1)]; };
-    const changeKeys = shuffle(keys.slice()).slice(0, 3), dis = [];
-    changeKeys.forEach(k => { const o = Object.assign({}, t); o[k] = alt(k, t[k]); if (keys.length > 3 && rint(0, 1)) { const k2 = keys.find(z => z !== k && rint(0, 2) === 0); if (k2) o[k2] = alt(k2, t[k2]); } dis.push(o); });
-    const seen = new Set([JSON.stringify(t)]); for (let i = 0; i < dis.length; i++) { const j = JSON.stringify(dis[i]); if (seen.has(j)) { dis.splice(i, 1); i--; } else seen.add(j); }
-    while (dis.length < 3) { const o = Object.assign({}, t); o.hut = alt("hut", t.hut); o.ding = alt("ding", t.ding); const j = JSON.stringify(o); if (!seen.has(j)) { seen.add(j); dis.push(o); } }
-    const ss = [`Rosa trägt eine ${t.hut}e Mütze.`.replace("grüne", "grüne"), `Sie hält ${LDB.ding[t.ding][1]} in der Pfote.`];
-    if (t.freund) ss.push(d === "schwer" ? `${t.seite === "links" ? "Links" : "Rechts"} neben ihr sitzt ${LDB.freund[t.freund][1]}.` : `Neben ihr sitzt ${LDB.freund[t.freund][1]}.`);
-    if (d === "schwer") ss.push(t.fenster === "Mond" ? "Draußen ist es schon Nacht: Am Himmel steht der Mond." : "Draußen ist es hell: Die Sonne scheint ins Fenster.");
-    return { kind: "ldbild", t, dis: dis.slice(0, 3), ss, lab: ss.join(" ") };
+    const vals = { hut: () => d === "schwer" && rint(0, 4) === 0 ? null : pick(LDB.hut), schal: () => rint(0, 3) === 0 ? null : pick(LDB.schal), ding: () => pick(LDB.ding), freund: () => d !== "leicht" && rint(0, 5) === 0 ? null : pick(LDB.freund),
+      seite: () => rint(0, 1) ? "links" : "rechts", regal: () => rint(1, 3), fenster: () => pick(LDB.fenster), bild: () => rint(0, 3) === 0 ? null : pick(LDB.bild) };
+    const t = { hut: vals.hut(), schal: null, ding: vals.ding(), freund: vals.freund(), seite: "rechts", regal: 2, fenster: "Sonne", bild: null };
+    keys.forEach(k => { t[k] = vals[k](); }); if (!t.freund) t.seite = "rechts";
+    const alt = (k) => { for (let g = 0; g < 20; g++) { const v = k === "seite" ? (t.seite === "links" ? "rechts" : "links") : vals[k](); if (v !== t[k]) return v; } return null; };
+    const nd = d === "schwer" ? 5 : 3, seen = new Set([JSON.stringify(t)]), dis = [], ks = shuffle(keys.filter(k => k !== "seite" || t.freund));
+    for (let g = 0; g < 60 && dis.length < nd; g++) {
+      const k = ks[g % ks.length], o = Object.assign({}, t); o[k] = alt(k); if (k === "freund" && !o.freund) o.seite = "rechts";
+      const j = JSON.stringify(o); if (o[k] == null && t[k] == null) continue; if (!seen.has(j)) { seen.add(j); dis.push(o); }
+    }
+    const ss = keys.filter(k => k !== "seite").map(k => ldBildSatz(k, t, d));
+    return { kind: "ldbild", t, dis, ss, lab: ss.join(" ") };
   }
   // ---------- Lesen und Malen ----------
   const LDM_REG = { dach: ["das Dach", "Das Dach"], wand: ["die Wand", "Die Wand"], tuer: ["die Tür", "Die Tür"], fensterL: ["das linke Fenster", "Das linke Fenster"], fensterR: ["das rechte Fenster", "Das rechte Fenster"], sonne: ["die Sonne", "Die Sonne"], baum: ["die Baumkrone", "Die Baumkrone"], schornstein: ["den Schornstein", "Der Schornstein"] };
@@ -9967,6 +10024,43 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       ${R("wand", "rect", 'x="50" y="72" width="100" height="66"')}${R("tuer", "rect", 'x="88" y="100" width="24" height="38" rx="2"')}${R("fensterL", "rect", 'x="60" y="84" width="20" height="18"')}${R("fensterR", "rect", 'x="120" y="84" width="20" height="18"')}
       <rect x="181" y="104" width="8" height="34" fill="#8a5a33"/>${R("baum", "circle", 'cx="185" cy="90" r="19"')}<circle cx="107" cy="120" r="2" fill="#17324a"/></svg>`;
   }
+  // Wortbedeutung aus dem Zusammenhang (Lese-Quiz): [Wort, Bedeutung, falsche Bedeutungen]
+  const LD_WB = {
+    schluessel: [["riesig", "sehr", ["ein bisschen", "gar nicht"]], ["passende", "die richtige, die dazugehört", ["die kaputte", "die kleinste"]]],
+    aepfel: [["gründlich", "ganz genau und sorgfältig", ["schnell und schlampig", "mit Seife"]]],
+    ingo: [["Verstecken", "ein Spiel: einer sucht, die anderen verstecken sich", ["ein Kuchenrezept", "ein Lied"]]],
+    regen: [["Pfütze", "eine kleine Wasserlache auf dem Boden", ["ein großer See", "ein Regenschirm"]]],
+    buch: [["Endlich", "nach langem Warten oder Suchen", ["ganz am Anfang", "aus Versehen"]]],
+    lichterkette: [["gemütlich", "warm, ruhig und schön zum Wohlfühlen", ["kalt und unordentlich", "laut und hell"]], ["entdeckt", "findet etwas, das man vorher nicht gesehen hat", ["verliert", "versteckt"]]],
+    laterne: [["Kapelle", "eine Gruppe, die zusammen Musik macht", ["eine kleine Kirche", "ein Laternenstock"]], ["Umzug", "viele Menschen gehen zusammen durch die Straßen", ["man zieht in ein neues Haus", "ein neues Kleid anziehen"]]],
+    baumhaus: [["Plane", "eine große, wasserfeste Decke", ["ein Bauplan", "ein Flugzeug"]], ["im Trockenen", "an einem Ort, wo man nicht nass wird", ["in der Wüste", "unter der Dusche"]]],
+    schleife: [["Kichern", "ein leises, unterdrücktes Lachen", ["lautes Weinen", "ein Klopfen"]]],
+    fussball: [["Unentschieden", "beide Mannschaften haben gleich viele Tore", ["eine Mannschaft hat gewonnen", "das Spiel fällt aus"]], ["Halbzeit", "die Hälfte der Spielzeit", ["die Pause nach dem Spiel", "ein halbes Tor"]]],
+    brief: [["vergilbt", "alt und gelblich geworden", ["frisch gestrichen", "nass geworden"]], ["krakeliger", "unordentlich und schief geschrieben", ["sehr schön geschrieben", "mit Farbe gemalt"]]],
+    stromausfall: [["tastet", "sucht mit den Händen, weil man nichts sieht", ["rennt schnell", "ruft laut"]], ["Fensterläden", "Klappen aus Holz vor den Fenstern", ["Geschäfte in der Stadt", "Vorhänge aus Stoff"]]],
+    wettlauf: [["prahlt", "gibt an und lobt sich selbst", ["ist schüchtern", "flüstert"]], ["keucht", "atmet laut und schwer", ["lacht leise", "singt"]]],
+    opa: [["feuchte Augen", "Tränen vor Rührung", ["müde Augen", "eine neue Brille"]], ["Heimlich", "so, dass es niemand merkt", ["ganz laut", "mit allen zusammen"]]],
+    neue: [["vorsichtig", "langsam und ein bisschen unsicher", ["wütend", "sehr laut"]], ["beobachtet", "schaut genau und eine Weile zu", ["ruft", "vergisst"]]]
+  };
+  const LD_WHO = { schluessel: "Rosa", aepfel: "Rosa", ingo: "Ingo", regen: "Mia", buch: "Tim", lichterkette: "Rosa", laterne: "Lena", baumhaus: "Ben", schleife: "Minka", fussball: "Ayla", brief: "Rosa", stromausfall: "Noah", wettlauf: "Ingo", opa: "Opa", neue: "Sofia" };
+  const LD_ROSA = ["schluessel", "aepfel", "ingo", "lichterkette", "schleife", "brief", "wettlauf"];
+  // Fragen für das Lese-Quiz (Multiple Choice, immer vier Antworten)
+  function ldQuizQs(tx) {
+    const qs = [];
+    tx.wf.forEach(q => qs.push({ q: q.q, a: q.a, w: q.w, ev: q.ev, typ: "wf" }));
+    (tx.zw || []).forEach(q => qs.push({ q: q.q, a: q.a, w: q.w.concat(["Das steht nicht im Text."]), ev: q.ev, typ: "zw" }));
+    (LD_WB[tx.id] || []).forEach(([wd, a, w]) => qs.push({ q: `Was bedeutet „${wd}“ im Text?`, a, w: w.concat(["Das weiß niemand."]), typ: "wb", wd }));
+    qs.push({ q: "Welche Überschrift passt am besten?", a: tx.ti.a, w: tx.ti.w.concat(["Ein ganz normaler Tag"]), typ: "ti" });
+    const st = tx.st.filter(z => z[1] === "j"), sn = tx.st.filter(z => z[1] !== "j");
+    if (st.length && sn.length >= 2) qs.push({ q: "Welche Aussage stimmt?", a: st[0][0], w: sn.slice(0, 3).map(z => z[0]), ev: st[0][2], typ: "st" });
+    return qs;
+  }
+  // Ein Satz aus einer anderen Geschichte wird eingeschmuggelt
+  function ldIntruder(tx) {
+    const rosa = LD_ROSA.includes(tx.id), pool = LD_TEXTE.filter(t => t.id !== tx.id && LD_ROSA.includes(t.id) !== rosa && LD_WHO[t.id] !== LD_WHO[tx.id]);
+    for (let g = 0; g < 40; g++) { const o = chPickOne(pool), cand = o.s.filter(z => z.includes(LD_WHO[o.id]) && !z.includes(LD_WHO[tx.id]) && z.length < 90); if (cand.length) return { s: chPickOne(cand), from: o }; }
+    return null;
+  }
   // ---------- Inseln zusammenstellen ----------
   const ldTexts = (d) => shuffle(LD_TEXTE.filter(t => t.lv === (d === "leicht" ? 1 : d === "mittel" ? 2 : 3)));
   const ldSachN = (d) => d === "leicht" ? 4 : d === "mittel" ? 6 : 8;
@@ -9977,6 +10071,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       const [a, b] = T, wa = shuffle(a.wf.slice()), wb = shuffle(b.wf.slice()), sa = shuffle(a.st.slice()), sb = shuffle(b.st.slice());
       add("ldwf", { tx: a, q: wa[0] }); add("ldst", { tx: a, q: sa[0] }); add("ldof", { tx: a, q: a.of[0] });
       add("ldwf", { tx: b, q: wb[0] }); add("ldst", { tx: b, q: sb.find(z => z[1] === "x") || sb[0] }); add(d === "schwer" ? "ldof" : "ldwf", { tx: b, q: d === "schwer" ? b.of[0] : wb[1] });
+    } else if (id === "quiz") {
+      T.slice(0, 2).forEach(tx => shuffle(ldQuizQs(tx)).slice(0, 4).forEach(q => add("ldquiz", { tx, q })));
+    } else if (id === "falsch") {
+      T.slice(0, 3).forEach(tx => { const z = ldIntruder(tx); if (z) add("ldfalsch", { tx, z, at: rint(1, tx.s.length - 1) }); add("ldquiz", { tx, q: chPickOne(ldQuizQs(tx)) }); });
     } else if (id === "bild") {
       const nb = d === "leicht" ? 4 : 3; for (let i = 0; i < 6; i++) it.push(i < nb ? ldBildItem(d) : ldMalItem(d));
       shuffle(it);
@@ -10013,6 +10111,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (L.malSolve) return L.malSolve();
     if (L.matSolve) return L.matSolve();
     if (L.ldEvSpan && L.ldEvSpan.classList.contains("pick")) return L.ldEvSpan.click();
+    if (L.ldOkBtn && L.ldOkBtn.classList.contains("ld-bildbtn") && !L.ldOkBtn.disabled) return L.ldOkBtn.click();
     if (L.ldOkBtn && !L.ldOkBtn.disabled && L.ldOkBtn.isConnected) return L.ldOkBtn.click();
   }
   function ldRender(x, stage, d) {
@@ -10027,6 +10126,28 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         else { L.locked = false; ldEvidence(spans, x.q.ev, (sp) => ldFinish(sp, "Du hast den Beweis gefunden!", 1600, 2)); }
       }, () => x.kind === "ldzw" ? "Das passt nicht zu den Hinweisen im Text. Lies noch einmal genau!" : "Das steht so nicht im Text. Lies noch einmal genau nach!");
       L.speakNow = () => speak(x.q.q);
+    } else if (x.kind === "ldquiz") {
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, x.tx, x.tx.s, d), q = x.q;
+      task("📝 Lese-Quiz: Kreuze die richtige Antwort an!");
+      ldQ(right, q.q);
+      if (q.wd) spans.forEach(sp => { if (sp.textContent.includes(q.wd)) sp.innerHTML = sp.textContent.replace(q.wd, `<mark class="ld-wd">${q.wd}</mark>`); });
+      const letters = ["A", "B", "C", "D"], opts = shuffle([{ label: q.a, ok: true }].concat(shuffle(q.w.slice()).slice(0, 3).map(w => ({ label: w })))).map((o, i) => Object.assign(o, { label: `<b class="ld-abc">${letters[i]}</b> ${o.label}` }));
+      const row = el("div", "opts ld-opts ld-mc"); right.appendChild(row);
+      opts.forEach(o => { const b = el("button", "opt ld-opt", o.label); if (o.ok) L.ldOkBtn = b;
+        b.addEventListener("click", () => { if (L.locked || b.disabled) return;
+          if (o.ok) { row.querySelectorAll("button").forEach(z => { z.disabled = true; }); b.classList.add("right"); ldShowEv(spans, q.ev); ldFinish(b, q.typ === "wb" ? "Der Satz um das Wort herum hat dir geholfen." : q.typ === "zw" ? "Gut kombiniert!" : ""); }
+          else { b.disabled = true; b.classList.add("x"); if (d === "leicht") ldShowEv(spans, q.ev); miss(b, q.typ === "wb" ? `Lies den Satz mit „${q.wd}“ noch einmal. Was passt dort hinein?` : q.typ === "zw" ? "Sammle die Hinweise im Text und denk nach!" : "Das passt nicht zum Text. Lies noch einmal genau!"); } });
+        row.appendChild(b); });
+      L.speakNow = () => speak(q.q);
+    } else if (x.kind === "ldfalsch") {
+      const sens = x.tx.s.slice(); sens.splice(x.at, 0, x.z.s);
+      const { spans } = ldTextCard(stage, x.tx, sens, d, "falsch");
+      task("🚫 Ein Satz gehört nicht in die Geschichte. Tippe ihn an!");
+      spans.forEach((sp, i) => { sp.classList.add("pick"); sp.onclick = () => { if (L.locked) return;
+        if (i === x.at) { sp.classList.remove("pick"); sp.classList.add("ld-out"); spans.forEach(z => { z.classList.remove("pick"); z.onclick = null; }); ldFinish(sp, `Der Satz stammt aus „${x.z.from.t}“ – hier geht es um ${LD_WHO[x.tx.id]}.`, 2200); }
+        else { sp.classList.add("ev-no"); setTimeout(() => sp.classList.remove("ev-no"), 700); miss(sp, "Dieser Satz passt zur Geschichte. Welcher Satz handelt von etwas ganz anderem?"); } }; });
+      L.ldEvSpan = spans[x.at];
+      L.speakNow = () => speak("Ein Satz gehört nicht in die Geschichte. Tippe ihn an.");
     } else if (x.kind === "ldst") {
       const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, x.tx, x.tx.s, d), [aus, v, ev] = x.q;
       task("✅ Stimmt das – oder steht es gar nicht im Text?");
@@ -10131,13 +10252,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       ldChoice(stage, [{ label: a, ok: true }].concat(w.map(z => ({ label: z }))), (b) => { gap.textContent = a; gap.classList.add("ok"); ldFinish(b, "Jetzt ergibt der Satz Sinn."); }, (o) => `„${s.replace("___", o.label)}“ – ergibt das Sinn? Lies den Satz mit deinem Wort!`);
       L.speakNow = () => speak("Welches Wort passt in die Lücke?");
     } else if (x.kind === "ldbild") {
-      const { left, right } = ldLayout(stage);
+      const { left, right } = ldLayout(stage); left.parentNode.classList.add("stack");
       ldTextCard(left, { t: "Bild-Detektiv", ic: "🖼️" }, x.ss, d);
       task("🖼️ Bild-Detektiv: Welches Bild passt genau zum Text?");
-      ldQ(right, "Welches Bild passt zu ALLEN Sätzen?");
-      const grid = el("div", "ld-bilder"); right.appendChild(grid);
+      ldQ(right, `Welches Bild passt zu ALLEN ${x.ss.length} Sätzen?`);
+      const grid = el("div", "ld-bilder" + (x.dis.length > 3 ? " six" : "")); right.appendChild(grid);
       shuffle([x.t].concat(x.dis).map((a, i) => ({ a, ok: i === 0 }))).forEach(o => { const b = el("button", "ld-bildbtn", ldBildSVG(o.a)); if (o.ok) L.ldOkBtn = b;
-        b.addEventListener("click", () => { if (L.locked || b.disabled) return; if (o.ok) { b.classList.add("right"); ldFinish(b, "Alles passt genau zum Text!"); } else { b.disabled = true; miss(b, "Fast! Vergleiche jeden Satz mit dem Bild. Ein Detail stimmt nicht."); } });
+        b.addEventListener("click", () => { if (L.locked || b.disabled) return; if (o.ok) { b.classList.add("right"); ldFinish(b, "Alles passt genau zum Text!"); } else { b.disabled = true; miss(b, "Fast! Vergleiche Satz für Satz mit dem Bild – genau ein Detail stimmt nicht."); } });
         grid.appendChild(b); });
       L.speakNow = () => speak("Welches Bild passt genau zum Text?");
     } else if (x.kind === "ldmal") {
@@ -10187,7 +10308,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       say: "So arbeiten Lesedetektive: Lies den Text genau. Lies die Frage. Suche die Stelle im Text, wo die Antwort steht. Und wenn es nicht direkt dasteht, sammle Hinweise und denk nach." }) });
   const LESEDETEKTIVE = [
     ldLevel("spuren", "Spurensuche im Text", "🔍", "#7a73a8", ["Kurze Geschichten: Wer? Was? Wo? Stimmt das? Rosa liest dir den Anfang vor.", "Beantworte Fragen und zeige im Text, wo die Antwort steht.", "Längere Geschichten: Beweise deine Antworten und schreibe eigene Antworten."], "Wo wohnt Rosa? → <b>auf dem Dachboden</b> 🔍", "Auf leicht kann ich dir den Anfang vorlesen."),
-    ldLevel("bild", "Bild-Detektiv", "🖼️", "#2a9d8f", ["Lies zwei Sätze und finde das passende Bild. Male nach Anweisung.", "Drei Sätze, vier Bilder – nur eins passt genau.", "Achte auf jedes Detail: links, rechts, Tag oder Nacht!"], "Rosa trägt eine <b>rote Mütze</b> → 🖼️"),
+    ldLevel("quiz", "Lese-Quiz", "📝", "#c1121f", ["Lies die Geschichte und kreuze an: A, B, C oder D?", "Fragen zum Text, zu Wörtern und zu dem, was zwischen den Zeilen steht.", "Knifflige Quizfragen: Was bedeutet das Wort? Was ist gemeint?"], "Was bedeutet „gründlich“? → <b>ganz genau</b>"),
+    ldLevel("bild", "Bild-Detektiv", "🖼️", "#2a9d8f", ["Lies drei Sätze genau – nur ein Bild passt zu allen.", "Sechs Hinweise: Mütze, Schal, Tier, links oder rechts, Bücher …", "Sechs Bilder, acht Hinweise – manche musst du erst entschlüsseln!"], "Rosas Mütze ist <b>so gelb wie eine Banane</b> → 🖼️"),
+    ldLevel("falsch", "Der falsche Satz", "🚫", "#6d597a", ["Ein Satz aus einer anderen Geschichte hat sich hineingeschmuggelt. Finde ihn!", "Finde den Satz, der nicht passt – und beantworte eine Quizfrage.", "Lange Geschichten: Welcher Satz gehört nicht dazu?"], "… Ingo bringt Blumen mit. <s>Ayla ist die Torhüterin.</s> …"),
     ldLevel("stolper", "Stolperwörter und Lücken", "🪨", "#e76f51", ["Finde das Wort, das nicht in den Satz gehört.", "Stolperwörter in längeren Sätzen – und Wörter für Lücken.", "Lange Sätze mit weil, obwohl und denn."], "Der Hund bellt <s>Tasse</s> laut."),
     ldLevel("ordnung", "Durcheinander-Geschichten", "🧩", "#3a86ff", ["Bring vier Sätze in die richtige Reihenfolge. Finde die Überschrift.", "Ordne die Abschnitte, finde die Überschrift und das passende Ende.", "Längere Geschichten ordnen – wie geht es weiter?"], "Anfang → Hauptteil → Schluss"),
     ldLevel("zeilen", "Zwischen den Zeilen", "🧠", "#d1495b", ["Wie fühlt sich die Figur? Wer sagt was?", "Was steht nicht direkt im Text? Begründe mit „weil“.", "Schwierige Hinweise finden und gut begründen."], "Mia lacht laut. → 😄 <b>froh</b>"),
@@ -11158,6 +11281,323 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       () => chPic(chParse("wSe5 bBd6 wKg1 bKg8"), { e5: "to" }) + "<br>Fehler: Der Bauer schlägt!",
       (x) => ({ html: chPic(x.after, { [x.m[0]]: "from", [x.m[1]]: "to" }) + "<p>Profis schauen sich ihre Partien hinterher an: <b>Wo war mein Fehler? Was wäre besser gewesen?</b> So lernst du aus jeder Partie.</p>", say: "Schau dir deine Partien hinterher an: Wo war mein Fehler? Was wäre besser gewesen?" }))
   ];
+
+  const CH_PUZ = {"matt2":{"leicht":["wTc5 wDd2 bKe8 wKh1|c5c7","wKa8 wTc5 wDe4 bBe6 bKe8|e4b7","bKb8 wKe1 wTf5 wTg4|g4g7","bSb5 wKc5 wTe2 wDe6 bKh8|e2g2","wTa1 wKb7 wTc4 bKg8|c4c7","wLc2 wDe2 wKf1 bKg8|e2e7","wTb4 wDc7 wKd7 bKh7|b4g4","bKa8 wDg1 wKg6 wTh3|g1b1","wDc1 wLc4 wKc6 bKh7|c1g5","wLb2 wKb6 bKc8 wDd3|b2c3","wKc3 bKe8 wTf4 wTh4|h4h7","wDa3 wKb6 bKe8 wTh2|h2h7","wDa2 wLd4 wKd8 bKf8|a2a7","wTd4 wTd7 wKe4 bKe8|d7h7","bKb8 wKc6 wDf6 wLg2|f6f7","wTc5 wDd2 bKe8 wKg1|c5c7","wTe4 wTf2 wKf6 bKg8|f2h2","wTa5 bBa6 bKa7 wKd6 wDd8|d8c8"],"mittel":["bBc6 wKc7 bBe5 wTf6 wTg3 bKh7|f6f2","wKa5 wSc6 bKc8 wDe7 bSf6|a5a6","wTb4 wKc2 bBc5 wTd3 bKh7|b4g4","wLa3 bBa7 wKf3 wDg4 bKh8|a3f8","wTb6 wKd3 bBd6 wTe1 bKh8|e1e7","wKb3 bKb8 wSd4 wDd7 bLh7|d4c6","wLa3 bKa7 wKc6 wDf8 bSh7|a3c5","bKa8 wTe1 wKe3 bSg6 wTh2|e1b1","bKa8 wKc5 wLe3 wSe5 wTg3 bBh5|c5c6","wSa5 bKb8 wDc4 bBe5 wKh1|c4c6","bKa6 wKb8 wSc3 wDe1 bTg7|e1f1","bKa6 wLc2 wKc5 bBf5 wDh2|h2c7","bKa6 bBc5 wKe2 wTe3 wTf1|f1b1","wDa7 wLb6 wKd6 bBe5 bKh8|a7f7","bBa6 wTc4 wTf6 wKg5 bKh7|f6g6","bBd5 wKd6 wTe3 wTf2 bKg7|e3g3","bKa7 wKb2 wLc4 wDf4 bBg5|f4c7","bKa8 wDb1 wKf8 bBg5 wLh7|b1b6"],"schwer":["wLb5 bBc5 wTd7 wKf5 bKh8|f5g6","wDa4 bSb7 wKb8 wSh5 bSh7 bKh8|a4d7","wKa2 bSa6 bKa8 wSc6 wDh3 bSh7|h3c8","bKa8 bBc5 wKc6 wLd7 wTh4|c6b6","bBa5 wKb5 wLd4 wLd7 bKd8 bBf6 wSg8|b5c6","wTa1 bTa7 wLb7 wKg6 bKh8|a1a7","wLa1 wLc8 bBe7 wSf3 wKg6 bKg8|a1g7","bBc7 wKg5 bKg8 wDh4|g5g6","wSb4 bBc5 wKc7 bBe5 bKe8 bLf6 wDh7|h7g8","wTa7 bBb5 bLc7 bBf5 wLg6 bKg8 wKh6|a7a8","bLb8 wDf6 wSg3 wKg5 bKg8 bBh5|g5g6","bLc5 wKe6 bKe8 wDf5|f5f7","bBb6 wKc6 wSe6 wDf3 bKh7|f3f6","bBa7 wTb5 bKc8 wKd6 wSf6|f6d7","wDa2 wKb7 bBd5 bKe8 bBf7 wSg6|a2e2","bBb7 bKb8 wDc6 wSf6 wKg6 bLh6 bTh8|f6d7","bSa6 bKa8 wKb6 wTc1 wLg3|c1c8","wKa7 wDb3 bBb6 bKc7 wSf8 bSg8|b3b6"]},"abwehr":{"leicht":["wSa1 bBb6 bKd8 bDf8 wBg2 wKh1 wBh2 wTh5","bKa7 bTa8 bBc7 bTf6 wBg2 wTg4 wKh1 wBh2","bBa6 wSc1 bKc7 bTe5 wBg2 wKh1 wBh2 wTh3 bTh5","bTb6 bBd6 bKd7 bTf6 wBg2 wTg5 wKh1 wBh2","bBc6 bKc8 wBe2 wTe3 wKf1 wBf2 wBg2 bTh4","wTa4 bTd7 bKe7 bTf8 wBg2 bBg6 wKh1 wBh2","bKa8 bBb7 bTb8 bTd6 wBe2 wKf1 wBf2 wBg2 wTh2","bBb6 wSc2 wTc5 bDf4 bKf7 wBg2 wKh1 wBh2","wTa5 bBb7 bKb8 bTc4 wBe2 wKf1 wBf2 wBg2 bTh5","bBc7 bKc8 bTd8 wBe2 wKf1 wBf2 wBg2 wDh1 bTh8","bBb7 wTd2 bTd6 bTe5 wBf2 wKg1 wBg2 wBh2 bKh7","bBa7 wTd1 wBe2 wKf1 wBf2 bKf7 wBg2 bTh6 bTh7","wSa2 bTa6 bKb7 bTf4 wBg2 wKh1 wBh2 wTh3 bBh6","wTa4 bTa7 bBb7 bKb8 bTe6 wBf2 wKg1 wBg2 wBh2 wSh4","wTa5 bTa7 bKa8 bTd5 bBe6 wBg2 wKh1 wBh2 wSh5","bBc7 bDd4 wBf2 bKf8 wKg1 wBg2 wBh2 wTh3","bBb6 bKc7 wBe2 wTe4 wKf1 wBf2 wBg2 bDh5","bKb8 bDc5 bBe6 wSf4 wBg2 wKh1 wBh2 wTh4"],"mittel":["bBc6 wSd2 wBg2 bDg4 bKg7 wKh1 wBh2 wTh3 bSh4","wSa5 bDd4 bKd7 wBf2 bTf5 wKg1 wBg2 wTg5 bBg6 wBh2","bBb7 bKb8 bDe4 wLf5 wBg2 bSg7 wKh1 wBh2 wTh5","wSa1 bLb7 bBc7 wTd4 bDd5 bKe8 wBf2 wKg1 wBg2 wBh2","bKa7 wLb3 bBb6 wTd5 bSf4 bDg8 wKh1 wBh2","wSa1 bKb7 bBd7 bSe5 bDf7 wBg2 wKh1 wBh2 wTh3","wLa4 bKa7 wTc4 bLe5 bDf4 bBg6 wKh1 wBh2","wLc4 wTe1 wBe2 wKf1 wBf2 bBf6 bDg4 bTg5 bKh7","bLa4 bBb7 bDd4 wBf2 bKf7 wKg1 wBg2 wLg3 wTh1 wBh2","wTa5 wSb3 bBe6 wBf2 wKg1 wBg2 bDg4 bTg6 bKg8 wBh2","bDa5 bKa8 bBb7 wBe2 wKf1 wBf2 bTf6 wTg1 wBg2 wSg3","bDa8 bBb6 wSc5 bKc8 bTf5 wBg2 wKh1 wBh2 wTh4","wSa4 bLb7 wTc5 bDd5 wBf2 bKf8 wKg1 bBg6 wBh2","bDa7 wSb1 bBd6 bKe8 wKf1 wBf2 bTf5 wTg1 wBg2","wSa1 bKb7 wBf2 bSf4 bBf7 wKg1 wBg2 bDg4 wBh2 wTh4","bKa8 bBc7 bTe8 wBf2 bDf4 wKg1 wBg2 wTg4 wBh2 wSh3","bKb7 bTd7 bDe5 bBe6 wBf2 wKg1 wBg2 wLg3 wBh2 wTh3","bLb7 bKc7 bDd5 wBf2 wLf5 bBf7 wKg1 wBg2 wBh2 wTh5"],"schwer":["wLa1 bBa6 wSb4 bKb7 wBe2 wTe3 wKf1 wBf2 bDf5 wBg2 bSg4 bBg7","wSa4 bBa7 bDe4 bSe6 bKe8 wBf2 wKg1 wBg2 wLg3 wBh2 wTh3 bBh6","wLa2 bBa6 wSb5 bLd5 bBd6 bDe4 bKf8 wTg2 wKh1 wBh2","wLa1 wTa5 bBb7 bLc6 bDe4 wBf2 bKf7 wKg1 wBg2 wBh2 wSh3 bBh6","wTa2 bBa6 bBa7 wSb4 wLb5 bDd5 wBe2 wKf1 wBf2 wBg2 bKg8 bTh8","wLc4 bLc5 bDd4 wBe2 wKf1 wBf2 bBf6 bKf8 wBg2 wSg3 bBg7 wTh3","wLa2 bSa5 bBd6 bKd8 wTe1 wBe2 wSe3 wKf1 wBf2 bBf7 wBg2 bDh4","wLa4 bBa7 wSc4 wTd5 bBd6 bDe4 wBf2 bSf4 wKg1 wBg2 bKg8 wBh2","bDa7 wSb4 bBc7 wBf2 bTf4 bBf7 wKg1 wBg2 wDh1 wBh2 bKh7","bKa8 bBb7 bDd4 wBe2 wKf1 wBf2 bLf5 wDg1 wBg2 wSg3 bBg7","wSa5 bKa8 wLf2 wTf3 bBf7 bDg5 bBg6 wKh1 wBh2 bSh4","bBa7 wSb2 bKb8 wTc5 bDe4 bBe7 wBg2 bTg8 wKh1 wBh2 wTh5","bBa6 bKa8 bBb7 bDc4 wBe2 wSe4 wKf1 wBf2 bSf4 wDg1 wBg2","wTa2 wSa4 bBa7 wTb3 bLb6 bDd4 wBe2 wKf1 wBf2 bBf6 wBg2 bKg8","bBa6 wSb3 bBb7 bKd7 wTe1 wLe5 wBf2 bSf4 wKg1 wBg2 bDg4 wBh2","wDb2 bBb7 bBc7 bKc8 wSd1 bDg4 bTg8 wKh1 wBh2","wSb1 bBc6 wDd1 bTd7 wBe2 wKf1 wBf2 bBf7 bKf8 wBg2 bDh4","bDa7 wSb1 wLb5 bKd8 wBe2 bBe7 wKf1 wBg2 bBg6 wTh1 bLh4"]}};
+  /* ======================= Schachschule: Sonderzüge und Eröffnung · Hopsis Rätselturm =======================
+     Sonderzüge (Rochade, en passant) und die goldenen Eröffnungsregeln; Rätselturm mit Matt in 2, Matt-Abwehr und dem Damen-Puzzle.
+     Die Rätsel-Stellungen (CH_PUZ) wurden vorab mit dem eigenen Zuggenerator geprüft: Matt in 2 erzwingbar, bei der Abwehr nur wenige rettende Züge. */
+  const chMate1 = (pos, c) => chLegal(pos, c).find(([f, t]) => chMate(chMove(pos, f, t), chOther(c)));
+  // Zug-Brett mit zwei Phasen und Sonderzügen: o.extra(von, nach) → Sonderzug oder null, o.extraDots(feld) → zusätzliche Zielpunkte
+  function chPlay(stage, o) {
+    let sel = null, B = null;
+    const dots = (s) => { B.clear("dot"); B.clear("sel"); if (s) { B.mark(s, "sel"); chLegal(B.pos, o.side).filter(m => m[0] === s).forEach(m => B.mark(m[1], "dot")); if (o.extraDots) o.extraDots(s, B).forEach(q => B.mark(q, "dot")); } };
+    B = chBoard({ pos: o.pos, marks: o.marks, onTap: (s, c) => {
+      if (L.locked || B.busy) return;
+      const p = B.pos[s];
+      if (p && p[0] === o.side) { sel = s; dots(s); tone([520], 0.04); return; }
+      if (!sel) { hint(`Tippe zuerst eine ${o.side === "w" ? "weiße" : "schwarze"} Figur an.`); return; }
+      const from = sel, extra = o.extra ? o.extra(from, s, B) : null;
+      if (!extra) {
+        if (chReach(B.pos, from).indexOf(s) < 0) { miss(c, `So kann ${pNom(B.pos[from])} nicht ziehen. ${CH_RULE[B.pos[from][1]]}`); return; }
+        if (!chLegal(B.pos, o.side).some(m => m[0] === from && m[1] === s)) { miss(c, B.pos[s] && B.pos[s][1] === "K" ? "Der König wird nie geschlagen!" : "Das geht nicht: Danach stünde dein König im Schach."); return; }
+      }
+      sel = null; dots(null); o.onTry(from, s, c, B, extra);
+    } });
+    chLayout(stage, B.el, o.prompt);
+    L.speakNow = () => speak(o.say || chPlain(o.prompt));
+    return B;
+  }
+  const chFlash = (B, marks, ms) => { Object.keys(marks).forEach(s => B.mark(s, marks[s])); setTimeout(() => Object.keys(marks).forEach(s => B.mark(s, marks[s], false)), ms || 1800); };
+  const chRemove = (B, s) => { const c = B.cell(s), pc = c && c.querySelector(".chp"); if (pc) pc.remove(); delete B.pos[s]; };
+  // ---------- Rochade ----------
+  const CH_CASTLE = { kurz: { k: "g1", t: "h1", t2: "f1", leer: ["f1", "g1"], weg: ["f1", "g1"] }, lang: { k: "c1", t: "a1", t2: "d1", leer: ["b1", "c1", "d1"], weg: ["d1", "c1"] } };
+  function chCastleWhy(pos, side, moved) {
+    const C = CH_CASTLE[side];
+    if (pos.e1 !== "wK" || pos[C.t] !== "wT") return "Für diese Rochade fehlt der Turm in der Ecke.";
+    if (moved) return "Der König ist schon einmal gezogen – dann ist keine Rochade mehr erlaubt.";
+    if (C.leer.some(q => pos[q])) return "Zwischen König und Turm steht noch eine Figur.";
+    if (chInCheck(pos, "w")) return "Der König steht im Schach – im Schach darf er nicht rochieren.";
+    if (C.weg.some(q => chAttacked(pos, q, "b"))) return "Der König darf nicht über ein angegriffenes Feld ziehen oder darauf landen.";
+    return null;
+  }
+  const CH_WHY_KEY = (w) => !w ? "ok" : /schon einmal/.test(w) ? "gezogen" : /Zwischen/.test(w) ? "dazwischen" : /im Schach/.test(w) ? "schach" : /angegriffenes/.test(w) ? "feld" : "turm";
+  function chRochBase(both) {
+    const pos = { e1: "wK", h1: "wT" }; if (both) pos.a1 = "wT";
+    ["a2", "b2", "c2", "d2", "e2", "f2", "g2", "h2"].forEach(q => { if (Math.random() < 0.7) pos[q] = "wB"; });
+    pos[chPickOne(["e8", "g8", "f8", "d8"])] = "bK";
+    return pos;
+  }
+  function chRochGen(d) {
+    for (let g = 0; g < 2000; g++) {
+      const both = d !== "leicht", pos = chRochBase(both);
+      if (d === "leicht") { delete pos.f1; delete pos.g1; if (!chOkStart(pos)) continue; return { kind: "cxroch", pos, want: "kurz", lab: "r" + chStr(pos) }; }
+      const nb = d === "mittel" ? rint(0, 1) : rint(1, 3); for (let i = 0; i < nb; i++) chRnd(pos, "b" + chPickOne(["L", "T", "S", "D"]), [3, 4, 5, 6, 7]);
+      if (d === "schwer" && rint(0, 2) === 0) chRnd(pos, "w" + chPickOne(["S", "L"]), [0]);
+      if (chInCheck(pos, "b")) continue;
+      const wk = chCastleWhy(pos, "kurz"), wl = chCastleWhy(pos, "lang");
+      if (d === "mittel") { const want = chPickOne(["kurz", "lang"]); if ((want === "kurz" ? wk : wl) || chInCheck(pos, "w")) continue; return { kind: "cxroch", pos, want, lab: "r" + want + chStr(pos) }; }
+      if (!!wk === !!wl) continue;   // schwer: genau eine Rochade erlaubt
+      return { kind: "cxroch", pos, want: wk ? "lang" : "kurz", choose: true, lab: "r" + chStr(pos) };
+    }
+    return null;
+  }
+  function chRochCheckGen(d, k) {
+    const cats = d === "leicht" ? ["ok", "dazwischen", "schach", "ok"] : d === "mittel" ? ["ok", "dazwischen", "schach", "feld"] : ["ok", "dazwischen", "schach", "feld", "gezogen"];
+    const want = cats[k % cats.length];
+    for (let g = 0; g < 3000; g++) {
+      const pos = chRochBase(false); if (want === "dazwischen") pos[chPickOne(["f1", "g1"])] = "w" + chPickOne(["L", "S"]);
+      if (want === "feld" || want === "schach") { ["e2", "f2", "g2", "d2"].forEach(q => { if (Math.random() < 0.6) delete pos[q]; }); }
+      const nb = want === "ok" || want === "dazwischen" || want === "gezogen" ? rint(0, 1) : rint(1, 2);
+      for (let i = 0; i < nb; i++) chRnd(pos, "b" + chPickOne(["L", "T", "D", "S"]), [2, 3, 4, 5, 6, 7]);
+      if (chInCheck(pos, "b")) continue;
+      const why = chCastleWhy(pos, "kurz"), key = CH_WHY_KEY(why);
+      if (want === "gezogen") { if (key !== "ok") continue; return { kind: "cxrcheck", pos, key: "gezogen", why: chCastleWhy(pos, "kurz", true), moved: true, lab: "q" + chStr(pos) }; }
+      if (key !== want) continue;
+      return { kind: "cxrcheck", pos, key, why, lab: "q" + chStr(pos) };
+    }
+    return null;
+  }
+  // ---------- en passant ----------
+  function chEpGen(d, k, quiz) {
+    for (let g = 0; g < 2000; g++) {
+      const pos = {}, f = rint(1, 6), side = chPickOne([-1, 1]), bf = f + side;
+      const wp = sqOf(f, 4), bp = sqOf(bf, 4), tgt = sqOf(bf, 5), src = sqOf(bf, 6);
+      pos[wp] = "wB"; pos[bp] = "bB";
+      pos[chPickOne(["g1", "e1", "b1", "h2"])] = "wK"; const bk = chPickOne(["g8", "e8", "b8", "h7"]); if (pos[bk]) continue; pos[bk] = "bK";
+      if (pos[tgt] || pos[src]) continue;
+      let last = [src, bp], key = "ok", note = "";
+      if (quiz) {
+        const cats = d === "leicht" ? ["ok", "einfeld"] : d === "mittel" ? ["ok", "einfeld", "daneben"] : ["ok", "einfeld", "daneben", "spaet"];
+        key = cats[k % cats.length];
+        if (key === "einfeld") last = [tgt, bp];
+        if (key === "daneben") { delete pos[wp]; const f2 = bf + (side > 0 ? 3 : -3); if (f2 < 0 || f2 > 7) continue; pos[sqOf(f2, 4)] = "wB"; }
+        if (key === "spaet") { const sq = chRnd(pos, "bS", [5, 6, 7]); if (!sq) continue; const back = chReach(pos, sq).filter(q => !pos[q]); if (!back.length) continue; last = [chPickOne(back), sq]; note = `Schwarz hat ${src}–${bp} schon vorher gezogen. Der letzte Zug war der Springer.`; }
+      } else if (d !== "leicht") {
+        chRnd(pos, "w" + chPickOne(["S", "L", "T"]), [0, 1, 2]); chRnd(pos, "b" + chPickOne(["S", "L"]), [6, 7]);
+        if (d === "schwer") { const f2 = rint(0, 7); if (Math.abs(f2 - bf) > 1 && Math.abs(f2 - f) > 1) { const a = sqOf(f2, 4), b2 = sqOf(f2 + (f2 < 7 ? 1 : -1), 4); if (!pos[a] && !pos[b2]) { pos[a] = "wB"; pos[b2] = "bB"; } } }
+      }
+      if (chInCheck(pos, "w") || chInCheck(pos, "b")) continue;
+      return { kind: quiz ? "cxepq" : "cxep", pos, wp: pos[wp] === "wB" ? wp : null, bp, tgt, last, key, note, lab: (quiz ? "eq" : "e") + key + chStr(pos) };
+    }
+    return null;
+  }
+  // ---------- Eröffnung ----------
+  const CH_OPEN = [
+    { pos: CH_START, say: "Die Partie beginnt.", good: ["e2e4", "d2d4", "c2c4", "g1f3", "b1c3", "e2e3", "d2d3"] },
+    { pos: chParse("wTa1 wSb1 wLc1 wDd1 wKe1 wLf1 wSg1 wTh1 wBa2 wBb2 wBc2 wBd2 wBf2 wBg2 wBh2 wBe4 bTa8 bSb8 bLc8 bDd8 bKe8 bLf8 bSg8 bTh8 bBa7 bBb7 bBc7 bBd7 bBf7 bBg7 bBh7 bBe5"), say: "1. e4 e5", good: ["g1f3", "b1c3", "f1c4", "f1b5", "d2d4", "d2d3", "c2c3", "f1e2"] },
+    { pos: chParse("wTa1 wSb1 wLc1 wDd1 wKe1 wTh1 wBa2 wBb2 wBc2 wBd2 wBf2 wBg2 wBh2 wBe4 wSf3 wLc4 bTa8 bLc8 bDd8 bKe8 bSg8 bTh8 bBa7 bBb7 bBc7 bBd7 bBf7 bBg7 bBh7 bBe5 bSc6 bLc5"), say: "1. e4 e5 2. Sf3 Sc6 3. Lc4 Lc5", good: ["e1g1", "d2d3", "c2c3", "b1c3", "d2d4"] }
+  ];
+  function chOpenWhy(st, f, t, pos) {
+    const p = pos[f][1];
+    if (p === "D") return "Die Dame nicht zu früh! Sie wird sonst von kleineren Figuren gejagt.";
+    if (p === "K") return "Der König bleibt zu Hause – bring ihn mit der Rochade in Sicherheit.";
+    if (p === "T") return "Die Türme kommen später ins Spiel – erst Springer und Läufer, dann rochieren.";
+    if (p === "S" && (t[0] === "a" || t[0] === "h")) return "Ein Springer am Rand hat wenig Felder. Stell ihn Richtung Mitte (c3 oder f3).";
+    if (p === "B" && (f[0] === "a" || f[0] === "h")) return "Randbauern helfen am Anfang kaum. Besetze lieber die Mitte!";
+    if (p === "B" && f[0] === "f") return "Der f-Bauer beschützt deinen König – lass ihn lieber stehen.";
+    if (st > 0 && (p === "S" || p === "L") && f[1] !== "1") return "Zieh nicht zweimal mit derselben Figur – bring lieber eine neue Figur ins Spiel.";
+    return "Das geht – aber noch besser: die Mitte besetzen, Springer und Läufer ins Spiel bringen und rochieren.";
+  }
+  const CH_OPEN_Q = [
+    { q: "Was ist am Anfang einer Partie wichtig?", a: "Die Mitte besetzen", w: ["Mit den Randbauern ziehen", "Den König spazieren führen"] },
+    { q: "Welche Figuren bringst du zuerst ins Spiel?", a: "Springer und Läufer", w: ["Die Dame", "Die Türme"] },
+    { q: "Warum rochierst du früh?", a: "Damit der König sicher steht", w: ["Damit die Dame schneller angreift", "Weil man sonst verliert"] },
+    { q: "Warum soll die Dame nicht zu früh ziehen?", a: "Sie wird von kleineren Figuren gejagt", w: ["Sie darf am Anfang nicht ziehen", "Sie ist die schwächste Figur"] }
+  ];
+  // ---------- Damen-Puzzle ----------
+  function chQSolutions(n, rook) {
+    const out = [], cols = [];
+    const ok = (r, c) => cols.every((cc, rr) => cc !== c && (rook || Math.abs(cc - c) !== r - rr));
+    const go = (r) => { if (out.length > 60) return; if (r === n) { out.push(cols.slice()); return; } for (let c = 0; c < n; c++) if (ok(r, c)) { cols.push(c); go(r + 1); cols.pop(); } };
+    go(0); return out;
+  }
+  function chQGen(d, k) {
+    const plan = d === "leicht" ? [[4, "T", 0], [4, "D", 0], [4, "D", 1]] : d === "mittel" ? [[5, "T", 0], [5, "D", 0], [5, "D", 1]] : [[6, "D", 0], [5, "D", 1], [6, "D", 1]];
+    const [n, t, fix] = plan[k % plan.length], sols = chQSolutions(n, t === "T"), s = chPickOne(sols), r = rint(0, n - 1);
+    return { kind: "cxdamen", n, t, fixed: fix ? [r, s[r]] : null, lab: `q${n}${t}${fix}${r}` };
+  }
+  function chQRender(x, stage, d, f) {
+    const n = x.n, P = x.t, name = P === "D" ? "Damen" : "Türme", box = el("div", "qz-wrap"), grid = el("div", "qz-grid"), cnt = el("div", "counter chcnt");
+    grid.style.gridTemplateColumns = `repeat(${n}, 1fr)`; const cells = [], has = new Set();
+    const key = (r, c) => r * n + c, att = (a, b) => { const [r1, c1] = a, [r2, c2] = b; return r1 === r2 || c1 === c2 || (P === "D" && Math.abs(r1 - r2) === Math.abs(c1 - c2)); };
+    const list = () => [...has].map(v => [Math.floor(v / n), v % n]);
+    const paint = () => {
+      const L0 = list(), bad = new Set();
+      L0.forEach((a, i) => L0.forEach((b, j) => { if (i < j && att(a, b)) { bad.add(key(...a)); bad.add(key(...b)); } }));
+      cells.forEach((c, v) => { const rc = [Math.floor(v / n), v % n], on = has.has(v);
+        c.classList.toggle("on", on); c.classList.toggle("bad", bad.has(v)); c.classList.toggle("att", !on && d !== "schwer" && L0.some(a => att(a, rc)));
+        c.innerHTML = on ? chPiece("w" + P) : ""; });
+      cnt.textContent = `${has.size} von ${n} ${name}`;
+      return bad.size;
+    };
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const b = el("button", "qz-c " + ((r + c) % 2 ? "d" : "l")), v = key(r, c); b.type = "button";
+      if (x.fixed && x.fixed[0] === r && x.fixed[1] === c) { has.add(v); b.classList.add("fix"); }
+      b.addEventListener("click", () => { if (L.locked) return;
+        if (b.classList.contains("fix")) { hint("Diese Figur steht fest. Plane die anderen drumherum!"); return; }
+        if (has.has(v)) has.delete(v); else { if (has.size >= n) { hint(`Es sind schon ${n} ${name} auf dem Brett. Nimm erst eine weg.`); return; } has.add(v); }
+        tone([500 + has.size * 50], 0.04);
+        const bad = paint();
+        if (has.size === n) { if (!bad) { L.locked = true; award(b, f + 1); hint(praise() + ` Keine ${P === "D" ? "Dame" : "Turm"} bedroht eine andere – gelöst!`, true); speak("Gelöst!"); confetti(["♛", "⭐", "✨"]); done(2200); }
+          else miss(b, `Rot heißt: Diese ${name} bedrohen sich. Verschiebe eine!`); }
+      });
+      cells.push(b); grid.appendChild(b);
+    }
+    box.appendChild(grid); const lay = chLayout(stage, box, `<b>${n} ${name}</b> auf ein ${n}×${n}-Brett: Keine darf eine andere bedrohen!${d !== "schwer" ? " Graue Felder sind bedroht." : ""}`); lay.a.appendChild(cnt);
+    paint();
+    L.qzSolve = () => { const sol = chQSolutions(n, P === "T").find(s => !x.fixed || s[x.fixed[0]] === x.fixed[1]); has.clear(); if (x.fixed) has.add(key(...x.fixed)); sol.forEach((c, r) => { const v = key(r, c); if (!has.has(v) && has.size < n - 1) has.add(v); }); const last = sol.map((c, r) => key(r, c)).find(v => !has.has(v)); paint(); cells[last].click(); };
+    L.speakNow = () => speak(`Stelle ${n} ${name} so auf das Brett, dass keine eine andere bedroht.`);
+  }
+  // ---------- Darstellung ----------
+  function chXRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3;
+    L.qzSolve = null; L.chSolve = null;
+    if (x.kind === "cxroch") {
+      const want = x.want, prompt = x.choose ? "<b>Rochiere!</b> Aber Vorsicht: Nur eine Rochade ist hier erlaubt." : `<b>Mach die ${want} Rochade!</b> Tippe den König an und dann sein Zielfeld (${CH_CASTLE[want].k}).`;
+      const B = chPlay(stage, { pos: x.pos, side: "w", prompt: prompt.replace("die kurz ", "die kurze ").replace("die lang ", "die lange "), marks: d === "leicht" ? { g1: "star", h1: "hl" } : {},
+        extra: (fr, to, B) => fr === "e1" && (to === "g1" || to === "c1") && B.pos[CH_CASTLE[to === "g1" ? "kurz" : "lang"].t] === "wT" ? { castle: to === "g1" ? "kurz" : "lang" } : null,
+        extraDots: (s, B) => s === "e1" ? ["kurz", "lang"].filter(k => B.pos[CH_CASTLE[k].t] === "wT").map(k => CH_CASTLE[k].k) : [],
+        onTry: (fr, to, c, B, ex) => {
+          if (!ex) { miss(c, B.pos[fr] === "wT" ? "Bei der Rochade tippst du zuerst den König an – er zieht zwei Felder zum Turm." : "Das ist keine Rochade. Der König zieht zwei Felder Richtung Turm, der Turm springt über ihn."); return; }
+          if (!x.choose && ex.castle !== want) { miss(c, `Das ist die ${ex.castle}e Rochade. Gesucht ist die ${want}e!`); return; }
+          const why = chCastleWhy(B.pos, ex.castle); if (why) { miss(c, why); return; }
+          const C = CH_CASTLE[ex.castle]; L.locked = true;
+          B.move("e1", C.k, () => B.move(C.t, C.t2, () => { B.mark(C.k, "to"); B.mark(C.t2, "to"); award(c, f); hint(praise() + ` Die ${ex.castle}e Rochade: König nach ${C.k}, Turm nach ${C.t2}.`, true); speak("Rochade!"); done(2000); }));
+        } });
+      L.chSolve = () => { const C = CH_CASTLE[want]; B.cell("e1").click(); B.cell(C.k).click(); };
+      return;
+    }
+    if (x.kind === "cxrcheck") {
+      const marks = { e1: "hl" }; if (x.key === "schach" || x.key === "feld") { const k = chAttackers(x.pos, x.key === "schach" ? "e1" : CH_CASTLE.kurz.weg.find(q => chAttacked(x.pos, q, "b")), "b")[0]; if (k && d === "leicht") marks[k] = "chk"; }
+      const pic = el("div", "chpicbox", chPic(x.pos, marks, { small: false }) + (x.moved ? `<div class="chnote">📝 Der weiße König ist in dieser Partie schon einmal gezogen und wieder zurückgegangen.</div>` : ""));
+      const R = { ok: "✅ Ja, die Rochade ist erlaubt.", schach: "❌ Nein: Der König steht im Schach.", feld: "❌ Nein: Der König müsste über ein angegriffenes Feld.", dazwischen: "❌ Nein: Eine Figur steht dazwischen.", gezogen: "❌ Nein: Der König ist schon gezogen." };
+      const keys = d === "leicht" ? null : d === "mittel" ? ["ok", "schach", "feld", "dazwischen"] : ["ok", "schach", "feld", "dazwischen", "gezogen"];
+      const opts = keys ? keys.map(k => ({ label: R[k], correct: k === x.key, cls: "chname", wrongText: x.why ? x.why : "Prüfe: Steht etwas dazwischen? Steht der König im Schach? Sind f1 und g1 sicher?" }))
+        : [{ label: "👍 Ja, erlaubt", correct: x.key === "ok", wrongText: x.why || "" }, { label: "👎 Nein, verboten", correct: x.key !== "ok", wrongText: "Doch, sie ist erlaubt: Nichts steht dazwischen, kein Schach, f1 und g1 sind sicher." }];
+      chAsk(stage, pic, "Darf Weiß jetzt <b>kurz rochieren</b> (König nach g1, Turm nach f1)?", { opts, factor: f, okText: x.why ? x.why : "Ja! Nichts steht dazwischen, kein Schach, und f1 und g1 sind sicher.", okSpeak: x.key === "ok" ? "Erlaubt!" : "Verboten!", say: "Darf Weiß jetzt kurz rochieren?" });
+      return;
+    }
+    if (x.kind === "cxep") {
+      const marks = { [x.last[0]]: "from", [x.last[1]]: "to" }; if (d === "leicht") marks[x.tgt] = "star";
+      const B = chPlay(stage, { pos: x.pos, side: "w", marks, prompt: `<b>En passant!</b> Schwarz hat gerade ${x.last[0]}–${x.last[1]} gezogen. Schlage den Bauern im Vorbeigehen!`,
+        extra: (fr, to) => fr === x.wp && to === x.tgt ? { ep: true } : null, extraDots: (s) => s === x.wp ? [x.tgt] : [],
+        onTry: (fr, to, c, B, ex) => {
+          if (!ex) { miss(c, fr[1] === "5" && B.pos[fr] === "wB" ? "Dieser Bauer steht nicht neben dem Bauern, der gerade zwei Felder gezogen ist." : "Gesucht ist der besondere Bauernschlag: en passant! Tippe deinen Bauern neben dem schwarzen Bauern an."); return; }
+          L.locked = true;
+          B.move(fr, to, () => { chRemove(B, x.bp); B.mark(to, "to"); award(c, f); hint(praise() + ` Dein Bauer schlägt schräg nach ${to} – der Bauer auf ${x.bp} verschwindet.`, true); speak("En passant!"); done(2100); });
+        } });
+      L.chSolve = () => { B.cell(x.wp).click(); B.cell(x.tgt).click(); };
+      return;
+    }
+    if (x.kind === "cxepq") {
+      const marks = { [x.last[0]]: "from", [x.last[1]]: "to" };
+      const pic = el("div", "chpicbox", chPic(x.pos, marks, { small: false }) + (x.note ? `<div class="chnote">📝 ${x.note}</div>` : ""));
+      const W1 = { ok: "✅ Ja, en passant geht.", einfeld: "❌ Nein: Der Bauer ist nur ein Feld gezogen.", daneben: "❌ Nein: Kein weißer Bauer steht daneben.", spaet: "❌ Nein: Der Doppelschritt war nicht der letzte Zug." };
+      const why = { ok: "Ja! Der schwarze Bauer ist gerade zwei Felder gezogen und steht direkt neben deinem Bauern.", einfeld: "En passant geht nur nach einem Doppelschritt (zwei Felder auf einmal).", daneben: "Dein Bauer muss direkt neben dem schwarzen Bauern stehen.", spaet: "En passant geht nur direkt im nächsten Zug – später nicht mehr." }[x.key];
+      const keys = d === "leicht" ? null : d === "mittel" ? ["ok", "einfeld", "daneben"] : ["ok", "einfeld", "daneben", "spaet"];
+      const opts = keys ? keys.map(k => ({ label: W1[k], correct: k === x.key, cls: "chname", wrongText: "Prüfe: Doppelschritt? Direkt daneben? Und war es der letzte Zug?" })) : [{ label: "👍 Ja", correct: x.key === "ok", wrongText: why }, { label: "👎 Nein", correct: x.key !== "ok", wrongText: why }];
+      chAsk(stage, pic, "Darf Weiß jetzt <b>en passant</b> schlagen? (Der letzte Zug ist markiert.)", { opts, factor: f, okText: why, okSpeak: x.key === "ok" ? "Ja!" : "Nein!", say: "Darf Weiß jetzt en passant schlagen?" });
+      return;
+    }
+    if (x.kind === "cxer") {
+      const O = CH_OPEN[x.st];
+      const B = chPlay(stage, { pos: O.pos, side: "w", prompt: x.st === 0 ? "<b>Dein erster Zug!</b> Spiel einen guten Eröffnungszug." : `<b>Nach ${O.say}</b> – welcher Zug passt zu den Eröffnungsregeln?`,
+        extra: (fr, to, B) => fr === "e1" && to === "g1" && !B.pos.f1 && !B.pos.g1 && B.pos.h1 === "wT" ? { castle: "kurz" } : null, extraDots: (s, B) => s === "e1" && !B.pos.f1 && !B.pos.g1 && B.pos.h1 === "wT" ? ["g1"] : [],
+        onTry: (fr, to, c, B, ex) => {
+          if (O.good.indexOf(fr + to) < 0) { miss(c, chOpenWhy(x.st, fr, to, B.pos)); return; }
+          L.locked = true;
+          const fin = () => { B.mark(to, "to"); award(c, f); hint(praise() + " " + (ex ? "Früh rochiert – dein König ist in Sicherheit!" : B.pos[to] && B.pos[to][1] === "B" ? "Der Bauer besetzt die Mitte." : "Eine neue Figur ist im Spiel – Richtung Mitte!"), true); speak("Guter Zug!"); done(2000); };
+          if (ex) B.move("e1", "g1", () => B.move("h1", "f1", fin)); else B.move(fr, to, fin);
+        } });
+      L.chSolve = () => { const m = O.good[0]; B.cell(m.slice(0, 2)).click(); B.cell(m.slice(2)).click(); };
+      return;
+    }
+    if (x.kind === "cxerq") {
+      chAsk(stage, el("div", "chpicbox", chPic(CH_START, {}, { small: false })), `<b>Eröffnungs-Regel:</b> ${x.q.q}`, { opts: [{ label: x.q.a, correct: true, cls: "chname" }].concat(x.q.w.map(w => ({ label: w, cls: "chname", wrongText: "Denk an die goldenen Regeln: Mitte besetzen, Figuren entwickeln, früh rochieren, Dame nicht zu früh." }))),
+        factor: f, okText: "Genau!", okSpeak: x.q.a, say: x.q.q });
+      return;
+    }
+    if (x.kind === "cxm2") {
+      let phase = 1;
+      const B = chPlay(stage, { pos: x.pos, side: "w", prompt: "<b>Matt in 2!</b> Dein erster Zug – dann antwortet Hopsi – dann setzt du matt. Egal, was Hopsi zieht!",
+        onTry: (fr, to, c, B) => {
+          if (phase === 2) {
+            const p2 = chMove(B.pos, fr, to); if (!chMate(p2, "b")) { miss(c, chInCheck(p2, "b") ? "Schach – aber kein Matt: Der König kann noch etwas tun." : "Das ist noch kein Matt. Wo kann der König noch hin?"); return; }
+            L.locked = true; B.move(fr, to, () => { B.mark(to, "to"); B.mark(chFind(B.pos, "bK")[0], "chk"); award(c, f + 1); hint(praise() + " Matt in 2 – wie ein echter Schach-Profi!", true); speak("Schachmatt!"); confetti(["♛", "🏆", "✨"]); done(2400); });
+            return;
+          }
+          const p1 = chMove(B.pos, fr, to);
+          if (chMate(p1, "b")) { L.locked = true; B.move(fr, to, () => { award(c, f + 1); hint(praise() + " Sogar sofort matt!", true); done(2000); }); return; }
+          if (chPatt(p1, "b")) { miss(c, "Vorsicht, Patt! Dann hätte Hopsi keinen Zug mehr – das wäre unentschieden."); return; }
+          const rs = chLegal(p1, "b"), esc = rs.find(([g, h]) => !chMate1(chMove(p1, g, h), "w"));
+          if (esc) { chFlash(B, { [esc[0]]: "chk", [esc[1]]: "no" }); miss(c, `Dann kann Hopsi ${pAkk(p1[esc[0]])} nach ${esc[1]} ziehen – und es gibt kein Matt mehr. Such einen stärkeren ersten Zug!`); return; }
+          L.locked = true; B.busy = true;
+          B.move(fr, to, () => { B.mark(fr, "from"); B.mark(to, "to"); hint("Guter Zug! Hopsi überlegt …"); speak("Guter Zug!");
+            setTimeout(() => { if (!B.el.isConnected) return; const pref = rs.find(([g, h]) => p1[h]) || chPickOne(rs); B.clear("from"); B.clear("to");
+              B.move(pref[0], pref[1], () => { B.mark(pref[0], "from"); B.mark(pref[1], "to"); phase = 2; B.busy = false; L.locked = false; hint("Hopsi hat gezogen. Jetzt setz matt!"); speak("Jetzt setz matt!"); }); }, 900); });
+        } });
+      L.chSolve = () => { if (B.busy) return; const pos = B.pos; const m = phase === 2 ? chMate1(pos, "w") : x.m; if (m) { B.cell(m[0]).click(); B.cell(m[1]).click(); } };
+      return;
+    }
+    if (x.kind === "cxabw") {
+      const thr = chMate1(x.pos, "b"), marks = d === "leicht" ? { [thr[0]]: "chk", [thr[1]]: "star" } : {};
+      const B = chPlay(stage, { pos: x.pos, side: "w", marks, prompt: `<b>Achtung, Hopsi droht Matt!</b> ${d === "leicht" ? `Die markierte Figur will nach ${thr[1]}. ` : ""}Finde den Zug, der das Matt verhindert.`,
+        onTry: (fr, to, c, B) => {
+          const p1 = chMove(B.pos, fr, to), m = chMate1(p1, "b");
+          if (m) { chFlash(B, { [m[0]]: "chk", [m[1]]: "no" }); miss(c, `Dann setzt Hopsi matt: ${capF(pNom(p1[m[0]]))} zieht nach ${m[1]}. Such einen anderen Zug!`); return; }
+          L.locked = true; B.move(fr, to, () => { B.mark(fr, "from"); B.mark(to, "to"); award(c, f + 1); hint(praise() + " Gerettet – jetzt kann Hopsi nicht mehr matt setzen!", true); speak("Gerettet!"); done(2100); });
+        } });
+      L.chSolve = () => { const m = chLegal(B.pos, "w").find(([g, h]) => !chMate1(chMove(B.pos, g, h), "b")); if (m) { B.cell(m[0]).click(); B.cell(m[1]).click(); } };
+      return;
+    }
+    if (x.kind === "cxdamen") return chQRender(x, stage, d, f);
+  }
+  const chXLevel = (id, name, icon, color, build, intro, ex, xp) => ({ id, name, icon, color, task: () => name,
+    intro: (d) => intro[DK.indexOf(d)] || intro[2], say: (d) => chPlain(intro[DK.indexOf(d)] || intro[2]), ex: () => ex,
+    build(d) { const dd = d === "experte" ? "schwer" : d; return build(dd).filter(Boolean); }, render: chXRender, explain: (x) => xp(x || {}) });
+  const chPuz = (key, d, n) => shuffle(CH_PUZ[key][d].slice()).slice(0, n).map(s => { const [ps, m] = s.split("|"), p = chParse(ps), mir = Math.random() < 0.5;
+    return { pos: mir ? chMirror(p) : p, m: m ? (mir ? [chMirrorSq(m.slice(0, 2)), chMirrorSq(m.slice(2))] : [m.slice(0, 2), m.slice(2)]) : null }; });
+  const SCHACH_SP = [
+    chXLevel("rochade", "Rochade", "🏰", "#7b4fc9", (d) => gen(5, () => chRochGen(d)), ["Die kurze Rochade: Der König zieht zwei Felder zum Turm, der Turm springt über ihn.", "Kurze oder lange Rochade – was ist gefragt?", "Nur eine Rochade ist erlaubt. Welche?"],
+      chPic(chParse("wKg1 wTf1 wBf2 wBg2 wBh2"), { g1: "to", f1: "to" }) + "<br>König g1, Turm f1",
+      () => ({ html: chPic(chParse("wKg1 wTf1 wBf2 wBg2 wBh2 wKe8"), { g1: "to", f1: "to" }) + "<p><b>Rochade:</b> Der König zieht zwei Felder Richtung Turm, der Turm springt über ihn auf die andere Seite. <b>Kurz:</b> König g1, Turm f1. <b>Lang:</b> König c1, Turm d1.</p><p>Verboten, wenn: etwas dazwischen steht, der König im Schach steht, er über ein angegriffenes Feld muss oder König oder Turm schon gezogen sind.</p>",
+        say: "Bei der Rochade zieht der König zwei Felder Richtung Turm, und der Turm springt über ihn. Verboten ist sie, wenn etwas dazwischen steht, der König im Schach steht oder über ein angegriffenes Feld muss." })),
+    chXLevel("rochadecheck", "Rochade erlaubt?", "🛂", "#e63946", (d) => gen(6, (k) => chRochCheckGen(d, k)), ["Darf Weiß rochieren? Ja oder nein?", "Darf Weiß rochieren – und warum nicht?", "Fünf Gründe – findest du den richtigen?"],
+      "Schach? ❌ · Figur dazwischen? ❌ · Angegriffenes Feld? ❌",
+      (x) => ({ html: (x.pos ? chPic(x.pos, { e1: "hl" }) : "") + "<p>Die Rochade ist <b>verboten</b>, wenn …</p><p>1. eine Figur zwischen König und Turm steht,<br>2. der König im Schach steht,<br>3. der König über ein angegriffenes Feld ziehen oder darauf landen müsste,<br>4. König oder Turm schon einmal gezogen sind.</p>",
+        say: "Die Rochade ist verboten, wenn eine Figur dazwischen steht, der König im Schach steht, er über ein angegriffenes Feld muss oder König oder Turm schon gezogen sind." })),
+    chXLevel("enpassant", "En passant", "👻", "#2a9d8f", (d) => gen(5, (k) => chEpGen(d, k, false)), ["Ein schwarzer Bauer zieht zwei Felder an deinem vorbei – schlag ihn im Vorbeigehen!", "Finde den Bauernschlag en passant.", "Mehrere Bauern – nur einer darf en passant schlagen."],
+      chPic(chParse("wBe5 bBd5"), { d5: "to", d6: "star" }) + "<br>e5 schlägt nach d6",
+      () => ({ html: chPic(chParse("wBe5 bBd5"), { d7: "from", d5: "to", d6: "star" }) + "<p><b>En passant</b> heißt „im Vorbeigehen“: Zieht ein gegnerischer Bauer zwei Felder und landet direkt neben deinem Bauern, darfst du ihn schlagen, als wäre er nur ein Feld gezogen. Das geht <b>nur sofort</b> im nächsten Zug!</p>",
+        say: "En passant heißt im Vorbeigehen. Zieht ein gegnerischer Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn schräg schlagen, als wäre er nur ein Feld gezogen. Aber nur sofort!" })),
+    chXLevel("epcheck", "En passant erlaubt?", "🕵️", "#3a86ff", (d) => gen(6, (k) => chEpGen(d, k, true)), ["Darf Weiß en passant schlagen?", "Ja oder nein – und warum?", "Achte auch darauf, welcher Zug der letzte war!"],
+      "Doppelschritt? ✅ Daneben? ✅ Sofort? ✅",
+      () => ({ html: "<p>En passant geht nur, wenn …</p><p>1. der gegnerische Bauer <b>zwei Felder</b> gezogen ist,<br>2. er jetzt <b>direkt neben</b> deinem Bauern steht,<br>3. das sein <b>letzter Zug</b> war – du musst sofort schlagen.</p>", say: "En passant geht nur nach einem Doppelschritt, wenn der Bauer direkt neben deinem steht, und nur sofort im nächsten Zug." })),
+    chXLevel("eroeffnung", "Gute Eröffnung", "🌅", "#e0a400", (d) => { const st = d === "leicht" ? [0, 0, 1] : d === "mittel" ? [0, 1, 1, 2] : [1, 2, 2, 2]; const it = st.map(s => ({ kind: "cxer", st: s, lab: "o" + s + Math.random() })); shuffle(CH_OPEN_Q.slice()).slice(0, 6 - it.length).forEach(q => it.push({ kind: "cxerq", q, lab: q.q })); return shuffle(it); },
+      ["Dein erster Zug: Besetze die Mitte oder bring einen Springer ins Spiel!", "Nach 1. e4 e5: Welche Figur kommt jetzt ins Spiel?", "Springer und Läufer sind draußen – was kommt jetzt? Rochieren!"],
+      "1. Mitte · 2. Figuren raus · 3. Rochade · 4. Dame später",
+      () => ({ html: chPic(chParse("wBe4 wSf3 wLc4 wKg1 wTf1 wBd3 wBf2 wBg2 wBh2"), {}) + "<p><b>Die goldenen Eröffnungsregeln:</b></p><p>1. Besetze die <b>Mitte</b> (e4, d4).<br>2. Bring <b>Springer und Läufer</b> ins Spiel.<br>3. <b>Rochiere</b> früh.<br>4. Die <b>Dame nicht zu früh</b> ziehen.</p>", say: "Die goldenen Eröffnungsregeln: Besetze die Mitte. Bring Springer und Läufer ins Spiel. Rochiere früh. Und zieh die Dame nicht zu früh." }))
+  ];
+  const SCHACH_RT = [
+    chXLevel("matt2", "Matt in 2", "🎯", "#d1495b", (d) => chPuz("matt2", d, 5).map((o) => ({ kind: "cxm2", pos: o.pos, m: o.m, lab: "m2" + chStr(o.pos) })), ["Zwei Züge bis zum Matt – mit viel Kraft auf dem Brett.", "Matt in 2: Denk auch an Hopsis Antwort!", "Nur ein erster Zug führt zum Matt in 2. Findest du ihn?"],
+      "1. Zug → Hopsi → 2. Zug: Matt!",
+      () => ({ html: "<p><b>Matt in 2</b>: Suche einen ersten Zug, der Hopsi so einsperrt, dass du im zweiten Zug <b>auf jeden Fall</b> matt setzen kannst – egal, was Hopsi antwortet.</p><p>Tipp: Erst schauen, wohin der König fliehen kann – dann diese Felder nehmen.</p>", say: "Matt in 2: Suche einen ersten Zug, nach dem du auf jeden Fall matt setzen kannst, egal was Hopsi antwortet." })),
+    chXLevel("mattabwehr", "Matt-Abwehr", "🛡️", "#2b9348", (d) => chPuz("abwehr", d, 5).map((o) => ({ kind: "cxabw", pos: o.pos, lab: "ab" + chStr(o.pos) })), ["Hopsi droht Matt – die Gefahr ist markiert. Verhindere es!", "Hopsi droht Matt. Wo ist die Gefahr?", "Nur wenige Züge retten dich. Denk wie Hopsi!"],
+      "Was droht Hopsi? → Abwehren!",
+      () => ({ html: "<p>Frag dich vor jedem Zug: <b>Was will mein Gegner?</b></p><p>Ein Matt kannst du abwehren: den Angreifer <b>schlagen</b>, ein Feld <b>abdecken</b>, eine Figur <b>dazwischenstellen</b> oder dem König ein <b>Fluchtfeld</b> schaffen.</p>", say: "Frag dich vor jedem Zug: Was will mein Gegner? Ein Matt wehrst du ab, indem du den Angreifer schlägst, ein Feld abdeckst, dich dazwischenstellst oder dem König ein Fluchtfeld schaffst." })),
+    chXLevel("damen", "Damen-Puzzle", "👑", "#e76f51", (d) => gen(3, (k) => chQGen(d, k)), ["Erst Türme, dann Damen auf dem 4×4-Brett: Keine darf eine andere bedrohen!", "Das 5×5-Brett: 5 Türme, dann 5 Damen.", "6 Damen auf 6×6 – ein echtes Profi-Rätsel!"],
+      "♛ · · · <br>· · ♛ · …",
+      () => ({ html: "<p>Eine <b>Dame</b> bedroht alle Felder in ihrer Reihe, ihrer Linie und auf den Schrägen. Ein <b>Turm</b> nur Reihe und Linie.</p><p>Tipp: In jeder Reihe steht genau eine Figur. Probiere Reihe für Reihe!</p>", say: "Eine Dame bedroht ihre Reihe, ihre Linie und die Schrägen. Tipp: In jeder Reihe steht genau eine Figur." }))
+  ];
+  Object.assign(MERK, {
+    "schachspezial:rochade": [{ s: "Bei der Rochade zieht der König ___ Felder Richtung Turm.", a: "zwei", w: ["ein", "drei", "vier"], tip: "Kurz: König g1, Turm f1", ic: "🏰" }],
+    "schachspezial:rochadecheck": [{ s: "Steht der König im ___, darf er nicht rochieren.", a: "Schach", w: ["Eck", "Licht", "Zentrum"], tip: "Erst das Schach abwehren!", ic: "🛂" }],
+    "schachspezial:enpassant": [{ s: "En passant darf man nur ___ nach dem Doppelschritt schlagen.", a: "sofort", w: ["irgendwann", "nie", "am Ende der Partie"], tip: "Nur im nächsten Zug!", ic: "👻" }],
+    "schachspezial:eroeffnung": [{ s: "In der Eröffnung besetze ich zuerst die ___.", a: "Mitte", w: ["Ecken", "Ränder", "letzte Reihe"], tip: "e4 und d4 sind gute erste Züge.", ic: "🌅" }],
+    "schachraetsel:matt2": [{ s: "Bei Matt in 2 denke ich auch an den Zug meines ___.", a: "Gegners", w: ["Nachbarn", "Lehrers", "Bauern"], tip: "Egal, was Hopsi zieht – ich setze matt.", ic: "🎯" }],
+    "schachraetsel:mattabwehr": [{ s: "Vor jedem Zug frage ich: Was ___ mein Gegner?", a: "droht", w: ["isst", "malt", "singt"], tip: "Gefahr erkennen – dann abwehren.", ic: "🛡️" }],
+    "schachraetsel:damen": [{ s: "Die Dame zieht gerade und ___.", a: "schräg", w: ["im Kreis", "gar nicht", "nur rückwärts"], tip: "Dame = Turm + Läufer", ic: "👑" }]
+  });
 
   /* ---------- Schach-Tagebuch (Botwinnik): nach jeder Insel ein Eintrag, Hopsi schlägt die nächste Übung vor ---------- */
   const CH_MOOD = [["😀", "lief super"], ["🙂", "ging gut"], ["😕", "war schwer"]];
@@ -12274,6 +12714,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Gezieltes Üben mit sofortiger Rückmeldung (Deliberate Practice) und Fehleranalyse (Botwinnik)
     { id: "schachtraining", world: "schach", name: "Hopsis Trainingslager", title: "Trainings-Inseln", sub: "Gefahr-Check, Denk-Check, Fehler-Detektiv", icon: "🏋️", ready: true, levels: SCHACH_H, award: "Trainings-Champion", hunter: "Trainings", noExpert: true,
       bonusPlan: [["gefahr", "mittel", 2], ["retten", "mittel", 2], ["denkcheck", "leicht", 1], ["denkcheck", "mittel", 1], ["fehlerdetektiv", "mittel", 2]] },
+    { id: "schachspezial", world: "schach", name: "Sonderzüge und Eröffnung", title: "Sonderzug-Inseln", sub: "Rochade, en passant, gute Eröffnung", icon: "🏰", ready: true, levels: SCHACH_SP, award: "Sonderzug-Profi", hunter: "Sonderzug", noExpert: true,
+      bonusPlan: [["rochade", "schwer", 2], ["epcheck", "schwer", 2], ["eroeffnung", "schwer", 2]] },
+    { id: "schachraetsel", world: "schach", name: "Hopsis Rätselturm", title: "Rätsel-Inseln", sub: "Matt in 2, Matt-Abwehr, Damen-Puzzle", icon: "🗼", ready: true, levels: SCHACH_RT, award: "Rätsel-Meister", hunter: "Rätsel", noExpert: true,
+      bonusPlan: [["matt2", "schwer", 2], ["mattabwehr", "schwer", 2], ["damen", "mittel", 1]] },
     // ---- Löwenklasse (1. Klasse) mit Lino, dem Löwen ----
     { id: "vorlaeufer", world: "loewe", name: "Hören und Sehen", title: "Hör-Inseln", sub: "Laute, Reime und Silben", icon: "👂", ready: true, levels: VORL, award: "Hör-Profi", hunter: "Hör", noExpert: true,
       bonusPlan: [["hoerbild", "schwer", 2], ["reime", "mittel", 2], ["silbentrommel", "mittel", 2], ["anlautohr", "mittel", 2]] },
@@ -13350,7 +13794,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "schach") return renderPalast();
     const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), wk = W.id === "werk", inv = invW();
     t.classList.toggle("edit", editMode);
-    t.innerHTML = W.id === "waschbaer" ? `<div class="ds-wall"></div><div class="ds-win"><i></i></div><div class="ds-beam l"></div><div class="ds-beam r"></div><div class="ds-web"></div><div class="ground ds-floor"></div>`
+    t.innerHTML = W.id === "waschbaer" ? `<div class="ds-wall"></div><div class="ds-light"></div><div class="ds-win"><i></i></div><div class="ds-beam l"></div><div class="ds-beam r"></div><div class="ds-frame">?</div><div class="ds-web"></div><div class="ds-web2"></div><div class="ground ds-floor"></div><div class="ds-eyes"><i></i><i></i></div><div class="ds-vig"></div>`
       : W.id === "otter" ? `<div class="bach-sky"></div><div class="bach-far"></div><div class="item bgplant" style="left:0%">${artSVG("eiche")}</div><div class="item bgplant" style="right:1%">${artSVG("schilf")}</div><div class="bach-water"><i></i><i class="b"></i></div><div class="ground bachufer"></div>`
       : sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
       : wk ? `<div class="sun"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("w_tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("w_eiche")}</div><div class="biberteich"></div><div class="ground wald"></div>`
@@ -13531,7 +13975,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         else { sv("ellipse", { cx: x, cy: y + 14, rx: 16, ry: 4, fill: "rgba(90,50,10,.2)" }, dg); const t = sv("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 34, opacity: 0.9 }, dg); t.textContent = kind; }
       }
     }
-    for (let i = 0; i < (sav || jun || ot ? 0 : 38); i++) {
+    for (let i = 0; i < (sav || jun || ot || ds ? 0 : 38); i++) {
       const x = 30 + rnd() * (cfg.w - 60), y = 20 + rnd() * (cfg.h - 40);
       if (!free(x, y, 1.9)) continue;
       sv("path", { d: `M${x - 21} ${y} c4 -6 10 -6 14 0 s10 6 14 0 s10 -6 14 0`, class: "wave" }, wg[i % 3]);
@@ -14163,9 +14607,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   // Rosas Dachboden als Karte: Holzdielen, Mondlicht aus dem Dachfenster, Kram und Bücher zwischen den Teppichen
   function drawDachboden(svg, cfg, rnd, free) {
     const g = sv("g", { "aria-hidden": "true" }, svg), W0 = cfg.w, H0 = cfg.h, ph = 66;
-    sv("rect", { x: 0, y: 0, width: W0, height: H0, fill: "#b47c4a" }, g);
+    sv("rect", { x: 0, y: 0, width: W0, height: H0, fill: "#7a5233" }, g);
     for (let y = 0, k = 0; y < H0; y += ph, k++) {
-      sv("rect", { x: 0, y, width: W0, height: ph, fill: ["#bf8752", "#b07646", "#c38f5c"][k % 3] }, g);
+      sv("rect", { x: 0, y, width: W0, height: ph, fill: ["#8a5d3a", "#7d5334", "#946542"][k % 3] }, g);
       for (let i = 0; i < W0 / 260; i++) { const x = rnd() * W0, yy = y + 16 + rnd() * (ph - 30); sv("path", { d: `M${x.toFixed(0)} ${yy.toFixed(0)} q46 -7 92 0 t92 0`, stroke: "#9a6236", "stroke-width": 2, fill: "none", opacity: 0.45 }, g); }
       sv("path", { d: `M0 ${y} H${W0}`, stroke: "#7a4a26", "stroke-width": 3, opacity: 0.75 }, g);
       for (let x = (k % 3) * 120 + rnd() * 80; x < W0; x += 280 + rnd() * 180) {
@@ -14173,8 +14617,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         sv("circle", { cx: (x + 9).toFixed(0), cy: y + 10, r: 2.6, fill: "#5e3a22" }, g); sv("circle", { cx: (x + 9).toFixed(0), cy: y + ph - 10, r: 2.6, fill: "#5e3a22" }, g);
       }
     }
-    const lx = W0 * 0.7;
-    sv("path", { d: `M${lx - 70} 0 L${lx + 70} 0 L${lx + 260} ${H0} L${lx - 140} ${H0} Z`, fill: "rgba(255,244,214,.12)" }, g);
+    const lx = W0 * 0.7, defs = sv("defs", {}, g), vid = (cfg.pid || "sea") + "-dsvig", rg = sv("radialGradient", { id: vid, cx: "50%", cy: "50%", r: "75%" }, defs);
+    sv("stop", { offset: "45%", "stop-color": "#140a1e", "stop-opacity": 0 }, rg); sv("stop", { offset: "100%", "stop-color": "#140a1e", "stop-opacity": 0.82 }, rg);
+    sv("path", { d: `M${lx - 70} 0 L${lx + 70} 0 L${lx + 260} ${H0} L${lx - 140} ${H0} Z`, fill: "rgba(200,220,255,.13)" }, g);
+    for (let i = 0; i < 14; i++) sv("circle", { cx: (lx - 40 + rnd() * 200 + i * 6).toFixed(0), cy: (rnd() * H0).toFixed(0), r: (1.2 + rnd() * 2).toFixed(1), fill: "#fff6d8", opacity: (0.35 + rnd() * 0.5).toFixed(2), class: "ds-mote" }, g);
+    cfg.dsVig = vid;
     sv("path", { d: `M0 0 L${W0} 0 L${W0} 26 L0 26 Z`, fill: "rgba(60,30,12,.35)" }, g);
     const deco = ["📚", "🕯️", "🧸", "🗝️", "📦", "🧶", "📜", "🕰️", "🎩", "✉️", "🪀", "🔦", "🧩", "🖼️"];
     for (let i = 0, made = 0; i < 160 && made < (cfg.dsDeco || 12); i++) {
@@ -14182,15 +14629,25 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       if (!free(x, y, 1.9)) continue;
       const t = sv("text", { x: x.toFixed(0), y: y.toFixed(0), "text-anchor": "middle", "dominant-baseline": "central", "font-size": (26 + rnd() * 12).toFixed(0), opacity: 0.95, transform: `rotate(${(rnd() * 24 - 12).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})` }, g);
       t.textContent = deco[made % deco.length]; made++;
+      if (t.textContent === "🕯️") sv("circle", { cx: x.toFixed(0), cy: (y - 8).toFixed(0), r: 46, fill: "rgba(255,200,90,.18)" }, g);
     }
+    // Spinnweben in den Ecken und leuchtende Augen im Dunkeln
+    [[0, 0, 0], [W0, 0, 90]].forEach(([x, y, a]) => { const w = sv("g", { transform: `translate(${x} ${y}) rotate(${a})`, opacity: 0.5 }, g);
+      for (let k = 0; k < 5; k++) sv("path", { d: `M0 0 L${(110 * Math.cos(k * 0.39)).toFixed(0)} ${(110 * Math.sin(k * 0.39)).toFixed(0)}`, stroke: "#e8e2f0", "stroke-width": 1.4 }, w);
+      [30, 55, 80, 105].forEach(r0 => sv("path", { d: `M${r0} 0 ` + [1, 2, 3, 4].map(k => `Q${(r0 * 0.8 * Math.cos((k - 0.5) * 0.39)).toFixed(0)} ${(r0 * 0.8 * Math.sin((k - 0.5) * 0.39)).toFixed(0)} ${(r0 * Math.cos(k * 0.39)).toFixed(0)} ${(r0 * Math.sin(k * 0.39)).toFixed(0)}`).join(" "), stroke: "#e8e2f0", "stroke-width": 1.2, fill: "none" }, w)); });
+    const ex = free(W0 * 0.06, H0 * 0.9, 1.4) ? W0 * 0.06 : W0 * 0.94, ey = H0 * 0.88, eg = sv("g", { class: "ds-eyes-svg" }, g);
+    [-9, 9].forEach(dx => sv("ellipse", { cx: (ex + dx).toFixed(0), cy: ey.toFixed(0), rx: 4.5, ry: 3, fill: "#ffe066" }, eg));
+    drawDachVig(g, cfg);
   }
+  // Vignette über dem Dachboden (wird nach den Teppichen gezeichnet, damit es an den Rändern dunkel wird)
+  function drawDachVig(svg, cfg) { if (!cfg.dsVig) return; sv("rect", { x: 0, y: 0, width: cfg.w, height: cfg.h, fill: `url(#${cfg.dsVig})`, "pointer-events": "none" }, svg); }
   // Karte der Waschbärklasse: Schule, Rosas Schatzdachboden, Rosas Lesedetektive
   function renderHomeWasch() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Rosa huschen?` : S.name ? `Hallo ${S.name}! Wohin soll Rosa huschen?` : "Wohin soll Rosa huschen?";
     updateFoot(); freiHello(); show("scrHome");
     const P = portrait(), LD = CHAPTERS.find(c => c.id === "lesedetektive");
-    const pos = P ? { hof: [170, 1010], dach: [430, 640], ld: [220, 260], w: 600, h: 1180, r0: 104 } : { hof: [160, 430], dach: [480, 220], ld: [880, 380], w: 1120, h: 620, r0: 108 };
+    const pos = P ? { hof: [170, 1010], dach: [430, 640], ld: [220, 260], w: 600, h: 1180, r0: 104 } : { hof: [160, 460], dach: [600, 200], ld: [960, 440], w: 1140, h: 640, r0: 108 };
     const D = invOf({ w: "waschbaer" }), canBuy = SHOP_R.some(w => !owned(w) && S.coins >= w.p);
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const nodes = [
@@ -14261,12 +14718,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Hopsi hüpfen?` : S.name ? `Hallo ${S.name}! Wohin soll Hopsi hüpfen?` : "Wohin soll Hopsi hüpfen?";
     updateFoot(); freiHello();
     show("scrHome");
-    const P = portrait(), C_ = (id) => CHAPTERS.find(c => c.id === id), A = C_("schachbrett"), B = C_("schachzuege"), C = C_("schachmatt"), D = C_("schachpartie"), E = C_("schachmeister"), F = C_("schachmuster"), G = C_("schachendspiel"), H = C_("schachtraining");
+    const P = portrait(), C_ = (id) => CHAPTERS.find(c => c.id === id), A = C_("schachbrett"), B = C_("schachzuege"), C = C_("schachmatt"), D = C_("schachpartie"), E = C_("schachmeister"), F = C_("schachmuster"), G = C_("schachendspiel"), H = C_("schachtraining"), SP = C_("schachspezial"), RT = C_("schachraetsel");
     // Stufenmethode: Stufe 1 (Regeln, Matt, kleine Partien), Stufe 2 (Muster, Taktik, Herausforderungen), Endspiel und Training mit Tagebuch
-    const pos = P ? { hof: [150, 3080], pal: [450, 3080], a: [160, 2700], b: [440, 2700], c: [160, 2330], d: [440, 2330], f: [160, 1790], e: [440, 1790], g: [160, 1250], tr: [440, 1250], tb: [300, 730], w: 600, h: 3270, r0: 92,
-                      zones: [{ x: 14, y: 2130, w: 572, h: 760, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 14, y: 1600, w: 572, h: 400, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 14, y: 1060, w: 572, h: 400, label: "♚ Endspiel und Training" }] }
-                  : { hof: [180, 620], pal: [200, 260], a: [500, 260], b: [790, 260], c: [1080, 260], d: [1370, 260], f: [500, 640], e: [790, 640], g: [1080, 640], tr: [1370, 640], tb: [1370, 960], w: 1560, h: 1110, r0: 92,
-                      zones: [{ x: 370, y: 90, w: 1150, h: 300, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 370, y: 470, w: 580, h: 300, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 960, y: 470, w: 560, h: 300, label: "♚ Endspiel und Training" }] };
+    const pos = P ? { hof: [150, 3080], pal: [450, 3080], a: [160, 2700], b: [440, 2700], c: [160, 2330], d: [440, 2330], f: [160, 1790], e: [440, 1790], g: [160, 1250], tr: [440, 1250], sp: [160, 730], rt: [440, 730], tb: [300, 250], w: 600, h: 3270, r0: 92,
+                      zones: [{ x: 14, y: 2130, w: 572, h: 760, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 14, y: 1600, w: 572, h: 400, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 14, y: 1060, w: 572, h: 400, label: "♚ Endspiel und Training" }, { x: 14, y: 540, w: 572, h: 400, label: "3️⃣ Stufe 3: Sonderzüge und Rätsel" }] }
+                  : { hof: [180, 620], pal: [200, 260], a: [500, 260], b: [790, 260], c: [1080, 260], d: [1370, 260], f: [500, 640], e: [790, 640], g: [1080, 640], tr: [1370, 640], sp: [500, 1030], rt: [790, 1030], tb: [1370, 990], w: 1560, h: 1200, r0: 92,
+                      zones: [{ x: 370, y: 90, w: 1150, h: 300, label: "1️⃣ Stufe 1: Regeln und Matt" }, { x: 370, y: 470, w: 580, h: 300, label: "2️⃣ Stufe 2: Muster und Taktik" }, { x: 960, y: 470, w: 560, h: 300, label: "♚ Endspiel und Training" }, { x: 370, y: 870, w: 580, h: 300, label: "3️⃣ Stufe 3: Sonderzüge und Rätsel" }] };
     const inv = palastInv(), canBuy = SHOP_S.some(w => countOf(w) < maxOf(w) && S.coins >= w.p), cheapest = Math.min(...SHOP_S.filter(w => countOf(w) < maxOf(w)).map(w => w.p));
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtS = i; save(); swimTo(i, renderMap); };
@@ -14288,11 +14745,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       neu(isl(G, pos.g, "♚", "#cdeac0", "Endspiel", "Endspiel-Inseln: König-Lauf, Quadrat-Regel, Dame sperrt ein, Matt oder Patt", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "🟨", 0.3]]), G),
       neu(isl(H, pos.tr, "🏋️", "#ffd6a5", "Hopsis Trainingslager", "Trainings-Inseln: Gefahr-Check, Rettungsaktion, Denk-Check und Fehler-Detektiv", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "🔎", 0.3]]), H),
       { x: pos.tb[0], y: pos.tb[1], r: pos.r0 * 0.82, icon: "📔", grass: "#fff3c4", label: "Mein Schach-Tagebuch", big: true, sub: plan.length ? `🎯 ${plan.length} Übungs-${plan.length === 1 ? "Tipp" : "Tipps"}` : nd ? `${nd} ${nd === 1 ? "Eintrag" : "Einträge"}` : "Hopsi schreibt mit",
-        subGold: !!plan.length, deco: [[-0.55, -0.28, "✏️", 0.34]], aria: "Mein Schach-Tagebuch mit Trainingsplan", tap: (i) => { S.homeAtS = i; save(); swimTo(i, chDiarySheet); } }
+        subGold: !!plan.length, deco: [[-0.55, -0.28, "✏️", 0.34]], aria: "Mein Schach-Tagebuch mit Trainingsplan", tap: (i) => { S.homeAtS = i; save(); swimTo(i, chDiarySheet); } },
+      neu(isl(SP, pos.sp, "🏰", "#e3dcff", "Sonderzüge und Eröffnung", "Sonderzug-Inseln: Rochade, en passant und gute Eröffnungszüge", [[0.56, -0.26, "🌳", 0.44], [-0.58, -0.2, "👻", 0.3]]), SP),
+      neu(isl(RT, pos.rt, "🗼", "#ffd1dc", "Hopsis Rätselturm", "Rätsel-Inseln: Matt in 2, Matt-Abwehr und Damen-Puzzle", [[-0.55, -0.28, "🌳", 0.44], [0.58, -0.2, "👑", 0.3]]), RT)
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: [[0, 1, dn(A)], [1, 2, dn(B)], [2, 3, dn(C)], [3, 4, dn(D)], [0, 5, inv.length ? "done" : ""], [1, 7, dn(F)], [7, 6, dn(E)], [6, 8, dn(G)], [8, 9, dn(H)], [9, 10, nd ? "done" : ""]],
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: [[0, 1, dn(A)], [1, 2, dn(B)], [2, 3, dn(C)], [3, 4, dn(D)], [0, 5, inv.length ? "done" : ""], [1, 7, dn(F)], [7, 6, dn(E)], [6, 8, dn(G)], [8, 9, dn(H)], [9, 10, nd ? "done" : ""], [P ? 8 : 7, 11, dn(F)], [11, 12, dn(SP)]],
       at: S.homeAtS == null ? 0 : S.homeAtS, label: "Schach-Inseln", seed: 11, nemo: 62, wrapBig: true, clouds: 2 });
     setCoins(false);
   }
