@@ -772,6 +772,53 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 @media (min-width: 760px) { .fig-card .figs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; } }
 .fig-card h2 { margin: 0; font-size: clamp(26px, 4.6vw, 36px); }
 .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.figs .fig-info { grid-column: 1 / -1; margin: 0 0 4px; text-align: center; font-weight: 800; color: var(--ink); font-size: clamp(14px, 2vw, 17px); }
+.figopt.locked { position: relative; background: #eef0f3; box-shadow: 0 5px 0 #c9ced6; cursor: default; }
+.figopt.locked .fo-pic { filter: grayscale(1) brightness(1.15) opacity(.45); }
+.figopt.locked .fo-n { color: #7a8494; }
+.figopt .fo-lock { display: inline-flex; align-items: center; gap: 2px; font-size: clamp(11px, 1.5vw, 14px); font-weight: 900; color: #5b6472; white-space: nowrap; }
+#resHero .rh-k { display: inline-block; width: 44px; height: 44px; vertical-align: middle; }
+#resHero .rh-k svg { width: 100%; height: 100%; }
+/* Eckenrechnen */
+.ek-room { position: relative; width: 100%; max-width: 620px; aspect-ratio: 100 / 62; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 var(--sand-edge), 0 12px 24px var(--shadow); margin: 0 auto; }
+.ek-floor { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ek-board { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 50%; background: #1f4d3a; border: 6px solid #a8743f; border-radius: 14px; color: #fff; padding: 8px 10px; text-align: center; box-sizing: border-box; }
+.ek-board.got { border-color: #ffd166; }
+.ek-polly { position: absolute; left: -16px; top: -22px; }
+.ek-q { font-size: clamp(22px, 4.6vw, 40px); font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ek-q .slotn { color: var(--ink); min-width: 1.8em; }
+.ek-say { min-height: 1.2em; font-size: clamp(11px, 1.8vw, 15px); font-weight: 700; color: #ffe8a3; line-height: 1.2; margin-top: 4px; }
+.ek-kid { position: absolute; width: 11.5%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; transition: left .9s ease, top .9s ease; }
+.ek-kid .ek-pic { width: 100%; aspect-ratio: 92 / 148; display: block; }
+.ek-kid .ek-pic svg { width: 100%; height: 100%; display: block; }
+.ek-kid .ek-n { font-size: clamp(9px, 1.5vw, 13px); font-weight: 900; background: #fff; border-radius: 8px; padding: 0 5px; white-space: nowrap; max-width: 140%; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.ek-kid.ek-me .ek-n { background: var(--gold); }
+.ek-kid.ek-me .ek-pic { filter: drop-shadow(0 0 6px #ffd166); }
+.ek-dots { display: flex; gap: 2px; margin-top: 2px; }
+.ek-dots i { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #b08a52; }
+.ek-dots i.on { background: var(--good); border-color: #145c2c; }
+.ek-bub { position: absolute; top: 18%; left: 88%; z-index: 2; white-space: nowrap; background: #fff; border-radius: 14px; padding: 2px 8px; font-weight: 900; font-size: clamp(13px, 2.4vw, 20px); box-shadow: 0 2px 6px var(--shadow); }
+.ek-kid.ek-r .ek-bub { left: auto; right: 88%; }
+.ek-bub.good { background: #e3f6e8; color: #145c2c; border: 3px solid var(--good); }
+.ek-bub.bad { background: #ffe3e3; color: #9b1c1c; text-decoration: line-through; }
+.ek-pad { display: flex; justify-content: center; margin-top: 12px; }
+/* Wortarten-Rätsel */
+.wr-box { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; width: min(760px, 96vw); margin: 0 auto; }
+.wr-myst { flex: none; width: 150px; min-height: 150px; border-radius: 26px; background: linear-gradient(160deg, #7b4fc9, #3a86ff); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 8px; box-sizing: border-box; box-shadow: 0 6px 0 #4a2f86; }
+.wr-myst .wr-q { font-size: 70px; font-weight: 900; line-height: 1; }
+.wr-myst small { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.wr-myst.open { background: #fff; color: var(--ink); box-shadow: 0 6px 0 var(--sand-edge); animation: pop-in .4s; }
+.wr-myst .wr-pic { font-size: 54px; line-height: 1; }
+.wr-myst b { font-size: 26px; }
+.wr-clues { flex: 1 1 300px; margin: 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 8px; }
+.wr-clue { background: var(--sand); border-radius: 16px; padding: 8px 14px; font-weight: 700; font-size: clamp(16px, 2.4vw, 21px); box-shadow: 0 4px 0 var(--sand-edge); animation: rc-in .35s; }
+.wr-more { display: block; margin: 12px auto 0; }
+.wr-opt { border-bottom: 6px solid var(--wc, var(--sand-edge)); }
+.wr-word { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.wr-word .wr-em { font-size: 34px; line-height: 1; }
+.wr-satz { font-size: clamp(24px, 4vw, 36px); }
+.wr-klecks { display: inline-grid; place-items: center; min-width: 3.2em; padding: 0 .3em; border-radius: 45% 55% 50% 40%; background: #2c2c54; color: #fff; font-weight: 900; }
+.wr-hit { text-decoration: underline; text-decoration-thickness: 4px; animation: pop-in .4s; }
 .figopt { background: #fff; border: none; border-radius: 22px; padding: 6px; box-shadow: 0 5px 0 var(--sand-edge), 0 8px 16px var(--shadow); cursor: pointer; aspect-ratio: 3 / 4; touch-action: manipulation; }
 .figopt svg { display: block; width: 100%; height: 100%; }
 .figopt { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -1580,7 +1627,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.15 · Burg Neuerburg und Mittelalter</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.16 · Eckenrechnen, Wortarten-Rätsel, Helden freischalten</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -1641,6 +1688,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <div class="earned" id="resEarned"></div>
       <div class="banner" id="resPerfect" hidden></div>
       <div class="banner gold" id="resBonus" hidden></div>
+      <div class="banner gold" id="resHero" hidden></div>
       <p id="resText"></p>
       <div class="selfcheck" id="resSelf" hidden></div>
       <div class="shells" id="resShells" hidden>
@@ -9002,6 +9050,235 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     adjLevel("vorne", "Der rote Ball", "🎨", "#d1495b", ["Welche Farbe hat es?", "Adjektiv vor dem Nomen: der rote Ball, die rote Blume.", "Hör auf die Endung: ein roter Ball, eine rote Blume, ein rotes Auto."], "der rot<b>e</b> Ball · ein rot<b>es</b> Auto"),
     adjLevel("steigern", "Vergleichen", "📏", "#f77f00", ["Wer ist am größten? Vergleiche!", "groß – größer – am größten.", "Auch gut – besser – am besten!"], "groß – größer – am größten")
   ];
+  /* ======================= Pollys Klasse: Eckenrechnen =======================
+     Das Klassenspiel: Vier Kinder stehen in den vier Ecken. Polly stellt eine Kopfrechenaufgabe. Wer zuerst richtig rechnet,
+     darf eine Ecke weitergehen. Wer zuerst einmal ganz herum ist (wieder in der eigenen Ecke), gewinnt.
+     Mitspieler sind drei Computerkinder: Die Stufe bestimmt, wie schnell und wie sicher sie rechnen.
+     Jeder Mitspieler hat eine Quelle (src: "ich" oder "ki") – so können in der Schulversion später echte Kinder dazukommen. */
+  const EK_AI = { leicht: { t: [7500, 11500], err: 0.3, txt: "Die Computerkinder rechnen noch langsam und machen manchmal Fehler." },
+    mittel: { t: [4800, 7800], err: 0.15, txt: "Die Computerkinder rechnen schneller und machen weniger Fehler." },
+    schwer: { t: [2900, 5000], err: 0.06, txt: "Die Computerkinder sind Rechenprofis: schnell und fast immer richtig!" } };
+  const EK_GOAL = 4, EK_POS = [[13, 25], [87, 25], [87, 76], [13, 76]];
+  const EK_TOPIC = { zwanzig: "Plus und Minus bis 20", hundert: "Plus und Minus bis 100", doppelt: "Verdoppeln und Halbieren", mal: "Malaufgaben", mix: "Kunterbunt" };
+  function ekTask(topic) {
+    const t = topic === "mix" ? ["zwanzig", "hundert", "doppelt", "mal"][rint(0, 3)] : topic;
+    if (t === "zwanzig") {
+      if (rint(0, 1)) { const a = rint(2, 15), b = rint(1, 20 - a); return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
+      const a = rint(6, 20), b = rint(1, a - 1); return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b };
+    }
+    if (t === "hundert") {
+      const k = rint(0, 3);
+      if (k === 0) { const a = rint(2, 9) * 10 + rint(0, 6), b = rint(1, 9 - a % 10); return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
+      if (k === 1) { const a = rint(11, 79), b = rint(1, Math.floor((99 - a) / 10)) * 10; return { q: `${a} + ${b}`, s: `${a} plus ${b}`, a: a + b }; }
+      if (k === 2) { const a = rint(2, 9) * 10 + rint(3, 9), b = rint(1, a % 10); return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b }; }
+      const a = rint(31, 99), b = rint(1, Math.floor(a / 10) - 1) * 10; return { q: `${a} − ${b}`, s: `${a} minus ${b}`, a: a - b };
+    }
+    if (t === "doppelt") {
+      if (rint(0, 1)) { const n = rint(2, 25); return { q: `Doppelt: ${n}`, s: `Das Doppelte von ${n}`, a: 2 * n }; }
+      const n = rint(1, 25) * 2; return { q: `Hälfte: ${n}`, s: `Die Hälfte von ${n}`, a: n / 2 };
+    }
+    const k = [1, 2, 5, 10, 2, 5, 10, rint(3, 9)][rint(0, 7)], b = rint(1, 10), sw = rint(0, 1), a = sw ? b : k, c = sw ? k : b;
+    return { q: `${a} ${MAL} ${c}`, s: `${a} mal ${c}`, a: a * c };
+  }
+  function ekRender(x, stage, d) {
+    const me = L, ai = EK_AI[d] || EK_AI.mittel, alive = () => L === me && current === "scrPlay";
+    $("taskText").textContent = "Wer zuerst richtig rechnet, geht eine Ecke weiter!";
+    const myFig = S.fig != null && KIDS[S.fig] ? S.fig : 0, others = shuffle(KIDS.map((_, k) => k).filter(k => k !== myFig)).slice(0, 3);
+    const P = [{ k: myFig, name: S.name || "Du", src: "ich" }].concat(others.map((k, i) => ({ k, name: KIDS[k].name, src: "ki", f: [0.88, 1, 1.14][i] })));
+    const room = el("div", "ek-room"), board = el("div", "ek-board"), q = el("div", "ek-q"), ans = el("span", "slotn act ek-slot"), say = el("div", "ek-say");
+    room.innerHTML = `<svg class="ek-floor" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="62" fill="#f3e2c3"/>${Array.from({ length: 9 }, (_, i) => `<path d="M0 ${6 + i * 7} H100" stroke="#e5cfa6" stroke-width=".5"/>`).join("")}
+      <rect x="2" y="2" width="96" height="58" fill="none" stroke="#c9a46a" stroke-width="1.2" rx="2"/>${EK_POS.map((p, i) => `<rect x="${p[0] - 11}" y="${p[1] * 0.62 - 9}" width="22" height="18" rx="4" fill="${["#ffd166", "#8ecae6", "#b5e48c", "#f4a6c1"][i]}" opacity=".75"/>`).join("")}</svg>`;
+    q.appendChild(el("span", "ek-qt", "")); q.appendChild(el("span", null, " = ")); q.appendChild(ans);
+    board.appendChild(el("div", "ek-polly", `<span class="pi" style="width:34px;height:34px">${artSVG("polly")}</span>`)); board.appendChild(q); board.appendChild(say); room.appendChild(board);
+    P.forEach((p, i) => {
+      p.home = i; p.step = 0;
+      p.el = el("div", "ek-kid" + (p.src === "ich" ? " ek-me" : ""), `<span class="ek-pic">${kidIcon(p.k, "100%")}</span><span class="ek-n">${p.src === "ich" ? "Du" : p.name}</span><span class="ek-dots">${"<i></i>".repeat(EK_GOAL)}</span><span class="ek-bub" hidden></span>`);
+      room.appendChild(p.el);
+    });
+    const place = () => {
+      const at = {}; P.forEach(p => { const c = (p.home + p.step) % 4; (at[c] = at[c] || []).push(p); });
+      Object.keys(at).forEach(c => at[c].forEach((p, j) => { const n = at[c].length, dx = (j - (n - 1) / 2) * 11;
+        p.el.style.left = (EK_POS[c][0] + dx) + "%"; p.el.style.top = EK_POS[c][1] + "%"; p.el.classList.toggle("ek-r", c === 1 || c === 2); }));
+      P.forEach(p => p.el.querySelectorAll(".ek-dots i").forEach((dt, j) => dt.classList.toggle("on", j < p.step)));
+    };
+    const bub = (p, t, cls) => { const b = p.el.querySelector(".ek-bub"); p.el.style.zIndex = cls === "good" ? 3 : cls === "bad" ? 2 : ""; b.hidden = !t; b.textContent = t || ""; b.className = "ek-bub" + (cls ? " " + cls : ""); };
+    stage.appendChild(room); place();
+    let cur = null, typed = "", open = false, timers = [], tries = 0;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (f, ms) => timers.push(setTimeout(() => { if (alive()) f(); }, ms));
+    const mine = P[0];
+    function round() {
+      clear(); cur = ekTask(x.topic); typed = ""; tries = 0; open = true; L.locked = false;
+      P.forEach(p => { p.out = false; bub(p, ""); });
+      q.querySelector(".ek-qt").textContent = cur.q; ans.textContent = ""; ans.className = "slotn act ek-slot"; say.textContent = ""; board.classList.remove("got");
+      speak(cur.s + "?");
+      P.filter(p => p.src === "ki").forEach(p => {
+        later(() => { if (open) bub(p, "🤔", "think"); }, 500 + rint(0, 600));
+        later(() => {
+          if (!open || p.out) return;
+          if (Math.random() < ai.err) {
+            const v = Math.max(0, cur.a + [-1, 1, 10, -10, 2][rint(0, 4)]); if (v === cur.a) return win(p);
+            bub(p, String(v), "bad"); p.out = true; tone([260], 0.05); checkAllOut();
+          } else win(p);
+        }, Math.round(rint(ai.t[0], ai.t[1]) * p.f));
+      });
+    }
+    function checkAllOut() {
+      if (!open || !P.every(p => p.out)) return;
+      open = false; clear(); say.textContent = `Keiner hatte recht. Das Ergebnis ist ${cur.a}.`; ans.textContent = cur.a; speak(`Das Ergebnis ist ${cur.a}.`);
+      later(round, 2200);
+    }
+    function win(p) {
+      if (!open) return; open = false; clear();
+      bub(p, String(cur.a), "good"); ans.textContent = cur.a; ans.className = "slotn ok ek-slot"; board.classList.add("got");
+      p.step++; place();
+      if (p.src === "ich") { award(ans, 1); say.textContent = "Richtig! Du gehst eine Ecke weiter."; if (p.step < EK_GOAL) speak("Richtig! Eine Ecke weiter."); }
+      else { tone([330, 290], 0.06); say.textContent = `${p.name} war schneller: ${cur.q} = ${cur.a}`; if (p.step < EK_GOAL) speak(`${KIDS[p.k].say} war schneller.`); }
+      if (p.step >= EK_GOAL) return end(p);
+      later(round, 1900);
+    }
+    function end(w) {
+      const rank = 1 + P.filter(p => p !== mine && p.step > mine.step).length;
+      me.ekPlace = w === mine ? 1 : Math.max(2, rank);
+      const t = w === mine ? "🏆 Du bist zuerst herum – gewonnen!" : `🏁 ${w.name} hat gewonnen. Du bist auf Platz ${me.ekPlace}.`;
+      say.textContent = t; hint(t, w === mine); speak(w === mine ? "Super! Du hast gewonnen!" : `${KIDS[w.k].say} hat gewonnen. Du bist auf Platz ${me.ekPlace}.`);
+      if (w === mine) confetti(["🏆", "⭐", "✨"]);
+      done(2600);
+    }
+    const padBox = el("div", "ek-pad"); stage.appendChild(padBox);
+    numPad(padBox, (k) => {
+      if (!open || mine.out) return;
+      if (k === "del") typed = typed.slice(0, -1);
+      else if (k === "ok") {
+        if (typed === "") { hint("Tippe zuerst eine Zahl ein."); return; }
+        const v = +typed; typed = "";
+        if (v === cur.a) return win(mine);
+        tries++;
+        if (tries >= 2) { mine.out = true; bub(mine, String(v), "bad"); miss(ans, "Schade! Diesmal bist du raus. Gleich kommt die nächste Aufgabe."); ans.textContent = ""; ans.className = "slotn ek-slot"; return checkAllOut(); }
+        miss(ans, "Nicht ganz – rechne nochmal!"); ans.textContent = ""; return;
+      } else { if (typed.length >= 3) return; typed = (typed === "0" ? "" : typed) + k; tone([480 + (+k) * 20], 0.03); }
+      ans.textContent = typed;
+    });
+    L.padAns = () => cur && cur.a; L.ekState = () => ({ open, out: mine.out });
+    L.speakNow = () => cur && speak(cur.s + "?");
+    later(() => { speak(`Eckenrechnen! Wer zuerst richtig rechnet, geht eine Ecke weiter. ${ai.txt.replace("Computerkinder", "Computer-Kinder")} Los geht's!`); later(round, 400); }, 50);
+  }
+  const ekLevel = (id, name, icon, color, ex) => ({ id, name, icon, color, task: () => "Eckenrechnen: " + EK_TOPIC[id],
+    intro: (d) => `${EK_TOPIC[id]}. Wer zuerst richtig rechnet, geht eine Ecke weiter. ${(EK_AI[d] || EK_AI.schwer).txt}`, ex: () => ex,
+    say: (d) => `Eckenrechnen mit ${EK_TOPIC[id]}. Wer zuerst richtig rechnet, geht eine Ecke weiter. ${(EK_AI[d] || EK_AI.schwer).txt}`,
+    build() { return [{ kind: "ekspiel", topic: id, lab: id }]; }, render: ekRender,
+    score(L) { const p = L.ekPlace || 4; return { stars: p === 1 ? 3 : p === 2 ? 2 : 1, perfect: p === 1 && L.mistakes === 0 }; },
+    explain: () => ({ html: `<p><b>Eckenrechnen</b>: Vier Kinder stehen in den vier Ecken. Polly sagt eine Aufgabe.</p><p>Wer zuerst richtig rechnet, darf <b>eine Ecke weiter</b> gehen. Wer zuerst einmal ganz herum ist, gewinnt!</p><p>Wer zweimal falsch rechnet, muss bei dieser Aufgabe aussetzen.</p>`,
+      say: "Eckenrechnen: Wer zuerst richtig rechnet, darf eine Ecke weiter gehen. Wer zuerst einmal ganz herum ist, gewinnt!" }) });
+  const ECKEN = [
+    ekLevel("zwanzig", "Plus und Minus bis 20", "🏃", "#2a9d8f", "13 + 4 = <b>17</b> · 15 − 6 = <b>9</b>"),
+    ekLevel("hundert", "Plus und Minus bis 100", "💨", "#3a86ff", "34 + 5 = <b>39</b> · 72 − 30 = <b>42</b>"),
+    ekLevel("doppelt", "Verdoppeln und Halbieren", "🪞", "#7b4fc9", "Doppelt: 14 → <b>28</b> · Hälfte: 30 → <b>15</b>"),
+    ekLevel("mal", "Malaufgaben", "✨", "#e0a400", `5 ${MAL} 4 = <b>20</b> · 2 ${MAL} 7 = <b>14</b>`),
+    ekLevel("mix", "Kunterbunt", "🎲", "#e76f51", "Alles gemischt!")
+  ];
+
+  /* ======================= Nemos Klasse: Wortarten-Rätsel =======================
+     Ratespiel zu Nomen, Verben, Adjektiven und Begleitern. Tipps kommen nacheinander – wer mit weniger Tipps richtig rät,
+     bekommt mehr Münzen. Drei Inseln: „Wer bin ich?“ (Wortart raten), „Welches Wort bin ich?“ (Wort raten), „Was steckt im Klecks?“ (Satz). */
+  const WR_ART = {
+    N: { n: "Nomen", ic: "🐟", c: "#1f6fd1", def: "Mich schreibt man groß. Vor mich passt der, die oder das.", why: "Nomen schreibt man groß, und vor sie passt der, die oder das.",
+      vague: ["Es gibt mich einmal oder viele Male.", "Oft habe ich einen Begleiter dabei.", "Ich kann ein Mensch, ein Tier, eine Pflanze oder ein Ding sein."] },
+    V: { n: "Verb", ic: "🏃", c: "#d1495b", def: "Ich sage, was jemand tut. Ich verändere mich: ich lache, du lachst.", why: "Verben sagen, was jemand tut.",
+      vague: ["Mich schreibt man klein – außer am Satzanfang.", "Ich verändere mich, je nachdem, wer etwas macht.", "Fast jeder Satz braucht mich."] },
+    A: { n: "Adjektiv", ic: "🎨", c: "#2b9348", def: "Ich sage, wie etwas ist. Man kann mit mir vergleichen: groß, größer.", why: "Adjektive sagen, wie etwas ist.",
+      vague: ["Mich schreibt man klein – außer am Satzanfang.", "Ich stehe gern vor einem Nomen.", "Ich kann mich verändern."] },
+    B: { n: "Begleiter", ic: "👫", c: "#e0a400", def: "Ich bin ganz kurz und zeige, ob es der, die oder das heißt.", why: "Begleiter (der, die, das, ein, eine) stehen vor einem Nomen.",
+      vague: ["Mich schreibt man klein – außer am Satzanfang.", "Ich stehe gern vor einem Nomen.", "Ich verändere mich: der, den, dem."] }
+  };
+  // [Wort im Satz, Grundform, Bild, Satz mit _, Bedeutungs-Tipp]
+  const WR_W = {
+    N: [["Hund", "Hund", "🐶", "Der _ bellt laut.", "Ich habe vier Pfoten und belle."], ["Ball", "Ball", "⚽", "Tim wirft den _.", "Mit mir spielt man Fußball."], ["Sonne", "Sonne", "☀️", "Die _ scheint.", "Ich scheine am Himmel und mache es warm."],
+      ["Apfel", "Apfel", "🍎", "Der _ ist rot.", "Ich wachse am Baum und bin rot oder grün."], ["Buch", "Buch", "📕", "Mia liest ein _.", "In mir stehen Geschichten."], ["Katze", "Katze", "🐱", "Die _ schläft.", "Ich miaue und schnurre."],
+      ["Baum", "Baum", "🌳", "Der _ ist hoch.", "Ich habe Blätter und einen Stamm."], ["Fisch", "Fisch", "🐟", "Der _ schwimmt.", "Ich lebe im Wasser und habe Flossen."]],
+    V: [["springt", "springen", "🦘", "Das Känguru _ hoch.", "So bewegt sich ein Känguru."], ["lacht", "lachen", "😂", "Lena _ laut.", "Das macht man, wenn etwas lustig ist."], ["schwimmt", "schwimmen", "🏊", "Der Junge _ im See.", "Das macht man im Wasser."],
+      ["liest", "lesen", "📖", "Opa _ die Zeitung.", "Das macht man mit einem Buch."], ["malt", "malen", "🖌️", "Ben _ ein Bild.", "Das macht man mit Pinsel und Farbe."], ["singt", "singen", "🎤", "Der Vogel _.", "Das macht man mit einem Lied."],
+      ["schläft", "schlafen", "😴", "Das Baby _.", "Das macht man nachts im Bett."], ["isst", "essen", "🍽️", "Mama _ eine Banane.", "Das macht man, wenn man Hunger hat."]],
+    A: [["rot", "rot", "🔴", "Die Erdbeere ist _.", "Das ist die Farbe der Feuerwehr."], ["groß", "groß", "🐘", "Der Elefant ist _.", "So ist ein Elefant."], ["kalt", "kalt", "❄️", "Das Eis ist _.", "So ist Schnee."],
+      ["schnell", "schnell", "🚀", "Die Rakete ist _.", "So ist ein Rennauto."], ["laut", "laut", "🥁", "Die Trommel ist _.", "So klingt eine Trommel."], ["süß", "süß", "🍬", "Der Kuchen ist _.", "So schmeckt Zucker."],
+      ["weich", "weich", "🧸", "Der Teddy ist _.", "So fühlt sich ein Kissen an."], ["klein", "klein", "🐭", "Die Maus ist _.", "So ist eine Maus."]],
+    B: [["der", "der", "", "_ Hund bellt.", ""], ["die", "die", "", "_ Katze miaut.", ""], ["das", "das", "", "_ Pferd rennt.", ""], ["ein", "ein", "", "Ich sehe _ Schiff.", ""], ["eine", "eine", "", "Da fliegt _ Biene.", ""], ["den", "den", "", "Ich rufe _ Hund.", ""]]
+  };
+  const wrTypes = (id, d) => id === "wort" ? (d === "leicht" ? "NV" : "NVA") : d === "leicht" ? "NV" : d === "mittel" ? "NVA" : "NVAB";
+  const wrSatz = (w, s, mark) => { const i = s.indexOf("_"), word = i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w; return s.replace("_", mark ? mark(word) : word); };
+  function wrItems(id, d) {
+    const T = wrTypes(id, d), tOf = (o) => "NVAB".split("").find(c => WR_W[c].includes(o));
+    return gen(6, (k) => {
+      const t = T[k % T.length], w = WR_W[t][rint(0, WR_W[t].length - 1)];
+      if (id === "wer") return { kind: "wrwer", t, w, v: rint(0, 2), lab: w[0] };
+      if (id === "klecks") return { kind: "wrklecks", t, w, lab: w[3] };
+      const same = shuffle(WR_W[t].filter(o => o !== w))[0], pool = shuffle(T.replace(t, "").split("").flatMap(c => WR_W[c])).slice(0, 2);
+      return { kind: "wrwort", t, w, opts: shuffle([w, same].concat(pool)).map(o => ({ o, t: tOf(o), ok: o === w })), lab: w[1] };
+    });
+  }
+  function wrRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; }, A = WR_ART[x.t];
+    if (x.kind === "wrklecks") {
+      task("Was steckt im Klecks? Welche Wortart?");
+      const card = el("div", "rcard read wr-satz", wrSatz(x.w[0], x.w[3], () => `<span class="wr-klecks" aria-label="Klecks">?</span>`));
+      stage.appendChild(card);
+      const T = wrTypes("klecks", d);
+      const reveal = () => { card.innerHTML = wrSatz(x.w[0], x.w[3], (w) => `<b class="wr-hit" style="color:${A.c}">${w}</b>`); };
+      const wd = x.w[3].indexOf("_") === 0 ? x.w[0].charAt(0).toUpperCase() + x.w[0].slice(1) : x.w[0];
+      choiceTask(stage, { opts: T.split("").map(t => ({ label: `${WR_ART[t].ic} ${WR_ART[t].n}`, cls: "wr-opt", correct: t === x.t,
+        wrongText: `Hier passt kein ${WR_ART[t].n}. Tipp: ${A.def}` })), factor: 1, delay: 2000, onRight: reveal,
+        okText: `Im Klecks steckt „${wd}“ – ein ${A.n}!`, okSpeak: `${wrSatz(x.w[0], x.w[3])} Im Klecks steckt ${wd}. Das ist ein ${A.n}.` });
+      L.speakNow = () => speak(wrSatz("Klecks", x.w[3]) + " Welches Wort könnte im Klecks stecken? Ist es ein Nomen, ein Verb" + (T.length > 2 ? ", ein Adjektiv" : "") + (T.length > 3 ? " oder ein Begleiter?" : "?"));
+      return;
+    }
+    // Rätsel mit Tipps: Je weniger Tipps, desto mehr Münzen
+    const clues = x.kind === "wrwer" ? [A.vague[x.v], A.def, "Ich stecke in diesem Satz: " + wrSatz(x.w[0], x.w[3], (w) => `<b>${w}</b>`)]
+      : [A.def, x.w[4], `Ich fange mit „${x.w[1].charAt(0).toUpperCase()}“ an.`];
+    let shown = 0;
+    const box = el("div", "wr-box"), mys = el("div", "wr-myst", `<span class="wr-q">?</span><small>${x.kind === "wrwer" ? "Welche Wortart bin ich?" : "Welches Wort bin ich?"}</small>`), list = el("ol", "wr-clues");
+    const more = el("button", "opt small wr-more", "💡 Noch ein Tipp");
+    box.appendChild(mys); box.appendChild(list); stage.appendChild(box);
+    const coinsTxt = () => `${["🪙🪙🪙", "🪙🪙", "🪙"][shown - 1] || "🪙"}`;
+    const next = () => {
+      if (shown >= clues.length) return;
+      const li = el("li", "wr-clue", clues[shown]); list.appendChild(li); shown++;
+      speak(li.textContent); more.hidden = shown >= clues.length; more.textContent = `💡 Noch ein Tipp`; mys.querySelector("small").textContent = `Gewinn: ${coinsTxt()}`;
+    };
+    more.addEventListener("click", () => { if (!L.locked) next(); });
+    const fin = (b) => {
+      L.locked = true; b.classList.add("right");
+      mys.innerHTML = `<span class="wr-pic">${x.w[2] || "👫"}</span><b style="color:${A.c}">${x.kind === "wrwer" ? (x.t === "N" ? x.w[0] : x.w[0]) : x.w[1]}</b><small>${A.ic} ${A.n}</small>`; mys.classList.add("open");
+      award(b, Math.max(1, 4 - shown)); hint(praise() + ` Ich bin „${x.kind === "wrwer" ? x.w[0] : x.w[1]}“ – ein ${A.n}! ${shown === 1 ? "Mit nur einem Tipp!" : ""}`, true);
+      speak(`Richtig! Ich bin ${x.kind === "wrwer" ? x.w[0] : x.w[1]}. Ein ${A.n}.`); done(2200);
+    };
+    const row = el("div", "opts wr-opts");
+    if (x.kind === "wrwer") {
+      const T = wrTypes("wer", d);
+      task("Wer bin ich? Rate die Wortart!");
+      T.split("").forEach(t => { const b = el("button", "opt wr-opt", `${WR_ART[t].ic} ${WR_ART[t].n}`); b.style.setProperty("--wc", WR_ART[t].c);
+        b.addEventListener("click", () => { if (L.locked) return; if (t === x.t) return fin(b);
+          miss(b, shown < clues.length ? `Ich bin kein ${WR_ART[t].n}. Hier ist noch ein Tipp!` : `Ich bin kein ${WR_ART[t].n}. ${A.why}`); b.disabled = true; next(); });
+        row.appendChild(b); });
+    } else {
+      task("Welches Wort bin ich? Rate mit den Tipps!");
+      x.opts.forEach(o => { const b = el("button", "opt wr-opt wr-word", (d === "schwer" ? "" : `<span class="wr-em">${o.o[2]}</span>`) + `<span>${o.o[1]}</span>`);
+        b.addEventListener("click", () => { if (L.locked) return; if (o.ok) return fin(b);
+          miss(b, o.t !== x.t ? `„${o.o[1]}“ ist ein ${WR_ART[o.t].n}. ${shown < clues.length ? "Hier ist noch ein Tipp!" : A.why}` : `„${o.o[1]}“ ist auch ein ${A.n} – aber es passt nicht. ${shown < clues.length ? "Hier ist noch ein Tipp!" : ""}`); b.disabled = true; next(); });
+        row.appendChild(b); });
+    }
+    stage.appendChild(more); stage.appendChild(row);
+    next();
+    L.speakNow = () => speak((x.kind === "wrwer" ? "Wer bin ich? Rate die Wortart. " : "Welches Wort bin ich? ") + [...list.querySelectorAll("li")].map(l => l.textContent).join(" "));
+  }
+  const wrLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
+    build(d) { return wrItems(id, d === "experte" ? "schwer" : d); }, render: wrRender,
+    explain: () => ({ html: Object.values(WR_ART).map(a => `<p><b style="color:${a.c}">${a.ic} ${a.n}</b>: ${a.def}</p>`).join("") + `<p>Je weniger Tipps du brauchst, desto mehr Münzen bekommst du!</p>`,
+      say: "Nomen schreibt man groß, und vor sie passt der, die oder das. Verben sagen, was jemand tut. Adjektive sagen, wie etwas ist. Je weniger Tipps du brauchst, desto mehr Münzen bekommst du." }) });
+  const WORTRATEN = [
+    wrLevel("wer", "Wer bin ich?", "🕵️", "#1270a8", ["Ein geheimes Wort verrät dir Tipps: Ist es ein Nomen oder ein Verb?", "Nomen, Verb oder Adjektiv? Rate mit möglichst wenigen Tipps!", "Nomen, Verb, Adjektiv oder Begleiter? Rate mit möglichst wenigen Tipps!"], "„Ich sage, was jemand tut.“ → <b>Verb</b>"),
+    wrLevel("wort", "Welches Wort bin ich?", "🔎", "#7b4fc9", ["Hör auf die Tipps und finde das Wort!", "Vier Wörter – nur eins passt zu allen Tipps.", "Jetzt ohne Bilder: Lies die Wörter genau!"], "„Ich sage, wie etwas ist.“ + „So ist Schnee.“ → <b>kalt</b>"),
+    wrLevel("klecks", "Was steckt im Klecks?", "🫥", "#2a9d8f", ["Ein Klecks verdeckt ein Wort. Ist es ein Nomen oder ein Verb?", "Nomen, Verb oder Adjektiv – was passt in die Lücke?", "Auch Begleiter verstecken sich im Klecks!"], "Der <b>?</b> bellt. → <b>Nomen</b>")
+  ];
   /* ======================= Otterklasse: Zahlenraum bis 20 mit Olli, dem Otter =======================
      Zahlen bis 20: zählen und strukturiert sehen (Fünfer, Zehner), mit Plättchen legen, Zehner und Einer, Nachbarn, Zahlenstrahl,
      vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, verliebte Zahlen, Analogie (3 + 4 → 13 + 4),
@@ -11011,6 +11288,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["schreiben", "diktat", 99]], bonusIntro: LW_DIKTAT, bonusShort: "Das große Lernwörter-Diktat: alle Wörter ohne Hilfe!", bonusEx: "🔊 → ✏️ → 🎁" },
     { id: "lw3", name: "Lernwörter 3", title: "Stern-Inseln", sub: "Lernwörter 3: St und Sp", icon: "⭐", group: "lern", rulesAs: "lernwoerter", neu: true, hunter: "Lernwörter", ready: true, levels: LERNLEVELS, award: "Lernwörter-Profi",
       bonusPlan: [["schreiben", "diktat", 99]], bonusIntro: LW_DIKTAT, bonusShort: "Das große Lernwörter-Diktat: alle Wörter ohne Hilfe!", bonusEx: "🔊 → ✏️ → 🎁" },
+    { id: "wortraten", name: "Wortarten-Rätsel", title: "Rätsel-Inseln", sub: "Nomen, Verb, Adjektiv raten", icon: "🕵️", ready: true, levels: WORTRATEN, award: "Wortarten-Detektiv", hunter: "Rätsel", noExpert: true,
+      bonusPlan: [["wer", "schwer", 2], ["wort", "mittel", 2], ["klecks", "schwer", 2]] },
     { id: "leuchtturm", name: "Leuchtturm", title: "Leuchtturm-Insel", sub: "der, die, das", icon: "💡", ready: true, levels: LTLEVELS, award: "Artikel-Profi",
       bonusPlan: [["schule", "schwer", 2], ["essen", "schwer", 2], ["kleidung", "schwer", 2], ["zuhause", "schwer", 2], ["tiere", "schwer", 2], ["koerper", "schwer", 2], ["tricks", "schwer", 2]] },
     { id: "lesen", name: "Lesen", title: "Lese-Lagune", sub: "Lesen üben", icon: "📖", ready: true, levels: LESELEVELS, award: "Lese-Profi",
@@ -11037,6 +11316,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["spiegel", "mittel", 2], ["halbieren", "mittel", 2], ["fast", "mittel", 1], ["gerade", "schwer", 1], ["raetsel", "mittel", 1], ["kette", "mittel", 1]] },
     { id: "zaubermal", world: "polly", name: "Zauberwort MAL", title: "Schatz-Inseln", sub: "Einführung Malnehmen", icon: "✨", ready: true, levels: ZAUBERMAL, award: "Mal-Zauberer", hunter: "Mal", noExpert: true,
       bonusPlan: [["gleich", "mittel", 2], ["satz", "mittel", 1], ["plus", "mittel", 1], ["mal", "mittel", 2], ["bild", "schwer", 1], ["alltag", "mittel", 2]] },
+    // Das Klassenspiel Eckenrechnen gegen drei Computerkinder (Stufe = wie schnell und sicher die Computerkinder rechnen)
+    { id: "ecken", world: "polly", name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, levels: ECKEN, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
+      bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["mix", "schwer", 1]] },
     // ---- Eulenklasse (Eddie) ----
     { id: "million", world: "eule", name: "Zahlen bis 1 Million", title: "Millionen-Inseln", sub: "Zahlenraum bis 1 000 000", icon: "🔢", ready: true, levels: MILLION, award: "Millionen-Profi", hunter: "Millionen",
       bonusPlan: [["nachbarzahlen", "schwer", 2], ["nachbartausender", "mittel", 2], ["stellenwert", "schwer", 2], ["zahlwoerter", "leicht", 2], ["plaettchen", "schwer", 2], ["zahlenstrahl", "mittel", 2], ["ordnen", "mittel", 1]] },
@@ -12675,10 +12957,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Nach Themen geordnet: oben die Wortarten (Nomen, Begleiter, Verben), unten Richtig schreiben (Lernwörter, Rechtschreibung) und Lesen.
     // Hochformat: Nemos Riff unten, die Bereiche darüber gestapelt.
     const ad = CHAPTERS.find(c => c.id === "adjektive");
-    const pos = P ? { bay: [300, 1800], nomen: [150, 1440], lt: [450, 1440], adj: [150, 1110], adk: [450, 1110], lern: [150, 680], rs: [450, 680], fog: [300, 230], w: 600, h: 2000, r: 84,
-                      zones: [{ x: 14, y: 950, w: 572, h: 700, label: "🔤 Wortarten" }, { x: 14, y: 520, w: 572, h: 380, label: "✏️ Richtig schreiben" }, { x: 120, y: 70, w: 360, h: 380, label: "📖 Lesen" }] }
+    const wr = CHAPTERS.find(c => c.id === "wortraten");
+    const pos = P ? { bay: [300, 2130], nomen: [150, 1770], lt: [450, 1770], adj: [150, 1440], adk: [450, 1440], wr: [300, 1110], lern: [150, 680], rs: [450, 680], fog: [300, 230], w: 600, h: 2330, r: 84,
+                      zones: [{ x: 14, y: 950, w: 572, h: 1030, label: "🔤 Wortarten" }, { x: 14, y: 520, w: 572, h: 380, label: "✏️ Richtig schreiben" }, { x: 120, y: 70, w: 360, h: 380, label: "📖 Lesen" }] }
                   : { bay: [190, 400], nomen: [530, 210], lt: [880, 210], adj: [1230, 210], adk: [1580, 210], lern: [530, 590], rs: [880, 590], fog: [1250, 590], w: 1780, h: 800, r: 90,
-                      zones: [{ x: 360, y: 56, w: 1400, h: 330, label: "🔤 Wortarten" }, { x: 360, y: 436, w: 700, h: 340, label: "✏️ Richtig schreiben" }, { x: 1090, y: 436, w: 320, h: 340, label: "📖 Lesen" }] };
+                      zones: [{ x: 360, y: 56, w: 1400, h: 330, label: "🔤 Wortarten" }, { x: 360, y: 436, w: 700, h: 340, label: "✏️ Richtig schreiben" }, { x: 1090, y: 436, w: 320, h: 340, label: "📖 Lesen" }, { x: 1440, y: 436, w: 320, h: 340, label: "🕵️ Raten" }], wr: [1600, 610] };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAt = i; save(); swimTo(i, renderMap); };
     const canBuy = SHOP.some(w => !owned(w) && S.coins >= w.p);
@@ -12701,11 +12984,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.rs[0], y: pos.rs[1], r: pos.r * 0.9, icon: "✍️", grass: "#ffd6a5", label: "Rechtschreib-Inseln", big: true, sub: chapSub(rs),
         deco: [[-0.52, -0.3, "✏️", 0.42], [0.54, -0.28, "🌴", 0.44]], aria: "Rechtschreib-Inseln: richtig schreiben", ch: rs, tap: enter(rs) },
       { x: pos.adk[0], y: pos.adk[1], r: pos.r * 0.9, icon: "🎨", grass: "#e9d8fd", label: "Adjektiv-Inseln", big: true, sub: starTotal(ad) ? chapSub(ad) : "✨ Neu!", subGold: !starTotal(ad), next: !starTotal(ad),
-        deco: [[-0.52, -0.3, "🌈", 0.4], [0.54, -0.28, "🌴", 0.44]], aria: "Adjektiv-Inseln: Wiewörter", ch: ad, tap: enter(ad) }
+        deco: [[-0.52, -0.3, "🌈", 0.4], [0.54, -0.28, "🌴", 0.44]], aria: "Adjektiv-Inseln: Wiewörter", ch: ad, tap: enter(ad) },
+      { x: pos.wr[0], y: pos.wr[1], r: pos.r * 0.9, icon: "🕵️", grass: "#cde7ff", label: "Wortarten-Rätsel", big: true, sub: starTotal(wr) ? chapSub(wr) : "✨ Neu!", subGold: !starTotal(wr), next: !starTotal(wr),
+        deco: [[-0.52, -0.3, "❓", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Wortarten-Rätsel: Nomen, Verb und Adjektiv raten", ch: wr, tap: enter(wr) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
-    const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]]
-                    : [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [0, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]];
+    const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 8, dn(wr)], [2, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]]
+                    : [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [7, 8, dn(wr)], [0, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]];
     if (FREI) freiLock(nodes);
     drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges, zones: pos.zones, at: S.homeAt || 0, label: "Ozean-Karte", seed: 5, nemo: 64, wrapBig: P });
     setCoins(false);
@@ -12760,10 +13045,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Lernweg in einer klaren Reihe (Zahlen → über den Zehner → Plus & Minus → Rechnen in Schritten → Einmaleins), Dschungel und Werkstatt darunter
     // Nach Themen geordnet: „Zahlen bis 100“ (Zahlen-Inseln, Werkstatt mit Material) und „Rechnen bis 100“ (über den Zehner nebeneinander, darunter Plus & Minus und Rechnen in Schritten)
     const vc = CHAPTERS.find(c => c.id === "verdoppeln"), mc0 = CHAPTERS.find(c => c.id === "zaubermal");
-    const pos = P ? { nest: [300, 1790], z: [150, 1420], wk: [450, 1420], p: [150, 980], mi: [450, 980], r: [450, 640], s: [150, 640], m: [150, 230], zm: [450, 230], w: 600, h: 1980, r0: 84,
-                      zones: [{ x: 14, y: 1250, w: 572, h: 380, label: "🔢 Zahlen bis 100" }, { x: 14, y: 470, w: 572, h: 730, label: "🧮 Rechnen bis 100" }, { x: 14, y: 60, w: 572, h: 360, label: "✖️ Verdoppeln und Mal" }] }
-                  : { nest: [180, 330], z: [490, 200], wk: [490, 560], p: [810, 200], mi: [1110, 200], r: [1110, 560], s: [810, 560], m: [1440, 560], zm: [1440, 200], w: 1660, h: 760, r0: 84,
-                      zones: [{ x: 340, y: 50, w: 300, h: 690, label: "🔢 Zahlen" }, { x: 670, y: 50, w: 590, h: 690, label: "🧮 Rechnen bis 100" }, { x: 1290, y: 50, w: 320, h: 690, label: "✖️ Mal & Doppelt" }] };
+    const ec = CHAPTERS.find(c => c.id === "ecken");
+    const pos = P ? { nest: [300, 2170], z: [150, 1800], wk: [450, 1800], p: [150, 1360], mi: [450, 1360], r: [450, 1020], s: [150, 1020], m: [150, 610], zm: [450, 610], ek: [300, 220], w: 600, h: 2360, r0: 84,
+                      zones: [{ x: 14, y: 1630, w: 572, h: 380, label: "🔢 Zahlen bis 100" }, { x: 14, y: 850, w: 572, h: 730, label: "🧮 Rechnen bis 100" }, { x: 14, y: 440, w: 572, h: 360, label: "✖️ Verdoppeln und Mal" }, { x: 120, y: 50, w: 360, h: 340, label: "🏃 Rechenspiel" }] }
+                  : { nest: [180, 330], z: [490, 200], wk: [490, 560], p: [810, 200], mi: [1110, 200], r: [1110, 560], s: [810, 560], m: [1440, 560], zm: [1440, 200], ek: [1770, 380], w: 1960, h: 760, r0: 84,
+                      zones: [{ x: 340, y: 50, w: 300, h: 690, label: "🔢 Zahlen" }, { x: 670, y: 50, w: 590, h: 690, label: "🧮 Rechnen bis 100" }, { x: 1290, y: 50, w: 320, h: 690, label: "✖️ Mal & Doppelt" }, { x: 1630, y: 190, w: 290, h: 380, label: "🏃 Rechenspiel" }] };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtP = i; save(); swimTo(i, renderMap); };
     const J = invOf({ w: "polly" }), canBuy = SHOP_P.some(w => !owned(w) && S.coins >= w.p);
@@ -12786,12 +13072,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.s[0], y: pos.s[1], r: pos.r0, icon: "👟", grass: "#f3d1f4", label: "Rechnen in Schritten", big: true, sub: starTotal(sc) ? chapSub(sc) : "✨ Neu!", subGold: !starTotal(sc),
         deco: [[-0.55, -0.28, "🌴", 0.46], [0.56, -0.24, "🌺", 0.34]], aria: "Schritte-Inseln: erst die Zehner, dann die Einer", ch: sc, tap: enter(sc) },
       { x: pos.zm[0], y: pos.zm[1], r: pos.r0, icon: "✨", grass: "#ffe8a3", label: "Zauberwort MAL", big: true, sub: starTotal(mc0) ? chapSub(mc0) : "✨ Neu!", subGold: !starTotal(mc0), next: !starTotal(mc0),
-        deco: [[-0.55, -0.28, "💰", 0.38], [0.56, -0.24, "🪶", 0.32]], aria: "Schatz-Inseln: Einführung des Malnehmens mit Goldtalern", ch: mc0, tap: enter(mc0) }
+        deco: [[-0.55, -0.28, "💰", 0.38], [0.56, -0.24, "🪶", 0.32]], aria: "Schatz-Inseln: Einführung des Malnehmens mit Goldtalern", ch: mc0, tap: enter(mc0) },
+      { x: pos.ek[0], y: pos.ek[1], r: pos.r0, icon: "🏃", grass: "#ffd1dc", label: "Eckenrechnen", big: true, sub: starTotal(ec) ? chapSub(ec) : "✨ Neu!", subGold: !starTotal(ec), next: !starTotal(ec),
+        deco: [[-0.55, -0.28, "🏁", 0.36], [0.56, -0.24, "🌴", 0.44]], aria: "Eckenrechnen: Rechenspiel gegen drei Computerkinder", ch: ec, tap: enter(ec) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: P ? [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [7, 5, dn(vc)], [5, 8, dn(mc0)]]
-      : [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [2, 5, dn(vc)], [5, 8, dn(mc0)]], at: S.homeAtP || 0, label: "Papageien-Inseln", seed: 7, nemo: 62, wrapBig: true, clouds: 4 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: P ? [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [7, 5, dn(vc)], [5, 8, dn(mc0)], [8, 9, dn(ec)]]
+      : [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [2, 5, dn(vc)], [5, 8, dn(mc0)], [5, 9, dn(ec)]], at: S.homeAtP || 0, label: "Papageien-Inseln", seed: 7, nemo: 62, wrapBig: true, clouds: 4 });
     setCoins(false);
   }
 
@@ -13166,7 +13454,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (li === "expert" && CH.noExpert) return renderMap();
     const lv = li === "bonus" ? BONUS : li === "expert" ? EXPERTISLE : view(levelOf(li), d);
     L = { li, d, lv, items: lv.build(d), pos: 0, mistakes: 0, earned: 0, locked: false, speakNow: null, mult: li === "bonus" ? 3 : li === "expert" ? 0 : DIFFS[d].mult, wrong: [], pearls: [] };
-    L.n0 = L.items.length;
+    L.n0 = L.items.length; L.total0 = S.total || 0;
     const badge = $("playBadge");
     if (li === "bonus") { badge.className = "badge bonus"; badge.textContent = "🎁 Bonus"; }
     else if (li === "expert") { badge.className = "badge experte"; badge.textContent = "⚓ Experten-Insel"; }
@@ -13229,6 +13517,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       $("resStars").innerHTML = starStr(stars);
       $("resText").textContent = perfect ? "" : (stars < 3 ? "Spiel nochmal und hol dir 3 Sterne!" : "Schaffst du es auch ohne Fehler? Dann gibt es einen 💎.");
     }
+    const newHeroes = L.total0 != null ? heroFree(S.total) - heroFree(L.total0) : 0;
+    $("resHero").hidden = newHeroes <= 0;
+    if (newHeroes > 0) $("resHero").innerHTML = `🦸 ${newHeroes === 1 ? "Ein neuer Held ist" : newHeroes + " neue Helden sind"} freigeschaltet: ` + KIDS.slice(heroFree(L.total0), heroFree(S.total)).map((K, j) => `<span class="rh-k">${kidIcon(heroFree(L.total0) + j, "44px")}</span>`).join("") + " Du findest sie bei der Heldenwahl in der Schule.";
     chDiaryBox(L.li !== "bonus" && L.li !== "expert" ? L.diary : null);
     $("resEarned").innerHTML = L.li === "expert" ? "⚓ Schatz statt Münzen" : `+${L.earned} <span class="coin"></span>`;
     const li = L.li, d = L.d, bonus = L.li === "bonus" || L.li === "expert", expertWin = L.li === "expert" && stars >= 2;
@@ -13239,7 +13530,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const reveal = (extra) => {
       show("scrResult"); sfxWin();
       if (expertWin) confetti(["⭐", "🏅", "⚓", "💎", "✨"]); else if (L.li === "bonus") confetti(["💰","👑","💎","⭐","🦈","✨"]); else if (L.li !== "expert") confetti();
-      speak($("resTitle").textContent + (extra ? " " + extra : ""));
+      speak($("resTitle").textContent + (extra ? " " + extra : "") + ($("resHero").hidden ? "" : " Du hast neue Superhelden freigeschaltet!"));
     };
     if (askAmpel()) openAmpel(stars, (said) => reveal(said)); else { if (!bonus) ampelSession.since++; reveal(""); }
   }
@@ -14654,11 +14945,18 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("mvL").disabled = !st.some(x => x < hero.x - 1); $("mvR").disabled = !st.some(x => x > hero.x + 1) && !(hero.floor === "eg" && Math.abs(hero.x - ST.entry) < 2);
     $("mvU").disabled = hero.floor === "og"; $("mvD").disabled = hero.floor === "kg";
   }
+  // Helden freischalten: Am Anfang 4, für je 100 gesammelte Münzen (insgesamt, auch ausgegebene) kommen 2 dazu. Der gewählte Held bleibt immer frei.
+  const HERO_START = 4, HERO_STEP = 2, HERO_PER = 100;
+  const heroFree = (tot) => Math.min(KIDS.length, HERO_START + HERO_STEP * Math.floor((tot || 0) / HERO_PER));
+  const heroNeed = (k) => HERO_PER * (Math.floor((k - HERO_START) / HERO_STEP) + 1);
   function openFigPick(first) {
     const box = $("figs"); box.innerHTML = "";
+    const free = heroFree(S.total), tot = S.total || 0;
     KIDS.forEach((K, k) => {
-      const b = el("button", "figopt" + (S.fig === k ? " on" : ""), `<span class="fo-pic">${kidIcon(k, "100%")}</span><span class="fo-n">${K.name}</span>`);
-      b.setAttribute("aria-label", `${K.name}: ${K.power}`);
+      const lock = k >= free && S.fig !== k, rest = heroNeed(k) - tot;
+      const b = el("button", "figopt" + (S.fig === k ? " on" : "") + (lock ? " locked" : ""), `<span class="fo-pic">${kidIcon(k, "100%")}</span><span class="fo-n">${K.name}</span>` + (lock ? `<span class="fo-lock">🔒 ${rest} <span class="coin sm"></span></span>` : ""));
+      b.setAttribute("aria-label", lock ? `${K.name}: noch gesperrt, noch ${rest} Münzen sammeln` : `${K.name}: ${K.power}`);
+      if (lock) { b.addEventListener("click", () => { tone([300, 260], 0.05); speak(`${capF(K.say)} wartet noch. Sammle noch ${rest} Münzen, dann kannst du ${K.g ? "sie" : "ihn"} wählen.`); }); box.appendChild(b); return; }
       b.addEventListener("click", () => {
         S.fig = k; save(); $("figPop").hidden = true; drawSchool(); tone([660, 880, 1100], 0.06);
         const kid = $("schKid").querySelector(".kid"); if (kid) { kid.classList.add("hello"); setTimeout(() => kid.classList.remove("hello"), 1600); }
@@ -14666,6 +14964,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       });
       box.appendChild(b);
     });
+    const info = el("p", "fig-info", free >= KIDS.length ? "🎉 Du hast alle Helden freigeschaltet!" : `🔒 Für je ${HERO_PER} gesammelte <span class="coin sm"></span> kommen ${HERO_STEP} neue Helden dazu. Noch ${heroNeed(free) - tot} bis zu den nächsten!`);
+    box.prepend(info);
     $("figTitle").textContent = first ? "Wähle deinen Neugierburg-Helden!" : "Welcher Held bist du heute?";
     $("figPop").hidden = false;
     speak(first ? "Wähle deinen Neugierburg-Helden! Damit läufst du durch die Schule." : "Welcher Held bist du heute?");
