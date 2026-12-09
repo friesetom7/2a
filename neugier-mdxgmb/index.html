@@ -772,6 +772,146 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 @media (min-width: 760px) { .fig-card .figs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; } }
 .fig-card h2 { margin: 0; font-size: clamp(26px, 4.6vw, 36px); }
 .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* Waschbärklasse: Abendhimmel über den Dächern, Rosas Schatzdachboden */
+body.wasch .sky { display: block; }
+body.wasch .rays, body.wasch #bubbles, body.wasch .sky .fe, body.wasch .sky .cl { display: none; }
+body.wasch { --deep: #3b2c66; --sea: #6a4fa0; --shallow: #f2c6a0; --shadow: rgba(30, 16, 50, 0.36);
+  background: #5b4690; background-image: linear-gradient(180deg, #ffb38a 0%, #ef93a6 20%, #9a74c6 48%, #4a3878 78%, #2e2257 100%); background-attachment: fixed; }
+body.wasch .sky::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24vh; opacity: .9; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160'><path d='M0 160 V96 L40 70 L80 96 V80 L130 44 L180 80 V160 Z M170 160 V100 L220 62 L270 100 V160 Z M260 160 V86 L300 56 L330 78 V60 h12 v28 L360 104 V160 Z M350 160 V92 L410 50 L470 92 V160 Z M460 160 V104 L510 70 L560 104 V90 h10 v24 L600 120 V160 Z' fill='%232a1f4a'/><g fill='%23ffd166'><rect x='120' y='86' width='14' height='16' rx='2'/><rect x='212' y='104' width='12' height='14' rx='2'/><rect x='402' y='78' width='16' height='18' rx='2'/><rect x='300' y='96' width='10' height='12' rx='2'/><rect x='520' y='112' width='12' height='14' rx='2'/><circle cx='410' cy='66' r='6'/></g></svg>") repeat-x left bottom / auto 100%; }
+body.wasch .sky::after { content: ""; position: absolute; left: 0; right: 0; top: 2vh; height: 34vh; opacity: .9; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'><g fill='%23fff7d6'><circle cx='40' cy='40' r='2'/><circle cx='120' cy='90' r='1.6'/><circle cx='200' cy='30' r='2.2'/><circle cx='280' cy='70' r='1.5'/><circle cx='350' cy='24' r='1.8'/><circle cx='430' cy='110' r='1.6'/><circle cx='520' cy='54' r='2'/><circle cx='580' cy='140' r='1.5'/><circle cx='90' cy='150' r='1.4'/></g></svg>") repeat-x left top / auto 100%; }
+body.wasch #scrPlay .stage { background: rgba(255, 248, 235, .2); }
+body.wasch .taskrow .task { background: rgba(50, 30, 80, .55); }
+body.wasch svg.sea .route { stroke: rgba(70, 36, 16, .6); }
+body.wasch svg.sea .route.done { stroke: #ffd166; }
+body.wasch svg.sea .route.faint { stroke: rgba(70, 36, 16, .28); }
+body.wasch .tank { background: #74492c; border-color: #f3e3c3; outline-color: #9a74c6; box-shadow: 0 12px 30px var(--shadow), inset 0 0 60px rgba(30, 12, 0, .45); }
+body.wasch .aqua-card { background: linear-gradient(180deg, #9a74c6, #b47c4a); }
+.qroom.wasch-r { background: linear-gradient(160deg, #ece6ff, #b3aed3 60%, #7a73a8); --edge: #4e4880; }
+.tank .ds-wall { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #8a5e3c 0 58px, #7a5033 58px 61px); }
+.tank .ds-beam { position: absolute; top: -6%; width: 62%; height: 28px; background: #5e3a22; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+.tank .ds-beam.l { left: -8%; transform: rotate(16deg); transform-origin: left top; }
+.tank .ds-beam.r { right: -8%; transform: rotate(-16deg); transform-origin: right top; }
+.tank .ds-win { position: absolute; top: 9%; left: 50%; width: 92px; height: 92px; margin-left: -46px; border-radius: 50%; border: 9px solid #c9965b; background: radial-gradient(circle at 66% 34%, #fff6c9 0 11px, transparent 12px), radial-gradient(circle at 30% 70%, #fff 0 1.5px, transparent 2px), linear-gradient(#2b2a63, #4b4aa0); box-shadow: 0 0 40px rgba(255, 240, 190, .35); }
+.tank .ds-win i::before, .tank .ds-win i::after { content: ""; position: absolute; background: #c9965b; }
+.tank .ds-win i::before { left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; }
+.tank .ds-win i::after { top: 50%; left: 0; right: 0; height: 6px; margin-top: -3px; }
+.tank .ds-web::before { content: "🕸️"; position: absolute; top: 3%; right: 4%; font-size: 46px; opacity: .55; }
+.tank .ground.ds-floor { height: 22%; background: repeating-linear-gradient(90deg, #c38f5c 0 96px, #a8743f 96px 99px), #c38f5c; border-top: 7px solid #5e3a22; }
+.tank .ds-dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 240, 200, .8); animation: dsdust 7s ease-in-out infinite; pointer-events: none; }
+@keyframes dsdust { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(16px, -24px); opacity: .9; } }
+.tank .item.tapme { cursor: pointer; }
+.tank .item.tapme:active svg { transform: scale(.94); }
+.item .fx-flame { animation: fxFlick .5s ease-in-out infinite alternate; transform-origin: 50px 40px; }
+@keyframes fxFlick { from { transform: scale(1, 1); } to { transform: scale(.85, 1.12); } }
+.item .fx-blink { animation: fxBlink 1.4s steps(2, end) infinite; }
+@keyframes fxBlink { 50% { opacity: .25; } }
+.item .fx-lava { animation: fxLava 6s ease-in-out infinite; } .item .fx-lava.b { animation-delay: -3s; }
+@keyframes fxLava { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-26px); } }
+.item .fx-twinkle { animation: fxTwinkle 1.8s ease-in-out infinite; }
+@keyframes fxTwinkle { 50% { opacity: .2; } }
+.item .fx-smoke { animation: fxSmoke 2.4s ease-out infinite; }
+@keyframes fxSmoke { from { transform: translateY(0) scale(.6); opacity: .9; } to { transform: translateY(-18px) scale(1.4); opacity: 0; } }
+.item .fx-rotor { animation: fxRotor .12s linear infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes fxRotor { to { transform: scaleX(.3); } }
+.item .fx-zzz { animation: fxSmoke 2.6s ease-out infinite; }
+.item .fx-glow2 { animation: fxGlow2 2.4s ease-in-out infinite; }
+@keyframes fxGlow2 { 50% { filter: brightness(1.35); } }
+.item .fx-swing { animation: fxSwing 1.2s ease-in-out infinite alternate; transform-origin: 50px 76px; }
+@keyframes fxSwing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.item .fx-zap { opacity: .45; } .item .fx-beam { transition: opacity .3s; } .item .fx-pop { opacity: 0; } .item .fx-note { opacity: 0; }
+.item.fx-on .fx-spin { animation: fxSpin 1.1s linear 2; } .item.fx-on .fx-spin.rev { animation-direction: reverse; }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+.item.fx-on .fx-needle { animation: fxNeedle 1.2s ease-in-out 2; }
+@keyframes fxNeedle { 25% { transform: rotate(70deg); } 60% { transform: rotate(-40deg); } }
+.item.fx-on .fx-zap { animation: fxZap .18s steps(2, end) infinite; opacity: 1; }
+@keyframes fxZap { 50% { opacity: .2; } }
+.item.fx-on .fx-beam { opacity: .85; }
+.item.fx-on .fx-wave { animation: fxWave .35s ease-in-out 6 alternate; transform-origin: 30px 52px; }
+@keyframes fxWave { to { transform: rotate(-40deg); } }
+.item.fx-on .fx-pop { animation: fxPop 1.2s ease-out 2; }
+@keyframes fxPop { 0% { opacity: 0; transform: translateY(8px); } 30%, 70% { opacity: 1; transform: translateY(-6px); } 100% { opacity: 0; transform: translateY(8px); } }
+.item.fx-on .fx-note { animation: fxSmoke 1.2s ease-out 2; }
+.item.fx-on .fx-lid { transform: rotate(-28deg); transform-origin: 14px 52px; transition: transform .4s; }
+.item .fx-lid { transition: transform .4s; transform-origin: 14px 52px; }
+.item.fx-on.fx-glow svg, .item.fx-on.fx-beam svg, .item.fx-on.fx-zap svg { filter: drop-shadow(0 0 14px #ffe58a) drop-shadow(0 0 4px #fff) !important; }
+.item.fx-on.fx-bounce svg, .item.fx-on.fx-walkie svg, .item.fx-on.fx-kuckuck svg, .item.fx-on.fx-tresor svg, .item.fx-on.fx-twinkle svg { animation: fxBounce .5s ease-in-out 3; }
+@keyframes fxBounce { 40% { transform: translateY(-14%) rotate(-4deg); } 70% { transform: translateY(2%) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .item [class^="fx-"], .item [class*=" fx-"], .tank .ds-dust { animation: none !important; } }
+/* Rosas Lesedetektive */
+.ld-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; width: 100%; max-width: 1040px; margin: 0 auto; align-items: start; }
+@media (max-width: 760px) { .ld-wrap { grid-template-columns: 1fr; gap: 10px; } }
+.ld-text { background: #fffdf6; border-radius: 22px; padding: 12px 18px 16px; box-shadow: 0 6px 0 #e3d6b8, 0 10px 24px var(--shadow); border: 3px solid #e9dcc0; color: var(--ink); text-align: left; }
+.ld-text.sach { background: #f4fbff; border-color: #cde4f2; box-shadow: 0 6px 0 #bcd5e6, 0 10px 24px var(--shadow); }
+.ld-text.anl { background: #f6fff2; border-color: #cfe9c3; box-shadow: 0 6px 0 #bcdcae, 0 10px 24px var(--shadow); }
+.ld-th { display: flex; align-items: center; gap: 8px; font-size: clamp(17px, 2.4vw, 21px); color: #5a4a7a; margin-bottom: 4px; }
+.ld-ic { font-size: 1.5em; line-height: 1; }
+.ld-p { margin: 6px 0 0; font-size: clamp(18px, 2.3vw, 22px); line-height: 1.7; font-weight: 600; letter-spacing: .01em; }
+.ld-text.anl .ld-p .ld-sen { display: block; }
+.ld-sen { border-radius: 8px; padding: 1px 2px; transition: background .2s; }
+.ld-sen.vor { background: #fff1b8; box-shadow: inset 0 -3px 0 #ffd166; }
+.ld-sen.pick { cursor: pointer; background: #eef3ff; outline: 2px dashed #9bb3ff; outline-offset: 1px; }
+.ld-sen.pick:hover { background: #dde6ff; }
+.ld-sen.ev-ok { background: #c9f2d3; box-shadow: inset 0 -3px 0 var(--good); }
+.ld-sen.ev-no { background: #ffd6d6; }
+.ld-du { display: inline-block; margin: 0 6px 0 2px; padding: 0 8px; border-radius: 10px; background: #7a73a8; color: #fff; font-size: .72em; font-weight: 800; vertical-align: middle; }
+.ld-vor { display: block; margin: 4px 0 2px; padding: 8px 14px; border-radius: 16px; background: #ffd166; color: var(--ink); font-weight: 900; font-size: clamp(15px, 2vw, 18px); box-shadow: 0 4px 0 #e0a400; animation: ldPulse 1.6s ease-in-out infinite; }
+.ld-vor.used { animation: none; background: #ffe8a3; }
+@keyframes ldPulse { 50% { transform: scale(1.04); } }
+.ld-r { display: flex; flex-direction: column; gap: 10px; }
+.ld-q { background: rgba(255, 255, 255, .95); border-radius: 18px; padding: 10px 16px; font-weight: 900; font-size: clamp(19px, 2.6vw, 24px); color: var(--ink); box-shadow: 0 4px 0 var(--sand-edge); }
+.ld-opts { flex-direction: column; align-items: stretch; margin: 0; }
+.ld-opts .opt { width: 100%; text-align: left; font-size: clamp(16px, 2.2vw, 20px); padding: 12px 16px; }
+.ld-opts.ld-st .opt, .ld-opts.ld-gef .opt { text-align: center; }
+.ld-aussage { background: #fff8e1; border-radius: 18px; padding: 12px 16px; font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; color: var(--ink); border: 3px dashed #e0a400; }
+.ld-open { display: flex; flex-direction: column; gap: 8px; }
+.ld-inp { width: 100%; box-sizing: border-box; font: inherit; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; padding: 10px 14px; border-radius: 16px; border: 3px solid #b3aed3; background: #fff; color: var(--ink); resize: vertical; min-height: 3.2em; }
+.ld-inp:focus { outline: none; border-color: #7a73a8; box-shadow: 0 0 0 4px rgba(122, 115, 168, .25); }
+.ld-chk { align-self: center; }
+.ld-muster { background: #e8f7ec; border-radius: 16px; padding: 10px 14px; font-size: clamp(16px, 2.2vw, 19px); font-weight: 700; color: #145c2c; border: 2px solid #9ad3a8; }
+.ld-self { margin-top: 8px; }
+.ld-ord { box-sizing: border-box; width: 100%; max-width: 760px; margin: 0 auto; background: #fffdf6; border-radius: 22px; padding: 12px 16px; box-shadow: 0 6px 0 #e3d6b8; color: var(--ink); }
+.ld-ord-done { margin: 6px 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 6px; min-height: 10px; }
+.ld-part-ok { background: #e3f6e8; border-radius: 12px; padding: 6px 10px; font-weight: 700; font-size: clamp(15px, 2vw, 18px); border-left: 5px solid var(--good); }
+.ld-ord-pool { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.ld-part { text-align: left; background: #fff; border-radius: 14px; padding: 10px 14px; font: inherit; font-weight: 700; font-size: clamp(15px, 2vw, 18px); color: var(--ink); box-shadow: 0 4px 0 var(--sand-edge); border: 2px solid #eadfca; cursor: pointer; }
+.ld-part:active { transform: translateY(2px); }
+.ld-bubble { position: relative; background: #fff; border-radius: 22px; padding: 14px 18px; font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; color: var(--ink); box-shadow: 0 5px 0 var(--sand-edge); }
+.ld-bubble::after { content: ""; position: absolute; left: 30px; bottom: -14px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.ld-bubble.pop { animation: rc-in .35s; }
+.ld-figs .ld-fig { font-size: clamp(16px, 2.2vw, 20px); padding: 8px 14px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; }
+.ld-fig-e { font-size: 34px; line-height: 1; }
+.ld-saidlist { display: flex; flex-direction: column; gap: 6px; }
+.ld-said { display: flex; gap: 8px; align-items: center; background: #e3f6e8; border-radius: 14px; padding: 6px 10px; font-weight: 700; color: #145c2c; }
+.ld-said span { font-size: 24px; }
+.ld-sb { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 var(--sand-edge); color: var(--ink); }
+.ld-sb-h { background: #e0a400; color: #fff; font-weight: 900; padding: 8px 14px; font-size: clamp(17px, 2.3vw, 20px); }
+.ld-sb-r { display: grid; grid-template-columns: 9em 1fr; gap: 8px; padding: 8px 14px; border-top: 2px dashed #f0e2bd; font-size: clamp(15px, 2vw, 18px); }
+.ld-sb-r.act { background: #fff6d6; }
+.ld-sb-r.ok .ld-sb-v { color: #145c2c; font-weight: 800; }
+.ld-sb-f { font-weight: 900; color: #9a6b00; }
+.ld-rat { width: 100%; max-width: 680px; margin: 0 auto 10px; }
+.ld-rat > .ld-th { justify-content: center; color: #fff; text-shadow: 0 2px 0 var(--deep); font-size: clamp(22px, 3vw, 28px); }
+.ld-text.rat .ld-p .ld-sen { display: block; padding: 4px 8px; }
+.ld-text.rat .ld-p .ld-sen::before { content: "🔎 "; }
+.ld-ratopts { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.ld-ratopts .opt { width: auto; min-width: 140px; display: inline-flex; flex-direction: column; align-items: center; text-align: center; }
+.ld-em { font-size: 40px; line-height: 1.1; }
+.ld-stol, .ld-luck { box-sizing: border-box; width: 100%; max-width: 820px; margin: 10px auto; background: #fffdf6; border-radius: 22px; padding: 16px 18px; box-shadow: 0 6px 0 #e3d6b8; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; color: var(--ink); font-size: clamp(21px, 3vw, 30px); font-weight: 800; line-height: 1.6; }
+.ld-luck { display: block; text-align: center; }
+.ld-w { font: inherit; font-size: inherit; font-weight: 800; background: #fff; border-radius: 12px; padding: 2px 10px; color: var(--ink); box-shadow: 0 3px 0 var(--sand-edge); border: 2px solid #eadfca; cursor: pointer; }
+.ld-w.ld-w-x { background: #ffe3e3; color: #9b1c1c; text-decoration: line-through; border-color: #e63946; }
+.ld-bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ld-bildbtn { padding: 4px; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--sand-edge); border: 3px solid transparent; cursor: pointer; line-height: 0; }
+.ld-bildbtn svg { width: 100%; height: auto; border-radius: 12px; }
+.ld-bildbtn.right { border-color: var(--good); }
+.ld-bildbtn:disabled { opacity: .4; }
+.ld-malbox { background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 4px 0 var(--sand-edge); line-height: 0; }
+.ld-malbox svg { width: 100%; height: auto; } .ld-malbox .ldm { cursor: pointer; }
+.ld-pal { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ld-col { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.2); cursor: pointer; }
+.ld-col.on { outline: 4px solid var(--ink); transform: scale(1.12); }
+.ld-mat { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.ld-mat .ld-mopt.on { background: #d9f5df; box-shadow: 0 4px 0 #2b9348; outline: 3px solid var(--good); }
 .figs .fig-info { grid-column: 1 / -1; margin: 0 0 4px; text-align: center; font-weight: 800; color: var(--ink); font-size: clamp(14px, 2vw, 17px); }
 .figopt.locked { position: relative; background: #eef0f3; box-shadow: 0 5px 0 #c9ced6; cursor: default; }
 .figopt.locked .fo-pic { filter: grayscale(1) brightness(1.15) opacity(.45); }
@@ -1636,7 +1776,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <button class="padgo" id="mvIn">🚪 Rein!</button>
       <button class="padb" id="mvD" aria-label="Treppe runter">▼</button><button class="padb" id="mvR" aria-label="Nach rechts">▶</button>
     </div>
-    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
+    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom wasch-r" id="goWasch"><span aria-hidden="true">🦝</span> Waschbärklasse <span class="wt" id="wtWasch"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
   </section>
 
   <!-- HOME -->
@@ -1644,7 +1784,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.18 · Merksätze am Ende der Inseln</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.19 · Waschbärklasse: Rosas Lesedetektive</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -1991,7 +2131,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       shopTitle: "🏰 Rudis Burghof", chest: "Rudis Schatzkiste", start: "🏰", art: "rudi", klasse: "die Burg", conf: ["⭐", "✨", "🏰", "🛡️", "👑", "🎉"], buyConf: ["✨", "⭐"] },
     // Otterklasse (1. Klasse): Zahlenraum bis 20 mit Olli, dem Otter; Belohnung: Ollis Bach
     otter: { id: "otter", name: "Ollis Spielplatz", room: "Otterklasse", hero: "Olli", emo: "🦦", goes: "schwimmt", go: "schwimmen", place: "Bach", inPlace: "in deinem Bach", forPlace: "für deinen Bach",
-      shopTitle: "🦦 Ollis Bach", chest: "Ollis Schatzkiste", start: "🪨", art: "olli", klasse: "die Otterklasse", conf: ["🦦", "⭐", "✨", "💧", "🐟", "🎉"], buyConf: ["💧", "✨", "⭐"] }
+      shopTitle: "🦦 Ollis Bach", chest: "Ollis Schatzkiste", start: "🪨", art: "olli", klasse: "die Otterklasse", conf: ["🦦", "⭐", "✨", "💧", "🐟", "🎉"], buyConf: ["💧", "✨", "⭐"] },
+    // Waschbärklasse (3. Klasse, Deutsch): Leseverständnis mit Rosa, der Waschbärin; Belohnung: Rosas Schatzdachboden mit Gadgets
+    waschbaer: { id: "waschbaer", name: "Rosas Leseclub", room: "Waschbärklasse", hero: "Rosa", emo: "🦝", goes: "huscht", go: "huschen", place: "Dachboden", inPlace: "auf deinem Dachboden", forPlace: "für deinen Dachboden",
+      shopTitle: "🦝 Rosas Schatzdachboden", chest: "Rosas Schatztruhe", start: "🔍", art: "rosa", klasse: "die Waschbärklasse", conf: ["🦝", "🔍", "⭐", "✨", "📖", "🎉"], buyConf: ["✨", "⭐", "🔧"] }
   };
   const savW = () => W.id === "loewe";
   let W = WORLDS.nemo;
@@ -2008,13 +2151,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       btn: (n, pr) => pr ? "🥜 Nochmal knacken" : `🥜 ${n === 1 ? "Nuss" : "Nüsse"} knacken`,
       allTitle: "Alle Nüsse geknackt!", part: (p, n) => `${p} von ${n} Nüssen sind geknackt.`, retry: "Knack die harten Nüsse und versuch es nochmal!" }
   };
-  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo; SHELL.burg = SHELL.polly;
+  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo; SHELL.burg = SHELL.polly; SHELL.waschbaer = SHELL.polly;
   const SH = () => SHELL[W.id];
   const isBird = () => W.id !== "nemo";
   const birdHTML = (sz) => `<span class="pi" style="width:${sz};height:${sz}">${artSVG(W.art || "polly")}</span>`;
   function setWorld(id) {
     W = WORLDS[id] || WORLDS.nemo;
-    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter" || W.id === "burg"); document.body.classList.toggle("burg", W.id === "burg"); document.body.classList.toggle("werk", W.id === "werk");
+    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("wasch", W.id === "waschbaer"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter" || W.id === "burg"); document.body.classList.toggle("burg", W.id === "burg"); document.body.classList.toggle("werk", W.id === "werk");
     document.querySelectorAll(".mascot").forEach(m => { m.innerHTML = isBird() ? birdHTML("1.05em") : W.emo; m.classList.toggle("polly-m", isBird()); });
     $("homeTitle").textContent = W.room; $("aquaTitle").textContent = W.shopTitle;
     $("mapHint").textContent = `Tippe auf eine Insel – ${W.hero} ${W.goes} hin!`;
@@ -9451,6 +9594,606 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     L.speakNow = readOut;
     if (W.id === "otter" || W.id === "loewe") setTimeout(() => { if (L.items[L.pos] === x) readOut(); }, 350);
   }
+  /* ======================= Waschbärklasse: Rosas Lesedetektive – Texte =======================
+     lv 1 = leicht (kurz), 2 = mittel, 3 = schwer (länger, Schlussfolgern).
+     wf = W-Fragen (a richtig, w falsch, ev = Satz als Beweis) · st = [Aussage, j/n/x (x = steht nicht im Text), Satz]
+     of = offene Frage (k = Schlüsselwörter: jede Gruppe muss vorkommen, m = Musterantwort) · zw = zwischen den Zeilen
+     be = begründen (mit weil) · ge = Gefühl · ti = Überschrift · we = wie geht es weiter · teile = Abschnitte in richtiger Reihenfolge */
+  const LD_TEXTE = [
+    // ---------- leicht ----------
+    { id: "schluessel", lv: 1, t: "Der goldene Schlüssel", ic: "🗝️",
+      s: ["Rosa wohnt auf einem alten Dachboden.", "Eines Morgens findet sie einen goldenen Schlüssel.", "Er liegt unter einem roten Kissen.", "Rosa sucht die passende Truhe.", "In der Truhe sind bunte Murmeln.", "Rosa freut sich riesig."],
+      wf: [{ q: "Wo wohnt Rosa?", a: "auf einem alten Dachboden", w: ["in einem Baumhaus", "am Bach", "im Keller"], ev: 0 }, { q: "Was findet Rosa?", a: "einen goldenen Schlüssel", w: ["eine Lupe", "einen Brief", "eine Murmel"], ev: 1 }, { q: "Wo liegt der Schlüssel?", a: "unter einem roten Kissen", w: ["in der Truhe", "auf dem Tisch", "unter dem Bett"], ev: 2 }],
+      st: [["Rosa findet einen Schlüssel.", "j", 1], ["Der Schlüssel ist silbern.", "n", 1], ["In der Truhe sind Murmeln.", "j", 4], ["Rosa findet den Schlüssel am Abend.", "n", 1], ["Die Murmeln gehören Rosas Oma.", "x"]],
+      of: [{ q: "Was ist in der Truhe?", k: [["murmel"]], m: "In der Truhe sind bunte Murmeln.", ev: 4 }],
+      ge: { q: "Wie fühlt sich Rosa am Ende?", a: "froh", w: ["traurig", "wuetend", "muede"], ev: 5 },
+      ti: { a: "Rosas Schatzfund", w: ["Rosa geht schwimmen", "Ein Tag im Regen"] }, we: { a: "Rosa spielt mit den Murmeln.", w: ["Rosa schläft im Bach ein.", "Rosa fährt mit dem Bus in die Stadt."] } },
+    { id: "aepfel", lv: 1, t: "Rosa wäscht Äpfel", ic: "🍎",
+      s: ["Rosa hat großen Hunger.", "Sie holt drei rote Äpfel aus dem Korb.", "Dann läuft sie zum Bach.", "Dort wäscht sie die Äpfel gründlich.", "Danach schmecken sie ihr besonders gut."],
+      wf: [{ q: "Wie viele Äpfel holt Rosa?", a: "drei", w: ["zwei", "vier", "zehn"], ev: 1 }, { q: "Wohin läuft Rosa?", a: "zum Bach", w: ["zum Bäcker", "in den Wald", "zur Schule"], ev: 2 }, { q: "Was macht Rosa am Bach?", a: "Sie wäscht die Äpfel.", w: ["Sie badet.", "Sie fängt Fische.", "Sie malt ein Bild."], ev: 3 }],
+      st: [["Rosa hat Hunger.", "j", 0], ["Die Äpfel sind grün.", "n", 1], ["Rosa wäscht die Äpfel im Bach.", "j", 3], ["Rosa teilt die Äpfel mit Ingo.", "x"]],
+      of: [{ q: "Warum holt Rosa die Äpfel?", k: [["hunger"]], m: "Rosa hat großen Hunger.", ev: 0 }],
+      ge: { q: "Wie geht es Rosa am Anfang?", a: "hungrig", w: ["froh", "wuetend", "aengstlich"], ev: 0 },
+      ti: { a: "Rosa wäscht Äpfel", w: ["Rosa geht in den Zoo", "Der verlorene Schlüssel"] }, we: { a: "Rosa isst die Äpfel auf.", w: ["Rosa wirft die Äpfel weg.", "Rosa kauft ein Fahrrad."] } },
+    { id: "ingo", lv: 1, t: "Ingo kommt zu Besuch", ic: "🦔",
+      s: ["Heute kommt Igel Ingo zu Besuch.", "Rosa backt einen Kuchen.", "Ingo bringt bunte Blumen mit.", "Die beiden spielen Verstecken.", "Ingo versteckt sich in einer Kiste.", "Rosa findet ihn erst nach langer Zeit."],
+      wf: [{ q: "Wer kommt zu Besuch?", a: "Igel Ingo", w: ["Katze Minka", "Eddie, die Eule", "Opa Waschbär"], ev: 0 }, { q: "Was bringt Ingo mit?", a: "bunte Blumen", w: ["einen Kuchen", "ein Buch", "einen Ball"], ev: 2 }, { q: "Wo versteckt sich Ingo?", a: "in einer Kiste", w: ["hinter dem Sessel", "unter dem Tisch", "im Schrank"], ev: 4 }],
+      st: [["Rosa backt einen Kuchen.", "j", 1], ["Ingo bringt Kekse mit.", "n", 2], ["Rosa findet Ingo sofort.", "n", 5], ["Der Kuchen ist ein Schokokuchen.", "x"]],
+      of: [{ q: "Was spielen Rosa und Ingo?", k: [["versteck"]], m: "Sie spielen Verstecken.", ev: 3 }],
+      ge: { q: "Wie fühlt sich Ingo in seinem guten Versteck wohl?", a: "stolz", w: ["traurig", "wuetend", "muede"], ev: 5 },
+      ti: { a: "Verstecken mit Ingo", w: ["Rosa im Schnee", "Der kaputte Kuchen"] }, we: { a: "Die beiden essen zusammen den Kuchen.", w: ["Ingo fliegt nach Hause.", "Rosa geht ins Kino."] } },
+    { id: "regen", lv: 1, t: "Pfützen-Spaß", ic: "☔",
+      s: ["Draußen regnet es.", "Mia nimmt ihren gelben Schirm.", "Sie zieht ihre roten Gummistiefel an.", "Dann springt sie in jede Pfütze.", "Das Wasser spritzt hoch.", "Mia lacht laut."],
+      wf: [{ q: "Welche Farbe hat Mias Schirm?", a: "gelb", w: ["rot", "blau", "grün"], ev: 1 }, { q: "Was zieht Mia an?", a: "rote Gummistiefel", w: ["eine Mütze", "Sandalen", "eine Jacke"], ev: 2 }, { q: "Wohin springt Mia?", a: "in jede Pfütze", w: ["in den Bach", "auf das Sofa", "in den Sand"], ev: 3 }],
+      st: [["Es regnet.", "j", 0], ["Mias Gummistiefel sind blau.", "n", 2], ["Mia lacht.", "j", 5], ["Mias Bruder kommt auch mit.", "x"]],
+      of: [{ q: "Wie ist das Wetter?", k: [["regen", "regne", "nass"]], m: "Es regnet.", ev: 0 }],
+      ge: { q: "Wie fühlt sich Mia?", a: "froh", w: ["traurig", "aengstlich", "wuetend"], ev: 5 },
+      ti: { a: "Pfützen-Spaß", w: ["Ein heißer Sommertag", "Mia ist krank"] }, we: { a: "Mia geht nass nach Hause und zieht sich um.", w: ["Mia fliegt zum Mond.", "Mia geht in die Wüste."] } },
+    { id: "buch", lv: 1, t: "Wo ist das Buch?", ic: "📕",
+      s: ["Tim sucht sein Lesebuch.", "Er schaut unter dem Bett nach.", "Dort liegt nur eine alte Socke.", "Dann sucht er im Regal.", "Endlich findet er das Buch in seinem Rucksack."],
+      wf: [{ q: "Was sucht Tim?", a: "sein Lesebuch", w: ["seine Socke", "seinen Ball", "seinen Rucksack"], ev: 0 }, { q: "Was liegt unter dem Bett?", a: "eine alte Socke", w: ["das Buch", "ein Ball", "ein Stift"], ev: 2 }, { q: "Wo ist das Buch?", a: "im Rucksack", w: ["im Regal", "unter dem Bett", "in der Schule"], ev: 4 }],
+      st: [["Tim sucht ein Buch.", "j", 0], ["Unter dem Bett liegt das Buch.", "n", 2], ["Das Buch ist im Rucksack.", "j", 4], ["Tim liest das Buch gern.", "x"]],
+      of: [{ q: "Wo findet Tim das Buch?", k: [["rucksack"]], m: "Er findet das Buch im Rucksack.", ev: 4 }],
+      ge: { q: "Wie fühlt sich Tim, als er das Buch findet?", a: "erleichtert", w: ["wuetend", "aengstlich", "traurig"], ev: 4 },
+      ti: { a: "Wo ist das Buch?", w: ["Tim im Schwimmbad", "Die Socken-Party"] }, we: { a: "Tim fängt an zu lesen.", w: ["Tim wirft das Buch in den Bach.", "Tim kauft eine neue Socke."] } },
+    // ---------- mittel ----------
+    { id: "lichterkette", lv: 2, t: "Die Lichterkette", ic: "✨",
+      s: ["Es ist Winter und schon früh dunkel.", "Rosa möchte ihren Dachboden gemütlich machen.", "In einer alten Kiste findet sie eine Lichterkette.", "Sie hängt die Kette über das runde Fenster.", "Doch die Lampen bleiben dunkel.", "Rosa schaut genau hin und entdeckt den Stecker.", "Er liegt noch neben der Kiste.", "Als sie ihn einsteckt, leuchtet der ganze Dachboden bunt."],
+      wf: [{ q: "Welche Jahreszeit ist es?", a: "Winter", w: ["Sommer", "Frühling", "Herbst"], ev: 0 }, { q: "Wo findet Rosa die Lichterkette?", a: "in einer alten Kiste", w: ["im Schrank", "auf dem Fenster", "beim Nachbarn"], ev: 2 }, { q: "Warum leuchten die Lampen zuerst nicht?", a: "Der Stecker steckt nicht.", w: ["Die Lampen sind kaputt.", "Es ist zu hell.", "Rosa hat keine Batterien."], ev: [5, 6] }],
+      st: [["Rosa hängt die Kette über das Fenster.", "j", 3], ["Die Lampen leuchten sofort.", "n", 4], ["Die Lichterkette ist bunt.", "j", 7], ["Rosa hat die Kette im Laden gekauft.", "n", 2], ["Die Lichterkette ist zehn Meter lang.", "x"]],
+      of: [{ q: "Was entdeckt Rosa neben der Kiste?", k: [["stecker"]], m: "Sie entdeckt den Stecker.", ev: [5, 6] }],
+      zw: [{ q: "Warum möchte Rosa es gemütlich haben?", a: "Weil es früh dunkel ist.", w: ["Weil Ingo Geburtstag hat.", "Weil es draußen heiß ist."], ev: 0 }],
+      be: { q: "Ist Rosa eine gute Detektivin? Begründe mit „weil“.", k: [["genau", "entdeck", "stecker", "hin"]], m: "Ja, weil sie genau hinschaut und den Stecker entdeckt." },
+      ge: { q: "Wie fühlt sich Rosa, als die Lampen dunkel bleiben?", a: "enttaeuscht", w: ["froh", "stolz", "muede"], ev: 4 },
+      teile: [[0, 1], [2, 3], [4, 5, 6], [7]],
+      ti: { a: "Licht auf dem Dachboden", w: ["Rosa geht einkaufen", "Ein heißer Sommertag"] }, we: { a: "Rosa kuschelt sich mit einem Buch in den Sessel.", w: ["Rosa schaltet sofort alles wieder aus.", "Rosa fährt in den Urlaub ans Meer."] } },
+    { id: "laterne", lv: 2, t: "Der Laternenumzug", ic: "🏮",
+      s: ["Heute Abend ist der Laternenumzug.", "Lena hat in der Schule eine Laterne gebastelt.", "Sie sieht aus wie ein Mond mit Sternen.", "Papa hilft ihr, die Kerze anzuzünden.", "Viele Kinder laufen mit ihren Laternen durch die Straßen.", "Eine Kapelle spielt Musik.", "Plötzlich weht ein starker Wind.", "Lena hält ihre Laterne ganz fest, damit sie nicht ausgeht."],
+      wf: [{ q: "Wo hat Lena die Laterne gebastelt?", a: "in der Schule", w: ["zu Hause", "bei Oma", "im Kindergarten"], ev: 1 }, { q: "Wie sieht Lenas Laterne aus?", a: "wie ein Mond mit Sternen", w: ["wie eine Sonne", "wie ein Fisch", "wie ein Haus"], ev: 2 }, { q: "Wer hilft Lena mit der Kerze?", a: "Papa", w: ["Mama", "die Lehrerin", "ihr Bruder"], ev: 3 }],
+      st: [["Der Umzug ist am Abend.", "j", 0], ["Lena hat die Laterne gekauft.", "n", 1], ["Eine Kapelle spielt Musik.", "j", 5], ["Lenas Laterne geht aus.", "n", 7], ["Lena läuft neben ihrer Freundin Ayla.", "x"]],
+      of: [{ q: "Was passiert plötzlich?", k: [["wind"]], m: "Plötzlich weht ein starker Wind.", ev: 6 }],
+      zw: [{ q: "Warum hält Lena die Laterne fest?", a: "Damit der Wind die Kerze nicht ausbläst.", w: ["Weil die Laterne zu schwer ist.", "Weil sie Angst vor der Musik hat."], ev: 7 }],
+      be: { q: "Warum braucht man beim Laternenumzug die Kerze? Begründe mit „weil“.", k: [["dunkel", "abend", "licht", "leucht", "hell"]], m: "Man braucht die Kerze, weil es dunkel ist und die Laterne leuchten soll." },
+      ge: { q: "Wie fühlt sich Lena, als der Wind weht?", a: "aengstlich", w: ["froh", "muede", "wuetend"], ev: [6, 7] },
+      teile: [[0, 1, 2], [3], [4, 5], [6, 7]],
+      ti: { a: "Lenas Mond-Laterne", w: ["Ein Tag am Strand", "Lena backt Kekse"] }, we: { a: "Der Wind hört auf und Lena singt weiter mit.", w: ["Lena geht schwimmen.", "Lena pflanzt einen Baum."] } },
+    { id: "baumhaus", lv: 2, t: "Das Baumhaus", ic: "🌳",
+      s: ["Ben und Jonas wollen ein Baumhaus bauen.", "Im Garten steht eine große Eiche.", "Opa bringt Bretter, Nägel und einen Hammer.", "Zuerst bauen die drei eine Leiter.", "Danach nageln sie den Boden fest.", "Am Nachmittag fängt es an zu regnen.", "Schnell spannen sie eine Plane über das Dach.", "Jetzt sitzen sie im Trockenen und hören dem Regen zu."],
+      wf: [{ q: "Was für ein Baum steht im Garten?", a: "eine Eiche", w: ["eine Tanne", "ein Apfelbaum", "eine Birke"], ev: 1 }, { q: "Was bringt Opa mit?", a: "Bretter, Nägel und einen Hammer", w: ["eine Säge und Leim", "Farbe und Pinsel", "ein Zelt"], ev: 2 }, { q: "Was bauen sie zuerst?", a: "eine Leiter", w: ["den Boden", "das Dach", "ein Fenster"], ev: 3 }],
+      st: [["Ben und Jonas bauen ein Baumhaus.", "j", 0], ["Zuerst bauen sie das Dach.", "n", 3], ["Am Nachmittag regnet es.", "j", 5], ["Das Baumhaus ist blau angemalt.", "x"], ["Die Kinder werden nass.", "n", 7]],
+      of: [{ q: "Was spannen sie über das Dach?", k: [["plane"]], m: "Sie spannen eine Plane über das Dach.", ev: 6 }],
+      zw: [{ q: "Warum spannen sie die Plane schnell?", a: "Damit sie nicht nass werden.", w: ["Weil die Plane schön aussieht.", "Weil Opa schlafen will."], ev: [5, 6] }],
+      be: { q: "Haben die Kinder gut zusammengearbeitet? Begründe mit „weil“.", k: [["zusammen", "gemeinsam", "geholfen", "hilft", "drei", "opa", "gebaut", "schnell"]], m: "Ja, weil sie gemeinsam mit Opa das Baumhaus gebaut haben." },
+      ge: { q: "Wie fühlen sich die Kinder am Ende?", a: "zufrieden", w: ["wuetend", "aengstlich", "traurig"], ev: 7 },
+      teile: [[0, 1], [2, 3, 4], [5, 6], [7]],
+      ti: { a: "Ein Baumhaus für Regentage", w: ["Ben fährt Fahrrad", "Die verlorene Katze"] }, we: { a: "Nach dem Regen bauen sie weiter an den Wänden.", w: ["Sie werfen das Baumhaus weg.", "Sie fliegen mit einem Flugzeug weg."] } },
+    { id: "schleife", lv: 2, t: "Rosas Schleife", ic: "🎀",
+      s: ["Rosa trägt jeden Tag ihre rosa Schleife.", "Doch heute Morgen ist sie weg.", "Rosa sucht auf dem ganzen Dachboden.", "Sie schaut hinter die Bücher und unter den Teppich.", "Da hört sie ein leises Kichern.", "Minka, die Katze, sitzt auf dem Schrank.", "Die Schleife hängt an ihrem Ohr.", "„Ich wollte auch einmal so schön sein wie du“, sagt Minka."],
+      wf: [{ q: "Welche Farbe hat Rosas Schleife?", a: "rosa", w: ["rot", "blau", "gelb"], ev: 0 }, { q: "Wo sucht Rosa?", a: "hinter den Büchern und unter dem Teppich", w: ["im Garten", "im Bach", "in der Schule"], ev: 3 }, { q: "Wer hat die Schleife?", a: "Minka, die Katze", w: ["Igel Ingo", "eine Maus", "Eddie, die Eule"], ev: [5, 6] }],
+      st: [["Rosa trägt ihre Schleife jeden Tag.", "j", 0], ["Minka sitzt unter dem Tisch.", "n", 5], ["Rosa hört ein Kichern.", "j", 4], ["Minka hat die Schleife geklaut, um sie zu verkaufen.", "n", 7], ["Minka ist drei Jahre alt.", "x"]],
+      of: [{ q: "Warum hat Minka die Schleife genommen?", k: [["schoen"]], m: "Sie wollte auch einmal so schön sein wie Rosa.", ev: 7 }],
+      zw: [{ q: "Wie hat Rosa Minka gefunden?", a: "Sie hat das Kichern gehört.", w: ["Sie hat Minka gerochen.", "Ingo hat es ihr verraten."], ev: 4 }],
+      be: { q: "Sollte Rosa auf Minka böse sein? Begründe mit „weil“.", k: [["schoen", "nicht", "nett", "teilen", "verzeih", "ja", "frag", "nehmen"]], m: "Nein, weil Minka auch einmal schön sein wollte. Aber sie hätte vorher fragen sollen." },
+      ge: { q: "Wie fühlt sich Rosa, als die Schleife weg ist?", a: "traurig", w: ["froh", "stolz", "muede"], ev: [1, 2] },
+      teile: [[0, 1], [2, 3], [4, 5], [6, 7]],
+      ti: { a: "Wer hat die Schleife?", w: ["Rosa backt Brot", "Ein Ausflug ans Meer"] }, we: { a: "Rosa leiht Minka die Schleife für einen Tag.", w: ["Rosa wirft Minka aus dem Fenster.", "Rosa kauft sich ein Auto."] } },
+    { id: "fussball", lv: 2, t: "Das große Spiel", ic: "⚽",
+      s: ["Am Samstag spielt Aylas Mannschaft gegen die Roten.", "Ayla ist die Torhüterin.", "In der ersten Halbzeit schießen die Roten zwei Tore.", "In der Pause sagt die Trainerin: „Gebt nicht auf!“", "Nach der Pause spielen alle viel besser zusammen.", "Ayla hält einen schweren Ball.", "Kurz vor Schluss steht es zwei zu zwei.", "Alle jubeln über das Unentschieden."],
+      wf: [{ q: "Wann ist das Spiel?", a: "am Samstag", w: ["am Montag", "am Sonntag", "in den Ferien"], ev: 0 }, { q: "Was ist Ayla in der Mannschaft?", a: "Torhüterin", w: ["Trainerin", "Schiedsrichterin", "Stürmerin"], ev: 1 }, { q: "Wie geht das Spiel aus?", a: "zwei zu zwei", w: ["zwei zu null", "drei zu zwei", "null zu null"], ev: 6 }],
+      st: [["Ayla ist Torhüterin.", "j", 1], ["Die Roten schießen in der ersten Halbzeit drei Tore.", "n", 2], ["Die Trainerin sagt: „Gebt nicht auf!“", "j", 3], ["Ayla schießt ein Tor.", "x"], ["Das Spiel geht unentschieden aus.", "j", 7]],
+      of: [{ q: "Was sagt die Trainerin in der Pause?", k: [["nicht", "auf"]], m: "Sie sagt: „Gebt nicht auf!“", ev: 3 }],
+      zw: [{ q: "Warum spielt die Mannschaft nach der Pause besser?", a: "Die Trainerin hat ihnen Mut gemacht.", w: ["Die Roten sind nach Hause gegangen.", "Es hat aufgehört zu regnen."], ev: [3, 4] }],
+      be: { q: "War die Pause wichtig? Begründe mit „weil“.", k: [["mut", "trainer", "besser", "aufgeben", "auf"]], m: "Ja, weil die Trainerin Mut gemacht hat und danach alle besser gespielt haben." },
+      ge: { q: "Wie fühlt sich die Mannschaft nach der ersten Halbzeit?", a: "enttaeuscht", w: ["stolz", "froh", "muede"], ev: 2 },
+      teile: [[0, 1], [2, 3], [4, 5], [6, 7]],
+      ti: { a: "Nicht aufgeben!", w: ["Ayla im Zoo", "Der verlorene Ball im See"] }, we: { a: "Die Mannschaft feiert mit einem Eis.", w: ["Ayla hört für immer mit Fußball auf.", "Alle gehen schweigend nach Hause."] } },
+    // ---------- schwer ----------
+    { id: "brief", lv: 3, t: "Der geheimnisvolle Brief", ic: "✉️",
+      s: ["Als Rosa morgens ihre Kiste mit Fundstücken aufräumt, fällt ein vergilbter Umschlag heraus.", "Darauf steht in krakeliger Schrift: „Für die klügste Waschbärin.“", "Neugierig öffnet Rosa den Brief.", "Darin steht ein Rätsel: „Ich habe Zeiger, aber keine Hände. Ich ticke, aber ich bin kein Käfer.“", "Rosa überlegt eine Weile und grinst dann.", "Sie huscht zur alten Kuckucksuhr an der Wand.", "Hinter der Uhr klebt ein kleiner Zettel mit einem Stern.", "Darauf steht: „Glückwunsch! Heute Abend gibt es eine Überraschung im Garten.“", "Am Abend entdeckt Rosa im Garten Ingo und Minka mit einem Kuchen.", "Heute ist nämlich Rosas Geburtstag – das hatte sie ganz vergessen!"],
+      wf: [{ q: "Wo findet Rosa den Umschlag?", a: "in ihrer Kiste mit Fundstücken", w: ["unter der Tür", "im Briefkasten", "im Garten"], ev: 0 }, { q: "Was steht auf dem Umschlag?", a: "Für die klügste Waschbärin.", w: ["Für Ingo.", "Nicht öffnen!", "Herzlichen Glückwunsch!"], ev: 1 }, { q: "Wohin huscht Rosa nach dem Rätsel?", a: "zur Kuckucksuhr", w: ["in den Garten", "zum Fenster", "in den Keller"], ev: 5 }],
+      st: [["Der Umschlag ist vergilbt.", "j", 0], ["Rosa löst das Rätsel sofort ohne Nachdenken.", "n", 4], ["Hinter der Uhr klebt ein Zettel.", "j", 6], ["Ingo hat den Brief geschrieben.", "x"], ["Rosa hat an ihren Geburtstag gedacht.", "n", 9]],
+      of: [{ q: "Was ist die Lösung des Rätsels?", k: [["uhr"]], m: "Die Lösung ist eine Uhr.", ev: [3, 5] }],
+      zw: [{ q: "Warum gibt es im Garten einen Kuchen?", a: "Rosa hat Geburtstag.", w: ["Ingo hat Hunger.", "Es ist Weihnachten."], ev: 9 }, { q: "Wer hat sich die Schatzsuche wahrscheinlich ausgedacht?", a: "Rosas Freunde", w: ["Rosa selbst", "ein Fremder aus der Stadt"], ev: 8 }],
+      be: { q: "Warum passt die Uhr zu dem Rätsel? Begründe mit „weil“.", k: [["zeiger", "tick"]], m: "Die Uhr passt, weil sie Zeiger hat und tickt." },
+      ge: { q: "Wie fühlt sich Rosa am Abend im Garten?", a: "ueberrascht", w: ["wuetend", "muede", "aengstlich"], ev: [8, 9] },
+      teile: [[0, 1, 2], [3, 4], [5, 6, 7], [8, 9]],
+      ti: { a: "Eine Schatzsuche zum Geburtstag", w: ["Rosa repariert eine Uhr", "Der Brief vom Bürgermeister"] }, we: { a: "Rosa bedankt sich und alle essen Kuchen.", w: ["Rosa schreibt einen Brief an den Bürgermeister.", "Rosa geht sofort schlafen."] } },
+    { id: "stromausfall", lv: 3, t: "Plötzlich ist es dunkel", ic: "🔦",
+      s: ["Es ist ein stürmischer Abend im November.", "Noah sitzt mit seiner kleinen Schwester Ella am Küchentisch und malt.", "Draußen rüttelt der Wind an den Fensterläden.", "Auf einmal flackert das Licht und geht ganz aus.", "Ella fängt an zu weinen.", "Noah nimmt ihre Hand und sagt ruhig: „Keine Angst, ich weiß, wo die Taschenlampe ist.“", "Er tastet sich zur Schublade neben dem Herd.", "Mit der Taschenlampe machen die beiden Schattenfiguren an der Wand.", "Ella lacht schon bald über den Schattenhasen.", "Als Mama nach Hause kommt, brennt das Licht wieder."],
+      wf: [{ q: "In welchem Monat spielt die Geschichte?", a: "im November", w: ["im Juli", "im März", "im Dezember"], ev: 0 }, { q: "Was machen Noah und Ella am Tisch?", a: "Sie malen.", w: ["Sie essen.", "Sie lesen.", "Sie basteln Laternen."], ev: 1 }, { q: "Wo liegt die Taschenlampe?", a: "in der Schublade neben dem Herd", w: ["im Keller", "im Auto", "unter dem Bett"], ev: 6 }],
+      st: [["Ella ist Noahs kleine Schwester.", "j", 1], ["Noah fängt an zu weinen.", "n", [4, 5]], ["Die Kinder machen Schattenfiguren.", "j", 7], ["Der Strom ist zwei Stunden weg.", "x"], ["Mama ist die ganze Zeit zu Hause.", "n", 9]],
+      of: [{ q: "Welche Schattenfigur bringt Ella zum Lachen?", k: [["hase"]], m: "Ein Schattenhase bringt Ella zum Lachen.", ev: 8 }],
+      zw: [{ q: "Warum geht wahrscheinlich das Licht aus?", a: "Wegen des Sturms", w: ["Weil Noah den Schalter drückt.", "Weil Mama das Licht ausmacht."], ev: [0, 2, 3] }, { q: "Was für ein großer Bruder ist Noah?", a: "Er ist ruhig und kümmert sich um Ella.", w: ["Er ärgert Ella gern.", "Er hat selbst große Angst."], ev: 5 }],
+      be: { q: "Warum lacht Ella am Ende wieder? Begründe mit „weil“.", k: [["schatten", "hase", "noah", "taschenlampe", "spiel"]], m: "Ella lacht, weil Noah mit der Taschenlampe lustige Schattenfiguren macht." },
+      ge: { q: "Wie fühlt sich Ella, als das Licht ausgeht?", a: "aengstlich", w: ["froh", "stolz", "wuetend"], ev: 4 },
+      teile: [[0, 1, 2], [3, 4], [5, 6], [7, 8, 9]],
+      ti: { a: "Schattenspiel im Dunkeln", w: ["Ein Sommertag im Freibad", "Noah lernt kochen"] }, we: { a: "Die Kinder erzählen Mama von den Schattenfiguren.", w: ["Noah verkauft die Taschenlampe.", "Ella fährt allein in die Stadt."] } },
+    { id: "wettlauf", lv: 3, t: "Das Wettrennen", ic: "🏁",
+      s: ["Ingo prahlt gern damit, dass er der schnellste Igel im ganzen Wald ist.", "Eines Tages fordert er Rosa zu einem Wettrennen bis zur alten Mühle heraus.", "Rosa ist zwar schnell, aber sie ist auch schlau.", "Kurz nach dem Start rennt Ingo los, so schnell er kann.", "Rosa dagegen nimmt den Weg am Bach entlang, der viel kürzer ist.", "Unterwegs hilft sie noch einem kleinen Vogel, der aus dem Nest gefallen ist.", "Trotzdem kommt sie vor Ingo an der Mühle an.", "Ingo keucht und ist ganz rot im Gesicht.", "„Das ist unfair“, schimpft er.", "Rosa lacht: „Niemand hat gesagt, welchen Weg wir nehmen müssen!“"],
+      wf: [{ q: "Wohin geht das Rennen?", a: "bis zur alten Mühle", w: ["bis zum Bach", "bis zur Schule", "um den See"], ev: 1 }, { q: "Welchen Weg nimmt Rosa?", a: "den Weg am Bach entlang", w: ["den Weg durch den Wald", "die Straße", "den Weg über den Berg"], ev: 4 }, { q: "Wem hilft Rosa unterwegs?", a: "einem kleinen Vogel", w: ["einem Fuchs", "Ingo", "einer Maus"], ev: 5 }],
+      st: [["Ingo fordert Rosa heraus.", "j", 1], ["Der Weg am Bach ist länger.", "n", 4], ["Rosa kommt zuerst an.", "j", 6], ["Der Vogel heißt Piep.", "x"], ["Ingo freut sich über Rosas Sieg.", "n", 8]],
+      of: [{ q: "Was sagt Ingo, als er ankommt?", k: [["unfair"]], m: "Er sagt: „Das ist unfair.“", ev: 8 }],
+      zw: [{ q: "Warum gewinnt Rosa, obwohl sie dem Vogel hilft?", a: "Ihr Weg ist viel kürzer.", w: ["Ingo schläft unterwegs ein.", "Rosa kann fliegen."], ev: [4, 6] }, { q: "Was denkt Ingo wohl über sich, bevor das Rennen beginnt?", a: "Er ist sicher, dass er gewinnt.", w: ["Er hat Angst zu verlieren.", "Er will gar nicht mitmachen."], ev: 0 }],
+      be: { q: "War Rosas Sieg fair? Begründe mit „weil“.", k: [["weg", "regel", "gesagt", "kuerzer", "schlau", "niemand", "nicht"]], m: "Ja, weil niemand gesagt hat, welchen Weg sie nehmen müssen." },
+      ge: { q: "Wie fühlt sich Ingo am Ziel?", a: "wuetend", w: ["froh", "stolz", "ueberrascht"], ev: [7, 8] },
+      teile: [[0, 1], [2, 3, 4], [5, 6], [7, 8, 9]],
+      ti: { a: "Schlau ist schneller", w: ["Der Vogel im Nest", "Ingo lernt schwimmen"] }, we: { a: "Ingo muss auch lachen und sie laufen zusammen zurück.", w: ["Rosa zieht in eine andere Stadt.", "Die Mühle fliegt davon."] } },
+    { id: "opa", lv: 3, t: "Opas Überraschung", ic: "🎁",
+      s: ["Nächste Woche wird Opa Karl siebzig Jahre alt.", "Die Zwillinge Paul und Pia überlegen lange, was sie ihm schenken sollen.", "Opa hat schon alles, sagt Mama immer.", "Da erinnert sich Pia, dass Opa oft von seinem alten Fahrrad erzählt.", "Mit diesem Fahrrad ist er früher jeden Tag zur Arbeit gefahren.", "Seit Jahren steht es verstaubt und mit platten Reifen in der Garage.", "Heimlich putzen die Zwillinge das Rad und pumpen die Reifen auf.", "Papa hilft ihnen, die rostige Kette zu ölen.", "Am Geburtstag binden sie eine große Schleife um den Lenker.", "Als Opa das Fahrrad sieht, bekommt er feuchte Augen und steigt sofort auf."],
+      wf: [{ q: "Wie alt wird Opa Karl?", a: "siebzig", w: ["sechzig", "achtzig", "siebzehn"], ev: 0 }, { q: "Wo steht das alte Fahrrad?", a: "in der Garage", w: ["im Keller", "im Garten", "beim Nachbarn"], ev: 5 }, { q: "Wobei hilft Papa?", a: "beim Ölen der Kette", w: ["beim Aufpumpen", "beim Putzen", "beim Einpacken"], ev: 7 }],
+      st: [["Paul und Pia sind Zwillinge.", "j", 1], ["Die Kinder kaufen ein neues Fahrrad.", "n", 6], ["Opa ist früher mit dem Rad zur Arbeit gefahren.", "j", 4], ["Das Fahrrad ist rot.", "x"], ["Opa freut sich nicht über das Geschenk.", "n", 9]],
+      of: [{ q: "Was machen die Zwillinge mit dem Fahrrad?", k: [["putz", "pump", "sauber"]], m: "Sie putzen das Rad und pumpen die Reifen auf.", ev: 6 }],
+      zw: [{ q: "Warum bekommt Opa feuchte Augen?", a: "Er ist gerührt und freut sich sehr.", w: ["Er hat etwas im Auge.", "Er ist traurig, weil das Rad alt ist."], ev: 9 }, { q: "Warum machen die Kinder alles heimlich?", a: "Es soll eine Überraschung sein.", w: ["Opa darf nicht Fahrrad fahren.", "Mama hat es verboten."], ev: 6 }],
+      be: { q: "Ist das Fahrrad ein gutes Geschenk für Opa? Begründe mit „weil“.", k: [["erinner", "frueher", "erzaehl", "freu", "lieb", "arbeit", "alt"]], m: "Ja, weil Opa oft von seinem alten Fahrrad erzählt und sich sehr darüber freut." },
+      ge: { q: "Wie fühlt sich Opa, als er das Fahrrad sieht?", a: "geruehrt", w: ["wuetend", "aengstlich", "gelangweilt"], ev: 9 },
+      teile: [[0, 1, 2], [3, 4, 5], [6, 7], [8, 9]],
+      ti: { a: "Ein Geschenk mit Erinnerungen", w: ["Opa kauft ein Auto", "Die Zwillinge im Schwimmbad"] }, we: { a: "Opa macht mit den Zwillingen eine Radtour.", w: ["Opa verschenkt das Rad sofort weiter.", "Die Zwillinge ziehen zum Mond."] } },
+    { id: "neue", lv: 3, t: "Die Neue", ic: "🎒",
+      s: ["Nach den Herbstferien sitzt ein fremdes Mädchen in der Klasse 3b.", "Sie heißt Sofia und ist gerade aus einer anderen Stadt hergezogen.", "In der ersten Pause steht Sofia allein am Rand des Schulhofs.", "Sie hält ihr Pausenbrot fest und schaut auf den Boden.", "Emil beobachtet sie eine Weile.", "Dann holt er sein Springseil aus dem Ranzen und geht zu ihr.", "„Willst du mit uns Seilspringen?“, fragt er.", "Sofia nickt vorsichtig.", "Schon bald zählt die ganze Gruppe laut mit, wie oft Sofia springt.", "Am nächsten Morgen wartet Sofia schon am Schultor auf Emil."],
+      wf: [{ q: "In welche Klasse kommt Sofia?", a: "in die 3b", w: ["in die 3a", "in die 2b", "in die 4b"], ev: 0 }, { q: "Wann kommt Sofia neu in die Klasse?", a: "nach den Herbstferien", w: ["nach den Sommerferien", "an ihrem Geburtstag", "vor Weihnachten"], ev: 0 }, { q: "Was holt Emil aus dem Ranzen?", a: "sein Springseil", w: ["sein Pausenbrot", "einen Ball", "ein Buch"], ev: 5 }],
+      st: [["Sofia ist aus einer anderen Stadt hergezogen.", "j", 1], ["Sofia spielt in der ersten Pause mit vielen Kindern.", "n", 2], ["Emil fragt Sofia, ob sie mitspielen will.", "j", 6], ["Sofia hat einen Hund.", "x"], ["Am nächsten Morgen wartet Emil auf Sofia.", "n", 9]],
+      of: [{ q: "Was spielen die Kinder zusammen?", k: [["seil", "spring"]], m: "Sie spielen Seilspringen.", ev: [6, 8] }],
+      zw: [{ q: "Warum schaut Sofia auf den Boden?", a: "Sie ist schüchtern und kennt noch niemanden.", w: ["Sie sucht etwas.", "Sie ist müde."], ev: [2, 3] }, { q: "Was zeigt der letzte Satz?", a: "Sofia und Emil werden Freunde.", w: ["Sofia hat sich verlaufen.", "Sofia will die Schule wechseln."], ev: 9 }],
+      be: { q: "Hat Emil richtig gehandelt? Begründe mit „weil“.", k: [["allein", "geholfen", "hilf", "mitspielen", "nett", "freund", "gefragt", "einsam"]], m: "Ja, weil Sofia allein war und Emil sie zum Mitspielen eingeladen hat." },
+      ge: { q: "Wie fühlt sich Sofia in der ersten Pause?", a: "einsam", w: ["froh", "wuetend", "stolz"], ev: [2, 3] },
+      teile: [[0, 1], [2, 3, 4], [5, 6, 7], [8, 9]],
+      ti: { a: "Eine neue Freundin", w: ["Emil verliert sein Seil", "Die Herbstferien am Meer"] }, we: { a: "Die beiden gehen zusammen in die Klasse.", w: ["Sofia zieht sofort wieder weg.", "Emil schenkt Sofia sein Fahrrad."] } }
+  ];
+  const LD_GEF = { froh: "😄 froh", traurig: "😢 traurig", wuetend: "😠 wütend", aengstlich: "😨 ängstlich", muede: "😴 müde", stolz: "😎 stolz", hungrig: "🤤 hungrig", erleichtert: "😮‍💨 erleichtert",
+    enttaeuscht: "😞 enttäuscht", zufrieden: "😊 zufrieden", ueberrascht: "😲 überrascht", geruehrt: "🥹 gerührt", einsam: "🥺 einsam", gelangweilt: "🥱 gelangweilt" };
+  // Wer sagt was? Kurzer Text, dann Sprechblasen den Figuren zuordnen
+  const LD_FIG = { rosa: ["🦝", "Rosa"], ingo: ["🦔", "Ingo"], minka: ["🐱", "Minka"], eddie: ["🦉", "Eddie"], mama: ["👩", "Mama"], tim: ["👦", "Tim"], oma: ["👵", "Oma"], verkauf: ["🧑‍🍳", "Bäcker"] };
+  const LD_DIALOG = [
+    { lv: 1, txt: "Ingo hat Geburtstag. Rosa bringt ihm ein Geschenk. Ingo packt es aus und staunt.", figs: ["rosa", "ingo"], b: [["Herzlichen Glückwunsch, Ingo!", "rosa"], ["Oh, ein Fußball! Danke!", "ingo"]] },
+    { lv: 1, txt: "Tim kommt aus der Schule. Mama steht in der Küche und kocht.", figs: ["tim", "mama"], b: [["Hallo Mama, was gibt es heute?", "tim"], ["Heute gibt es Nudeln mit Soße.", "mama"]] },
+    { lv: 1, txt: "Minka liegt in der Sonne. Rosa möchte mit ihr spielen, aber Minka ist müde.", figs: ["rosa", "minka"], b: [["Spielst du mit mir Fangen?", "rosa"], ["Nein, ich will lieber schlafen.", "minka"]] },
+    { lv: 2, txt: "Rosa sucht ihre Lupe. Ingo hilft ihr beim Suchen. Unter dem Sessel findet er sie.", figs: ["rosa", "ingo"], b: [["Wo ist nur meine Lupe?", "rosa"], ["Ich helfe dir suchen!", "ingo"], ["Schau mal, hier unter dem Sessel!", "ingo"]] },
+    { lv: 2, txt: "Tim kauft beim Bäcker Brötchen. Er hat aber zu wenig Geld dabei.", figs: ["tim", "verkauf"], b: [["Ich hätte gern vier Brötchen.", "tim"], ["Das macht zwei Euro.", "verkauf"], ["Oh nein, ich habe nur einen Euro!", "tim"]] },
+    { lv: 2, txt: "Oma besucht Rosa auf dem Dachboden. Sie bringt Kekse mit. Rosa zeigt ihr stolz ihre neuen Gadgets.", figs: ["rosa", "oma"], b: [["Ich habe dir Kekse mitgebracht.", "oma"], ["Danke! Schau mal, mein neues Fernrohr!", "rosa"], ["Damit kannst du ja bis zum Mond schauen!", "oma"]] },
+    { lv: 3, txt: "Eddie, die Eule, ist sehr klug, aber er schläft tagsüber. Rosa weckt ihn, weil sie ein Rätsel nicht lösen kann. Ingo findet die Lösung schließlich selbst.", figs: ["rosa", "eddie", "ingo"], b: [["Eddie, wach auf! Ich brauche deine Hilfe!", "rosa"], ["Hm? Es ist doch noch hell draußen …", "eddie"], ["Wartet, ich hab's! Die Lösung ist ein Schatten!", "ingo"]] },
+    { lv: 3, txt: "Minka hat aus Versehen Rosas Vase umgeworfen. Ingo hat es gesehen. Minka entschuldigt sich, und Rosa ist nicht lange böse.", figs: ["rosa", "minka", "ingo"], b: [["Ich habe gesehen, wie die Vase umgefallen ist.", "ingo"], ["Es tut mir so leid, Rosa!", "minka"], ["Schon gut, wir kleben sie zusammen.", "rosa"]] },
+    { lv: 3, txt: "Tim möchte bei Oma übernachten. Mama erlaubt es nur, wenn er vorher sein Zimmer aufräumt. Oma freut sich schon auf ihn.", figs: ["tim", "mama", "oma"], b: [["Darf ich heute bei Oma schlafen?", "tim"], ["Ja, aber erst räumst du dein Zimmer auf.", "mama"], ["Ich backe schon mal Pfannkuchen für uns!", "oma"]] }
+  ];
+  // Sachtexte: leicht = die ersten 4 Sätze, mittel = 6, schwer = alle. Steckbrief-Felder mit Beweis-Satz (ev).
+  const LD_SACH = [
+    { id: "waschbaer", t: "Der Waschbär", ic: "🦝",
+      s: ["Waschbären haben ein graues Fell und eine schwarze Maske um die Augen.", "Ihr buschiger Schwanz hat dunkle Ringe.", "Waschbären sind nachtaktiv: Tagsüber schlafen sie, nachts gehen sie auf Futtersuche.", "Sie fressen fast alles, zum Beispiel Obst, Nüsse, Würmer und Fische.", "Mit ihren geschickten Vorderpfoten tasten sie im Wasser nach Futter.", "Deshalb sieht es so aus, als würden sie ihr Essen waschen.", "Waschbären leben im Wald, oft in der Nähe von Wasser, manchmal aber auch in Städten.", "Sie können sehr gut klettern und schlafen gern in hohlen Bäumen oder auf Dachböden."],
+      sb: [{ f: "Fell", a: "grau mit schwarzer Maske", w: ["braun mit weißen Punkten", "ganz schwarz"], ev: 0 }, { f: "Wann aktiv?", a: "nachts", w: ["mittags", "nur im Winter"], ev: 2 }, { f: "Nahrung", a: "Obst, Nüsse, Würmer und Fische", w: ["nur Gras", "nur Fleisch"], ev: 3 }, { f: "Schlafplatz", a: "hohle Bäume oder Dachböden", w: ["Höhlen im Meer", "Nester im Schilf"], ev: 7 }],
+      of: { q: "Warum sieht es so aus, als würden Waschbären ihr Essen waschen?", k: [["pfote", "wasser", "tast"]], m: "Weil sie mit ihren Vorderpfoten im Wasser nach Futter tasten.", ev: [4, 5] } },
+    { id: "igel", t: "Der Igel", ic: "🦔",
+      s: ["Igel haben auf dem Rücken etwa 8000 Stacheln.", "Bei Gefahr rollen sie sich zu einer Stachelkugel zusammen.", "Igel sind nachtaktiv und suchen im Dunkeln nach Käfern, Würmern und Schnecken.", "Sie können schlecht sehen, aber sehr gut riechen und hören.", "Im Herbst fressen sich Igel ein dickes Fettpolster an.", "Von November bis März halten sie Winterschlaf.", "Dafür bauen sie sich ein Nest aus Laub, zum Beispiel unter einer Hecke.", "Igel sollte man nicht mit Milch füttern, denn davon bekommen sie Bauchweh."],
+      sb: [{ f: "Schutz", a: "rollt sich zu einer Stachelkugel", w: ["rennt schnell weg", "versteckt sich im Wasser"], ev: 1 }, { f: "Nahrung", a: "Käfer, Würmer und Schnecken", w: ["Gras und Blumen", "Milch und Brot"], ev: 2 }, { f: "Gute Sinne", a: "riechen und hören", w: ["sehen und fliegen", "nur sehen"], ev: 3 }, { f: "Winter", a: "Winterschlaf im Laubnest", w: ["fliegt in den Süden", "bleibt wach im Schnee"], ev: [5, 6] }],
+      of: { q: "Warum darf man Igel nicht mit Milch füttern?", k: [["bauch"]], m: "Weil sie davon Bauchweh bekommen.", ev: 7 } },
+    { id: "fledermaus", t: "Die Fledermaus", ic: "🦇",
+      s: ["Fledermäuse sind die einzigen Säugetiere, die richtig fliegen können.", "Ihre Flügel sind aus dünner Haut, die zwischen den langen Fingern gespannt ist.", "Tagsüber schlafen sie kopfüber hängend, zum Beispiel in Höhlen oder auf Dachböden.", "Nachts jagen sie Mücken, Motten und Käfer.", "Im Dunkeln orientieren sie sich mit Ultraschall-Rufen.", "Das Echo verrät ihnen, wo ein Hindernis oder eine Beute ist.", "Eine Fledermaus kann in einer Nacht über tausend Mücken fressen.", "Im Winter halten Fledermäuse Winterschlaf."],
+      sb: [{ f: "Flügel", a: "dünne Haut zwischen den Fingern", w: ["Federn", "Schuppen"], ev: 1 }, { f: "Schlafen", a: "kopfüber hängend", w: ["im Nest auf dem Boden", "schwimmend im Wasser"], ev: 2 }, { f: "Nahrung", a: "Mücken, Motten und Käfer", w: ["Früchte und Gras", "Fische"], ev: 3 }, { f: "Orientierung", a: "Ultraschall-Rufe und Echo", w: ["gute Augen", "eine Landkarte"], ev: [4, 5] }],
+      of: { q: "Wie finden Fledermäuse im Dunkeln ihren Weg?", k: [["ruf", "echo", "ultraschall"]], m: "Sie rufen mit Ultraschall und hören auf das Echo.", ev: [4, 5] } },
+    { id: "eichhoernchen", t: "Das Eichhörnchen", ic: "🐿️",
+      s: ["Eichhörnchen haben ein rotbraunes Fell und einen buschigen Schwanz.", "Der Schwanz hilft ihnen beim Springen, das Gleichgewicht zu halten.", "Sie fressen Nüsse, Samen, Pilze und Knospen.", "Im Herbst verstecken sie viele Nüsse in der Erde.", "Einige Verstecke vergessen sie – daraus wachsen dann neue Bäume.", "Eichhörnchen bauen kugelrunde Nester aus Zweigen, die Kobel heißen.", "Sie halten keinen Winterschlaf, sondern ruhen nur an sehr kalten Tagen.", "Mit ihren scharfen Krallen klettern sie flink an Baumstämmen hinauf und hinab."],
+      sb: [{ f: "Fell", a: "rotbraun", w: ["grau gestreift", "weiß"], ev: 0 }, { f: "Nahrung", a: "Nüsse, Samen, Pilze und Knospen", w: ["Mäuse und Fische", "nur Blätter"], ev: 2 }, { f: "Nest", a: "Kobel aus Zweigen", w: ["Höhle in der Erde", "Bau aus Lehm"], ev: 5 }, { f: "Winter", a: "kein Winterschlaf", w: ["Winterschlaf bis März", "fliegt in den Süden"], ev: 6 }],
+      of: { q: "Wie helfen Eichhörnchen dabei, dass neue Bäume wachsen?", k: [["vergess", "versteck", "nuss", "nuess"]], m: "Sie vergessen einige versteckte Nüsse, daraus wachsen neue Bäume.", ev: [3, 4] } },
+    { id: "biene", t: "Die Honigbiene", ic: "🐝",
+      s: ["Honigbienen leben in einem Volk mit vielen tausend Tieren.", "Jedes Volk hat eine Königin, die Eier legt.", "Die Arbeiterinnen sammeln Nektar und Blütenstaub von den Blumen.", "Aus dem Nektar machen sie im Bienenstock Honig.", "Dabei bestäuben sie die Blüten, damit Früchte wachsen können.", "Mit einem Tanz zeigen Bienen den anderen, wo es viele Blüten gibt.", "Bienen haben einen Stachel, stechen aber nur, wenn sie sich bedroht fühlen.", "Ohne Bienen gäbe es viel weniger Äpfel, Kirschen und Erdbeeren."],
+      sb: [{ f: "Volk", a: "viele tausend Tiere mit einer Königin", w: ["nur zwei Tiere", "lebt ganz allein"], ev: [0, 1] }, { f: "Nahrung sammeln", a: "Nektar und Blütenstaub", w: ["Blätter und Holz", "Wasser und Sand"], ev: 2 }, { f: "Verständigung", a: "ein Tanz", w: ["laute Rufe", "Briefe"], ev: 5 }, { f: "Wichtig für", a: "Früchte wie Äpfel und Kirschen", w: ["Steine", "Autos"], ev: [4, 7] }],
+      of: { q: "Woraus machen Bienen Honig?", k: [["nektar"]], m: "Sie machen Honig aus Nektar.", ev: 3 } }
+  ];
+  // Wer bin ich? Rätsel-Steckbriefe (leicht 3 Hinweise, schwer 2 knappe Hinweise)
+  const LD_RAT = [
+    { a: ["🦉", "Eule"], w: [["🦇", "Fledermaus"], ["🦅", "Adler"], ["🐿️", "Eichhörnchen"]], h: ["Ich habe Federn und kann fliegen.", "Ich bin nachts wach.", "Meinen Kopf kann ich fast ganz herumdrehen."] },
+    { a: ["🦔", "Igel"], w: [["🦝", "Waschbär"], ["🐭", "Maus"], ["🦡", "Dachs"]], h: ["Ich bin klein und habe kurze Beine.", "Ich esse gern Schnecken.", "Bei Gefahr werde ich zu einer stacheligen Kugel."] },
+    { a: ["🐝", "Biene"], w: [["🦋", "Schmetterling"], ["🐞", "Marienkäfer"], ["🪰", "Fliege"]], h: ["Ich habe sechs Beine und Flügel.", "Ich fliege von Blüte zu Blüte.", "Aus Nektar mache ich etwas Süßes."] },
+    { a: ["🐌", "Schnecke"], w: [["🐛", "Raupe"], ["🪱", "Wurm"], ["🐢", "Schildkröte"]], h: ["Ich bin sehr langsam.", "Ich hinterlasse eine Schleimspur.", "Mein Haus trage ich immer auf dem Rücken."] },
+    { a: ["🔭", "Fernrohr"], w: [["🔍", "Lupe"], ["📷", "Fotoapparat"], ["🕯️", "Kerze"]], h: ["Ich bin lang und rund.", "Man schaut an einem Ende hinein.", "Mit mir sieht man weit entfernte Sterne."] },
+    { a: ["🧭", "Kompass"], w: [["⏰", "Wecker"], ["🗺️", "Landkarte"], ["🔦", "Taschenlampe"]], h: ["Ich bin klein und passe in die Hosentasche.", "Ich habe eine Nadel, die sich dreht.", "Ich zeige immer nach Norden."] },
+    { a: ["🍂", "Herbst"], w: [["❄️", "Winter"], ["🌷", "Frühling"], ["☀️", "Sommer"]], h: ["Ich bin eine Jahreszeit.", "Es wird kühler und windig.", "Die Blätter werden bunt und fallen von den Bäumen."] },
+    { a: ["🐿️", "Eichhörnchen"], w: [["🦊", "Fuchs"], ["🐰", "Hase"], ["🦝", "Waschbär"]], h: ["Ich habe ein rotbraunes Fell.", "Ich klettere flink auf Bäume.", "Im Herbst verstecke ich Nüsse."] },
+    { a: ["🦝", "Waschbär"], w: [["🦡", "Dachs"], ["🐱", "Katze"], ["🦊", "Fuchs"]], h: ["Ich bin nachts unterwegs.", "Mein Schwanz hat dunkle Ringe.", "Um die Augen trage ich eine schwarze Maske."] },
+    { a: ["🔦", "Taschenlampe"], w: [["🕯️", "Kerze"], ["💡", "Glühbirne"], ["📱", "Handy"]], h: ["Man kann mich gut tragen.", "In mir stecken Batterien.", "Im Dunkeln mache ich einen hellen Lichtstrahl."] }
+  ];
+  // Stolperwörter: das Wort in [ ] gehört nicht in den Satz
+  const LD_STOLPER = {
+    1: ["Rosa wäscht [Mond] die Äpfel.", "Der Hund bellt [Tasse] laut.", "Mia springt in [Gabel] die Pfütze.", "Ich esse [Wolke] gern Nudeln.", "Die Katze [Auto] schläft im Korb.", "Tim liest ein [Banane] Buch.", "Am Himmel scheint [Schuh] die Sonne.", "Ingo [Kerze] hat viele Stacheln.", "Wir spielen [Löffel] im Garten.", "Oma backt einen [Regen] Kuchen."],
+    2: ["Rosa sucht mit ihrer Lupe [Treppe] nach Spuren im Staub.", "Im Herbst fallen die bunten Blätter [Zahnbürste] von den Bäumen.", "Der Bäcker verkauft frische [schwimmen] Brötchen.", "Nach der Schule [Kissen] macht Ben seine Hausaufgaben.", "Die Fledermaus hängt kopfüber [singt] an der Decke.", "Ayla schießt den Ball [Teller] ins Tor.", "Lena zündet die Kerze [Fahrrad] in der Laterne an.", "Im Winter trinken wir gern heißen [laufen] Kakao.", "Die Bienen fliegen [Stuhl] von Blüte zu Blüte.", "Papa ölt die rostige [Pfanne] Kette."],
+    3: ["Weil es draußen so stark regnet, bleiben [lachen] die Kinder lieber im Haus.", "Rosa hat das Rätsel gelöst, weil sie genau [Kartoffel] nachgedacht hat.", "Eichhörnchen verstecken im Herbst Nüsse, die sie [Fenster] im Winter wieder suchen.", "Als das Licht ausging, holte Noah schnell die Taschenlampe aus der [Wolke] Schublade.", "Die Mannschaft spielte nach der Pause besser, denn die Trainerin [Gießkanne] hatte ihnen Mut gemacht.", "Obwohl Ingo sehr schnell rannte, kam Rosa [Bleistift] zuerst an der Mühle an.", "Fledermäuse finden im Dunkeln ihren Weg, indem sie [Teppich] Rufe ausstoßen.", "Bevor Opa auf das Fahrrad stieg, putzte er sich [Laterne] die Brille.", "Sofia stand in der ersten Pause allein, weil sie noch [Muschel] niemanden kannte.", "Die Bienen zeigen mit einem Tanz [Schraube], wo es viele Blüten gibt."]
+  };
+  // Lücken-Schatz: ___ = Lücke, a = passt, w = passt nicht
+  const LD_LUECKE = {
+    1: [["Rosa putzt sich mit der Zahnbürste die ___.", "Zähne", ["Ohren", "Schuhe"]], ["Im Winter fällt weißer ___.", "Schnee", ["Sand", "Saft"]], ["Der Igel hat viele ___.", "Stacheln", ["Federn", "Flossen"]], ["Mia trinkt ein Glas ___.", "Milch", ["Brot", "Stein"]], ["Am Abend geht die Sonne ___.", "unter", ["hoch", "baden"]], ["Tim schreibt mit einem ___.", "Stift", ["Löffel", "Kissen"]], ["Die Kuh gibt uns ___.", "Milch", ["Eier", "Honig"]], ["Nachts leuchtet der ___ am Himmel.", "Mond", ["Tisch", "Apfel"]]],
+    2: [["Waschbären sind nachtaktiv, deshalb schlafen sie am ___.", "Tag", ["Abend", "Fluss"]], ["Weil es regnet, nimmt Mia ihren ___ mit.", "Schirm", ["Ball", "Sonnenhut"]], ["Die Bienen machen aus Nektar ___.", "Honig", ["Milch", "Saft"]], ["Lena hält die Laterne fest, damit die Kerze nicht ___.", "ausgeht", ["wächst", "singt"]], ["Ben braucht Hammer und ___, um das Baumhaus zu bauen.", "Nägel", ["Nudeln", "Knöpfe"]], ["Rosa schaut durch das Fernrohr zu den ___.", "Sternen", ["Schuhen", "Kartoffeln"]], ["Im Herbst werden die Blätter bunt und ___ herunter.", "fallen", ["wachsen", "schwimmen"]], ["Ingo rollt sich bei Gefahr zu einer ___ zusammen.", "Kugel", ["Treppe", "Brücke"]]],
+    3: [["Obwohl Rosa unterwegs einem Vogel half, kam sie ___ an.", "zuerst", ["nie", "gestern"]], ["Die Kinder machten alles heimlich, weil es eine ___ werden sollte.", "Überraschung", ["Strafe", "Hausaufgabe"]], ["Fledermäuse orientieren sich nicht mit den Augen, sondern mit dem ___.", "Echo", ["Licht", "Geruch"]], ["Weil Eichhörnchen manche Verstecke ___, wachsen daraus neue Bäume.", "vergessen", ["finden", "essen"]], ["Ella hatte Angst, ___ Noah blieb ganz ruhig.", "aber", ["weil", "damit"]], ["Die Trainerin rief: „Gebt nicht auf!“, und danach spielte die Mannschaft viel ___.", "besser", ["schlechter", "kürzer"]], ["Opa bekam feuchte Augen, weil er so ___ war.", "gerührt", ["wütend", "hungrig"]], ["Rosa nahm den kürzeren Weg, ___ sie sehr schlau ist.", "denn", ["aber", "oder"]]]
+  };
+  // Anleitungen lesen: Material (a richtig), Schritte in richtiger Reihenfolge, Fragen
+  const LD_ANL = [
+    { id: "obstsalat", t: "Obstsalat", ic: "🍓", mat: ["Apfel", "Banane", "Weintrauben", "Schüssel", "Messer"], nicht: ["Schere", "Kleber", "Wolle"],
+      st: ["Wasche das Obst gründlich.", "Schneide den Apfel und die Banane in kleine Stücke.", "Gib alle Stücke und die Weintrauben in die Schüssel.", "Rühre alles vorsichtig um.", "Guten Appetit!"],
+      q: [{ q: "Was machst du, bevor du das Obst schneidest?", a: "Ich wasche es.", w: ["Ich esse es auf.", "Ich rühre um."] }, { q: "Was kommt in die Schüssel?", a: "alle Obststücke und die Weintrauben", w: ["nur die Banane", "Kleber und Wolle"] }] },
+    { id: "kresse", t: "Kresse säen", ic: "🌱", mat: ["Kressesamen", "Watte", "Teller", "Wasser"], nicht: ["Hammer", "Mehl", "Pinsel"],
+      st: ["Lege Watte auf einen Teller.", "Mache die Watte mit Wasser nass.", "Streue die Kressesamen auf die Watte.", "Stelle den Teller an einen hellen Platz.", "Halte die Watte jeden Tag feucht.", "Nach einer Woche kannst du die Kresse ernten."],
+      q: [{ q: "Wohin stellst du den Teller?", a: "an einen hellen Platz", w: ["in den dunklen Schrank", "in den Kühlschrank"] }, { q: "Wann kannst du die Kresse ernten?", a: "nach einer Woche", w: ["nach einer Stunde", "nach einem Jahr"] }] },
+    { id: "lesezeichen", t: "Ein Lesezeichen basteln", ic: "🔖", mat: ["Tonpapier", "Schere", "Buntstifte", "Locher", "Wollfaden"], nicht: ["Kochtopf", "Gießkanne", "Banane"],
+      st: ["Schneide einen langen Streifen aus Tonpapier.", "Male ein schönes Bild auf den Streifen.", "Stanze oben mit dem Locher ein Loch.", "Fädle den Wollfaden durch das Loch und knote ihn fest.", "Lege das Lesezeichen in dein Lieblingsbuch."],
+      q: [{ q: "Wofür brauchst du den Locher?", a: "um ein Loch zu stanzen", w: ["um zu malen", "um den Faden zu schneiden"] }, { q: "Was machst du direkt nach dem Malen?", a: "Ich stanze ein Loch.", w: ["Ich schneide den Streifen.", "Ich lege es ins Buch."] }] },
+    { id: "limonade", t: "Zitronen-Limonade", ic: "🍋", mat: ["Zitronen", "Wasser", "Honig", "Krug", "Löffel"], nicht: ["Salz", "Schere", "Kleber"],
+      st: ["Presse zwei Zitronen aus.", "Gieß den Saft in den Krug.", "Fülle den Krug mit kaltem Wasser auf.", "Rühre zwei Löffel Honig unter.", "Probiere und genieße deine Limonade."],
+      q: [{ q: "Wie viele Zitronen brauchst du?", a: "zwei", w: ["eine", "fünf"] }, { q: "Womit machst du die Limonade süß?", a: "mit Honig", w: ["mit Salz", "mit Zitronensaft"] }] },
+    { id: "papierflieger", t: "Ein Papierflieger", ic: "✈️", mat: ["ein Blatt Papier"], nicht: ["Schere", "Kleber", "Faden"],
+      st: ["Falte das Blatt längs in der Mitte und öffne es wieder.", "Falte die oberen Ecken zur Mittellinie.", "Falte die neuen Kanten noch einmal zur Mitte.", "Klappe den Flieger an der Mittellinie zusammen.", "Falte die Flügel auf beiden Seiten nach unten.", "Wirf den Flieger leicht nach vorne."],
+      q: [{ q: "Was brauchst du außer Papier?", a: "nichts", w: ["eine Schere", "Kleber"] }, { q: "Was faltest du zuerst?", a: "das Blatt längs in der Mitte", w: ["die Flügel", "die Spitze nach hinten"] }] }
+  ];
+  // Merksätze für die Lesedetektive
+  Object.assign(MERK, {
+    "lesedetektive:spuren": [{ s: "Die Antwort auf eine W-Frage finde ich im ___.", a: "Text", w: ["Wörterbuch", "Fernsehen", "Traum"], tip: "Lies die Frage, dann suche die Stelle im Text.", ic: "🔍" },
+      { s: "Wenn etwas nicht im Text steht, kann ich es nicht ___.", a: "wissen", w: ["malen", "lesen", "vergessen"], tip: "Stimmt, stimmt nicht – oder steht nicht im Text.", ic: "🕵️" }],
+    "lesedetektive:stolper": [{ s: "Ein Stolperwort merke ich, weil der Satz dann keinen ___ ergibt.", a: "Sinn", w: ["Reim", "Punkt", "Ton"], tip: "Lies den Satz leise mit – wo stolperst du?", ic: "🪨" }],
+    "lesedetektive:ordnung": [{ s: "Eine Geschichte hat einen Anfang, einen Hauptteil und einen ___.", a: "Schluss", w: ["Deckel", "Preis", "Bahnhof"], tip: "Anfang – Hauptteil – Schluss", ic: "📖" }],
+    "lesedetektive:zeilen": [{ s: "Was nicht direkt im Text steht, erschließe ich aus ___.", a: "Hinweisen im Text", w: ["Zufall", "dem Bild auf dem Cover", "Raten ohne Lesen"], tip: "Detektive sammeln Hinweise und denken nach.", ic: "🧠" },
+      { s: "Wenn ich etwas begründe, benutze ich oft das Wort ___.", a: "weil", w: ["und", "oder", "dann"], tip: "Ich finde das gut, weil …", ic: "💬" }],
+    "lesedetektive:sach": [{ s: "Ein Sachtext informiert mich über ___.", a: "Dinge, die es wirklich gibt", w: ["erfundene Abenteuer", "Märchenfiguren", "Träume"], tip: "Sachtexte erklären die echte Welt.", ic: "📰" }],
+    "lesedetektive:anleitung": [{ s: "Bei einer Anleitung halte ich mich an die richtige ___.", a: "Reihenfolge", w: ["Farbe", "Schriftgröße", "Uhrzeit"], tip: "Erst Schritt 1, dann Schritt 2 …", ic: "📋" }]
+  });
+  /* ======================= Rosas Lesedetektive – Aufgaben =======================
+     Bausteine: Textkarte (auf „leicht“ liest Rosa den Anfang vor), Auswahl-Antworten, Beweis-Satz antippen,
+     offene Antworten (Schlüsselwörter, sonst Musterantwort zum Vergleichen), Begründen mit „weil“. */
+  const ldNorm = (t) => String(t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  function ldLev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+  function ldKeysOk(ans, groups) {
+    const t = " " + ldNorm(ans) + " ", toks = t.trim().split(" ");
+    return groups.every(g => g.some(alt => { const a = ldNorm(alt); if (t.includes(a)) return true; return a.length >= 5 && toks.some(w => w.length >= a.length - 1 && ldLev(w.slice(0, a.length), a) <= 1); }));
+  }
+  const ldEvs = (ev) => ev == null ? [] : Array.isArray(ev) ? ev : [ev];
+  const ldSentences = (txt) => txt.match(/[^.!?]+[.!?]+(“)?/g).map(x => x.trim());
+  // Textkarte: Überschrift, Sätze als einzelne Bausteine (für den Beweis), auf „leicht“ eine Vorlese-Hilfe für den Anfang
+  function ldTextCard(box, tx, sens, d, kind) {
+    const card = el("div", "ld-text" + (kind ? " " + kind : "")), spans = [];
+    card.appendChild(el("div", "ld-th", `<span class="ld-ic">${tx.ic || "📖"}</span><b></b>`)); card.querySelector(".ld-th b").textContent = tx.t || "";
+    const p = el("p", "ld-p");
+    sens.forEach((t, i) => { const sp = el("span", "ld-sen"); sp.textContent = t; p.appendChild(sp); p.appendChild(document.createTextNode(" ")); spans[i] = sp; });
+    card.appendChild(p);
+    if (d === "leicht" && sens.length > 1) {
+      const half = Math.ceil(sens.length / 2), b = el("button", "ld-vor", "🔊 Rosa liest den Anfang vor");
+      b.addEventListener("click", () => {
+        spans.forEach((sp, i) => sp.classList.toggle("vor", i < half));
+        if (!card.querySelector(".ld-du")) { const du = el("span", "ld-du", "👀 Jetzt liest du weiter:"); p.insertBefore(du, spans[half]); }
+        speak(sens.slice(0, half).join(" ")); b.classList.add("used");
+      });
+      card.insertBefore(b, p);
+    }
+    box.appendChild(card);
+    return { card, spans };
+  }
+  function ldLayout(stage) { const wrap = el("div", "ld-wrap"), left = el("div", "ld-l"), right = el("div", "ld-r"); wrap.appendChild(left); wrap.appendChild(right); stage.appendChild(wrap); return { left, right }; }
+  function ldQ(box, q) { const h = el("div", "ld-q"); h.textContent = q; box.appendChild(h); return h; }
+  // Antwort-Knöpfe; ok(b) bei richtig, bei falsch Hilfe
+  function ldChoice(box, opts, ok, wrongFn, cls) {
+    const row = el("div", "opts ld-opts" + (cls ? " " + cls : ""));
+    shuffle(opts.slice()).forEach(o => {
+      const b = el("button", "opt ld-opt", o.label); if (o.ok) L.ldOkBtn = b;
+      b.addEventListener("click", () => { if (L.locked || b.disabled) return; if (o.ok) { row.querySelectorAll("button").forEach(x => { x.disabled = true; }); b.classList.add("right"); ok(b); } else { b.disabled = true; miss(b, wrongFn(o)); } });
+      row.appendChild(b);
+    });
+    box.appendChild(row); return row;
+  }
+  // Beweis: Satz im Text antippen
+  function ldEvidence(spans, ev, then) {
+    const evs = ldEvs(ev); if (!evs.length) return then(); L.ldEvSpan = spans[evs[0]];
+    hint("🔍 Richtig! Und wo steht das? Tippe den Satz im Text an.");
+    speak("Richtig! Und wo steht das? Tippe den Satz im Text an.");
+    L.locked = false;
+    spans.forEach((sp, i) => { if (!sp) return; sp.classList.add("pick");
+      sp.onclick = () => { if (L.locked) return;
+        if (evs.includes(i)) { spans.forEach(s => { if (s) { s.classList.remove("pick"); s.onclick = null; } }); evs.forEach(k => spans[k] && spans[k].classList.add("ev-ok")); then(sp); }
+        else { sp.classList.add("ev-no"); setTimeout(() => sp.classList.remove("ev-no"), 700); miss(sp, "Hier steht das nicht. Lies die anderen Sätze noch einmal genau!"); }
+      }; });
+  }
+  const ldShowEv = (spans, ev) => ldEvs(ev).forEach(k => spans[k] && spans[k].classList.add("ev-ok"));
+  function ldFinish(b, text, ms, factor) { L.locked = true; award(b, factor || 1); hint(praise() + " " + (text || ""), true); done(ms || 1700); }
+  // Offene Antwort: tippen und prüfen. Begründen: „weil“ oder „denn“ muss vorkommen.
+  function ldOpen(box, spans, o, needWeil) {
+    const f = el("div", "ld-open"), inp = el("textarea", "ld-inp"); inp.rows = 2; inp.placeholder = needWeil ? "Schreibe deine Begründung mit „weil“ …" : "Schreibe deine Antwort in einem Satz …";
+    inp.setAttribute("autocapitalize", "sentences"); inp.setAttribute("spellcheck", "false"); inp.setAttribute("aria-label", "Deine Antwort");
+    const chk = el("button", "big-btn ld-chk", "✅ Prüfen"), extra = el("div", "ld-extra");
+    f.appendChild(inp); f.appendChild(chk); f.appendChild(extra); box.appendChild(f);
+    let tries = 0, copy = false;
+    const muster = () => `<div class="ld-muster"><b>So könnte die Antwort lauten:</b><br>${o.m}</div>`;
+    const ok = () => { L.locked = true; inp.disabled = true; chk.disabled = true; extra.innerHTML = muster(); award(chk, needWeil ? 2 : 1); hint(praise() + (needWeil ? " Gut begründet!" : " Genau!"), true); speak(praise() + " " + o.m); done(2600); };
+    const check = () => {
+      if (L.locked) return; const v = inp.value.trim();
+      if (v.length < 2) { hint("Schreibe zuerst deine Antwort in das Feld."); inp.focus(); return; }
+      if (copy) { if (ldLev(ldNorm(v), ldNorm(o.m)) <= Math.max(3, ldNorm(o.m).length * 0.25)) { L.locked = true; inp.disabled = true; chk.disabled = true; hint("Prima abgeschrieben! So merkst du dir die Antwort.", true); award(chk, 1); done(1800); } else hint("Schreibe die Musterantwort genau ab."); return; }
+      const hasWeil = /\b(weil|denn|da)\b/.test(ldNorm(v)), keys = ldKeysOk(v, o.k);
+      if (keys && (!needWeil || hasWeil)) return ok();
+      tries++;
+      if (needWeil && keys && !hasWeil) { miss(chk, "Fast! Begründe mit dem Wort „weil“: … , weil …"); return; }
+      if (tries === 1) { ldShowEv(spans, o.ev); miss(chk, ldEvs(o.ev).length ? "Lies den markierten Satz noch einmal genau und verbessere deine Antwort." : "Denke noch einmal nach: Was steht im Text? Verbessere deine Antwort."); return; }
+      miss(chk, "Vergleiche deine Antwort mit der Musterantwort.");
+      extra.innerHTML = muster(); const row = el("div", "opts ld-self");
+      const same = el("button", "opt", "👍 Meine Antwort meint dasselbe"), ab = el("button", "opt", "✏️ Ich schreibe sie ab");
+      same.addEventListener("click", () => { if (L.locked) return; L.locked = true; inp.disabled = true; chk.disabled = true; hint("Gut, dass du deine Antwort selbst überprüfst!", true); done(1500); });
+      ab.addEventListener("click", () => { copy = true; inp.value = ""; inp.focus(); row.remove(); hint("Schreibe die Musterantwort ab und tippe auf Prüfen."); });
+      row.appendChild(same); row.appendChild(ab); extra.appendChild(row);
+    };
+    chk.addEventListener("click", check);
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); check(); } });
+    L.openAns = () => o.m + (needWeil && !/weil/.test(o.m) ? " weil" : "");
+    setTimeout(() => { try { if (!("ontouchstart" in window)) inp.focus(); } catch (e) {} }, 300);
+  }
+  // ---------- Bild-Detektiv: Bild zur Beschreibung finden ----------
+  const LDB = { hut: { rot: "#e63946", blau: "#3a86ff", "grün": "#2a9d8f", gelb: "#ffd166" }, ding: { Lupe: ["🔍", "eine Lupe"], Buch: ["📕", "ein Buch"], Apfel: ["🍎", "einen Apfel"], Laterne: ["🏮", "eine Laterne"], Kerze: ["🕯️", "eine Kerze"] },
+    freund: { Maus: ["🐭", "eine Maus"], Igel: ["🦔", "ein Igel"], Katze: ["🐱", "eine Katze"] }, fenster: { Sonne: "☀️", Mond: "🌙" } };
+  function ldBildSVG(a) {
+    const hat = a.hut ? `<path d="M22 22 Q23 -4 48 -4 Q73 -4 74 22 Z" fill="${LDB.hut[a.hut]}" ${OL}/><rect x="18" y="16" width="60" height="10" rx="5" fill="${LDB.hut[a.hut]}" ${OL}/><path d="M30 6 Q48 0 66 6" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/><circle cx="48" cy="-6" r="6.5" fill="#fff" ${OL}/>` : "";
+    const fx = a.seite === "links" ? 24 : 136;
+    return `<svg viewBox="0 0 160 130" class="ld-bild"><rect width="160" height="130" fill="#f3e6cf"/><rect y="100" width="160" height="30" fill="#c9965b"/><path d="M0 100 H160" stroke="#8a5a33" stroke-width="2"/>
+      <rect x="112" y="10" width="38" height="32" rx="3" fill="${a.fenster === "Mond" ? "#2b2a63" : "#bde0fe"}" stroke="#8a5a33" stroke-width="3"/><text x="131" y="27" text-anchor="middle" dominant-baseline="central" font-size="17">${LDB.fenster[a.fenster]}</text>
+      <svg x="44" y="24" width="72" height="82" viewBox="0 -14 100 114">${ART.rosa}${hat}</svg>
+      <text x="${a.seite === "links" ? 106 : 54}" y="92" text-anchor="middle" dominant-baseline="central" font-size="18">${LDB.ding[a.ding][0]}</text>
+      ${a.freund ? `<text x="${fx}" y="108" text-anchor="middle" dominant-baseline="central" font-size="24">${LDB.freund[a.freund][0]}</text>` : ""}</svg>`;
+  }
+  function ldBildItem(d) {
+    const keys = d === "leicht" ? ["hut", "ding"] : d === "mittel" ? ["hut", "ding", "freund"] : ["hut", "ding", "freund", "seite", "fenster"];
+    const pick = (o) => { const k = Object.keys(o); return k[rint(0, k.length - 1)]; };
+    const t = { hut: pick(LDB.hut), ding: pick(LDB.ding), freund: pick(LDB.freund), seite: rint(0, 1) ? "links" : "rechts", fenster: pick(LDB.fenster) };
+    if (d === "leicht") { t.freund = null; t.seite = "rechts"; t.fenster = "Sonne"; }
+    if (d === "mittel") { t.seite = "rechts"; t.fenster = "Sonne"; }
+    const alt = (k, v) => { if (k === "seite") return v === "links" ? "rechts" : "links"; const src = k === "hut" ? LDB.hut : k === "ding" ? LDB.ding : k === "freund" ? LDB.freund : LDB.fenster; const ks = Object.keys(src).filter(x => x !== v); return ks[rint(0, ks.length - 1)]; };
+    const changeKeys = shuffle(keys.slice()).slice(0, 3), dis = [];
+    changeKeys.forEach(k => { const o = Object.assign({}, t); o[k] = alt(k, t[k]); if (keys.length > 3 && rint(0, 1)) { const k2 = keys.find(z => z !== k && rint(0, 2) === 0); if (k2) o[k2] = alt(k2, t[k2]); } dis.push(o); });
+    const seen = new Set([JSON.stringify(t)]); for (let i = 0; i < dis.length; i++) { const j = JSON.stringify(dis[i]); if (seen.has(j)) { dis.splice(i, 1); i--; } else seen.add(j); }
+    while (dis.length < 3) { const o = Object.assign({}, t); o.hut = alt("hut", t.hut); o.ding = alt("ding", t.ding); const j = JSON.stringify(o); if (!seen.has(j)) { seen.add(j); dis.push(o); } }
+    const ss = [`Rosa trägt eine ${t.hut}e Mütze.`.replace("grüne", "grüne"), `Sie hält ${LDB.ding[t.ding][1]} in der Pfote.`];
+    if (t.freund) ss.push(d === "schwer" ? `${t.seite === "links" ? "Links" : "Rechts"} neben ihr sitzt ${LDB.freund[t.freund][1]}.` : `Neben ihr sitzt ${LDB.freund[t.freund][1]}.`);
+    if (d === "schwer") ss.push(t.fenster === "Mond" ? "Draußen ist es schon Nacht: Am Himmel steht der Mond." : "Draußen ist es hell: Die Sonne scheint ins Fenster.");
+    return { kind: "ldbild", t, dis: dis.slice(0, 3), ss, lab: ss.join(" ") };
+  }
+  // ---------- Lesen und Malen ----------
+  const LDM_REG = { dach: ["das Dach", "Das Dach"], wand: ["die Wand", "Die Wand"], tuer: ["die Tür", "Die Tür"], fensterL: ["das linke Fenster", "Das linke Fenster"], fensterR: ["das rechte Fenster", "Das rechte Fenster"], sonne: ["die Sonne", "Die Sonne"], baum: ["die Baumkrone", "Die Baumkrone"], schornstein: ["den Schornstein", "Der Schornstein"] };
+  const LDM_COL = { rot: "#e63946", blau: "#3a86ff", gelb: "#ffd166", "grün": "#2a9d8f", orange: "#f77f00", lila: "#9b5de5", braun: "#8a5a33" };
+  function ldMalItem(d) {
+    const regs = shuffle(d === "leicht" ? ["dach", "wand", "tuer", "sonne", "baum", "schornstein"] : Object.keys(LDM_REG)), cols = shuffle(Object.keys(LDM_COL));
+    const n = d === "leicht" ? 2 : d === "mittel" ? 3 : 4, req = {}, ss = [];
+    for (let i = 0; i < n; i++) { const r = regs[i], c = cols[i]; req[r] = c; ss.push(`Male ${LDM_REG[r][0]} ${c} an.`); }
+    if (d === "schwer") {   // eine Beziehung und ein „nicht …, sondern …“
+      const r1 = regs[0], r2 = regs[4], r3 = regs[1], c3 = cols[1], wrongC = cols[5];
+      req[r2] = req[r1]; ss.push(`${LDM_REG[r2][1]} bekommt dieselbe Farbe wie ${LDM_REG[r1][0].replace(/^den /, "der ")}.`);
+      ss[1] = `${LDM_REG[r3][1]} ist nicht ${wrongC}, sondern ${c3}.`;
+    }
+    return { kind: "ldmal", req, ss, lab: ss.join(" ") };
+  }
+  function ldMalSVG() {
+    const R = (id, tag, attrs) => `<${tag} class="ldm" data-r="${id}" ${attrs} fill="#fff" stroke="#17324a" stroke-width="2.4"/>`;
+    return `<svg viewBox="0 0 210 160" class="ld-mal"><rect width="210" height="160" fill="#eef7ff"/><rect y="138" width="210" height="22" fill="#9bd27f"/>
+      ${R("sonne", "circle", 'cx="30" cy="28" r="17"')}${R("schornstein", "rect", 'x="124" y="30" width="13" height="26"')}${R("dach", "polygon", 'points="40,72 100,24 160,72"')}
+      ${R("wand", "rect", 'x="50" y="72" width="100" height="66"')}${R("tuer", "rect", 'x="88" y="100" width="24" height="38" rx="2"')}${R("fensterL", "rect", 'x="60" y="84" width="20" height="18"')}${R("fensterR", "rect", 'x="120" y="84" width="20" height="18"')}
+      <rect x="181" y="104" width="8" height="34" fill="#8a5a33"/>${R("baum", "circle", 'cx="185" cy="90" r="19"')}<circle cx="107" cy="120" r="2" fill="#17324a"/></svg>`;
+  }
+  // ---------- Inseln zusammenstellen ----------
+  const ldTexts = (d) => shuffle(LD_TEXTE.filter(t => t.lv === (d === "leicht" ? 1 : d === "mittel" ? 2 : 3)));
+  const ldSachN = (d) => d === "leicht" ? 4 : d === "mittel" ? 6 : 8;
+  function ldItems(id, d) {
+    const T = ldTexts(d), it = [];
+    const add = (kind, o) => it.push(Object.assign({ kind, lab: kind + ":" + ((o.tx && o.tx.id) || "") }, o));
+    if (id === "spuren") {
+      const [a, b] = T, wa = shuffle(a.wf.slice()), wb = shuffle(b.wf.slice()), sa = shuffle(a.st.slice()), sb = shuffle(b.st.slice());
+      add("ldwf", { tx: a, q: wa[0] }); add("ldst", { tx: a, q: sa[0] }); add("ldof", { tx: a, q: a.of[0] });
+      add("ldwf", { tx: b, q: wb[0] }); add("ldst", { tx: b, q: sb.find(z => z[1] === "x") || sb[0] }); add(d === "schwer" ? "ldof" : "ldwf", { tx: b, q: d === "schwer" ? b.of[0] : wb[1] });
+    } else if (id === "bild") {
+      const nb = d === "leicht" ? 4 : 3; for (let i = 0; i < 6; i++) it.push(i < nb ? ldBildItem(d) : ldMalItem(d));
+      shuffle(it);
+    } else if (id === "stolper") {
+      const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, ns = d === "schwer" ? 4 : 3;
+      shuffle(LD_STOLPER[lv].slice()).slice(0, ns).forEach(s => add("ldstol", { s }));
+      shuffle(LD_LUECKE[lv].slice()).slice(0, 6 - ns).forEach(q => add("ldluck", { q }));
+      shuffle(it);
+    } else if (id === "ordnung") {
+      T.slice(0, 2).forEach(tx => { add("ldord", { tx }); add("ldti", { tx }); add("ldwe", { tx }); });
+    } else if (id === "zeilen") {
+      const D = shuffle(LD_DIALOG.filter(x => x.lv === (d === "leicht" ? 1 : d === "mittel" ? 2 : 3)));
+      if (d === "leicht") { add("ldge", { tx: T[0] }); add("ldsag", { dl: D[0] }); add("ldge", { tx: T[1] }); add("ldsag", { dl: D[1] }); add("ldge", { tx: T[2] }); add("ldsag", { dl: D[2] }); }
+      else { add("ldzw", { tx: T[0], q: T[0].zw[0] }); add("ldge", { tx: T[0] }); add("ldsag", { dl: D[0] }); add("ldbe", { tx: T[1] }); add("ldzw", { tx: T[1], q: shuffle(T[1].zw.slice())[0] }); add("ldsag", { dl: D[1] }); }
+    } else if (id === "sach") {
+      const S2 = shuffle(LD_SACH.slice()), R2 = shuffle(LD_RAT.slice()), n = ldSachN(d);
+      add("ldsb", { sx: S2[0] }); add("ldrat", { r: R2[0] });
+      add("ldsb", { sx: S2[1] }); add("ldrat", { r: R2[1] });
+      const so = S2.slice(0, 3).find(x => ldEvs(x.of.ev).every(k => k < n)); if (so) add("ldsof", { sx: so }); else add("ldrat", { r: R2[2] });
+      add("ldrat", { r: R2[3] });
+    } else if (id === "anleitung") {
+      const A = shuffle(LD_ANL.slice());
+      [A[0], A[1]].forEach((an, k) => { add("ldaord", { an }); add(k ? "ldafr" : "ldamat", { an, q: shuffle(an.q.slice())[0] }); add(k ? "ldamat" : "ldafr", { an, q: shuffle(an.q.slice())[0] }); });
+    }
+    return it;
+  }
+  // Für die automatischen Tests: einen richtigen Schritt machen
+  function ldStep() {
+    const ta = document.querySelector("#stage .ld-inp");
+    if (L.openAns && ta && !ta.disabled) { ta.value = L.openAns(); document.querySelector("#stage .ld-chk").click(); return; }
+    if (L.ordNext) { const b = L.ordNext(); if (b) return b.click(); }
+    if (L.sagWho && L.sagWho()) { const b = L.sagFig(L.sagWho()); if (b) return b.click(); }
+    if (L.stolWord) return L.stolWord().click();
+    if (L.malSolve) return L.malSolve();
+    if (L.matSolve) return L.matSolve();
+    if (L.ldEvSpan && L.ldEvSpan.classList.contains("pick")) return L.ldEvSpan.click();
+    if (L.ldOkBtn && !L.ldOkBtn.disabled && L.ldOkBtn.isConnected) return L.ldOkBtn.click();
+  }
+  function ldRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; };
+    ["openAns", "ordNext", "sagWho", "sagFig", "stolWord", "malSolve", "matSolve", "ldEvSpan", "ldOkBtn"].forEach(k => { L[k] = null; }); L.ldStep = ldStep;
+    if (x.kind === "ldwf" || x.kind === "ldzw") {
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, x.tx, x.tx.s, d);
+      task(x.kind === "ldwf" ? "🔍 Lies genau und beantworte die Frage!" : "🧠 Denk nach: Was steht zwischen den Zeilen?");
+      ldQ(right, x.q.q);
+      ldChoice(right, [{ label: x.q.a, ok: true }].concat(shuffle(x.q.w.slice()).slice(0, d === "leicht" ? 2 : 3).map(w => ({ label: w }))), (b) => {
+        if (d === "leicht" || !ldEvs(x.q.ev).length) { ldShowEv(spans, x.q.ev); ldFinish(b, ldEvs(x.q.ev).length ? "Hier steht es im Text." : ""); }
+        else { L.locked = false; ldEvidence(spans, x.q.ev, (sp) => ldFinish(sp, "Du hast den Beweis gefunden!", 1600, 2)); }
+      }, () => x.kind === "ldzw" ? "Das passt nicht zu den Hinweisen im Text. Lies noch einmal genau!" : "Das steht so nicht im Text. Lies noch einmal genau nach!");
+      L.speakNow = () => speak(x.q.q);
+    } else if (x.kind === "ldst") {
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, x.tx, x.tx.s, d), [aus, v, ev] = x.q;
+      task("✅ Stimmt das – oder steht es gar nicht im Text?");
+      const c = el("div", "ld-aussage"); c.textContent = "„" + aus + "“"; right.appendChild(c);
+      const lab = { j: "✅ Das stimmt.", n: "❌ Das stimmt nicht.", x: "🤷 Das steht nicht im Text." };
+      ldChoice(right, ["j", "n", "x"].map(k => ({ label: lab[k], ok: k === v, k })), (b) => { ldShowEv(spans, ev); ldFinish(b, v === "x" ? "Darüber steht im Text nichts – das kann man nicht wissen." : "Im markierten Satz steht es."); },
+        (o) => { if (v === "x") return "Suche im Text: Steht das wirklich irgendwo? Wenn nicht, kann man es nicht wissen."; ldShowEv(spans, ev); return o.k === "x" ? "Doch, darüber steht etwas im Text! Lies den markierten Satz." : "Lies den markierten Satz noch einmal genau!"; }, "ld-st");
+      L.speakNow = () => speak("Stimmt das? " + aus);
+    } else if (x.kind === "ldof" || x.kind === "ldbe" || x.kind === "ldsof") {
+      const tx = x.sx ? { t: x.sx.t, ic: x.sx.ic, s: x.sx.s.slice(0, ldSachN(d)) } : x.tx, o = x.kind === "ldbe" ? x.tx.be : x.kind === "ldsof" ? x.sx.of : x.q;
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, tx, tx.s, d, x.sx ? "sach" : "");
+      task(x.kind === "ldbe" ? "💬 Begründe deine Meinung mit „weil“!" : "✏️ Beantworte die Frage in einem Satz!");
+      ldQ(right, o.q); ldOpen(right, spans, o, x.kind === "ldbe");
+      L.speakNow = () => speak(o.q);
+    } else if (x.kind === "ldge") {
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, x.tx, x.tx.s, d), g = x.tx.ge;
+      task("💗 Gefühls-Detektiv: Wie fühlt sich die Figur?");
+      ldQ(right, g.q);
+      ldChoice(right, [{ label: LD_GEF[g.a], ok: true }].concat(g.w.slice(0, d === "leicht" ? 2 : 3).map(w => ({ label: LD_GEF[w] }))), (b) => {
+        if (d === "leicht") { ldShowEv(spans, g.ev); ldFinish(b, "Daran erkennst du es im Text."); }
+        else { L.locked = false; ldEvidence(spans, g.ev, (sp) => ldFinish(sp, "Woran man es erkennt, hast du gefunden!", 1600, 2)); }
+      }, () => "Lies noch einmal: Was passiert der Figur gerade? Wie würdest du dich fühlen?", "ld-gef");
+      L.speakNow = () => speak(g.q);
+    } else if (x.kind === "ldti" || x.kind === "ldwe") {
+      const { left, right } = ldLayout(stage), tx = Object.assign({}, x.tx, { t: x.kind === "ldti" ? "???" : x.tx.t });
+      ldTextCard(left, tx, x.tx.s, d);
+      const o = x.kind === "ldti" ? x.tx.ti : x.tx.we;
+      task(x.kind === "ldti" ? "🏷️ Welche Überschrift passt am besten?" : "🔮 Wie geht die Geschichte wohl weiter?");
+      ldQ(right, x.kind === "ldti" ? "Welche Überschrift passt am besten zum ganzen Text?" : "Was passiert wahrscheinlich als Nächstes?");
+      ldChoice(right, [{ label: o.a, ok: true }].concat(o.w.map(w => ({ label: w }))), (b) => ldFinish(b, x.kind === "ldti" ? "Die Überschrift passt zum ganzen Text." : "Das passt gut zum Ende der Geschichte."),
+        () => x.kind === "ldti" ? "Diese Überschrift passt nicht zum ganzen Text. Worum geht es hauptsächlich?" : "Das passt nicht zu dem, was vorher passiert ist. Lies das Ende noch einmal!");
+      L.speakNow = () => speak(x.kind === "ldti" ? "Welche Überschrift passt am besten?" : "Wie geht die Geschichte wohl weiter?");
+    } else if (x.kind === "ldord" || x.kind === "ldaord") {
+      const parts = x.kind === "ldaord" ? x.an.st.slice(0, d === "leicht" ? 4 : d === "mittel" ? 5 : 6).map(s => [s])
+        : (d === "leicht" ? x.tx.s.slice(0, 4).map(s => [s]) : (x.tx.teile || x.tx.s.map((_, i) => [i])).map(g => g.map(k => x.tx.s[k])));
+      task(x.kind === "ldaord" ? `📋 ${x.an.t}: Bring die Schritte in die richtige Reihenfolge!` : "🧩 Bring die Geschichte in die richtige Reihenfolge!");
+      const box = el("div", "ld-ord"), done0 = el("ol", "ld-ord-done"), pool = el("div", "ld-ord-pool");
+      box.appendChild(el("div", "ld-th", `<span class="ld-ic">${(x.an || x.tx).ic}</span><b>${(x.an || x.tx).t}</b>`)); box.appendChild(done0); box.appendChild(pool); stage.appendChild(box);
+      let next = 0;
+      shuffle(parts.map((p, i) => ({ p, i }))).forEach(o => {
+        const b = el("button", "ld-part"); b.textContent = o.p.join(" ");
+        b.addEventListener("click", () => { if (L.locked) return;
+          if (o.i === next) { next++; const li = el("li", "ld-part-ok"); li.textContent = o.p.join(" "); done0.appendChild(li); b.remove(); tone([520 + next * 60], 0.05);
+            if (next === parts.length) { L.locked = true; award(li, 1); hint(praise() + (x.kind === "ldaord" ? " Jetzt kannst du loslegen!" : " Die Geschichte ist in der richtigen Reihenfolge."), true); done(1900); } }
+          else miss(b, next === 0 ? "Das ist noch nicht der Anfang. Welcher Teil erklärt, worum es geht?" : "Das passt hier noch nicht. Was passiert direkt danach?");
+        });
+        pool.appendChild(b);
+      });
+      L.ordNext = () => [...pool.querySelectorAll(".ld-part")].find(b => b.textContent === parts[next].join(" "));
+      L.speakNow = () => speak(x.kind === "ldaord" ? "Bring die Schritte in die richtige Reihenfolge." : "Bring die Geschichte in die richtige Reihenfolge. Tippe zuerst auf den Anfang.");
+    } else if (x.kind === "ldsag") {
+      const { left, right } = ldLayout(stage), sens = ldSentences(x.dl.txt);
+      ldTextCard(left, { t: "Wer sagt was?", ic: "💬" }, sens, d);
+      task("💬 Wer sagt das? Lies den Text und ordne zu!");
+      let k = 0; const bub = el("div", "ld-bubble"), figs = el("div", "opts ld-figs"), list = el("div", "ld-saidlist");
+      right.appendChild(list); right.appendChild(bub); right.appendChild(figs);
+      const show = () => { bub.textContent = "„" + x.dl.b[k][0] + "“"; bub.classList.remove("pop"); void bub.offsetWidth; bub.classList.add("pop"); };
+      x.dl.figs.forEach(f => { const b = el("button", "opt ld-fig", `<span class="ld-fig-e">${LD_FIG[f][0]}</span>${LD_FIG[f][1]}`);
+        b.addEventListener("click", () => { if (L.locked) return; const [say, who] = x.dl.b[k];
+          if (f !== who) { miss(b, `Lies noch einmal: Passt das zu ${LD_FIG[f][1]}?`); return; }
+          const r = el("div", "ld-said"); r.innerHTML = `<span>${LD_FIG[who][0]}</span>`; r.appendChild(document.createTextNode("„" + say + "“")); list.appendChild(r); tone([660, 880], 0.05); k++;
+          if (k >= x.dl.b.length) { bub.remove(); L.locked = true; award(r, 1); hint(praise() + " Du weißt genau, wer was sagt!", true); done(1700); } else show(); });
+        figs.appendChild(b); });
+      show(); L.sagWho = () => x.dl.b[k] && x.dl.b[k][1]; L.sagFig = (f) => [...figs.children].find(b => b.textContent.includes(LD_FIG[f][1]));
+      L.speakNow = () => speak("Wer sagt das?");
+    } else if (x.kind === "ldsb") {
+      const n = ldSachN(d), sx = x.sx, fields = sx.sb.filter(f => ldEvs(f.ev).every(k => k < n)).slice(0, d === "leicht" ? 2 : d === "mittel" ? 3 : 4);
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, { t: sx.t, ic: sx.ic }, sx.s.slice(0, n), d, "sach");
+      task("🗂️ Sachtext-Spürnase: Fülle den Steckbrief aus!");
+      const tab = el("div", "ld-sb"); tab.appendChild(el("div", "ld-sb-h", `${sx.ic} Steckbrief: ${sx.t.replace(/^(Der|Die|Das) /, "")}`)); right.appendChild(tab);
+      const rows = fields.map(f => { const r = el("div", "ld-sb-r", `<span class="ld-sb-f">${f.f}</span><span class="ld-sb-v">?</span>`); tab.appendChild(r); return r; });
+      const qbox = el("div"); right.appendChild(qbox); let k = 0;
+      const ask = () => { qbox.innerHTML = ""; rows.forEach((r, i) => r.classList.toggle("act", i === k)); const f = fields[k];
+        ldQ(qbox, `${f.f}?`);
+        ldChoice(qbox, [{ label: f.a, ok: true }].concat(f.w.map(w => ({ label: w }))), (b) => { ldShowEv(spans, f.ev); rows[k].querySelector(".ld-sb-v").textContent = f.a; rows[k].classList.add("ok"); tone([660, 880], 0.05); k++;
+          if (k >= fields.length) { rows.forEach(r => r.classList.remove("act")); qbox.innerHTML = ""; ldFinish(b, "Der Steckbrief ist fertig!", 1900, 1); } else setTimeout(() => { if (!L.locked) ask(); }, 600); },
+          () => { ldShowEv(spans, f.ev); return "Das steht anders im Text. Lies den markierten Satz!"; });
+        L.speakNow = () => speak(f.f); };
+      ask();
+    } else if (x.kind === "ldrat") {
+      const r = x.r, box = el("div", "ld-rat");
+      task("❓ Wer bin ich? Lies die Hinweise!");
+      box.appendChild(el("div", "ld-th", `<span class="ld-ic">🕵️</span><b>Wer bin ich?</b>`));
+      const { spans } = ldTextCard(box, { t: "", ic: "" }, r.h, d, "rat"); box.querySelector(".ld-text .ld-th").remove(); stage.appendChild(box);
+      const opts = [{ label: (d === "schwer" ? "" : `<span class="ld-em">${r.a[0]}</span>`) + r.a[1], ok: true }].concat(shuffle(r.w.slice()).slice(0, d === "leicht" ? 2 : 3).map(w => ({ label: (d === "schwer" ? "" : `<span class="ld-em">${w[0]}</span>`) + w[1], n: w[1] })));
+      ldChoice(stage, opts, (b) => ldFinish(b, `Ich bin: ${r.a[1]}!`), (o) => `${o.n} passt nicht zu allen Hinweisen. Lies jeden Hinweis noch einmal!`, "ld-ratopts");
+      L.speakNow = () => speak("Wer bin ich?");
+    } else if (x.kind === "ldstol") {
+      const words = x.s.replace(/\[([^\]]+)\]/, "⟦$1⟧").split(" ");
+      task("🪨 Stolperwort: Welches Wort gehört nicht in den Satz?");
+      const card = el("div", "ld-stol"); stage.appendChild(card);
+      words.forEach(w => { const extra = w.includes("⟦"), clean = w.replace(/[⟦⟧]/g, ""), b = el("button", "ld-w"); b.textContent = clean;
+        b.addEventListener("click", () => { if (L.locked) return; if (extra) { b.classList.add("ld-w-x"); L.locked = true; award(b, 1); hint(praise() + ` „${clean.replace(/[.,!?]/g, "")}“ ist das Stolperwort.`, true); speak(x.s.replace(/\s*\[[^\]]+\]/, "")); done(1900); } else miss(b, "Dieses Wort passt in den Satz. Lies den Satz leise mit – wo stolperst du?"); });
+        card.appendChild(b); });
+      L.stolWord = () => [...card.children].find((b, i) => words[i].includes("⟦"));
+      L.speakNow = () => speak("Welches Wort gehört nicht in den Satz?");
+    } else if (x.kind === "ldluck") {
+      const [s, a, w] = x.q, [l, r] = s.split("___");
+      task("🧩 Lücken-Schatz: Welches Wort passt in die Lücke?");
+      const card = el("div", "ld-luck"), gap = el("span", "merk-gap", "?");
+      card.appendChild(document.createTextNode(l)); card.appendChild(gap); card.appendChild(document.createTextNode(r)); stage.appendChild(card);
+      ldChoice(stage, [{ label: a, ok: true }].concat(w.map(z => ({ label: z }))), (b) => { gap.textContent = a; gap.classList.add("ok"); ldFinish(b, "Jetzt ergibt der Satz Sinn."); }, (o) => `„${s.replace("___", o.label)}“ – ergibt das Sinn? Lies den Satz mit deinem Wort!`);
+      L.speakNow = () => speak("Welches Wort passt in die Lücke?");
+    } else if (x.kind === "ldbild") {
+      const { left, right } = ldLayout(stage);
+      ldTextCard(left, { t: "Bild-Detektiv", ic: "🖼️" }, x.ss, d);
+      task("🖼️ Bild-Detektiv: Welches Bild passt genau zum Text?");
+      ldQ(right, "Welches Bild passt zu ALLEN Sätzen?");
+      const grid = el("div", "ld-bilder"); right.appendChild(grid);
+      shuffle([x.t].concat(x.dis).map((a, i) => ({ a, ok: i === 0 }))).forEach(o => { const b = el("button", "ld-bildbtn", ldBildSVG(o.a)); if (o.ok) L.ldOkBtn = b;
+        b.addEventListener("click", () => { if (L.locked || b.disabled) return; if (o.ok) { b.classList.add("right"); ldFinish(b, "Alles passt genau zum Text!"); } else { b.disabled = true; miss(b, "Fast! Vergleiche jeden Satz mit dem Bild. Ein Detail stimmt nicht."); } });
+        grid.appendChild(b); });
+      L.speakNow = () => speak("Welches Bild passt genau zum Text?");
+    } else if (x.kind === "ldmal") {
+      const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, { t: "Lesen und Malen", ic: "🖍️" }, x.ss, d);
+      task("🖍️ Lies genau und male das Bild an!");
+      const pic = el("div", "ld-malbox", ldMalSVG()), pal = el("div", "ld-pal"), fin = el("button", "big-btn ld-chk", "✅ Fertig");
+      right.appendChild(pal); right.appendChild(pic); right.appendChild(fin);
+      let cur = null; const col = {};
+      Object.keys(LDM_COL).forEach(c => { const b = el("button", "ld-col"); b.style.background = LDM_COL[c]; b.title = c; b.setAttribute("aria-label", c);
+        b.addEventListener("click", () => { cur = c; pal.querySelectorAll(".ld-col").forEach(z => z.classList.toggle("on", z === b)); tone([600], 0.03); speak(c); }); pal.appendChild(b); });
+      pic.querySelectorAll(".ldm").forEach(p => p.addEventListener("click", () => { if (L.locked) return; if (!cur) { hint("Wähle zuerst unten eine Farbe aus."); return; } col[p.dataset.r] = cur; p.setAttribute("fill", LDM_COL[cur]); tone([500], 0.03); }));
+      fin.addEventListener("click", () => { if (L.locked) return;
+        const bad = Object.keys(x.req).filter(r => col[r] !== x.req[r]);
+        if (!bad.length) { ldFinish(fin, "Dein Bild passt genau zum Text!"); return; }
+        const r0 = bad[0], nm = LDM_REG[r0][0].replace(/^(das|die|den) /, ""), si = x.ss.findIndex(s => s.includes(nm));
+        spans.forEach(s => s.classList.remove("ev-ok")); if (spans[si]) spans[si].classList.add("ev-ok");
+        miss(fin, `Noch nicht ganz: Lies den markierten Satz. Welche Farbe bekommt ${LDM_REG[r0][0].replace(/^den /, "der ")}?`); });
+      L.malSolve = () => { Object.keys(x.req).forEach(r => { col[r] = x.req[r]; }); fin.click(); };
+      L.speakNow = () => speak("Lies genau und male das Bild an.");
+    } else if (x.kind === "ldamat") {
+      const an = x.an, { left, right } = ldLayout(stage);
+      ldTextCard(left, { t: an.t, ic: an.ic }, an.st.map((s, i) => `${i + 1}. ${s}`), d, "anl");
+      task("🧺 Was brauchst du? Tippe alles an, was du brauchst!");
+      ldQ(right, "Was brauchst du dafür? Tippe alle passenden Sachen an.");
+      const sel = new Set(), grid = el("div", "opts ld-mat"), fin = el("button", "big-btn ld-chk", "✅ Fertig");
+      shuffle(an.mat.concat(an.nicht)).forEach(m => { const b = el("button", "opt ld-mopt"); b.textContent = m;
+        b.addEventListener("click", () => { if (L.locked) return; if (sel.has(m)) sel.delete(m); else sel.add(m); b.classList.toggle("on", sel.has(m)); tone([560], 0.03); }); grid.appendChild(b); });
+      right.appendChild(grid); right.appendChild(fin);
+      fin.addEventListener("click", () => { if (L.locked) return;
+        const miss1 = an.mat.filter(m => !sel.has(m)), extra = [...sel].filter(m => !an.mat.includes(m));
+        if (!miss1.length && !extra.length) return ldFinish(fin, "Du hast alles, was du brauchst!");
+        miss(fin, extra.length ? `„${extra[0]}“ brauchst du dafür nicht. Lies die Schritte noch einmal!` : `Dir fehlt noch etwas. Lies jeden Schritt: Was brauchst du dafür?`); });
+      L.matSolve = () => { grid.querySelectorAll("button").forEach(b => { if (an.mat.includes(b.textContent) !== b.classList.contains("on")) b.click(); }); fin.click(); };
+      L.speakNow = () => speak("Was brauchst du? Tippe alles an, was du brauchst.");
+    } else if (x.kind === "ldafr") {
+      const an = x.an, { left, right } = ldLayout(stage);
+      ldTextCard(left, { t: an.t, ic: an.ic }, [`Du brauchst: ${an.mat.join(", ")}.`].concat(an.st.map((s, i) => `${i + 1}. ${s}`)), d, "anl");
+      task("📋 Lies die Anleitung und beantworte die Frage!");
+      ldQ(right, x.q.q);
+      ldChoice(right, [{ label: x.q.a, ok: true }].concat(x.q.w.map(w => ({ label: w }))), (b) => ldFinish(b, "Genau so steht es in der Anleitung."), () => "Das steht so nicht in der Anleitung. Lies die Schritte noch einmal genau!");
+      L.speakNow = () => speak(x.q.q);
+    }
+  }
+  const ldLevel = (id, name, icon, color, intro, ex, sayX) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => (intro[DK.indexOf(d)] || intro[2]) + (sayX ? " " + sayX : ""),
+    build(d) { return ldItems(id, d === "experte" ? "schwer" : d); }, render: ldRender,
+    explain: () => ({ html: `<p><b>So arbeiten Lesedetektive:</b></p><p>1. Lies den Text genau – Satz für Satz.</p><p>2. Lies die Frage. Was genau wird gefragt?</p><p>3. Suche die Stelle im Text, wo die Antwort steht.</p><p>4. Steht es nicht im Text? Dann denk nach: Welche Hinweise gibt es?</p>`,
+      say: "So arbeiten Lesedetektive: Lies den Text genau. Lies die Frage. Suche die Stelle im Text, wo die Antwort steht. Und wenn es nicht direkt dasteht, sammle Hinweise und denk nach." }) });
+  const LESEDETEKTIVE = [
+    ldLevel("spuren", "Spurensuche im Text", "🔍", "#7a73a8", ["Kurze Geschichten: Wer? Was? Wo? Stimmt das? Rosa liest dir den Anfang vor.", "Beantworte Fragen und zeige im Text, wo die Antwort steht.", "Längere Geschichten: Beweise deine Antworten und schreibe eigene Antworten."], "Wo wohnt Rosa? → <b>auf dem Dachboden</b> 🔍", "Auf leicht kann ich dir den Anfang vorlesen."),
+    ldLevel("bild", "Bild-Detektiv", "🖼️", "#2a9d8f", ["Lies zwei Sätze und finde das passende Bild. Male nach Anweisung.", "Drei Sätze, vier Bilder – nur eins passt genau.", "Achte auf jedes Detail: links, rechts, Tag oder Nacht!"], "Rosa trägt eine <b>rote Mütze</b> → 🖼️"),
+    ldLevel("stolper", "Stolperwörter und Lücken", "🪨", "#e76f51", ["Finde das Wort, das nicht in den Satz gehört.", "Stolperwörter in längeren Sätzen – und Wörter für Lücken.", "Lange Sätze mit weil, obwohl und denn."], "Der Hund bellt <s>Tasse</s> laut."),
+    ldLevel("ordnung", "Durcheinander-Geschichten", "🧩", "#3a86ff", ["Bring vier Sätze in die richtige Reihenfolge. Finde die Überschrift.", "Ordne die Abschnitte, finde die Überschrift und das passende Ende.", "Längere Geschichten ordnen – wie geht es weiter?"], "Anfang → Hauptteil → Schluss"),
+    ldLevel("zeilen", "Zwischen den Zeilen", "🧠", "#d1495b", ["Wie fühlt sich die Figur? Wer sagt was?", "Was steht nicht direkt im Text? Begründe mit „weil“.", "Schwierige Hinweise finden und gut begründen."], "Mia lacht laut. → 😄 <b>froh</b>"),
+    ldLevel("sach", "Sachtext-Spürnase", "🗂️", "#e0a400", ["Kurze Sachtexte über Tiere: Fülle den Steckbrief aus. Wer bin ich?", "Längere Sachtexte: Steckbrief, Rätsel und eine eigene Antwort.", "Ganze Sachtexte – suche genau!"], "Waschbären fressen … → <b>Obst, Nüsse, Würmer</b>"),
+    ldLevel("anleitung", "Anleitungen lesen", "📋", "#2b9348", ["Obstsalat, Kresse, Lesezeichen: Was brauchst du? In welcher Reihenfolge?", "Längere Anleitungen ordnen und verstehen.", "Alle Schritte genau lesen und richtig ordnen."], "1. Waschen → 2. Schneiden → 3. Mischen")
+  ];
   /* ======================= Otterklasse: Zahlenraum bis 20 mit Olli, dem Otter =======================
      Zahlen bis 20: zählen und strukturiert sehen (Fünfer, Zehner), mit Plättchen legen, Zehner und Einer, Nachbarn, Zahlenstrahl,
      vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, verliebte Zahlen, Analogie (3 + 4 → 13 + 4),
@@ -11504,6 +12247,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       bonusPlan: [["daten", "schwer", 1], ["einschritt", "schwer", 1], ["schritte", "schwer", 1], ["zeit", "schwer", 1], ["pruefen", "schwer", 1], ["geschichte", "schwer", 1]] },
     { id: "burg", world: "burg", klassen: true, name: "Burg Neuerburg", title: "Burg-Inseln", sub: "Unsere Burg und das Mittelalter", icon: "🏰", ready: true, levels: BURGLEVELS, award: "Burg-Forscher", hunter: "Burg", noExpert: true,
       bonusShort: "Gemischte Fragen zur Burg und zum Mittelalter – dann öffnet sich Rudis Schatztruhe!", bonusPlan: [["neuerburg", "k3", 3], ["mittelalter", "k3", 3]] },
+    // ---- Waschbärklasse (Rosa, 3. Klasse Deutsch): Leseverständnis ----
+    { id: "lesedetektive", world: "waschbaer", name: "Rosas Lesedetektive", title: "Detektiv-Inseln", sub: "Texte genau lesen und verstehen", icon: "🔍", ready: true, levels: LESEDETEKTIVE, award: "Meisterdetektiv", hunter: "Detektiv", noExpert: true,
+      bonusPlan: [["spuren", "schwer", 2], ["zeilen", "schwer", 2], ["sach", "schwer", 2]] },
     { id: "eulecken", world: "eule", levels: ECKEN_E, name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
       bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["eddie", "schwer", 1]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
@@ -12397,6 +13143,83 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   // Bennos Biberbau (Lernwerkstatt): Waldsachen und Tiere aus Eddies Laden als eigene Kopien (S.biber)
   ART.rudi = `<path d="M30 70 L8 90 L22 92 L14 100 L40 80 Z" fill="#2b2d42" ${OL}/><ellipse cx="50" cy="62" rx="26" ry="24" fill="#3d405b" ${OL}/><path d="M34 58 Q50 86 74 66 Q62 92 40 84 Z" fill="#2b2d42"/><circle cx="58" cy="34" r="18" fill="#3d405b" ${OL}/>
     <path d="M72 32 L96 40 L72 46 Z" fill="#ffb703" ${OL}/>${EYE(62, 30, 4.5)}<path d="M44 20 L48 6 L54 16 L60 4 L64 16 L70 8 L70 22 Z" fill="#ffd60a" stroke="#c9971f" stroke-width="2"/><path d="M42 84 v10 m-4 0 h8 M56 84 v10 m-4 0 h8" stroke="#ffb703" stroke-width="3.5" stroke-linecap="round"/>`;
+  /* ======================= Waschbärklasse: Rosa und Rosas Schatzdachboden ======================= */
+  // Rosa, der Waschbär: graue Maske, geringelter Schwanz, rosa Schleife
+  ART.rosa = `<path d="M66 84 Q94 80 92 54 Q90 38 80 34" fill="none" stroke="#17324a" stroke-opacity=".72" stroke-width="18" stroke-linecap="round"/><path d="M66 84 Q94 80 92 54 Q90 38 80 34" fill="none" stroke="#9a9ca8" stroke-width="13" stroke-linecap="round"/><path d="M66 84 Q94 80 92 54 Q90 38 80 34" fill="none" stroke="#3a3c48" stroke-width="13" stroke-dasharray="6 7" stroke-dashoffset="2"/>
+    <ellipse cx="48" cy="74" rx="22" ry="20" fill="#9a9ca8" ${OL}/><ellipse cx="48" cy="78" rx="13" ry="12" fill="#e9e5dc"/>
+    <path d="M26 26 L24 6 L40 18 Z" fill="#9a9ca8" ${OL}/><path d="M70 26 L72 6 L56 18 Z" fill="#9a9ca8" ${OL}/><path d="M28 21 L27 11 L35 17 Z M68 21 L69 11 L61 17 Z" fill="#f6b3c8"/>
+    <ellipse cx="48" cy="38" rx="27" ry="22" fill="#9a9ca8" ${OL}/><ellipse cx="48" cy="47" rx="17" ry="12" fill="#f2efe8"/>
+    <path d="M20 36 Q34 24 48 33 Q62 24 76 36 Q68 47 57 41 Q48 45 39 41 Q28 47 20 36 Z" fill="#2b2d42"/>
+    <path d="M28 28 Q36 23 43 27 M53 27 Q60 23 68 28" stroke="#f2efe8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    ${EYE(38, 36, 4.6)}${EYE(58, 36, 4.6)}<ellipse cx="48" cy="46" rx="4.6" ry="3.4" fill="#2b2d42"/><path d="M43 51 Q48 55 53 51" stroke="#2b2d42" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M60 14 L52 6 L52 22 Z M60 14 L68 6 L68 22 Z" fill="#ff5fa2" ${OL}/><circle cx="60" cy="14" r="3.6" fill="#ff8cc0" ${OL}/>
+    <ellipse cx="36" cy="92" rx="7" ry="4.5" fill="#3a3c48"/><ellipse cx="60" cy="92" rx="7" ry="4.5" fill="#3a3c48"/>`;
+  const G_ART = {
+    // Gemütliches
+    kerze: `<rect x="40" y="46" width="20" height="44" rx="3" fill="#fff3d6" ${OL}/><path d="M50 46 v-6" stroke="#17324a" stroke-width="2"/><path class="fx-flame" d="M50 22 Q58 32 50 40 Q42 32 50 22 Z" fill="#ffb703" ${OL}/><path d="M50 30 Q53 34 50 38 Q47 34 50 30 Z" fill="#fff3b0"/><ellipse cx="50" cy="92" rx="22" ry="5" fill="#c9a46a" ${OL}/>`,
+    buecher: `<rect x="18" y="74" width="64" height="16" rx="3" fill="#3a86ff" ${OL}/><rect x="24" y="58" width="56" height="16" rx="3" fill="#e63946" ${OL}/><rect x="16" y="42" width="60" height="16" rx="3" fill="#2a9d8f" ${OL}/><rect x="28" y="26" width="48" height="16" rx="3" fill="#ffb703" ${OL}/><path d="M24 82 h50 M30 66 h44 M22 50 h48 M34 34 h36" stroke="#fff" stroke-width="2" opacity=".6"/>`,
+    kissen: `<path d="M12 70 Q14 50 50 52 Q86 50 88 70 Q88 90 50 90 Q12 90 12 70 Z" fill="#b388eb" ${OL}/><path d="M28 64 Q50 58 72 64" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><circle cx="50" cy="71" r="4" fill="#ffd166" ${OL}/>`,
+    kiste: `<rect x="14" y="44" width="72" height="48" rx="3" fill="#c9965b" ${OL}/><path d="M14 58 h72" stroke="#17324a" stroke-opacity=".5" stroke-width="2.6"/><rect x="42" y="64" width="16" height="10" rx="2" fill="#fff3d6" ${OL}/><path d="M18 44 L28 32 H72 L82 44" fill="#e0b47a" ${OL}/>`,
+    lichterkette: `<path d="M4 26 Q50 52 96 26" fill="none" stroke="#3d405b" stroke-width="2.4"/>${[[14, 32, "#ffd166"], [30, 39, "#ff5fa2"], [46, 42, "#7bdff2"], [62, 41, "#b5e48c"], [78, 36, "#ffd166"], [90, 30, "#ff5fa2"]].map(([x, y, c], i) => `<ellipse class="fx-blink" style="animation-delay:${-i * .3}s" cx="${x}" cy="${y + 6}" rx="4.5" ry="6" fill="${c}" ${OL}/>`).join("")}`,
+    sessel: `<path d="M18 50 Q18 24 50 24 Q82 24 82 50 V70 H18 Z" fill="#d1495b" ${OL}/><rect x="10" y="50" width="16" height="34" rx="7" fill="#b23a48" ${OL}/><rect x="74" y="50" width="16" height="34" rx="7" fill="#b23a48" ${OL}/><rect x="24" y="64" width="52" height="20" rx="6" fill="#e76f7f" ${OL}/><path d="M18 84 v8 M82 84 v8" stroke="#6b4e35" stroke-width="5" stroke-linecap="round"/>`,
+    kuckucksuhr: `<path d="M20 34 L50 10 L80 34 Z" fill="#8a5a33" ${OL}/><rect x="26" y="32" width="48" height="44" rx="3" fill="#b07a4a" ${OL}/><circle cx="50" cy="52" r="14" fill="#fff8e7" ${OL}/><path d="M50 52 V43 M50 52 L57 55" stroke="#17324a" stroke-width="2.6" stroke-linecap="round"/><path class="fx-swing" d="M44 76 V90 M56 76 V86" stroke="#c9971f" stroke-width="2.6"/><circle cx="44" cy="92" r="4" fill="#ffd166" ${OL}/><g class="fx-pop"><circle cx="50" cy="26" r="6" fill="#ffd166" ${OL}/><path d="M55 26 l6 -2 l-6 3 Z" fill="#f77f00"/></g>`,
+    truhe: `<rect x="12" y="50" width="76" height="40" rx="5" fill="#a0612b" ${OL}/><path class="fx-lid" d="M12 52 Q12 26 50 26 Q88 26 88 52 Z" fill="#c07a3a" ${OL}/><path d="M12 64 h76 M30 50 v40 M70 50 v40" stroke="#ffd166" stroke-width="4"/><rect x="44" y="56" width="12" height="14" rx="3" fill="#ffd166" ${OL}/>`,
+    // Gadgets
+    lupe: `<circle cx="42" cy="40" r="24" fill="#cdeffd" fill-opacity=".7" stroke="#c9971f" stroke-width="7"/><path d="M60 58 L84 86" stroke="#6b4e35" stroke-width="10" stroke-linecap="round"/><path d="M30 30 Q36 22 46 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    kompass: `<circle cx="50" cy="54" r="34" fill="#ffd166" ${OL}/><circle cx="50" cy="54" r="27" fill="#fff8e7" ${OL}/><g class="fx-needle" style="transform-origin:50px 54px"><path d="M50 30 L56 54 L44 54 Z" fill="#e63946"/><path d="M50 78 L56 54 L44 54 Z" fill="#3d405b"/></g><circle cx="50" cy="54" r="3.5" fill="#17324a"/><text x="50" y="40" text-anchor="middle" font-size="9" font-weight="900" fill="#17324a" opacity=".6">N</text><rect x="44" y="14" width="12" height="8" rx="3" fill="#c9971f" ${OL}/>`,
+    taschenlampe: `<path class="fx-beam" d="M70 40 L100 18 L100 72 Z" fill="#fff3b0" opacity=".0"/><rect x="14" y="40" width="44" height="20" rx="6" fill="#3a86ff" ${OL}/><path d="M58 36 L74 30 V70 L58 64 Z" fill="#9aa5b1" ${OL}/><ellipse cx="74" cy="50" rx="4" ry="19" fill="#fff3b0" ${OL}/><rect x="28" y="36" width="10" height="6" rx="2" fill="#e63946" ${OL}/>`,
+    globus: `<path d="M50 84 V92 M34 94 h32" stroke="#6b4e35" stroke-width="5" stroke-linecap="round"/><path d="M20 50 A32 32 0 0 0 80 62" fill="none" stroke="#c9971f" stroke-width="4"/><g class="fx-spin" style="transform-origin:50px 50px"><circle cx="50" cy="50" r="28" fill="#4cc9f0" ${OL}/><path d="M34 34 q10 -6 16 2 q-2 10 -12 8 q-8 2 -4 -10 Z M54 56 q12 -4 16 6 q-6 12 -14 6 q-6 -4 -2 -12 Z M58 28 q8 0 10 6 q-6 2 -10 -6 Z" fill="#80b918"/></g>`,
+    spieluhr: `<rect x="18" y="56" width="64" height="34" rx="4" fill="#ff8fab" ${OL}/><path d="M18 56 L26 44 H74 L82 56" fill="#ffc2d1" ${OL}/><g class="fx-spin" style="transform-origin:50px 40px"><path d="M50 18 Q56 30 50 42 Q44 30 50 18 Z" fill="#fff" ${OL}/><circle cx="50" cy="14" r="5" fill="#ffd166" ${OL}/></g><path d="M86 70 h8 M94 64 v12" stroke="#c9971f" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="72" r="6" fill="#ffd166" ${OL}/>`,
+    lavalampe: `<path d="M38 18 H62 L72 74 H28 Z" fill="#7b4fc9" fill-opacity=".85" ${OL}/><ellipse class="fx-lava" cx="48" cy="60" rx="8" ry="7" fill="#ff7b00"/><ellipse class="fx-lava b" cx="54" cy="42" rx="6" ry="6" fill="#ffb703"/><path d="M28 74 H72 L66 92 H34 Z" fill="#c0c7d0" ${OL}/><path d="M38 18 H62 L60 10 H40 Z" fill="#c0c7d0" ${OL}/>`,
+    fernrohr: `<path d="M50 60 L30 92 M50 60 L70 92 M50 60 V92" stroke="#6b4e35" stroke-width="4.5" stroke-linecap="round"/><g transform="rotate(-28 50 50)"><rect x="18" y="42" width="58" height="16" rx="4" fill="#3d405b" ${OL}/><rect x="70" y="38" width="16" height="24" rx="3" fill="#c9971f" ${OL}/><rect x="8" y="45" width="12" height="10" rx="2" fill="#c9971f" ${OL}/></g><text class="fx-twinkle" x="88" y="16" font-size="16" text-anchor="middle">✨</text>`,
+    plattenspieler: `<rect x="8" y="54" width="84" height="36" rx="5" fill="#8a5a33" ${OL}/><g class="fx-spin" style="transform-origin:42px 62px"><ellipse cx="42" cy="62" rx="30" ry="10" fill="#1f2233" ${OL}/><ellipse cx="42" cy="62" rx="9" ry="3.2" fill="#e63946"/></g><path d="M82 52 L76 66 L60 64" stroke="#c0c7d0" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="82" cy="52" r="4" fill="#c0c7d0" ${OL}/><text class="fx-note" x="70" y="30" font-size="16">🎵</text>`,
+    walkie: `<path d="M38 10 V30" stroke="#3d405b" stroke-width="5" stroke-linecap="round"/><rect x="28" y="28" width="44" height="64" rx="9" fill="#f77f00" ${OL}/><rect x="36" y="36" width="28" height="18" rx="3" fill="#b5e48c" ${OL}/><path d="M38 64 h24 M38 70 h24 M38 76 h24" stroke="#17324a" stroke-opacity=".6" stroke-width="2.4"/><circle class="fx-blink" cx="64" cy="84" r="3.5" fill="#e63946"/>`,
+    plasmakugel: `<path d="M34 78 H66 L72 92 H28 Z" fill="#2b2d42" ${OL}/><circle cx="50" cy="48" r="32" fill="#3a0ca3" fill-opacity=".55" ${OL}/><circle cx="50" cy="48" r="6" fill="#f72585"/><path class="fx-zap" d="M50 48 L36 26 M50 48 L70 30 M50 48 L26 54 M50 48 L74 60 M50 48 L56 76" stroke="#f9a8ff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    roboter: `<path d="M50 14 V6" stroke="#3d405b" stroke-width="3"/><circle class="fx-blink" cx="50" cy="5" r="4" fill="#e63946"/><rect x="28" y="14" width="44" height="30" rx="8" fill="#9aa5b1" ${OL}/><circle cx="40" cy="29" r="6" fill="#7bdff2" ${OL}/><circle cx="60" cy="29" r="6" fill="#7bdff2" ${OL}/><rect x="30" y="46" width="40" height="34" rx="6" fill="#c0c7d0" ${OL}/><rect x="40" y="54" width="20" height="10" rx="2" fill="#ffd166" ${OL}/><path class="fx-wave" d="M30 52 L16 40" stroke="#9aa5b1" stroke-width="8" stroke-linecap="round"/><path d="M70 52 L82 66" stroke="#9aa5b1" stroke-width="8" stroke-linecap="round"/><rect x="34" y="80" width="12" height="12" rx="3" fill="#3d405b"/><rect x="54" y="80" width="12" height="12" rx="3" fill="#3d405b"/>`,
+    eisenbahn: `<rect x="8" y="48" width="44" height="30" rx="4" fill="#e63946" ${OL}/><rect x="40" y="30" width="18" height="20" rx="2" fill="#e63946" ${OL}/><rect x="14" y="36" width="10" height="14" fill="#3d405b" ${OL}/><rect x="56" y="54" width="36" height="24" rx="3" fill="#3a86ff" ${OL}/><circle cx="20" cy="82" r="8" fill="#3d405b" ${OL}/><circle cx="42" cy="82" r="8" fill="#3d405b" ${OL}/><circle cx="66" cy="82" r="7" fill="#3d405b" ${OL}/><circle cx="84" cy="82" r="7" fill="#3d405b" ${OL}/><circle class="fx-smoke" cx="19" cy="28" r="6" fill="#fff" opacity=".8"/>`,
+    drohne: `<path d="M20 30 h20 M60 30 h20" stroke="#3d405b" stroke-width="3"/><ellipse class="fx-rotor" cx="30" cy="26" rx="14" ry="3" fill="#9aa5b1" opacity=".8"/><ellipse class="fx-rotor" cx="70" cy="26" rx="14" ry="3" fill="#9aa5b1" opacity=".8"/><path d="M30 30 v8 M70 30 v8" stroke="#3d405b" stroke-width="3"/><rect x="28" y="36" width="44" height="22" rx="10" fill="#2a9d8f" ${OL}/><circle cx="50" cy="47" r="6" fill="#17324a"/><circle cx="51" cy="46" r="2" fill="#7bdff2"/>`,
+    tresor: `<rect x="14" y="22" width="72" height="68" rx="6" fill="#6c757d" ${OL}/><rect x="22" y="30" width="56" height="52" rx="4" fill="#868e96" ${OL}/><g class="fx-spin" style="transform-origin:50px 56px"><circle cx="50" cy="56" r="13" fill="#ced4da" ${OL}/><path d="M50 43 v6 M63 56 h-6 M50 69 v-6 M37 56 h6" stroke="#17324a" stroke-width="2.4"/></g><rect x="72" y="46" width="6" height="20" rx="2" fill="#ffd166" ${OL}/>`,
+    zauberlaterne: `<path d="M50 6 V16" stroke="#3d405b" stroke-width="3"/><path d="M34 16 H66 L60 24 H40 Z" fill="#c9971f" ${OL}/><rect x="34" y="24" width="32" height="48" rx="6" fill="#ffd166" fill-opacity=".85" ${OL}/><circle class="fx-glow" cx="50" cy="48" r="10" fill="#fff3b0"/><path d="M40 30 L44 36 M60 30 L56 36 M42 66 L46 60 M58 66 L54 60" stroke="#c9971f" stroke-width="2"/><path d="M34 72 H66 L62 84 H38 Z" fill="#c9971f" ${OL}/><text class="fx-twinkle" x="14" y="30" font-size="13">⭐</text><text class="fx-twinkle" style="animation-delay:-.8s" x="80" y="44" font-size="11">⭐</text>`,
+    erfinder: `<rect x="12" y="40" width="76" height="50" rx="6" fill="#b07a4a" ${OL}/><g class="fx-spin" style="transform-origin:32px 58px"><circle cx="32" cy="58" r="12" fill="#c9971f" ${OL}/><circle cx="32" cy="58" r="4" fill="#6b4e35"/><path d="M32 44 v-4 M32 72 v4 M18 58 h-4 M46 58 h4" stroke="#c9971f" stroke-width="5"/></g><g class="fx-spin rev" style="transform-origin:58px 66px"><circle cx="58" cy="66" r="9" fill="#9aa5b1" ${OL}/><circle cx="58" cy="66" r="3" fill="#3d405b"/></g><rect x="68" y="18" width="10" height="24" fill="#6c757d" ${OL}/><circle class="fx-smoke" cx="73" cy="12" r="6" fill="#fff" opacity=".8"/><circle class="fx-blink" cx="78" cy="78" r="4" fill="#b5e48c"/><circle class="fx-blink" style="animation-delay:-.5s" cx="68" cy="78" r="4" fill="#e63946"/>`,
+    // Dachboden-Freunde
+    maus: `<ellipse cx="50" cy="72" rx="24" ry="16" fill="#adb5bd" ${OL}/><circle cx="72" cy="60" r="12" fill="#adb5bd" ${OL}/><circle cx="70" cy="48" r="7" fill="#f6b3c8" ${OL}/>${EYE(76, 58, 2.8)}<circle cx="84" cy="63" r="2.6" fill="#ff5fa2"/><path d="M26 74 Q8 70 10 86" stroke="#adb5bd" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    fledermaus: `<path d="M50 50 Q30 30 8 40 Q16 46 14 54 Q24 50 28 58 Q36 50 50 58 Q64 50 72 58 Q76 50 86 54 Q84 46 92 40 Q70 30 50 50 Z" fill="#5a4b7a" ${OL}/><ellipse cx="50" cy="54" rx="10" ry="12" fill="#6d5c91" ${OL}/><path d="M43 44 L44 36 L48 43 M57 44 L56 36 L52 43" fill="#6d5c91" ${OL}/>${EYE(46, 51, 2.6)}${EYE(54, 51, 2.6)}`,
+    katze: `<path d="M70 84 Q94 80 88 56" stroke="#f4a261" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="72" rx="24" ry="18" fill="#f4a261" ${OL}/><circle cx="50" cy="44" r="20" fill="#f4a261" ${OL}/><path d="M33 34 L32 16 L46 28 Z M67 34 L68 16 L54 28 Z" fill="#f4a261" ${OL}/><path d="M42 40 q2 -3 4 0 M54 40 q2 -3 4 0" stroke="#17324a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M47 48 h6 l-3 3 Z" fill="#ff5fa2"/><path d="M36 50 h-12 M36 54 h-10 M64 50 h12 M64 54 h10" stroke="#17324a" stroke-opacity=".5" stroke-width="1.6"/><text class="fx-zzz" x="72" y="24" font-size="14" font-weight="900" fill="#fff">z</text>`,
+    spinne: `<path d="M50 0 V30" stroke="#ced4da" stroke-width="1.6"/><path d="M20 10 L80 60 M80 10 L20 60 M50 4 V66 M14 36 H86" stroke="#ced4da" stroke-width="1" opacity=".7"/><ellipse cx="50" cy="40" rx="9" ry="11" fill="#3d405b" ${OL}/><path d="M42 36 L28 28 M42 42 L26 44 M42 48 L30 58 M58 36 L72 28 M58 42 L74 44 M58 48 L70 58" stroke="#3d405b" stroke-width="2.6" stroke-linecap="round"/>${EYE(47, 38, 2.2)}${EYE(53, 38, 2.2)}`,
+    ingo: `<path d="M18 74 Q14 46 40 40 Q66 32 80 56 Q86 72 72 84 H28 Q18 82 18 74 Z" fill="#7a5230" ${OL}/><path d="M24 56 l-8 -6 M30 46 l-6 -10 M42 40 l-2 -12 M54 40 l4 -12 M66 44 l8 -10 M76 54 l10 -6" stroke="#5a3a20" stroke-width="4" stroke-linecap="round"/><path d="M70 62 Q90 60 92 72 Q86 82 70 80 Z" fill="#e9c79a" ${OL}/>${EYE(78, 66, 3.4)}<circle cx="92" cy="72" r="3.4" fill="#17324a"/><path d="M36 84 v6 M60 84 v6" stroke="#5a3a20" stroke-width="5" stroke-linecap="round"/>`,
+    eichhorn: `<path d="M38 82 Q8 76 14 44 Q20 22 38 32 Q28 50 44 62" fill="#c8662a" ${OL}/><ellipse cx="56" cy="70" rx="16" ry="18" fill="#d9773a" ${OL}/><circle cx="62" cy="44" r="13" fill="#d9773a" ${OL}/><path d="M56 34 L54 22 L62 30 Z M68 32 L72 22 L72 34 Z" fill="#d9773a" ${OL}/>${EYE(66, 42, 3)}<circle cx="75" cy="47" r="2.4" fill="#17324a"/><ellipse cx="58" cy="74" rx="7" ry="9" fill="#f3d2a2"/><circle cx="64" cy="62" r="5" fill="#8a5a33" ${OL}/>`,
+    // Schätze
+    kristall: `<path class="fx-glow2" d="M50 8 L74 34 L62 90 H38 L26 34 Z" fill="#9b5de5" fill-opacity=".85" ${OL}/><path d="M50 8 L50 90 M26 34 H74 M38 90 L50 34 L62 90" stroke="#fff" stroke-width="1.6" opacity=".55" fill="none"/><text class="fx-twinkle" x="78" y="20" font-size="14">✨</text>`,
+    goldlupe: `<circle class="fx-glow2" cx="42" cy="40" r="25" fill="#fff3b0" fill-opacity=".6" stroke="#ffb703" stroke-width="8"/><path d="M60 58 L86 88" stroke="#c9971f" stroke-width="11" stroke-linecap="round"/><path d="M42 26 l3 8 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z" fill="#ffb703"/><text class="fx-twinkle" x="80" y="20" font-size="14">✨</text>`
+  };
+  Object.keys(G_ART).forEach(k => { ART["r_" + k] = G_ART[k]; });
+  // [Name, Art-Schlüssel, Preis, Art (deco/float/swim), Kategorie, Größe, Wirkung beim Antippen]
+  const SHOP_R = [
+    ["Kerze", "kerze", 5, "deco", "gemuet", 64, "glow"], ["Bücherstapel", "buecher", 6, "deco", "gemuet", 76], ["Sitzkissen", "kissen", 6, "deco", "gemuet", 76], ["Umzugskiste", "kiste", 8, "deco", "gemuet", 84],
+    ["Riesenlupe", "lupe", 8, "deco", "gadget", 72, "bounce"], ["Kompass", "kompass", 10, "deco", "gadget", 64, "needle"], ["Lichterkette", "lichterkette", 10, "float", "gemuet", 120, "blink"],
+    ["Taschenlampe", "taschenlampe", 12, "deco", "gadget", 72, "beam"], ["Dachboden-Maus", "maus", 12, "swim", "freunde", 56], ["Lesesessel", "sessel", 14, "deco", "gemuet", 100],
+    ["Globus", "globus", 15, "deco", "gadget", 84, "spin"], ["Spinne Spinnifix", "spinne", 15, "float", "freunde", 64, "bounce"], ["Spieluhr", "spieluhr", 18, "deco", "gadget", 72, "music"], ["Kuckucksuhr", "kuckucksuhr", 18, "deco", "gemuet", 84, "kuckuck"],
+    ["Lavalampe", "lavalampe", 20, "deco", "gadget", 84, "glow"], ["Fledermaus", "fledermaus", 20, "float", "freunde", 76, "bounce"], ["Fernrohr", "fernrohr", 22, "deco", "gadget", 96, "twinkle"],
+    ["Plattenspieler", "plattenspieler", 25, "deco", "gadget", 96, "music"], ["Walkie-Talkie", "walkie", 26, "deco", "gadget", 64, "walkie"], ["Plasmakugel", "plasmakugel", 30, "deco", "gadget", 84, "zap"],
+    ["Katze Minka", "katze", 30, "deco", "freunde", 84, "bounce"], ["Igel Ingo", "ingo", 35, "deco", "freunde", 76, "bounce"], ["Roboter Robbi", "roboter", 35, "swim", "gadget", 84, "wave"],
+    ["Eichhörnchen", "eichhorn", 38, "deco", "freunde", 76, "bounce"], ["Spielzeugeisenbahn", "eisenbahn", 40, "swim", "gadget", 96], ["Schatztruhe", "truhe", 40, "deco", "schatz", 92, "lid"],
+    ["Mini-Drohne", "drohne", 45, "swim", "gadget", 76], ["Geheimtresor", "tresor", 50, "deco", "gadget", 88, "tresor"], ["Zauberlaterne", "zauberlaterne", 60, "deco", "gadget", 88, "glow"],
+    ["Erfindermaschine", "erfinder", 90, "deco", "gadget", 112, "spin"], ["Glitzerkristall", "kristall", 120, "deco", "schatz", 84, "glow"], ["Goldene Detektiv-Lupe", "goldlupe", 180, "deco", "schatz", 92, "bounce"]
+  ].map(([n, src, p, k, c, z, fx]) => ({ id: "r_" + src, n, p, k, c, z, fx, w: "waschbaer" }));
+  const SHOP_CATS_R = [["gadget", "🔧 Coole Gadgets"], ["gemuet", "🕯️ Gemütliches"], ["freunde", "🐭 Dachboden-Freunde"], ["schatz", "💎 Schätze"]];
+  // Antippen auf dem Dachboden: jedes Ding macht etwas
+  function gadgetFx(it, w) {
+    if (!w.fx && w.k !== "swim") return;
+    it.classList.remove("fx-on"); void it.offsetWidth; it.classList.add("fx-on", "fx-" + (w.fx || "bounce"));
+    setTimeout(() => it.classList.remove("fx-on"), 2600);
+    if (w.fx === "music") tone([523, 659, 784, 659, 523, 587, 698], 0.14);
+    else if (w.fx === "kuckuck") { tone([784, 622], 0.22); setTimeout(() => tone([784, 622], 0.22), 650); }
+    else if (w.fx === "walkie") speak("Rosa an Lesedetektiv: Alles klar, over!");
+    else if (w.fx === "zap" || w.fx === "beam" || w.fx === "glow") tone([880, 1175], 0.06);
+    else if (w.fx === "tresor") { tone([440, 554, 659, 880], 0.08); confetti(["🪙", "✨"]); }
+    else if (w.fx === "lid") { tone([392, 523, 659], 0.1); confetti(["💎", "✨", "🪙"]); }
+    else tone([660, 880], 0.05);
+  }
   const SHOP_W = SHOP_E.map(w => Object.assign({}, w, { id: "w_" + w.id, w: "werk" }));
   SHOP_W.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
   const treasureOf = (ch) => TREASURES.find(t => t.ch === (ch.treasureAs || ch.rulesAs || ch.id));
@@ -12482,15 +13305,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   Object.assign(ART, PALAST_ART);
   // Nemo sammelt im Aquarium (S.aqua), Polly im Dschungel (S.jungle), Eddie im Wald (S.wald), Lino in der Savanne (S.savanne). Die Münzen gelten in allen Welten.
-  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O_NEU : W.id === "werk" ? SHOP_W : SHOP;
+  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O_NEU : W.id === "werk" ? SHOP_W : W.id === "waschbaer" ? SHOP_R : SHOP;
   const treasW = () => TREASURES.filter(t => (t.w || "nemo") === W.id);
-  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } return S.aqua; };
+  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } if (w.w === "waschbaer") { if (!Array.isArray(S.dach)) S.dach = []; return S.dach; } return S.aqua; };
   const invW = () => invOf({ w: W.id });
   const MAX_EACH = 5;
   const countOf = (w) => (invOf(w) || []).filter(a => a.id === w.id).length;
   const owned = (w) => countOf(w) > 0;
   const aquaCount = () => shopW().filter(owned).length;
-  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || SHOP_W.find(w => w.id === id) || TREASURES.find(w => w.id === id);
+  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || SHOP_W.find(w => w.id === id) || SHOP_R.find(w => w.id === id) || TREASURES.find(w => w.id === id);
   const maxOf = (w) => w.max || MAX_EACH;
   let newbie = null, editMode = false;
   function renderStat() {
@@ -12527,12 +13350,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "schach") return renderPalast();
     const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), wk = W.id === "werk", inv = invW();
     t.classList.toggle("edit", editMode);
-    t.innerHTML = W.id === "otter" ? `<div class="bach-sky"></div><div class="bach-far"></div><div class="item bgplant" style="left:0%">${artSVG("eiche")}</div><div class="item bgplant" style="right:1%">${artSVG("schilf")}</div><div class="bach-water"><i></i><i class="b"></i></div><div class="ground bachufer"></div>`
+    t.innerHTML = W.id === "waschbaer" ? `<div class="ds-wall"></div><div class="ds-win"><i></i></div><div class="ds-beam l"></div><div class="ds-beam r"></div><div class="ds-web"></div><div class="ground ds-floor"></div>`
+      : W.id === "otter" ? `<div class="bach-sky"></div><div class="bach-far"></div><div class="item bgplant" style="left:0%">${artSVG("eiche")}</div><div class="item bgplant" style="right:1%">${artSVG("schilf")}</div><div class="bach-water"><i></i><i class="b"></i></div><div class="ground bachufer"></div>`
       : sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
       : wk ? `<div class="sun"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("w_tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("w_eiche")}</div><div class="biberteich"></div><div class="ground wald"></div>`
       : eu ? `<div class="moon"></div><div class="stars"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("eiche")}</div><div class="ground wald"></div>` : pol ? `<div class="sun"></div><div class="hills"></div><div class="item bgplant" style="left:1%">${artSVG("palme")}</div><div class="item bgplant" style="right:2%">${artSVG("bananen")}</div><div class="ground"></div>`
       : `<div class="rays"></div><div class="item bgplant" style="left:2%">${artSVG("seegras")}</div><div class="item bgplant" style="right:3%">${artSVG("seegras")}</div><div class="gravel"></div>`;
     for (let i = 0; i < (pol || eu || sa ? 4 : 6); i++) {
+      if (W.id === "waschbaer") { if (i > 4) continue; const b = el("i", "ds-dust"); b.style.left = (12 + i * 17) + "%"; b.style.top = (18 + (i % 3) * 14) + "%"; b.style.animationDelay = (-i * 1.7) + "s"; t.appendChild(b); continue; }
       if (W.id === "otter") { if (i > 3) continue; const b = el("span", "tdrift", i % 2 ? "🍃" : "🌼"); b.style.top = (34 + i * 11) + "%"; b.style.animationDuration = (14 + i * 3) + "s"; b.style.animationDelay = (-i * 4.5) + "s"; t.appendChild(b); continue; }
       if (sa) { const b = el("span", "tleaf", i % 2 ? "🦋" : "🌾"); b.style.left = (10 + i * 22) + "%"; b.style.animationDuration = (8 + i * 1.6) + "s"; b.style.animationDelay = (-i * 2.4) + "s"; t.appendChild(b); continue; }
       if (eu) { const b = el("span", "tleaf", i % 2 ? "🍂" : "🍃"); b.style.left = (12 + i * 22) + "%"; b.style.animationDuration = (8 + i * 1.7) + "s"; b.style.animationDelay = (-i * 2.6) + "s"; t.appendChild(b); const f = el("i", "ffly"); f.style.left = (8 + i * 24) + "%"; f.style.top = (30 + (i % 2) * 22) + "%"; f.style.animationDelay = (-i * 1.1) + "s"; t.appendChild(f); continue; }
@@ -12557,14 +13382,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       }
       it.style.height = w.z + "px"; if (!it.classList.contains("swim")) it.style.width = w.z + "px";
       if (editMode) makeDraggable(it, a, w);
+      else if (W.id === "waschbaer" && w.k !== "swim") { it.classList.add("tapme"); it.addEventListener("click", () => gadgetFx(it, w)); }
       t.appendChild(it);
     });
     if (!editMode) {
-      const nm = el("div", "item swim" + (sa ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
-      nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : pol || eu ? "22%" : W.id === "otter" ? "46%" : "34%";
+      const ds = W.id === "waschbaer", nm = el("div", "item swim" + (sa || ds ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
+      nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : ds ? "66%" : pol || eu ? "22%" : W.id === "otter" ? "46%" : "34%";
       nm.style.animationDelay = nm.firstChild.style.animationDelay = "-3s"; t.appendChild(nm);
     }
-    if (!inv.length) t.appendChild(el("div", "empty", sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
+    if (!inv.length) t.appendChild(el("div", "empty", W.id === "waschbaer" ? "Rosas Dachboden ist noch leer. Kauf im Laden coole Gadgets, Möbel und Freunde! 🛒" : sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
   }
   // Einrichten: Sachen mit dem Finger verschieben
   function makeDraggable(it, a, w) {
@@ -12591,7 +13417,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderShop() {
     const box = $("shop"); box.innerHTML = "";
     box.appendChild(el("div", "shop-title", "🛒 Laden – tippe zweimal zum Kaufen"));
-    (W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
+    (W.id === "waschbaer" ? SHOP_CATS_R : W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
       box.appendChild(el("div", "head s", title));
       const grid = el("div", "shop");
       shopW().filter(w => w.c === cat).forEach(w => {
@@ -12669,8 +13495,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     seaDefs(svg, cfg.pid);
     const rnd = seeded(cfg.seed || 11);
     const free = (x, y, k) => !cfg.nodes.some(n => Math.hypot(n.x - x, n.y - y) < n.r * k);
-    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg";
-    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot ? "" : "wv w" + k }, svg));
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg", ds = W.id === "waschbaer";
+    if (ds) drawDachboden(svg, cfg, rnd, free);
+    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot || ds ? "" : "wv w" + k }, svg));
     if (ot) drawBachland(svg, cfg, rnd, free);
     if (jun) {   // Pollys Dschungel: Farne, Palmen, Blüten und Tiere statt Wellen
       for (let i = 0; i < 44; i++) {
@@ -12753,8 +13580,16 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const g = sv("g", { class: "isl", transform: `translate(${n.x} ${n.y})`, tabindex: "0", role: "button", "aria-label": n.aria || n.label }, svg);
     const r = n.r, P = cfg.pid, U = (id) => `url(#${P}-${id})`;
     const rnd = seeded(i * 37 + (cfg.seed || 1) * 7 + 11), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
-    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg";
-    if (sav || jun || ot) {   // Savanne: rote Erde · Dschungel: Lichtung mit Waldboden · Bach: Lichtung mit Kiesweg – mit Schatten statt Lagune und Strand
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg", ds = W.id === "waschbaer";
+    if (ds) {   // Dachboden: runde Flickenteppiche statt Inseln
+      sv("ellipse", { cy: r * 0.14, rx: r * 1.16, ry: r * 0.84, fill: "rgba(40,20,10,.28)" }, g);
+      if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
+      sv("ellipse", { rx: r * 1.1, ry: r * 0.8, fill: "none", stroke: "#f3dfb6", "stroke-width": r * 0.07, "stroke-dasharray": `${(r * 0.03).toFixed(1)} ${(r * 0.06).toFixed(1)}` }, g);
+      sv("ellipse", { rx: r * 1.03, ry: r * 0.75, fill: "#8c3b3b", stroke: "#5e2525", "stroke-width": 3 }, g);
+      sv("ellipse", { rx: r * 0.9, ry: r * 0.65, fill: n.grass || "#e9c46a", stroke: "#fff6df", "stroke-width": 4, "stroke-dasharray": "12 7" }, g);
+      sv("ellipse", { rx: r * 0.66, ry: r * 0.47, fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": 3 }, g);
+      sv("ellipse", { rx: r * 0.9, ry: r * 0.65, fill: `url(#${P}-shine)` }, g);
+    } else if (sav || jun || ot) {   // Savanne: rote Erde · Dschungel: Lichtung mit Waldboden · Bach: Lichtung mit Kiesweg – mit Schatten statt Lagune und Strand
       sv("ellipse", { cy: r * 0.16, rx: r * 1.18, ry: r * 0.86, fill: jun ? "rgba(4,30,14,.3)" : ot ? "rgba(20,70,30,.22)" : "rgba(110,62,12,.22)" }, g);
       if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
       sv("path", { d: blob(r * 1.02, r * 0.76, r * 0.1, 0.035, 5, ph), fill: jun ? "#6b4a24" : ot ? "#a08552" : "#a8692a" }, g);
@@ -12770,16 +13605,18 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     sv("path", { d: blob(r, r * 0.74, r * 0.1, 0.03, 5, ph), fill: "#cf9d52" }, g);
     sv("path", { d: blob(r, r * 0.74, 0, 0.03, 5, ph), fill: U("sand"), stroke: "#e0b868", "stroke-width": 3, class: "sand" }, g);
     }
-    if (!n.fog) for (let k = 0; k < 3; k++) {
+    if (!n.fog && !ds) for (let k = 0; k < 3; k++) {
       const a = (0.18 + rnd() * 0.64) * Math.PI, q = r * (0.045 + rnd() * 0.035);
       sv("ellipse", { cx: Math.cos(a) * r * 0.87, cy: Math.sin(a) * r * 0.6, rx: q * 1.35, ry: q, fill: U("rock"), stroke: "rgba(60,70,80,.35)", "stroke-width": 1 }, g);
     }
     // Wiese mit Licht und Schatten
     const gp = blob(r * 0.76, r * 0.5, -r * 0.1, 0.06, 6, ph2);
+    if (!ds) {
     sv("path", { d: gp, fill: sav ? "#d9c25a" : (n.grass || "#86cf7d"), stroke: "rgba(20,80,40,.22)", "stroke-width": 3 }, g);
     sv("path", { d: gp, fill: U("shade") }, g);
     sv("path", { d: gp, fill: U("shine") }, g);
-    if (n.draw !== "reef" && n.draw !== "jungle" && n.draw !== "wald" && n.draw !== "savanne" && n.draw !== "bach" && !n.fog) for (let k = 0; k < 4; k++) {
+    }
+    if (!ds && n.draw !== "reef" && n.draw !== "jungle" && n.draw !== "wald" && n.draw !== "savanne" && n.draw !== "bach" && !n.fog) for (let k = 0; k < 4; k++) {
       const a = (k / 4 + rnd() * 0.15) * Math.PI * 2, tx = Math.cos(a) * r * 0.55, ty = -r * 0.1 + Math.sin(a) * r * 0.33, q = r / 90;
       sv("path", { d: `M${tx - 5 * q} ${ty}L${tx - 2 * q} ${ty - 9 * q}M${tx} ${ty}L${tx + q} ${ty - 12 * q}M${tx + 5 * q} ${ty}L${tx + 4 * q} ${ty - 8 * q}`, stroke: "rgba(20,95,45,.5)", "stroke-width": 2.4 * q, "stroke-linecap": "round", fill: "none" }, g);
     }
@@ -13124,6 +13961,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "werk") return renderHomeWerk();
     if (W.id === "otter") return renderHomeOtter();
     if (W.id === "burg") return renderHomeBurg();
+    if (W.id === "waschbaer") return renderHomeWasch();
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Nemo schwimmen?` : S.name ? `Hallo ${S.name}! Wohin soll Nemo schwimmen?` : "Wohin soll Nemo schwimmen?";
     updateFoot(); freiHello();
@@ -13322,6 +14160,52 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     setCoins(false);
   }
   // Karte der Burg: zurück zur Schule und die Burg-Inseln (Neuerburg, Mittelalter)
+  // Rosas Dachboden als Karte: Holzdielen, Mondlicht aus dem Dachfenster, Kram und Bücher zwischen den Teppichen
+  function drawDachboden(svg, cfg, rnd, free) {
+    const g = sv("g", { "aria-hidden": "true" }, svg), W0 = cfg.w, H0 = cfg.h, ph = 66;
+    sv("rect", { x: 0, y: 0, width: W0, height: H0, fill: "#b47c4a" }, g);
+    for (let y = 0, k = 0; y < H0; y += ph, k++) {
+      sv("rect", { x: 0, y, width: W0, height: ph, fill: ["#bf8752", "#b07646", "#c38f5c"][k % 3] }, g);
+      for (let i = 0; i < W0 / 260; i++) { const x = rnd() * W0, yy = y + 16 + rnd() * (ph - 30); sv("path", { d: `M${x.toFixed(0)} ${yy.toFixed(0)} q46 -7 92 0 t92 0`, stroke: "#9a6236", "stroke-width": 2, fill: "none", opacity: 0.45 }, g); }
+      sv("path", { d: `M0 ${y} H${W0}`, stroke: "#7a4a26", "stroke-width": 3, opacity: 0.75 }, g);
+      for (let x = (k % 3) * 120 + rnd() * 80; x < W0; x += 280 + rnd() * 180) {
+        sv("path", { d: `M${x.toFixed(0)} ${y} V${y + ph}`, stroke: "#7a4a26", "stroke-width": 2.4, opacity: 0.6 }, g);
+        sv("circle", { cx: (x + 9).toFixed(0), cy: y + 10, r: 2.6, fill: "#5e3a22" }, g); sv("circle", { cx: (x + 9).toFixed(0), cy: y + ph - 10, r: 2.6, fill: "#5e3a22" }, g);
+      }
+    }
+    const lx = W0 * 0.7;
+    sv("path", { d: `M${lx - 70} 0 L${lx + 70} 0 L${lx + 260} ${H0} L${lx - 140} ${H0} Z`, fill: "rgba(255,244,214,.12)" }, g);
+    sv("path", { d: `M0 0 L${W0} 0 L${W0} 26 L0 26 Z`, fill: "rgba(60,30,12,.35)" }, g);
+    const deco = ["📚", "🕯️", "🧸", "🗝️", "📦", "🧶", "📜", "🕰️", "🎩", "✉️", "🪀", "🔦", "🧩", "🖼️"];
+    for (let i = 0, made = 0; i < 160 && made < (cfg.dsDeco || 12); i++) {
+      const x = 50 + rnd() * (W0 - 100), y = 50 + rnd() * (H0 - 100);
+      if (!free(x, y, 1.9)) continue;
+      const t = sv("text", { x: x.toFixed(0), y: y.toFixed(0), "text-anchor": "middle", "dominant-baseline": "central", "font-size": (26 + rnd() * 12).toFixed(0), opacity: 0.95, transform: `rotate(${(rnd() * 24 - 12).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})` }, g);
+      t.textContent = deco[made % deco.length]; made++;
+    }
+  }
+  // Karte der Waschbärklasse: Schule, Rosas Schatzdachboden, Rosas Lesedetektive
+  function renderHomeWasch() {
+    const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
+    $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Rosa huschen?` : S.name ? `Hallo ${S.name}! Wohin soll Rosa huschen?` : "Wohin soll Rosa huschen?";
+    updateFoot(); freiHello(); show("scrHome");
+    const P = portrait(), LD = CHAPTERS.find(c => c.id === "lesedetektive");
+    const pos = P ? { hof: [170, 1010], dach: [430, 640], ld: [220, 260], w: 600, h: 1180, r0: 104 } : { hof: [160, 430], dach: [480, 220], ld: [880, 380], w: 1120, h: 620, r0: 108 };
+    const D = invOf({ w: "waschbaer" }), canBuy = SHOP_R.some(w => !owned(w) && S.coins >= w.p);
+    const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
+    const nodes = [
+      { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.78, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
+        deco: [[-0.55, -0.26, "🪴", 0.4]], tap: (i) => { S.homeAtR = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
+      { x: pos.dach[0], y: pos.dach[1], r: pos.r0 * 0.9, icon: "🏠", grass: "#c9b6ee", label: "Rosas Schatzdachboden", big: true, subGold: canBuy,
+        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (D.length ? `🔧 ${D.length} ${D.length === 1 ? "Sache" : "Sachen"} auf dem Dachboden` : "Sammle Münzen für coole Gadgets! 🪙"),
+        deco: [[-0.58, -0.26, "🔭", 0.34], [0.6, -0.22, "🕯️", 0.3]], next: canBuy, aria: "Rosas Schatzdachboden mit dem Laden", aqua: true, tap: (i) => { S.homeAtR = i; swimTo(i, renderAqua); } },
+      { x: pos.ld[0], y: pos.ld[1], r: pos.r0, icon: "🔍", grass: "#ffd6a5", label: "Rosas Lesedetektive", big: true, sub: starTotal(LD) ? chapSub(LD) : "✨ Hier geht's los!", subGold: !starTotal(LD), next: !starTotal(LD),
+        deco: [[-0.58, -0.26, "📖", 0.36], [0.6, -0.22, "🗝️", 0.3]], aria: "Lesedetektive: Texte genau lesen und verstehen", ch: LD, tap: (i) => { CH = LD; S.homeAtR = i; save(); swimTo(i, renderMap); } }
+    ];
+    if (FREI) freiLock(nodes);
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""]], at: S.homeAtR == null ? 0 : S.homeAtR, label: "Rosas Dachboden", seed: 31, nemo: 64, wrapBig: true, clouds: 0, dsDeco: P ? 14 : 12 });
+    setCoins(false);
+  }
   function renderHomeBurg() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Willkommen auf der Neuerburg!` : S.name ? `Hallo ${S.name}! Willkommen auf der Neuerburg!` : "Willkommen auf der Neuerburg!";
@@ -13499,11 +14383,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     CH.levels.forEach((lv, li) => {
       const st = dkOf(CH).reduce((a, d) => a + (S.stars[skey(CH, li, d)] || 0), 0);
       nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, iconFont: lv.iconFont, iconScale: lv.iconFont ? 0.7 : undefined, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${dkOf(CH).length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
-        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : eu || W.id === "burg" ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
+        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : W.id === "waschbaer" ? [[0.58, -0.22, ["📚", "🕯️", "🧸", "🗝️", "🧶", "📜", "🔦"][li % 7], 0.34]] : eu || W.id === "burg" ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
         tap: (i) => { S.at = S.at || {}; S.at[CH.id] = i; save(); swimTo(i, () => islandSheet(li)); } });
     });
     nodes.push({ ...lay.pts[n + 1], r: 64 * k, icon: S.bonus[CH.id] ? "👑" : "🎁", grass: "#e9c46a", label: "Schatzinsel", fog: !open, fogIcon: "🔒",
-      sub: open ? (S.bonus[CH.id] ? "Schatz gefunden!" : "Offen!") : `💎 ${pc}/${n}`, deco: [[0.55, -0.25, "🌴", 0.45]], aria: "Schatzinsel",
+      sub: open ? (S.bonus[CH.id] ? "Schatz gefunden!" : "Offen!") : `💎 ${pc}/${n}`, deco: [[0.55, -0.25, W.id === "waschbaer" ? "🧳" : "🌴", 0.45]], aria: "Schatzinsel",
       tap: (i) => { swimTo(i, () => treasureSheet()); } });
     const xs = S.expert[CH.id] || 0;
     if (!CH.noExpert) nodes.push({ ...lay.pts[n + 2], r: 62 * k, icon: "⚓", grass: "#b8c0ff", label: "Experten-Insel", sub: xs ? `⭐ ${xs}/3${xs >= 2 ? " · 🏆" : ""}` : "Für Profis!", subGold: xs >= 2,
@@ -13513,7 +14397,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     else for (let k = 0; k < n + 1; k++) edges.push([k, k + 1, k < n ? (islandDone(CH, k) ? "done" : "") : (S.bonus[CH.id] ? "done" : "")]);
     if (!CH.noExpert) edges.push([n + 1, n + 2, xs >= 2 ? "done" : ""]);
     const at = Math.min((S.at && S.at[CH.id]) || 0, nodes.length - 1);
-    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, zones: lay.zones, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol && !CH.rows ? 4 : 0 });
+    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, zones: lay.zones, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol && !CH.rows && W.id !== "waschbaer" ? 4 : 0 });
     if (CH.rows && P) { const sg = $("chapMap").querySelector("svg.sea"); if (sg) sg.style.maxHeight = "none"; }   // im Hochformat: ganze Breite, nach unten scrollen
     $("certBtn").hidden = !CH.levels.every((_, li) => islandDone(CH, li));
     setCoins(false);
@@ -14494,7 +15378,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <rect x="46.4" y="77" width="3.4" height="5" rx="1" fill="#fff" stroke="#9aa5b4" stroke-width=".8"/><rect x="50.2" y="77" width="3.4" height="5" rx="1" fill="#fff" stroke="#9aa5b4" stroke-width=".8"/>
     <path d="M36 70 L13 65 M36 74 L13 77 M64 70 L87 65 M64 74 L87 77" stroke="#4a5568" stroke-width="1.6" stroke-linecap="round"/>`;
   const mouseSVG = (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 -8 100 108">${MOUSE}</svg>`;
-  const birdArt = (r) => { const a = ART[r.world === "eule" ? "eddie" : r.world === "otter" ? "olli" : r.world === "werk" ? "benno" : "polly"]; return a ? shade3d(a) : ""; };
+  const birdArt = (r) => { const a = ART[r.world === "eule" ? "eddie" : r.world === "otter" ? "olli" : r.world === "werk" ? "benno" : r.world === "waschbaer" ? "rosa" : "polly"]; return a ? shade3d(a) : ""; };
   const critSVG = (r, x, y, w) => r.lynx ? lynxSVG(x, y, w) : mouseSVG(x, y, w);
   // Die Klassen und die Lernwerkstatt. Räume ohne Welt sind angelegt und noch leer.
   const FLOORS = { og: 410, eg: 640, kg: 860 }, FLOOR_NAME = { og: "Obergeschoss", eg: "Erdgeschoss", kg: "Keller" };
@@ -14506,7 +15390,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "loewe", floor: "eg", x: 335, k: .84, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
     { id: "otter", floor: "eg", x: 550, k: .84, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
     { id: "nemo", floor: "eg", x: 765, k: .84, name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
-    { id: "waschbaer", floor: "kg", x: 260, name: "Waschbärklasse", art: "der", emo: "🦝", door: "#b3aed3", line: "#7a73a8" },
+    { id: "waschbaer", floor: "kg", x: 260, name: "Waschbärklasse", art: "der", emo: "🦝", world: "waschbaer", door: "#b3aed3", line: "#7a73a8" },
     { id: "luchs", floor: "kg", x: 630, name: "Luchsklasse", art: "der", lynx: true, door: "#e6bd85", line: "#b88a4a" }
   ];
   // Treppenhaus im Altbau: hoch bei x 1010, runter bei x 1240, Eingang dazwischen
@@ -14551,7 +15435,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         <rect x="${x - 26}" y="${t + 16}" width="52" height="44" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 27}" cy="${t + 82}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>
         ${r.world ? "" : `<g transform="translate(${x - 4} ${t + 96})"><path d="M0 -6 L26 -14" stroke="#8d6346" stroke-width="2"/><rect x="-18" y="-6" width="44" height="26" rx="5" fill="#fff" stroke="#e0a400" stroke-width="2"/><text x="4" y="12" text-anchor="middle" class="soon">bald</text></g>`}
         <g transform="translate(${x + (r.sx || 0)} ${t - 32}) scale(${r.k || 1}) translate(${-x} ${-(t - 32)})"><rect x="${x - 118}" y="${t - 52}" width="236" height="40" rx="20" fill="#fff" stroke="${r.line}" stroke-width="4"/>
-        ${r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
+        ${r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" || r.world === "waschbaer" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
         <text x="${x + (r.name.length >= 12 ? 24 : 18)}" y="${t - 24}" text-anchor="middle" class="signt"${r.name.length >= 12 ? ` textLength="${Math.min(174, r.name.length * 14.3)}" lengthAdjust="spacingAndGlyphs"` : ""}>${r.name}</text></g>`;
       // Bild an der Wand: was in der Klasse gelernt wird (bei den leeren Klassen: das Klassentier)
       const px = r.k ? x + 56 : x + 62, py = t + 22;
@@ -14565,6 +15449,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       else if (r.world === "werk") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#c98a1d" stroke-width="5"/><text x="${px + 62}" y="${py + 36}" text-anchor="middle" style="font-family:NeugierLA,cursive;font-size:30px;font-weight:400;fill:#17324a">Aa Bb</text><text x="${px + 62}" y="${py + 68}" text-anchor="middle" class="board" style="font-size:21px">3 · 4 = 12</text>
         <svg x="${px + 76}" y="${py - 54}" width="52" height="52" viewBox="0 0 100 100">${ART.leo ? shade3d(ART.leo) : ""}</svg>`;
       else if (r.world === "otter") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#2d6a4f" stroke="#8d6346" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="chalk" style="font-size:21px">7 + 3 = 10</text><text x="${px + 62}" y="${py + 63}" text-anchor="middle" class="chalk" style="font-size:21px">10 + 8 = 18</text>
+        <svg x="${px + 70}" y="${py - 56}" width="56" height="56" viewBox="0 0 100 100">${birdArt(r)}</svg>`;
+      else if (r.world === "waschbaer") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#7a73a8" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="board" style="font-size:20px">Lies genau!</text><text x="${px + 62}" y="${py + 66}" text-anchor="middle" class="emo" font-size="26">🔍📖</text>
         <svg x="${px + 70}" y="${py - 56}" width="56" height="56" viewBox="0 0 100 100">${birdArt(r)}</svg>`;
       else if (r.world === "nemo") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#219ebc" stroke-width="5"/><text x="${px + 62}" y="${py + 33}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-die">die</tspan> Katze</text><text x="${px + 62}" y="${py + 62}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-der">der</tspan> Hund</text>
         <text x="${px + 106}" y="${py - 2}" text-anchor="middle" class="emo" font-size="40">🦈</text>` + ["A", "B", "C"].map((c, i) => `<rect x="${px + 2 + i * 26}" y="${py - 30}" width="22" height="24" rx="4" fill="${["#e63946", "#ffb703", "#2a9d8f"][i]}"/><text x="${px + 13 + i * 26}" y="${py - 12}" text-anchor="middle" class="flagt">${c}</text>`).join("");
@@ -14708,7 +15594,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
      Aus jedem Fenster schaut das Klassentier – die Stockwerke selbst sieht man erst, wenn die Klappen aufgehen. */
   const FLAP_TOP = { og: 200, eg: 432, kg: 650 };
   const FDOOR = 869;   // Haupteingang außen: im Neubau ganz rechts, wo früher das schmale Fenster ohne Klassentier war
-  const peek = (r, x, y) => r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" ? `<svg x="${x - 34}" y="${y - 60}" width="68" height="68" viewBox="0 0 100 100">${birdArt(r)}</svg>`
+  const peek = (r, x, y) => r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" || r.world === "waschbaer" ? `<svg x="${x - 34}" y="${y - 60}" width="68" height="68" viewBox="0 0 100 100">${birdArt(r)}</svg>`
     : r.lynx || r.mouse ? critSVG(r, x - 28, y - 54, 56) : `<text x="${x}" y="${y - 8}" text-anchor="middle" class="emo" font-size="44">${r.world === "nemo" ? "🦈" : r.emo}</text>`;
   function win(x, y, w, h, room) {
     let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bfe2f2"/>` + (room ? peek(room, x + w / 2, y + h) : "");
@@ -15123,7 +16009,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const where = r ? `vor der ${r.world === "werk" ? "Lernwerkstatt" : r.world ? "Klasse von " + WORLDS[r.world].hero : r.name}` : Math.abs(hero.x - ST.entry) < 2 ? "am Eingang" : "im Treppenhaus";
     info.textContent = msg || `📍 ${FLOOR_NAME[hero.floor]} · ${where}`;
     info.classList.toggle("warn", !!msg);
-    go.disabled = !r; go.textContent = r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
+    go.disabled = !r; go.textContent = r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world === "waschbaer" ? "die Waschbärklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
     go.classList.toggle("live", !!(r && r.world));
     const st = stopsOf(hero.floor);
     $("mvL").disabled = !st.some(x => x < hero.x - 1); $("mvR").disabled = !st.some(x => x > hero.x + 1) && !(hero.floor === "eg" && Math.abs(hero.x - ST.entry) < 2);
@@ -15163,6 +16049,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const ss = st("schach"); $("wtSchach").textContent = `⭐ ${ss}`; $("wtSchach").hidden = !ss;
     const sl = st("loewe"); $("wtLoewe").textContent = `⭐ ${sl}`; $("wtLoewe").hidden = !sl;
     const sw = st("werk"); $("wtWerk").textContent = `⭐ ${sw}`; $("wtWerk").hidden = !sw; const so = st("otter"); $("wtOtter").textContent = `⭐ ${so}`; $("wtOtter").hidden = !so;
+    const sr = st("waschbaer"); $("wtWasch").textContent = `⭐ ${sr}`; $("wtWasch").hidden = !sr;
     updateFoot(); $("resetBtn2").textContent = $("resetBtn").textContent; $("whoTag2").hidden = $("whoTag").hidden; $("whoTag2").textContent = $("whoTag").textContent;
     setCoins(false); show("scrWorld");
     walking = null; entering = false; if (S.fig == null) { hero = { floor: "eg", x: ST.entry }; inside = false; outX = OUT_X; outY = GROUND; }
@@ -15179,6 +16066,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       : "Da ist unsere Schule: Neugierburg. Oben auf dem Berg steht die Burg Neuerburg. Tippe auf Rein, dann gehen wir hinein!"));
   }
   function enterWorld(id) { setWorld(id); tone(id === "polly" ? [660, 880, 990] : [520, 660], 0.08); if (id === "loewe" && S.homeAtL == null) speak("Hallo! Ich bin Lino, der Löwe. Willkommen in der Löwenklasse! Hier hörst du genau hin und lernst die ersten Buchstaben."); if (id === "werk" && S.homeAtW == null) speak("Hallo! Ich bin Benno, der Biber. Willkommen in der Lernwerkstatt! Hier trainierst du die Schreibschrift und das Einmaleins.");
+    if (id === "waschbaer" && S.homeAtR == null) speak("Hallo! Ich bin Rosa, die Waschbärin. Willkommen in der Waschbärklasse! Hier werden wir zu Lesedetektiven.");
     if (id === "otter" && S.homeAtO == null) speak("Hallo! Ich bin Olli, der Otter. Willkommen in der Otterklasse! Hier entdeckst du die Zahlen bis 20.");
     if (id === "burg" && S.homeAtB == null) speak("Krah! Ich bin Rudi, der Burgrabe. Willkommen auf der Neuerburg! Hier lernst du unsere echte Burg und das Mittelalter kennen.");
     if (id === "schach" && S.homeAtS == null) speak("Willkommen in der Schachschule! Ich bin Hopsi, das Schachpferd."); renderHome(); }
@@ -15280,7 +16168,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   $("goPolly").addEventListener("click", () => goRoom("polly"));
   $("goEule").addEventListener("click", () => goRoom("eule"));
   $("goLoewe").addEventListener("click", () => goRoom("loewe"));
-  $("goWerk").addEventListener("click", () => goRoom("werk")); $("goOtter").addEventListener("click", () => goRoom("otter"));
+  $("goWerk").addEventListener("click", () => goRoom("werk")); $("goOtter").addEventListener("click", () => goRoom("otter")); $("goWasch").addEventListener("click", () => goRoom("waschbaer"));
   $("goSchach").addEventListener("click", () => goChess());
   $("goBurgBtn").addEventListener("click", () => { if (inside) { goOut(); setTimeout(goBurg, reducedMotion() ? 0 : 1000); } else goBurg(); });
   $("goOutBtn").addEventListener("click", () => leaveSchool());
