@@ -949,6 +949,74 @@ body.wasch .tank { background: #3a2618; }
 .tank .ds-eyes { position: absolute; left: 4%; bottom: 25%; display: flex; gap: 10px; animation: dsBlink 6s steps(1, end) infinite; pointer-events: none; }
 .tank .ds-eyes i { width: 9px; height: 6px; border-radius: 50%; background: #ffe066; box-shadow: 0 0 8px #ffe066; }
 .tank .item svg { filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+/* Mausklasse: unter der Erde, Milas Mauseloch */
+body.maus .sky { display: block; }
+body.maus .rays, body.maus #bubbles, body.maus .sky .fe, body.maus .sky .cl { display: none; }
+body.maus { --deep: #3b2a1c; --sea: #7a5536; --shallow: #e9c995; --shadow: rgba(40, 22, 8, 0.38);
+  background: #6e4c30; background-image: linear-gradient(180deg, #a7d38a 0%, #7fb36a 7%, #8a6542 7.6%, #7a5536 30%, #5f4129 65%, #3e2a1a 100%); background-attachment: fixed; }
+body.maus .sky::before { content: ""; position: absolute; left: 0; right: 0; top: 6vh; height: 14vh; opacity: .55; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120'><g fill='none' stroke='%23c49a69' stroke-width='4' stroke-linecap='round'><path d='M40 0 q-10 40 6 70 q8 20 -4 44'/><path d='M180 0 q14 30 -2 60'/><path d='M330 0 q-8 50 10 80 q6 14 -6 30'/><path d='M480 0 q12 36 -4 70'/></g></svg>") repeat-x left top / auto 100%; }
+body.maus #scrPlay .stage { background: rgba(255, 248, 235, .2); }
+body.maus .taskrow .task { background: rgba(60, 36, 18, .6); }
+body.maus svg.sea .route { stroke: rgba(60, 36, 18, .65); }
+body.maus svg.sea .route.done { stroke: #ffd166; }
+body.maus svg.sea .route.faint { stroke: rgba(60, 36, 18, .3); }
+body.maus .tank { background: #3e2a1a; border-color: #f3e3c3; outline-color: #c49a69; box-shadow: 0 12px 30px var(--shadow), inset 0 0 60px rgba(20, 8, 0, .5); }
+body.maus .aqua-card { background: linear-gradient(180deg, #c49a69, #6e4c30); }
+.qroom.maus-r { background: linear-gradient(160deg, #f1f3f5, #c3cad1 60%, #8a939c); --edge: #5c6670; }
+.tank .mh-out { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, #5a3d26 0 6px, transparent 7px) 0 0/60px 50px, radial-gradient(circle at 70% 70%, #4b3220 0 5px, transparent 6px) 0 0/80px 64px, #3e2a1a; }
+.tank .mh-room { position: absolute; left: 4%; right: 4%; top: 6%; bottom: 0; border-radius: 48% 48% 0 0 / 38% 38% 0 0; background: #f3e2c3; box-shadow: inset 0 0 0 10px #c49a69, inset 0 0 60px rgba(120, 70, 20, .35); overflow: hidden; }
+.tank .mh-paper { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(196, 154, 105, .25) 0 2px, transparent 2px 46px), radial-gradient(circle at 50% 50%, rgba(255, 210, 150, .35) 0 3px, transparent 4px) 0 0/46px 46px; }
+.tank .mh-hole { position: absolute; top: 18%; left: 50%; width: 78px; height: 90px; margin-left: -39px; border-radius: 50% 50% 8px 8px; background: radial-gradient(circle at 50% 70%, #fff3c4, #ffd166 40%, #c98a1d 100%); box-shadow: 0 0 0 7px #8a5a33, 0 0 40px rgba(255, 209, 102, .6); }
+.tank .mh-lamp { position: absolute; top: 6%; left: 22%; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 220, 140, .45), transparent 70%); pointer-events: none; }
+.tank .ground.mh-floor { height: 20%; background: repeating-linear-gradient(90deg, #e9c46a 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, #e9c46a 0 2px, transparent 2px 6px) 0 0 / 100% 30% no-repeat, #f4d58d; border-top: 6px solid #c98a1d; }
+.tank .mh-dust { background: rgba(255, 230, 160, .8); }
+/* Mausklasse: Aufgaben */
+.mw-q { max-width: 760px; margin: 0 auto 12px; font-size: clamp(18px, 2.6vw, 24px); }
+.mw-sent { width: 100%; max-width: 860px; box-sizing: border-box; margin: 0 auto 14px; background: #fffdf6; border-radius: 22px; padding: 16px; box-shadow: 0 6px 0 #e3d6b8; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.mw-w { font: inherit; font-size: clamp(19px, 2.8vw, 27px); font-weight: 800; background: #fff; color: var(--ink); border-radius: 12px; padding: 4px 10px; border: 2px solid #eadfca; box-shadow: 0 3px 0 var(--sand-edge); cursor: pointer; }
+.mw-w.on { background: #dbeafe; border-color: #3a86ff; box-shadow: 0 3px 0 #1d4ed8; }
+.mw-w.ok { background: #d9f5df; border-color: var(--good); }
+.mw-w.x { background: #ffd6d6; border-color: #e63946; }
+.mw-p { font-size: clamp(19px, 2.8vw, 27px); font-weight: 800; color: var(--ink); margin-left: -6px; }
+.mw-gk { font-size: clamp(17px, 2.4vw, 22px); }
+.mw-mz { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 4px auto 14px; }
+.mw-ez { background: #fffdf6; border-radius: 18px; padding: 10px 16px; font-size: clamp(19px, 2.8vw, 26px); color: var(--ink); box-shadow: 0 5px 0 #e3d6b8; }
+.mw-suf { background: #ede4ff; box-shadow: 0 5px 0 #c9b6f2; font-weight: 900; }
+.mw-arrow { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 var(--deep); }
+.mr-card { width: 100%; max-width: 860px; box-sizing: border-box; margin: 0 auto 14px; background: #fffdf6; border-radius: 22px; padding: 18px 20px; box-shadow: 0 6px 0 #e3d6b8; color: var(--ink); font-size: clamp(20px, 3vw, 30px); font-weight: 800; line-height: 1.7; text-align: center; }
+.mr-card small { font-size: .6em; color: #8a6d3b; }
+.mr-gap { display: inline-block; min-width: .9em; height: 1.2em; vertical-align: -0.15em; border-bottom: 4px solid #c9b88f; margin: 0 2px; text-align: center; color: #1d4ed8; }
+.mr-gap.act { border-color: #3a86ff; background: #e3eeff; border-radius: 6px 6px 0 0; animation: ldPulse 1.2s ease-in-out infinite; }
+.mr-gap.ok { border-color: var(--good); color: #145c2c; } .mr-gap.empty { border-color: #b6e2c0; min-width: .5em; } .mr-gap.no { background: #ffd6d6; }
+.mr-pal { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px; }
+.mr-sign { min-width: 64px; height: 64px; border-radius: 16px; background: #fff; font-size: 34px; font-weight: 900; color: var(--ink); box-shadow: 0 5px 0 var(--sand-edge); cursor: pointer; font-family: Georgia, serif; }
+.mr-sign.none { font-size: 16px; font-family: inherit; padding: 0 12px; }
+.mr-tip { text-align: center; color: #fff; font-weight: 800; font-size: 18px; text-shadow: 0 2px 0 var(--deep); }
+.mr-tip b { font-family: Georgia, serif; font-size: 1.3em; color: #ffd166; }
+.mr-segs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mr-seg { font: inherit; font-size: clamp(19px, 2.6vw, 26px); font-weight: 800; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 14px; border: 2px solid #eadfca; box-shadow: 0 4px 0 var(--sand-edge); cursor: pointer; }
+.mr-seg.ok { background: #d9f5df; border-color: var(--good); }
+.mr-opt { font-size: clamp(16px, 2.2vw, 21px); text-align: left; }
+.ml-sorte .ld-p { white-space: pre-line; }
+.ml-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: clamp(15px, 2vw, 19px); }
+.ml-table th { background: #3a86ff; color: #fff; padding: 6px 8px; text-align: left; }
+.ml-table td { padding: 6px 8px; border-bottom: 2px solid #eee3cc; }
+.ml-table tr:nth-child(odd) td { background: #fbf6ea; }
+.ml-bars { display: flex; align-items: flex-end; gap: 12px; height: 220px; padding: 10px 6px 0; border-bottom: 3px solid #8a6d3b; }
+.ml-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.ml-bar i { display: block; width: 70%; background: linear-gradient(#5fa8ff, #3a86ff); border-radius: 8px 8px 0 0; }
+.ml-bv { font-weight: 900; color: var(--ink); }
+.ml-bn { position: absolute; bottom: -26px; font-weight: 800; font-size: 14px; color: var(--ink); white-space: nowrap; }
+.ml-tab .ml-bars { margin-bottom: 30px; }
+.ml-abs { width: 100%; max-width: 860px; box-sizing: border-box; margin: 0 auto 10px; background: #fffdf6; border-radius: 22px; padding: 12px 16px; box-shadow: 0 6px 0 #e3d6b8; color: var(--ink); }
+.ml-ab { border-left: 5px solid #e3d6b8; padding: 4px 12px; margin: 8px 0; border-radius: 8px; }
+.ml-ab.act { border-color: #3a86ff; background: #eef4ff; }
+.ml-ab.ok { border-color: var(--good); }
+.ml-ab p { margin: 2px 0; font-size: clamp(16px, 2.1vw, 19px); font-weight: 600; line-height: 1.55; }
+.ml-abh { font-weight: 900; color: #1d4ed8; font-size: clamp(16px, 2.1vw, 19px); }
+.ml-ab.ok .ml-abh { color: #145c2c; }
+.ml-absq { width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.ml-redew { font-style: italic; }
 .figs .fig-info { grid-column: 1 / -1; margin: 0 0 4px; text-align: center; font-weight: 800; color: var(--ink); font-size: clamp(14px, 2vw, 17px); }
 .figopt.locked { position: relative; background: #eef0f3; box-shadow: 0 5px 0 #c9ced6; cursor: default; }
 .figopt.locked .fo-pic { filter: grayscale(1) brightness(1.15) opacity(.45); }
@@ -1813,7 +1881,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <button class="padgo" id="mvIn">🚪 Rein!</button>
       <button class="padb" id="mvD" aria-label="Treppe runter">▼</button><button class="padb" id="mvR" aria-label="Nach rechts">▶</button>
     </div>
-    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom wasch-r" id="goWasch"><span aria-hidden="true">🦝</span> Waschbärklasse <span class="wt" id="wtWasch"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
+    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom wasch-r" id="goWasch"><span aria-hidden="true">🦝</span> Waschbärklasse <span class="wt" id="wtWasch"></span></button><button class="qroom maus-r" id="goMaus"><span aria-hidden="true">🐭</span> Mausklasse <span class="wt" id="wtMaus"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
   </section>
 
   <!-- HOME -->
@@ -1821,7 +1889,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.20 · Lesedetektive erweitert, Schach: Sonderzüge und Rätselturm</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.21 · Mausklasse: Wort-Werkstatt, Lese-Labor, Wörtliche Rede</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -2171,7 +2239,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       shopTitle: "🦦 Ollis Bach", chest: "Ollis Schatzkiste", start: "🪨", art: "olli", klasse: "die Otterklasse", conf: ["🦦", "⭐", "✨", "💧", "🐟", "🎉"], buyConf: ["💧", "✨", "⭐"] },
     // Waschbärklasse (3. Klasse, Deutsch): Leseverständnis mit Rosa, der Waschbärin; Belohnung: Rosas Schatzdachboden mit Gadgets
     waschbaer: { id: "waschbaer", name: "Rosas Leseclub", room: "Waschbärklasse", hero: "Rosa", emo: "🦝", goes: "huscht", go: "huschen", place: "Dachboden", inPlace: "auf deinem Dachboden", forPlace: "für deinen Dachboden",
-      shopTitle: "🦝 Rosas Schatzdachboden", chest: "Rosas Schatztruhe", start: "🔍", art: "rosa", klasse: "die Waschbärklasse", conf: ["🦝", "🔍", "⭐", "✨", "📖", "🎉"], buyConf: ["✨", "⭐", "🔧"] }
+      shopTitle: "🦝 Rosas Schatzdachboden", chest: "Rosas Schatztruhe", start: "🔍", art: "rosa", klasse: "die Waschbärklasse", conf: ["🦝", "🔍", "⭐", "✨", "📖", "🎉"], buyConf: ["✨", "⭐", "🔧"] },
+    // Mausklasse (4. Klasse, Deutsch): Wortarten, Lesen, wörtliche Rede mit Mila, der Maus; Belohnung: Milas Mauseloch
+    maus: { id: "maus", name: "Milas Wortwelt", room: "Mausklasse", hero: "Mila", emo: "🐭", goes: "flitzt", go: "flitzen", place: "Mauseloch", inPlace: "in deinem Mauseloch", forPlace: "für dein Mauseloch",
+      shopTitle: "🐭 Milas Mauseloch", chest: "Milas Käsetruhe", start: "🧀", art: "mila", klasse: "die Mausklasse", conf: ["🐭", "🧀", "⭐", "✨", "📚", "🎉"], buyConf: ["🧀", "✨", "⭐"] }
   };
   const savW = () => W.id === "loewe";
   let W = WORLDS.nemo;
@@ -2188,13 +2259,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       btn: (n, pr) => pr ? "🥜 Nochmal knacken" : `🥜 ${n === 1 ? "Nuss" : "Nüsse"} knacken`,
       allTitle: "Alle Nüsse geknackt!", part: (p, n) => `${p} von ${n} Nüssen sind geknackt.`, retry: "Knack die harten Nüsse und versuch es nochmal!" }
   };
-  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo; SHELL.burg = SHELL.polly; SHELL.waschbaer = SHELL.polly;
+  SHELL.eule = SHELL.polly; SHELL.schach = SHELL.polly; SHELL.loewe = SHELL.polly; SHELL.werk = SHELL.polly; SHELL.otter = SHELL.nemo; SHELL.burg = SHELL.polly; SHELL.waschbaer = SHELL.polly; SHELL.maus = SHELL.polly;
   const SH = () => SHELL[W.id];
   const isBird = () => W.id !== "nemo";
   const birdHTML = (sz) => `<span class="pi" style="width:${sz};height:${sz}">${artSVG(W.art || "polly")}</span>`;
   function setWorld(id) {
     W = WORLDS[id] || WORLDS.nemo;
-    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("wasch", W.id === "waschbaer"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter" || W.id === "burg"); document.body.classList.toggle("burg", W.id === "burg"); document.body.classList.toggle("werk", W.id === "werk");
+    document.body.classList.toggle("polly", isPolly()); document.body.classList.toggle("eule", W.id === "eule"); document.body.classList.toggle("wasch", W.id === "waschbaer"); document.body.classList.toggle("maus", W.id === "maus"); document.body.classList.toggle("schach", W.id === "schach"); document.body.classList.toggle("loewe", savW()); document.body.classList.toggle("otter", W.id === "otter" || W.id === "burg"); document.body.classList.toggle("burg", W.id === "burg"); document.body.classList.toggle("werk", W.id === "werk");
     document.querySelectorAll(".mascot").forEach(m => { m.innerHTML = isBird() ? birdHTML("1.05em") : W.emo; m.classList.toggle("polly-m", isBird()); });
     $("homeTitle").textContent = W.room; $("aquaTitle").textContent = W.shopTitle;
     $("mapHint").textContent = `Tippe auf eine Insel – ${W.hero} ${W.goes} hin!`;
@@ -10049,7 +10120,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const qs = [];
     tx.wf.forEach(q => qs.push({ q: q.q, a: q.a, w: q.w, ev: q.ev, typ: "wf" }));
     (tx.zw || []).forEach(q => qs.push({ q: q.q, a: q.a, w: q.w.concat(["Das steht nicht im Text."]), ev: q.ev, typ: "zw" }));
-    (LD_WB[tx.id] || []).forEach(([wd, a, w]) => qs.push({ q: `Was bedeutet „${wd}“ im Text?`, a, w: w.concat(["Das weiß niemand."]), typ: "wb", wd }));
+    (tx.wb || LD_WB[tx.id] || []).forEach(([wd, a, w]) => qs.push({ q: `Was bedeutet „${wd}“ im Text?`, a, w: w.concat(["Das weiß niemand."]), typ: "wb", wd }));
     qs.push({ q: "Welche Überschrift passt am besten?", a: tx.ti.a, w: tx.ti.w.concat(["Ein ganz normaler Tag"]), typ: "ti" });
     const st = tx.st.filter(z => z[1] === "j"), sn = tx.st.filter(z => z[1] !== "j");
     if (st.length && sn.length >= 2) qs.push({ q: "Welche Aussage stimmt?", a: st[0][0], w: sn.slice(0, 3).map(z => z[0]), ev: st[0][2], typ: "st" });
@@ -10157,7 +10228,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         (o) => { if (v === "x") return "Suche im Text: Steht das wirklich irgendwo? Wenn nicht, kann man es nicht wissen."; ldShowEv(spans, ev); return o.k === "x" ? "Doch, darüber steht etwas im Text! Lies den markierten Satz." : "Lies den markierten Satz noch einmal genau!"; }, "ld-st");
       L.speakNow = () => speak("Stimmt das? " + aus);
     } else if (x.kind === "ldof" || x.kind === "ldbe" || x.kind === "ldsof") {
-      const tx = x.sx ? { t: x.sx.t, ic: x.sx.ic, s: x.sx.s.slice(0, ldSachN(d)) } : x.tx, o = x.kind === "ldbe" ? x.tx.be : x.kind === "ldsof" ? x.sx.of : x.q;
+      const tx = x.sx ? { t: x.sx.t, ic: x.sx.ic, s: x.sx.s.slice(0, x.sx.all ? 99 : ldSachN(d)) } : x.tx, o = x.kind === "ldbe" ? x.tx.be : x.kind === "ldsof" ? x.sx.of : x.q;
       const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, tx, tx.s, d, x.sx ? "sach" : "");
       task(x.kind === "ldbe" ? "💬 Begründe deine Meinung mit „weil“!" : "✏️ Beantworte die Frage in einem Satz!");
       ldQ(right, o.q); ldOpen(right, spans, o, x.kind === "ldbe");
@@ -10214,7 +10285,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       show(); L.sagWho = () => x.dl.b[k] && x.dl.b[k][1]; L.sagFig = (f) => [...figs.children].find(b => b.textContent.includes(LD_FIG[f][1]));
       L.speakNow = () => speak("Wer sagt das?");
     } else if (x.kind === "ldsb") {
-      const n = ldSachN(d), sx = x.sx, fields = sx.sb.filter(f => ldEvs(f.ev).every(k => k < n)).slice(0, d === "leicht" ? 2 : d === "mittel" ? 3 : 4);
+      const sx = x.sx, n = sx.all ? sx.s.length : ldSachN(d), fields = sx.sb.filter(f => ldEvs(f.ev).every(k => k < n)).slice(0, d === "leicht" ? 2 : d === "mittel" ? 3 : 4);
       const { left, right } = ldLayout(stage), { spans } = ldTextCard(left, { t: sx.t, ic: sx.ic }, sx.s.slice(0, n), d, "sach");
       task("🗂️ Sachtext-Spürnase: Fülle den Steckbrief aus!");
       const tab = el("div", "ld-sb"); tab.appendChild(el("div", "ld-sb-h", `${sx.ic} Steckbrief: ${sx.t.replace(/^(Der|Die|Das) /, "")}`)); right.appendChild(tab);
@@ -10317,6 +10388,569 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     ldLevel("sach", "Sachtext-Spürnase", "🗂️", "#e0a400", ["Kurze Sachtexte über Tiere: Fülle den Steckbrief aus. Wer bin ich?", "Längere Sachtexte: Steckbrief, Rätsel und eine eigene Antwort.", "Ganze Sachtexte – suche genau!"], "Waschbären fressen … → <b>Obst, Nüsse, Würmer</b>"),
     ldLevel("anleitung", "Anleitungen lesen", "📋", "#2b9348", ["Obstsalat, Kresse, Lesezeichen: Was brauchst du? In welcher Reihenfolge?", "Längere Anleitungen ordnen und verstehen.", "Alle Schritte genau lesen und richtig ordnen."], "1. Waschen → 2. Schneiden → 3. Mischen")
   ];
+  /* ======================= Mausklasse (Klasse 4): Wort-Werkstatt =======================
+     Wiederholung der Wortarten mit den Proben (Artikel-, Personen-, Steigerungsprobe), Groß- und Kleinschreibung bei Nominalisierungen,
+     Mehrzahlbildung (auch Umlaut, -nisse, Fremdwörter) und Wortbausteine -nis, -tum, -schaft (schwer: dazu -heit, -keit, -ung). */
+  const MW_ART = { N: ["Nomen", "🟦", "Artikelprobe: Passt der, die oder das davor? Nomen schreibt man groß."], V: ["Verben", "🟥", "Personenprobe: ich …, du …, er … – Verben verändern sich."], J: ["Adjektive", "🟩", "Steigerungsprobe: groß – größer – am größten. Adjektive sagen, wie etwas ist."],
+    A: ["Begleiter (Artikel)", "🟨", "Begleiter stehen vor einem Nomen: der, die, das, ein, eine, mein, sein …"], P: ["Pronomen", "🟪", "Pronomen stehen für ein Nomen: ich, du, er, sie, es, wir, ihr, sich …"], R: ["Präpositionen", "🟧", "Präpositionen zeigen, wo oder wann etwas ist: auf, unter, mit, nach, im, am …"] };
+  const MW_SATZ = ["Die/A neugierige/J Maus/N entdeckt/V im/R Keller/N einen/A alten/J Koffer/N .", "Wir/P lesen/V heute/X eine/A spannende/J Geschichte/N über/R mutige/J Ritter/N .",
+    "Nach/R der/A Schule/N spielt/V Lukas/N mit/R seinem/A kleinen/J Bruder/N Fußball/N .", "Der/A Wind/N weht/V stark/J , deshalb/X schließen/V wir/P die/A Fenster/N .",
+    "Am/R Abend/N leuchten/V die/A Sterne/N hell/J am/R dunklen/J Himmel/N .", "Sie/P schreibt/V ihrer/A Freundin/N einen/A langen/J Brief/N .", "Das/A schnelle/J Pferd/N springt/V über/R den/A hohen/J Zaun/N .",
+    "Beim/R Lesen/N vergisst/V Mila/N oft/X die/A Zeit/N .", "Ihr/P malt/V bunte/J Bilder/N für/R das/A Klassenzimmer/N .", "Unter/R dem/A alten/J Baum/N liegt/V ein/A goldener/J Schlüssel/N .",
+    "Er/P rennt/V schneller/J als/X sein/A Freund/N .", "Die/A Kinder/N bauen/V im/R Garten/N ein/A großes/J Zelt/N .", "Morgen/X fahren/V wir/P mit/R dem/A Zug/N nach/R Berlin/N .",
+    "Das/A Lachen/N der/A Kinder/N klingt/V fröhlich/J .", "Vorsichtig/J klettert/V die/A Katze/N auf/R das/A Dach/N .", "Opa/N erzählt/V uns/P eine/A lustige/J Geschichte/N .",
+    "Im/R Herbst/N sammeln/V die/A Eichhörnchen/N viele/X Nüsse/N .", "Du/P trinkst/V warmen/J Kakao/N aus/R einer/A roten/J Tasse/N .", "Mila/N putzt/V ihre/A runde/J Brille/N .", "Die/A Kinder/N lachen/V laut/J ."];
+  const mwParse = (s) => s.split(" ").map(w => { const [t, k] = w.split("/"); return { t, k: k || "-" }; });
+  // Groß oder klein? {groß|klein} – a = Index der richtigen Schreibung, w = Erklärung
+  const MW_GK = [
+    { s: "Der Hund {Läuft|läuft} über die Wiese.", a: 1, w: "„läuft“ ist hier ein Verb: Der Hund läuft. → klein", lv: 1 }, { s: "Das {Laufen|laufen} macht mir Spaß.", a: 0, w: "„das“ ist ein Signalwort: das Laufen → Nomen, groß", lv: 1 },
+    { s: "Mila liest ein {Spannendes|spannendes} Buch.", a: 1, w: "„spannendes“ sagt, wie das Buch ist → Adjektiv, klein", lv: 1 }, { s: "Wir {Schwimmen|schwimmen} im See.", a: 1, w: "wir schwimmen → Verb, klein", lv: 1 },
+    { s: "Das {Singen|singen} der Vögel weckt mich auf.", a: 0, w: "das Singen → Signalwort „das“, groß", lv: 1 }, { s: "Am Morgen ist es noch {Kalt|kalt}.", a: 1, w: "Wie ist es? kalt → Adjektiv, klein", lv: 1 },
+    { s: "Beim {Malen|malen} bin ich ganz ruhig.", a: 0, w: "„beim“ (bei dem) ist ein Signalwort → das Malen, groß", lv: 2 }, { s: "Zum {Lesen|lesen} brauche ich Ruhe.", a: 0, w: "„zum“ (zu dem) ist ein Signalwort → groß", lv: 2 },
+    { s: "Ich höre gern beim {Kochen|kochen} Musik.", a: 0, w: "„beim“ → das Kochen, groß", lv: 2 }, { s: "Kannst du mir beim Aufräumen {Helfen|helfen}?", a: 1, w: "„helfen“ ist das Verb im Satz – ohne Signalwort davor → klein", lv: 2 },
+    { s: "Vom vielen {Rennen|rennen} bin ich müde.", a: 0, w: "„vom vielen“ → das Rennen, groß", lv: 2 }, { s: "Das {Schreiben|schreiben} mit dem Füller übe ich jeden Tag.", a: 0, w: "das Schreiben → Nomen, groß", lv: 2 },
+    { s: "Ich wünsche dir alles {Gute|gute}!", a: 0, w: "„alles“ + Adjektiv → wird zum Nomen: alles Gute, groß", lv: 3 }, { s: "Im Zoo haben wir etwas {Lustiges|lustiges} gesehen.", a: 0, w: "„etwas“ + Adjektiv → etwas Lustiges, groß", lv: 3 },
+    { s: "In der Zeitung steht nichts {Neues|neues}.", a: 0, w: "„nichts“ + Adjektiv → nichts Neues, groß", lv: 3 }, { s: "Der Kuchen schmeckt am {Besten|besten}.", a: 1, w: "„am besten“ ist eine Steigerung (gut – besser – am besten) → klein", lv: 3 },
+    { s: "Wir treffen uns am {Abend|abend} am Spielplatz.", a: 0, w: "„am Abend“: Abend ist ein Nomen (der Abend) → groß", lv: 3 }, { s: "Ich gehe {Abends|abends} gern spazieren.", a: 1, w: "„abends“ mit -s am Ende sagt, wann – es ist kein Nomen → klein", lv: 3 },
+    { s: "Mila hat viel {Schönes|schönes} erlebt.", a: 0, w: "„viel“ + Adjektiv → viel Schönes, groß", lv: 3 }, { s: "Das {Ergebnis|ergebnis} der Klassenarbeit war gut.", a: 0, w: "Wörter mit -nis sind Nomen → groß", lv: 2 }
+  ];
+  // Mehrzahl: [Einzahl, Mehrzahl, Stufe]
+  const MW_MZ = [["der Hund", "die Hunde", 1], ["das Kind", "die Kinder", 1], ["die Blume", "die Blumen", 1], ["das Auto", "die Autos", 1], ["der Lehrer", "die Lehrer", 1], ["der Apfel", "die Äpfel", 1], ["das Haus", "die Häuser", 1], ["der Baum", "die Bäume", 1],
+    ["das Buch", "die Bücher", 1], ["die Maus", "die Mäuse", 1], ["der Vogel", "die Vögel", 1], ["der Stuhl", "die Stühle", 1], ["die Hand", "die Hände", 1], ["das Fenster", "die Fenster", 1],
+    ["das Zeugnis", "die Zeugnisse", 2], ["das Ergebnis", "die Ergebnisse", 2], ["der Bus", "die Busse", 2], ["der Fuchs", "die Füchse", 2], ["die Nuss", "die Nüsse", 2], ["das Schloss", "die Schlösser", 2], ["der Fluss", "die Flüsse", 2],
+    ["das Baby", "die Babys", 2], ["die Kamera", "die Kameras", 2], ["der Wurm", "die Würmer", 2], ["die Mutter", "die Mütter", 2], ["der Bruder", "die Brüder", 2], ["die Tochter", "die Töchter", 2], ["das Rad", "die Räder", 2],
+    ["der Globus", "die Globen", 3], ["das Museum", "die Museen", 3], ["der Kaktus", "die Kakteen", 3], ["das Lexikon", "die Lexika", 3], ["das Thema", "die Themen", 3], ["das Geheimnis", "die Geheimnisse", 3], ["das Hindernis", "die Hindernisse", 3], ["der Atlas", "die Atlanten", 3], ["das Datum", "die Daten", 3]];
+  const MW_NUR = [{ q: "Welches Wort gibt es <b>nur in der Mehrzahl</b>?", a: "die Ferien", w: ["die Ferie", "der Urlaub", "die Reise"] }, { q: "Welches Wort gibt es <b>nur in der Mehrzahl</b>?", a: "die Eltern", w: ["der Vater", "die Mutter", "das Kind"] },
+    { q: "Welches Wort gibt es <b>nur in der Mehrzahl</b>?", a: "die Leute", w: ["der Mensch", "die Frau", "das Volk"] }, { q: "Welches Wort hat <b>keine Mehrzahl</b>?", a: "die Milch", w: ["die Tasse", "der Becher", "die Flasche"] },
+    { q: "Welches Wort hat <b>keine Mehrzahl</b>?", a: "das Glück", w: ["das Geschenk", "der Wunsch", "das Spiel"] }, { q: "Welches Wort hat <b>keine Mehrzahl</b>?", a: "der Hunger", w: ["der Apfel", "der Teller", "der Löffel"] }];
+  const mwUml = (w) => w.replace(/au/, "äu").replace(/a(?!u)/, "ä").replace(/o/, "ö").replace(/u/, "ü");
+  function mwPluralWrong(sg, pl) {
+    const n = sg.split(" ")[1], c = new Set([n + "e", n + "en", n + "s", n + "er", mwUml(n) + "e", mwUml(n) + "er", n, n + "n"].map(x => "die " + x));
+    if (/nis$/.test(n)) ["die " + n + "e", "die " + n + "en", "die " + n + "s"].forEach(x => c.add(x));
+    if (n.length > 4 && /(us|um|a|on)$/.test(n)) ["die " + n + "se", "die " + n + "s", "die " + n.replace(/(us|um|a|on)$/, "en")].forEach(x => c.add(x));
+    c.delete(pl); c.delete("die Busen"); return shuffle([...c]).slice(0, 3);
+  }
+  // Wortbausteine: [Grundwort, Nomen, Baustein, Stufe]
+  const MW_BS = [["erleben", "Erlebnis", "nis", 1], ["geheim", "Geheimnis", "nis", 1], ["finster", "Finsternis", "nis", 1], ["hindern", "Hindernis", "nis", 1], ["ergeben", "Ergebnis", "nis", 2], ["zeugen", "Zeugnis", "nis", 2], ["wagen", "Wagnis", "nis", 2], ["verstehen", "Verständnis", "nis", 3], ["ärgern", "Ärgernis", "nis", 2], ["kennen", "Kenntnis", "nis", 3],
+    ["reich", "Reichtum", "tum", 1], ["Held", "Heldentum", "tum", 2], ["Brauch", "Brauchtum", "tum", 2], ["eigen", "Eigentum", "tum", 1], ["irren", "Irrtum", "tum", 2], ["wachsen", "Wachstum", "tum", 1], ["Fürst", "Fürstentum", "tum", 3], ["Herzog", "Herzogtum", "tum", 3],
+    ["Freund", "Freundschaft", "schaft", 1], ["Mann", "Mannschaft", "schaft", 1], ["Land", "Landschaft", "schaft", 1], ["Nachbar", "Nachbarschaft", "schaft", 1], ["Bote", "Botschaft", "schaft", 2], ["Wissen", "Wissenschaft", "schaft", 2], ["Feind", "Feindschaft", "schaft", 2], ["bereit", "Bereitschaft", "schaft", 3], ["Meister", "Meisterschaft", "schaft", 2], ["Herr", "Herrschaft", "schaft", 3],
+    ["frei", "Freiheit", "heit", 3], ["krank", "Krankheit", "heit", 3], ["dunkel", "Dunkelheit", "heit", 3], ["freundlich", "Freundlichkeit", "keit", 3], ["ehrlich", "Ehrlichkeit", "keit", 3], ["ordnen", "Ordnung", "ung", 3], ["wohnen", "Wohnung", "ung", 3], ["zeichnen", "Zeichnung", "ung", 3]];
+  const MW_BSATZ = { Freundschaft: "Zwischen Mila und Theo besteht eine tiefe ___.", Mannschaft: "Unsere ___ hat das Fußballspiel gewonnen.", Landschaft: "Vom Berg aus sieht man die ganze ___.", Nachbarschaft: "In unserer ___ wohnen viele Kinder.",
+    Erlebnis: "Der Ausflug in die Höhle war ein tolles ___.", Geheimnis: "Kannst du ein ___ für dich behalten?", Finsternis: "In der ___ des Kellers sah Mila nichts.", Hindernis: "Das Pferd sprang über jedes ___.", Ergebnis: "Das ___ der Klassenarbeit war sehr gut.", Zeugnis: "Am Ende des Schuljahres gibt es ein ___.",
+    Reichtum: "Der König prahlte mit seinem ___.", Eigentum: "Das Fahrrad ist mein ___ – bitte frag vorher!", Irrtum: "Das war ein ___ – ich habe mich verrechnet.", Wachstum: "Die Pflanze braucht Licht für ihr ___.", Botschaft: "Die Flaschenpost enthielt eine geheime ___.", Meisterschaft: "Ayla gewann die ___ im Schwimmen.",
+    Freiheit: "Der Vogel flog zurück in die ___.", Dunkelheit: "In der ___ leuchteten die Glühwürmchen.", Ordnung: "Nach dem Aufräumen herrscht wieder ___.", Zeichnung: "Mila hängt ihre ___ an die Wand." };
+  const mwStem = (w) => w.replace(/(en|ern|eln|n)$/, (m) => m === "ern" ? "er" : m === "eln" ? "el" : "").replace(/^./, c => c.toUpperCase());
+  const MW_PROBE = [
+    { q: "Mit welcher Probe erkennst du ein <b>Nomen</b>?", a: "Artikelprobe: der, die, das davor", w: ["Steigerungsprobe: groß – größer", "Personenprobe: ich, du, er"] },
+    { q: "Mit welcher Probe erkennst du ein <b>Verb</b>?", a: "Personenprobe: ich laufe, du läufst", w: ["Artikelprobe: das Laufen", "Steigerungsprobe: schnell – schneller"] },
+    { q: "Mit welcher Probe erkennst du ein <b>Adjektiv</b>?", a: "Steigerungsprobe: klein – kleiner – am kleinsten", w: ["Personenprobe: ich klein", "Artikelprobe: der klein"] },
+    { q: "Welche Wortart ist <b>„schnell“</b> in: <i>Der Hund läuft schnell.</i>", a: "Adjektiv", w: ["Verb", "Nomen", "Pronomen"] },
+    { q: "Welche Wortart ist <b>„Lesen“</b> in: <i>Beim Lesen vergesse ich die Zeit.</i>", a: "Nomen", w: ["Verb", "Adjektiv", "Präposition"] },
+    { q: "Welches Wort ist ein <b>Pronomen</b>?", a: "wir", w: ["Baum", "laufen", "unter"] },
+    { q: "Welches Wort ist eine <b>Präposition</b>?", a: "neben", w: ["neu", "Nebel", "nehmen"] },
+    { q: "Wofür steht das Pronomen <b>„sie“</b> in: <i>Mila liest. Sie liebt Bücher.</i>", a: "für Mila", w: ["für die Bücher", "für den Leser", "für niemanden"] },
+    { q: "Was ist die <b>Grundform</b> von „er fängt“?", a: "fangen", w: ["fängen", "fang", "gefangen"] },
+    { q: "Welches Wort ist <b>kein</b> Adjektiv?", a: "Freude", w: ["fröhlich", "freundlich", "frei"] },
+    { q: "Welche Wortart wird <b>immer großgeschrieben</b>?", a: "Nomen", w: ["Verben", "Adjektive", "Pronomen"] },
+    { q: "Wie heißt die Wortart von <b>„der, die, das, ein, eine“</b>?", a: "Begleiter (Artikel)", w: ["Pronomen", "Präpositionen", "Adjektive"] }
+  ];
+  function mwItems(id, d) {
+    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3;
+    if (id === "wortarten") {
+      const types = lv === 1 ? "NVJ" : lv === 2 ? "NVJAP" : "NVJAPR", pool = shuffle(MW_SATZ.map(mwParse).filter(ws => ws.length <= (lv === 1 ? 9 : lv === 2 ? 11 : 99)));
+      return pool.slice(0, 6).map((ws, k) => { const have = types.split("").filter(t => ws.some(w => w.k === t)), t = have[k % have.length]; return { kind: "mwart", ws, t, lab: ws.map(w => w.t).join(" ") + t }; });
+    }
+    if (id === "grossklein") return shuffle(MW_GK.filter(x => x.lv <= lv && (lv === 1 || x.lv >= lv - 1))).slice(0, 7).map(x => ({ kind: "mwgk", x, lab: x.s }));
+    if (id === "mehrzahl") {
+      const w = shuffle(MW_MZ.filter(z => z[2] === lv || (lv > 1 && z[2] === lv - 1 && rint(0, 2) === 0))).slice(0, lv === 3 ? 5 : 6).map(z => ({ kind: lv === 3 && rint(0, 1) ? "mwmztipp" : "mwmz", sg: z[0], pl: z[1], lab: z[0] }));
+      if (lv > 1) w.push({ kind: "mwnur", q: chPickOne(MW_NUR), lab: "nur" + rint(0, 99) });
+      if (lv === 3) w.push({ kind: "mwnur", q: chPickOne(MW_NUR), lab: "nur2" + rint(0, 99) });
+      return shuffle(w);
+    }
+    if (id === "bausteine") {
+      const pool = shuffle(MW_BS.filter(z => z[3] <= lv)), out = [];
+      pool.slice(0, 3).forEach(z => out.push({ kind: "mwbs", z, lab: "w" + z[1] }));
+      pool.slice(3).filter(z => MW_BSATZ[z[1]]).slice(0, 2).forEach(z => out.push({ kind: "mwbsatz", z, lab: "s" + z[1] }));
+      const nis = pool.find(z => z[2] === "nis"); if (nis) out.push({ kind: "mwnis", z: nis, lab: "p" + nis[1] });
+      if (lv === 3) out.push({ kind: "mwbstipp", z: pool[6], lab: "t" + pool[6][1] });
+      return out;
+    }
+    if (id === "proben") return shuffle(MW_PROBE.slice()).slice(0, 6).map(q => ({ kind: "mwprobe", q, lab: q.q }));
+    return [];
+  }
+  function mwInput(box, want, okText, onWrong) {
+    const f = el("div", "ld-open mw-inp"), inp = el("input", "ld-inp"); inp.type = "text"; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("spellcheck", "false");
+    const chk = el("button", "big-btn ld-chk", "✅ Prüfen"); f.appendChild(inp); f.appendChild(chk); box.appendChild(f); let tries = 0;
+    const go = () => { if (L.locked) return; const v = inp.value.trim().replace(/\s+/g, " "); if (!v) { hint("Schreibe zuerst das Wort."); return; }
+      if (v === want) { L.locked = true; inp.disabled = true; chk.disabled = true; award(chk, 2); hint(praise() + " " + okText, true); speak(want); done(1900); return; }
+      tries++; miss(chk, onWrong(v, tries)); if (tries >= 2) { inp.value = ""; inp.placeholder = want; } };
+    chk.addEventListener("click", go); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    setTimeout(() => { try { if (!("ontouchstart" in window)) inp.focus(); } catch (e) {} }, 300);
+    L.typeAns = () => { inp.value = want; chk.click(); };
+  }
+  function mwRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; }; L.typeAns = null; L.mwSolve = null;
+    if (x.kind === "mwart") {
+      const A = MW_ART[x.t], card = el("div", "mw-sent"), sel = new Set(), btns = [];
+      task(`Tippe alle ${A[0]} an!`);
+      stage.appendChild(el("div", "card mq mw-q", `${A[1]} Finde alle <b>${A[0]}</b> im Satz!`));
+      x.ws.forEach((w, i) => { if (w.k === "-" ) { card.appendChild(el("span", "mw-p", w.t)); return; } const b = el("button", "mw-w"); b.textContent = w.t; btns.push([b, i]);
+        b.addEventListener("click", () => { if (L.locked) return; if (sel.has(i)) sel.delete(i); else sel.add(i); b.classList.toggle("on", sel.has(i)); tone([560], 0.03); }); card.appendChild(b); });
+      stage.appendChild(card);
+      const fin = el("button", "big-btn", "✅ Fertig"); stage.appendChild(fin);
+      const want = new Set(x.ws.map((w, i) => w.k === x.t ? i : -1).filter(i => i >= 0));
+      fin.addEventListener("click", () => { if (L.locked) return;
+        const extra = [...sel].filter(i => !want.has(i)), missN = [...want].filter(i => !sel.has(i)).length;
+        if (!extra.length && !missN) { btns.forEach(([b, i]) => { if (want.has(i)) b.classList.add("ok"); }); L.locked = true; award(fin, 1 + (d === "schwer" ? 1 : 0)); hint(praise() + ` Alle ${A[0]} gefunden!`, true); done(1700); return; }
+        if (extra.length) { const w = x.ws[extra[0]]; btns.forEach(([b, i]) => { if (i === extra[0]) { b.classList.add("x"); setTimeout(() => b.classList.remove("x"), 1200); } }); miss(fin, `„${w.t}“ gehört nicht dazu. ${A[2]}`); }
+        else miss(fin, `Dir ${missN === 1 ? "fehlt noch ein Wort" : `fehlen noch ${missN} Wörter`}. ${A[2]}`); });
+      L.mwSolve = () => { btns.forEach(([b, i]) => { if (want.has(i) !== sel.has(i)) b.click(); }); fin.click(); };
+      L.speakNow = () => speak(`Tippe alle ${A[0]} an.`);
+      return;
+    }
+    if (x.kind === "mwgk") {
+      const m = x.x.s.match(/\{([^|]+)\|([^}]+)\}/), [pre, post] = x.x.s.split(m[0]);
+      task("Groß oder klein? Wähle die richtige Schreibung!");
+      const card = el("div", "ld-luck"), gap = el("span", "merk-gap", "?"); card.appendChild(document.createTextNode(pre)); card.appendChild(gap); card.appendChild(document.createTextNode(post)); stage.appendChild(card);
+      choiceTask(stage, { opts: [m[1], m[2]].map((t, i) => ({ label: t, correct: i === x.x.a, cls: "mw-gk", wrongText: x.x.w })), factor: 1, onRight: () => { gap.textContent = [m[1], m[2]][x.x.a]; gap.classList.add("ok"); }, okText: x.x.w, delay: 2200 });
+      L.speakNow = () => speak("Groß oder klein?");
+      return;
+    }
+    if (x.kind === "mwmz" || x.kind === "mwmztipp") {
+      task(x.kind === "mwmz" ? "Wie heißt die Mehrzahl?" : "Schreibe die Mehrzahl!");
+      stage.appendChild(el("div", "mw-mz", `<span class="mw-ez">Einzahl: <b>${x.sg}</b></span><span class="mw-arrow">➜</span><span class="mw-ez">Mehrzahl: <b>?</b></span>`));
+      const tip = /nis$/.test(x.sg) ? "Wörter mit -nis bekommen in der Mehrzahl -nisse." : /(us|um|on|a)$/.test(x.sg) ? "Fremdwörter haben oft eine besondere Mehrzahl: das Museum – die Museen." : "Sprich beide Formen laut: Klingt der Selbstlaut anders (a → ä)?";
+      if (x.kind === "mwmz") choiceTask(stage, { opts: [{ label: x.pl, correct: true, cls: "mw-gk" }].concat(mwPluralWrong(x.sg, x.pl).map(w => ({ label: w, cls: "mw-gk", wrongText: `„${w}“ gibt es nicht. ${tip}` }))), factor: 1, okText: `${x.sg} – ${x.pl}`, okSpeak: `${x.sg}, ${x.pl}` });
+      else mwInput(stage, x.pl, `${x.sg} – ${x.pl}`, (v, t) => t >= 2 ? `So heißt es: ${x.pl}. Schreibe es ab!` : (v.startsWith("die ") ? "" : "Vergiss den Begleiter „die“ nicht! ") + tip);
+      L.speakNow = () => speak(`Wie heißt die Mehrzahl von ${x.sg}?`);
+      return;
+    }
+    if (x.kind === "mwnur" || x.kind === "mwprobe") {
+      task(x.kind === "mwnur" ? "Mehrzahl-Detektiv" : "Wortarten-Profi: Was stimmt?");
+      stage.appendChild(el("div", "card mq mw-q", x.q.q));
+      choiceTask(stage, { opts: [{ label: x.q.a, correct: true, cls: "mw-gk" }].concat(x.q.w.map(w => ({ label: w, cls: "mw-gk", wrongText: x.kind === "mwnur" ? "Probiere: Kannst du „ein …“ und „viele …“ sagen?" : "Denk an die Proben: Artikelprobe, Personenprobe, Steigerungsprobe." }))), factor: 1, okText: x.q.a + "!", okSpeak: x.q.a });
+      L.speakNow = () => speak(x.q.q.replace(/<[^>]+>/g, ""));
+      return;
+    }
+    if (x.kind === "mwbs" || x.kind === "mwbsatz" || x.kind === "mwnis" || x.kind === "mwbstipp") {
+      const [base, noun, suf] = x.z, sufs = d === "schwer" ? ["nis", "tum", "schaft", "heit", "keit", "ung"] : ["nis", "tum", "schaft"];
+      const stem = noun.slice(0, noun.length - suf.length);
+      if (x.kind === "mwbs") {
+        task("Welcher Wortbaustein passt?");
+        stage.appendChild(el("div", "mw-mz", `<span class="mw-ez"><b>${base}</b></span><span class="mw-arrow">+</span><span class="mw-ez mw-suf">?</span><span class="mw-arrow">=</span><span class="mw-ez">Nomen</span>`));
+        choiceTask(stage, { opts: sufs.map(s => ({ label: "-" + s, correct: s === suf, cls: "mw-gk", wrongText: `„${stem}${s}“ gibt es nicht. Sprich die Wörter laut: Welches kennst du?` })), factor: 1, okText: `${base} → <b>${noun}</b>. Das neue Wort ist ein Nomen – großschreiben!`, okSpeak: noun, delay: 2200 });
+      } else if (x.kind === "mwbsatz") {
+        const [l, r] = MW_BSATZ[noun].split("___"), card = el("div", "ld-luck"), gap = el("span", "merk-gap", "?");
+        task("Welches Wort passt in die Lücke?");
+        card.appendChild(document.createTextNode(l)); card.appendChild(gap); card.appendChild(document.createTextNode(r)); stage.appendChild(card);
+        const wrong = sufs.filter(s => s !== suf).slice(0, 2).map(s => mwStem(base) + s);
+        choiceTask(stage, { opts: [{ label: noun, correct: true, cls: "mw-gk" }].concat(wrong.map(w => ({ label: w, cls: "mw-gk", wrongText: `„${w}“ ist ein Quatschwort. Welches Wort mit -${sufs.join(", -")} gibt es wirklich?` }))), factor: 1, onRight: () => { gap.textContent = noun; gap.classList.add("ok"); }, okText: `${base} + -${suf} = ${noun}` });
+      } else if (x.kind === "mwnis") {
+        task("Mehrzahl bei -nis");
+        stage.appendChild(el("div", "mw-mz", `<span class="mw-ez">das <b>${noun}</b></span><span class="mw-arrow">➜</span><span class="mw-ez">die <b>?</b></span>`));
+        choiceTask(stage, { opts: [noun + "se", noun + "e", noun + "sen", noun.replace(/nis$/, "niss")].map((w, i) => ({ label: "die " + w, correct: i === 0, cls: "mw-gk", wrongText: "Merke: -nis wird in der Mehrzahl zu -nisse (mit ss)!" })), factor: 1, okText: `das ${noun} – die ${noun}se: In der Mehrzahl wird aus -nis → -nisse.`, delay: 2200 });
+      } else {
+        task("Bilde das Nomen und schreibe es auf!");
+        stage.appendChild(el("div", "mw-mz", `<span class="mw-ez"><b>${base}</b></span><span class="mw-arrow">+</span><span class="mw-ez mw-suf">-${suf}</span><span class="mw-arrow">=</span><span class="mw-ez">?</span>`));
+        mwInput(stage, noun, `${base} + -${suf} = ${noun}`, (v, t) => t >= 2 ? `So heißt es: ${noun}. Schreibe es ab!` : v[0] !== v[0].toUpperCase() ? "Das neue Wort ist ein Nomen – schreibe es groß!" : "Prüfe Buchstabe für Buchstabe. Manchmal ändert sich das Grundwort ein bisschen (Held → Heldentum).");
+      }
+      L.speakNow = () => speak("Wortbausteine: nis, tum, schaft.");
+    }
+  }
+  const mwLevel = (id, name, icon, color, intro, ex, xp) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], say: (d) => chPlain(intro[DK.indexOf(d)] || intro[2]), ex: () => ex,
+    build(d) { return mwItems(id, d === "experte" ? "schwer" : d); }, render: mwRender, explain: () => xp });
+  const MAUSWORT = [
+    mwLevel("wortarten", "Wortarten erkennen", "🧩", "#3a86ff", ["Nomen, Verben, Adjektive: Tippe alle Wörter einer Wortart an.", "Dazu Begleiter und Pronomen.", "Alle Wortarten – auch Präpositionen und versteckte Nomen (beim Lesen)."], "Die/<b>neugierige</b> Maus … → Adjektiv",
+      { html: Object.values(MW_ART).map(a => `<p>${a[1]} <b>${a[0]}</b>: ${a[2]}</p>`).join(""), say: "Mit den Proben erkennst du die Wortarten: Artikelprobe für Nomen, Personenprobe für Verben, Steigerungsprobe für Adjektive." }),
+    mwLevel("grossklein", "Groß oder klein?", "🔠", "#e76f51", ["Verb oder Nomen? Das Signalwort „das“ hilft.", "Signalwörter: beim, zum, vom – dann wird großgeschrieben.", "Knifflig: etwas Schönes, nichts Neues, am Abend – aber abends und am besten!"], "beim <b>L</b>esen · das <b>S</b>ingen · etwas <b>S</b>chönes",
+      { html: "<p>Verben und Adjektive können zu <b>Nomen</b> werden. Dann schreibt man sie <b>groß</b>.</p><p>Signalwörter: <b>das, beim, zum, vom, im</b> (das Lesen, beim Malen) und <b>etwas, nichts, viel, alles</b> (etwas Schönes, nichts Neues).</p><p>Aber klein: <b>abends, morgens, am besten</b>.</p>", say: "Verben und Adjektive können zu Nomen werden. Signalwörter wie das, beim, zum, etwas und nichts zeigen dir: Jetzt schreibst du groß." }),
+    mwLevel("mehrzahl", "Mehrzahl bilden", "👯", "#2a9d8f", ["Wie heißt die Mehrzahl? Achte auf ä, ö, ü!", "Achtung bei -nis, ss und Wörtern wie Baby oder Kamera.", "Fremdwörter (Museum, Globus) – und du schreibst selbst."], "der Apfel → die <b>Äpfel</b> · das Zeugnis → die <b>Zeugnisse</b>",
+      { html: "<p>Die Mehrzahl bildet man auf verschiedene Arten: <b>-e</b> (Hunde), <b>-er</b> (Kinder), <b>-(e)n</b> (Blumen), <b>-s</b> (Autos), <b>ohne Endung</b> (Lehrer) – oft mit <b>Umlaut</b> (Äpfel, Häuser).</p><p>Merke: <b>-nis → -nisse</b>. Fremdwörter: das Museum – die Museen.</p>", say: "Die Mehrzahl bildet man mit e, er, en, s oder ohne Endung – oft mit Umlaut. Merke: Aus nis wird nisse." }),
+    mwLevel("bausteine", "Bausteine -nis, -tum, -schaft", "🧱", "#7b4fc9", ["Welcher Baustein passt: -nis, -tum oder -schaft?", "Neue Nomen bilden und in Sätze einsetzen.", "Dazu -heit, -keit und -ung – und du schreibst die Wörter selbst."], "Freund + schaft = <b>Freundschaft</b>",
+      { html: "<p>Mit den Bausteinen <b>-nis, -tum, -schaft</b> (und -heit, -keit, -ung) entstehen <b>Nomen</b>: erleben → Erlebnis, reich → Reichtum, Freund → Freundschaft.</p><p>Diese Wörter schreibt man immer <b>groß</b>. Mehrzahl von -nis: <b>-nisse</b>.</p>", say: "Mit nis, tum und schaft entstehen Nomen. Die schreibt man immer groß. Aus nis wird in der Mehrzahl nisse." }),
+    mwLevel("proben", "Wortarten-Profi", "🏅", "#e0a400", ["Fragen zu den Wortarten und ihren Proben.", "Fragen zu den Wortarten und ihren Proben.", "Fragen zu den Wortarten und ihren Proben."], "Artikelprobe → Nomen",
+      { html: "<p><b>Artikelprobe</b> (der, die, das) → Nomen · <b>Personenprobe</b> (ich, du, er) → Verb · <b>Steigerungsprobe</b> (groß, größer) → Adjektiv.</p>", say: "Artikelprobe für Nomen, Personenprobe für Verben, Steigerungsprobe für Adjektive." })
+  ];
+  /* ======================= Mausklasse (Klasse 4): Wörtliche Rede =======================
+     Redebegleitsatz vorangestellt (Mila sagt: „…“), nachgestellt („…“, sagt Mila.) und eingeschoben („…“, sagt Mila, „…“).
+     Satzzeichen Schritt für Schritt setzen, Begleitsatz erkennen, Wortfeld „sagen“, Sätze umbauen und Fehler finden. */
+  // [Sprecher, Verb, Rede, Satzzeichen der Rede, Zusatz im Begleitsatz, Teil 1 / Teil 2 für eingeschoben]
+  const MR = [
+    ["Mila", "fragt", "Kommst du mit in die Bibliothek", "?", "", ["Kommst du", "mit in die Bibliothek"]], ["Theo", "ruft", "Pass auf, die Treppe ist glatt", "!", "laut", ["Pass auf", "die Treppe ist glatt"]],
+    ["Die Lehrerin", "sagt", "Morgen schreiben wir ein Diktat", ".", "", ["Morgen", "schreiben wir ein Diktat"]], ["Mama", "flüstert", "Das Baby schläft schon", ".", "leise", ["Das Baby", "schläft schon"]],
+    ["Opa", "erzählt", "Früher gab es hier keinen Supermarkt", ".", "", ["Früher", "gab es hier keinen Supermarkt"]], ["Lena", "jubelt", "Wir haben gewonnen", "!", "", ["Wir", "haben gewonnen"]],
+    ["Der Busfahrer", "fragt", "Hast du eine Fahrkarte", "?", "freundlich", ["Hast du", "eine Fahrkarte"]], ["Ben", "antwortet", "Ich habe meine Hausaufgaben vergessen", ".", "kleinlaut", ["Ich habe", "meine Hausaufgaben vergessen"]],
+    ["Ayla", "schimpft", "Du hast mein Lineal kaputt gemacht", "!", "wütend", ["Du hast", "mein Lineal kaputt gemacht"]], ["Der Arzt", "erklärt", "Du musst drei Tage im Bett bleiben", ".", "", ["Du musst", "drei Tage im Bett bleiben"]],
+    ["Noah", "fragt", "Wann beginnen endlich die Ferien", "?", "ungeduldig", ["Wann beginnen", "endlich die Ferien"]], ["Mila", "seufzt", "Ich bin so müde", ".", "", ["Ich bin", "so müde"]],
+    ["Der Schiedsrichter", "pfeift und ruft", "Das war ein Foul", "!", "", ["Das war", "ein Foul"]], ["Sofia", "murmelt", "Ich weiß die Antwort nicht", ".", "", ["Ich weiß", "die Antwort nicht"]],
+    ["Papa", "fragt", "Wer hat den Kuchen aufgegessen", "?", "streng", ["Wer hat", "den Kuchen aufgegessen"]], ["Die Kinder", "rufen", "Herzlichen Glückwunsch, liebe Oma", "!", "im Chor", ["Herzlichen Glückwunsch", "liebe Oma"]]
+  ];
+  const mrB = (m, pos) => { const [s, v, , , adv] = m; return pos === "vor" ? `${s} ${v}${adv ? " " + adv : ""}` : `${v} ${s.charAt(0).toLowerCase() === s.charAt(0) ? s : (/^(Die|Der|Das) /.test(s) ? s.replace(/^D/, "d") : s)}${adv ? " " + adv : ""}`; };
+  // Satz als Teile: Text und Lücken (Satzzeichen); "∅" = hier steht kein Zeichen
+  function mrParts(m, pos) {
+    const [, , r, e, , zw] = m;
+    if (pos === "vor") return [mrB(m, "vor"), { z: ":" }, " ", { z: "„" }, r, { z: e }, { z: "“" }];
+    if (pos === "nach") return [{ z: "„" }, r, { z: e === "." ? "∅" : e }, { z: "“" }, { z: "," }, " " + mrB(m, "nach"), { z: "." }];
+    return [{ z: "„" }, zw[0], { z: "“" }, { z: "," }, " " + mrB(m, "nach"), { z: "," }, " ", { z: "„" }, zw[1], { z: e }, { z: "“" }];
+  }
+  const mrText = (parts) => parts.map(p => typeof p === "string" ? p : p.z === "∅" ? "" : p.z).join("");
+  const MR_WHY = { ":": "Beim vorangestellten Begleitsatz steht vor der wörtlichen Rede ein Doppelpunkt.", "„": "Die wörtliche Rede beginnt mit Anführungszeichen unten: „", "“": "Die wörtliche Rede endet mit Anführungszeichen oben: “",
+    ",": "Nach der wörtlichen Rede (und vor dem Weitersprechen) trennt ein Komma den Begleitsatz ab.", ".": "Am Ende des ganzen Satzes steht ein Punkt.", "?": "Eine Frage endet mit einem Fragezeichen – es bleibt in der wörtlichen Rede stehen.",
+    "!": "Ein Ausruf endet mit einem Ausrufezeichen – es bleibt in der wörtlichen Rede stehen.", "∅": "Steht der Begleitsatz hinten, fällt der Punkt der wörtlichen Rede weg. Fragezeichen und Ausrufezeichen bleiben!" };
+  // Falsche Varianten für den Fehler-Detektiv
+  function mrWrong(m, pos) {
+    const ok = mrText(mrParts(m, pos)), [s, v, r, e] = m, out = new Set();
+    if (pos === "vor") { out.add(ok.replace(":", "")); out.add(ok.replace("„", "\"").replace("“", "\"")); out.add(ok.replace(/“$/, "“.").replace(e + "“.", "“" + e)); out.add(ok.replace("„" + r[0], "„" + r[0].toLowerCase())); }
+    else if (pos === "nach") { out.add(e === "." ? ok.replace("“,", ".“,") : ok.replace(e + "“", "“")); out.add(ok.replace("“,", "“")); out.add(ok.replace(", " + v[0], ", " + v[0].toUpperCase())); out.add(ok.replace(/\.$/, "")); }
+    else { out.add(ok.replace("“,", ",“")); out.add(ok.replace(/, „(.)/, (q, c) => ", „" + c.toUpperCase())); out.add(ok.replace(", „", " „")); }
+    out.delete(ok); return [...out];
+  }
+  const MR_SAGEN = [
+    { s: "„Psst, das Baby schläft!“, ___ Mama.", a: "flüstert", w: ["brüllt", "jubelt", "lacht"] }, { s: "„Hilfe, ich stecke fest!“, ___ der Junge.", a: "schreit", w: ["murmelt", "flüstert", "gähnt"] },
+    { s: "„Wie spät ist es?“, ___ Theo.", a: "fragt", w: ["antwortet", "befiehlt", "jubelt"] }, { s: "„Es ist halb drei“, ___ Mila.", a: "antwortet", w: ["fragt", "schluchzt", "brüllt"] },
+    { s: "„Tor! Tor! Tor!“, ___ die Fans.", a: "jubeln", w: ["flüstern", "seufzen", "murmeln"] }, { s: "„Mein Hamster ist weg“, ___ Lena traurig.", a: "schluchzt", w: ["jubelt", "kichert", "befiehlt"] },
+    { s: "„I-i-ich war das n-n-nicht“, ___ Ben.", a: "stottert", w: ["singt", "brüllt", "jubelt"] }, { s: "„Räum sofort dein Zimmer auf!“, ___ Papa.", a: "befiehlt", w: ["flüstert", "kichert", "fragt"] },
+    { s: "„Hihi, das kitzelt!“, ___ Ayla.", a: "kichert", w: ["schimpft", "stottert", "seufzt"] }, { s: "„Schon wieder Regen“, ___ Opa.", a: "seufzt", w: ["jubelt", "kichert", "befiehlt"] },
+    { s: "„Wer hat meinen Füller genommen?“, ___ Noah wütend.", a: "schimpft", w: ["flüstert", "kichert", "singt"] }, { s: "„Hm, vielleicht morgen“, ___ Sofia leise vor sich hin.", a: "murmelt", w: ["brüllt", "jubelt", "befiehlt"] }
+  ];
+  function mrItems(id, d) {
+    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, P = shuffle(MR.slice());
+    if (id === "erkennen") return P.slice(0, 6).map((m, k) => { const pos = lv === 1 ? chPickOne(["vor", "nach"]) : chPickOne(lv === 2 ? ["vor", "nach"] : ["vor", "nach", "zw"]); return { kind: k % 2 ? "mrwo" : "mrtap", m, pos, lab: m[2] + pos }; });
+    if (id === "vorne") return P.slice(0, lv === 1 ? 4 : 5).map(m => ({ kind: "mrset", m, pos: "vor", lab: m[2] })).concat(lv > 1 ? [{ kind: "mrfehler", m: P[6], pos: "vor", lab: "f" + P[6][2] }] : []);
+    if (id === "hinten") return P.slice(0, lv === 1 ? 4 : 5).map(m => ({ kind: "mrset", m, pos: "nach", lab: m[2] })).concat([{ kind: "mrfehler", m: P[6], pos: "nach", lab: "f" + P[6][2] }]);
+    if (id === "mitte") return lv === 1 ? P.slice(0, 5).map((m, k) => ({ kind: k % 2 ? "mrwo" : "mrset", m, pos: k % 2 ? "zw" : chPickOne(["vor", "nach"]), lab: m[2] + k })) : P.slice(0, 5).map(m => ({ kind: "mrset", m, pos: "zw", lab: m[2] })).concat([{ kind: "mrfehler", m: P[6], pos: "zw", lab: "f" + P[6][2] }]);
+    if (id === "sagen") return shuffle(MR_SAGEN.slice()).slice(0, 7).map(q => ({ kind: "mrsagen", q, lab: q.s }));
+    if (id === "umbauen") return P.slice(0, 6).map((m, k) => ({ kind: lv === 3 && k % 3 === 2 ? "mrfehler" : "mrum", m, from: k % 2 ? "nach" : "vor", pos: lv === 3 ? chPickOne(["vor", "nach", "zw"]) : chPickOne(["vor", "nach"]), lab: m[2] + k }));
+    return [];
+  }
+  function mrRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; }; L.mrSolve = null;
+    const card = (html, cls) => { const c = el("div", "mr-card" + (cls ? " " + cls : ""), html); stage.appendChild(c); return c; };
+    if (x.kind === "mrset") {
+      const parts = mrParts(x.m, x.pos), gaps = parts.filter(p => typeof p !== "string");
+      task(x.pos === "vor" ? "Setze die Satzzeichen: Begleitsatz vorne!" : x.pos === "nach" ? "Setze die Satzzeichen: Begleitsatz hinten!" : "Setze die Satzzeichen: Begleitsatz in der Mitte!");
+      const c = card(""), slots = [];
+      parts.forEach(p => { if (typeof p === "string") c.appendChild(document.createTextNode(p)); else { const s = el("span", "mr-gap"); c.appendChild(s); slots.push(s); } });
+      let k = 0; slots[0].classList.add("act");
+      const pal = el("div", "mr-pal"), signs = d === "leicht" && x.pos === "vor" ? [":", "„", "“", ".", "?", "!"] : [":", "„", "“", ",", ".", "?", "!", "∅"];
+      const label = (z) => z === "∅" ? "kein Zeichen" : z;
+      signs.forEach(z => { const b = el("button", "mr-sign" + (z === "∅" ? " none" : ""), label(z)); b.addEventListener("click", () => { if (L.locked) return; const want = gaps[k].z;
+        if (z !== want) { miss(b, MR_WHY[want] || "Lies den Satz noch einmal genau."); slots[k].classList.add("no"); setTimeout(() => slots[k] && slots[k].classList.remove("no"), 600); return; }
+        slots[k].textContent = z === "∅" ? "" : z; slots[k].classList.remove("act"); slots[k].classList.add(z === "∅" ? "empty" : "ok"); tone([600 + k * 40], 0.04); k++;
+        if (k >= slots.length) { L.locked = true; award(c, d === "schwer" ? 2 : 1); hint(praise() + " Alle Satzzeichen stimmen!", true); speak(mrText(parts)); done(2000); } else slots[k].classList.add("act"); }); pal.appendChild(b); });
+      stage.appendChild(pal);
+      if (d === "leicht") stage.appendChild(el("div", "mr-tip", x.pos === "vor" ? "Tipp: Begleitsatz <b>:</b> <b>„</b>Rede<b>.“</b>" : x.pos === "nach" ? "Tipp: <b>„</b>Rede<b>“,</b> Begleitsatz<b>.</b>" : "Tipp: <b>„</b>Teil 1<b>“,</b> Begleitsatz<b>, „</b>Teil 2<b>.“</b>"));
+      L.mrSolve = () => { const want = gaps[k].z; [...pal.children].find(b => b.textContent === label(want)).click(); };
+      L.speakNow = () => speak("Setze die Satzzeichen. Tippe sie nacheinander an.");
+      return;
+    }
+    if (x.kind === "mrtap") {
+      const parts = mrParts(x.m, x.pos), full = mrText(parts);
+      task("Wo ist der Redebegleitsatz? Tippe ihn an!");
+      const segs = x.pos === "vor" ? [[mrB(x.m, "vor") + ":", true], [full.slice(full.indexOf("„")), false]] : x.pos === "nach" ? [[full.slice(0, full.indexOf("“") + 1) + ",", false], [mrB(x.m, "nach") + ".", true]]
+        : (() => { const i1 = full.indexOf("“") + 2, i2 = full.indexOf("„", 2); return [[full.slice(0, i1), false], [full.slice(i1, i2).trim(), true], [full.slice(i2), false]]; })();
+      const c = card("", "mr-segs");
+      segs.forEach(([t, isB]) => { const b = el("button", "mr-seg"); b.textContent = t; b.addEventListener("click", () => { if (L.locked) return; if (isB) { b.classList.add("ok"); L.locked = true; award(b, 1); hint(praise() + " Der Begleitsatz sagt, <b>wer</b> spricht und <b>wie</b>.", true); done(1700); } else miss(b, "Das ist die wörtliche Rede – das, was jemand sagt. Sie steht in Anführungszeichen."); });
+        c.appendChild(b); if (isB) L.mrSolve = () => b.click(); });
+      L.speakNow = () => speak("Wo ist der Redebegleitsatz?");
+      return;
+    }
+    if (x.kind === "mrwo") {
+      task("Wo steht der Redebegleitsatz?");
+      card(mrText(mrParts(x.m, x.pos)));
+      const W = { vor: "vorne (vorangestellt)", nach: "hinten (nachgestellt)", zw: "in der Mitte (eingeschoben)" };
+      choiceTask(stage, { opts: (d === "leicht" ? ["vor", "nach"] : ["vor", "nach", "zw"]).concat(d === "leicht" && x.pos === "zw" ? ["zw"] : []).map(p => ({ label: W[p], correct: p === x.pos, cls: "mw-gk", wrongText: "Suche zuerst: Wer spricht? Dieser Teil ist der Begleitsatz. Steht er vorne, hinten oder in der Mitte?" })), factor: 1, okText: `Der Begleitsatz steht ${W[x.pos]}.` });
+      L.speakNow = () => speak("Wo steht der Redebegleitsatz?");
+      return;
+    }
+    if (x.kind === "mrsagen") {
+      task("Welches Verb passt am besten?");
+      const [l, r] = x.q.s.split("___"), c = card(""), gap = el("span", "merk-gap", "?"); c.appendChild(document.createTextNode(l)); c.appendChild(gap); c.appendChild(document.createTextNode(r));
+      choiceTask(stage, { opts: [{ label: x.q.a, correct: true, cls: "mw-gk" }].concat(x.q.w.map(w => ({ label: w, cls: "mw-gk", wrongText: "Lies, was gesagt wird: Wie spricht die Person wohl? Laut, leise, traurig, fröhlich?" }))), factor: 1, onRight: () => { gap.textContent = x.q.a; gap.classList.add("ok"); }, okText: "Statt immer nur „sagt“ macht so ein Verb die Geschichte lebendig!" });
+      L.speakNow = () => speak("Welches Verb passt am besten?");
+      return;
+    }
+    if (x.kind === "mrum" || x.kind === "mrfehler") {
+      const ok = mrText(mrParts(x.m, x.pos)), wrong = shuffle(mrWrong(x.m, x.pos)).slice(0, 3), W = { vor: "vorangestellt", nach: "nachgestellt", zw: "eingeschoben" };
+      if (x.kind === "mrum") { task(`Bau den Satz um: Begleitsatz ${W[x.pos]}!`); card(`<small>So steht es da:</small><br>${mrText(mrParts(x.m, x.pos === x.from ? (x.from === "vor" ? "nach" : "vor") : x.from))}`, "mr-from"); stage.appendChild(el("div", "card mq mw-q", `Welcher Satz ist richtig <b>umgebaut</b> (Begleitsatz ${W[x.pos]})?`)); }
+      else { task("Fehler-Detektiv: Welcher Satz ist richtig?"); stage.appendChild(el("div", "card mq mw-q", "Nur <b>ein</b> Satz hat alle Satzzeichen richtig. Welcher?")); }
+      choiceTask(stage, { opts: [{ label: ok, correct: true, cls: "mr-opt" }].concat(wrong.map(w => ({ label: w, cls: "mr-opt", wrongText: "Prüfe genau: Doppelpunkt? Anführungszeichen unten und oben? Komma? Fällt der Punkt weg?" }))), factor: d === "schwer" ? 2 : 1, okText: "Alle Satzzeichen stehen richtig.", okSpeak: ok, delay: 2200 });
+      L.speakNow = () => speak("Welcher Satz ist richtig?");
+    }
+  }
+  const mrLevel = (id, name, icon, color, intro, ex, xp) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], say: (d) => chPlain(intro[DK.indexOf(d)] || intro[2]), ex: () => ex,
+    build(d) { return mrItems(id, d === "experte" ? "schwer" : d); }, render: mrRender, explain: () => xp });
+  const MR_XP = { html: `<p><b>Wörtliche Rede</b> steht in Anführungszeichen: <b>„</b> unten am Anfang, <b>“</b> oben am Ende. Der <b>Redebegleitsatz</b> sagt, wer spricht.</p>
+      <p>🟦 <b>vorne:</b> Mila sagt<b>: „</b>Ich lese gern<b>.“</b></p><p>🟩 <b>hinten:</b> <b>„</b>Ich lese gern<b>“,</b> sagt Mila<b>.</b> – Der Punkt der Rede fällt weg, <b>?</b> und <b>!</b> bleiben: „Liest du gern<b>?“,</b> fragt Mila.</p>
+      <p>🟨 <b>in der Mitte:</b> <b>„</b>Ich<b>“,</b> sagt Mila<b>, „</b>lese gern<b>.“</b></p>`, say: "Wörtliche Rede steht in Anführungszeichen. Steht der Begleitsatz vorne, kommt ein Doppelpunkt. Steht er hinten, kommt nach der Rede ein Komma, und der Punkt der Rede fällt weg." };
+  const MAUSREDE = [
+    mrLevel("erkennen", "Rede erkennen", "🔎", "#3a86ff", ["Was ist die wörtliche Rede, was ist der Begleitsatz?", "Erkenne den Begleitsatz – vorne oder hinten?", "Vorne, hinten oder in der Mitte?"], "Mila fragt<b>:</b> „Kommst du?“ → <b>Mila fragt</b> = Begleitsatz", MR_XP),
+    mrLevel("vorne", "Begleitsatz vorne", "⬅️", "#2a9d8f", ["Setze Doppelpunkt und Anführungszeichen.", "Alle Satzzeichen – und finde den Fehler.", "Alle Satzzeichen – und finde den Fehler."], "Mila sagt<b>: „</b>Ich lese gern<b>.“</b>", MR_XP),
+    mrLevel("hinten", "Begleitsatz hinten", "➡️", "#e76f51", ["„Rede“, Begleitsatz. – Wohin kommt das Komma?", "Achtung: Der Punkt der Rede fällt weg!", "Fragen, Ausrufe, Aussagen gemischt – und ein Fehler-Detektiv."], "<b>„</b>Ich lese gern<b>“,</b> sagt Mila<b>.</b>", MR_XP),
+    mrLevel("mitte", "Begleitsatz in der Mitte", "↔️", "#7b4fc9", ["Wo steht der Begleitsatz? Und Satzzeichen vorne oder hinten.", "Der Begleitsatz unterbricht die Rede: zwei Paar Anführungszeichen!", "Eingeschobene Begleitsätze – alle Zeichen selbst setzen."], "<b>„</b>Ich<b>“,</b> sagt Mila<b>, „</b>lese gern<b>.“</b>", MR_XP),
+    mrLevel("sagen", "Wortfeld „sagen“", "🗣️", "#d1495b", ["Statt „sagt“: flüstert, ruft, fragt …", "Welches Verb passt zur Stimmung?", "Welches Verb passt zur Stimmung?"], "„Psst!“, <b>flüstert</b> Mama.",
+      { html: "<p>Statt immer „sagt“: <b>flüstern, rufen, fragen, antworten, schreien, jubeln, schluchzen, murmeln, stottern, schimpfen, seufzen, befehlen, kichern</b> … So wird eine Geschichte lebendig!</p>", say: "Statt immer sagt kannst du flüstern, rufen, fragen, jubeln, schluchzen oder schimpfen verwenden. So wird eine Geschichte lebendig." }),
+    mrLevel("umbauen", "Umbauen und Fehler finden", "🔧", "#e0a400", ["Bau den Satz um: Begleitsatz nach hinten oder nach vorne.", "Umbauen – und dabei an alle Zeichen denken.", "Umbauen, einschieben und Fehler finden."], "Mila sagt: „Hallo.“ → „Hallo“, sagt Mila.", MR_XP)
+  ];
+  /* ======================= Mausklasse (Klasse 4): Milas Lese-Labor =======================
+     Längere Texte, Belegstellen, Schlussfolgern und Begründen, Textsorten, Tabellen und Diagramme,
+     Absätze und Zwischenüberschriften, Wortbedeutung und Redewendungen, Sachtexte (nach den Bildungsstandards Lesen, Klasse 4). */
+  const M_TEXTE = [
+    // ---------- leicht ----------
+    { id: "m_fahrt", lv: 1, t: "Nachtwanderung", ic: "🔦",
+      s: ["Die Klasse 4b ist auf Klassenfahrt in einer Jugendherberge am Waldrand.", "Am zweiten Abend kündigt Herr Brandt eine Nachtwanderung an.", "Jedes Kind bekommt eine Taschenlampe, aber nur der Lehrer darf sie am Anfang einschalten.", "Leise gehen alle hintereinander den schmalen Weg entlang.", "Plötzlich raschelt es laut im Gebüsch.", "Emma greift erschrocken nach der Hand ihrer Freundin Jule.", "Herr Brandt leuchtet ins Gebüsch – dort sitzt nur ein dicker Igel.", "Alle lachen erleichtert.", "Zurück in der Herberge gibt es zur Belohnung heißen Kakao."],
+      wf: [{ q: "Wo übernachtet die Klasse?", a: "in einer Jugendherberge am Waldrand", w: ["in einem Zelt am See", "in einem Hotel in der Stadt", "bei Herrn Brandt zu Hause"], ev: 0 }, { q: "Wer darf am Anfang die Taschenlampe einschalten?", a: "nur der Lehrer", w: ["alle Kinder", "nur Emma", "niemand"], ev: 2 }, { q: "Was raschelt im Gebüsch?", a: "ein Igel", w: ["ein Fuchs", "ein Wildschwein", "ein Hase"], ev: 6 }],
+      st: [["Die Klasse ist am zweiten Abend unterwegs.", "j", 1], ["Emma hält sich an Jule fest.", "j", 5], ["Im Gebüsch sitzt ein Fuchs.", "n", 6], ["Die Nachtwanderung dauert zwei Stunden.", "x"], ["Nach der Wanderung gibt es kalte Limonade.", "n", 8]],
+      of: [{ q: "Was bekommen die Kinder nach der Wanderung?", k: [["kakao"]], m: "Sie bekommen heißen Kakao.", ev: 8 }],
+      zw: [{ q: "Warum lachen alle erleichtert?", a: "Weil es nur ein harmloser Igel war.", w: ["Weil Herr Brandt einen Witz erzählt.", "Weil die Wanderung vorbei ist."], ev: [6, 7] }],
+      be: { q: "Warum darf am Anfang nur der Lehrer die Lampe einschalten? Begründe mit „weil“.", k: [["tier", "leise", "dunkel", "nacht", "erschreck", "spannend", "stör", "sehen", "augen"]], m: "Weil die Kinder die Nacht erleben sollen, ohne die Tiere zu stören." },
+      ge: { q: "Wie fühlt sich Emma, als es raschelt?", a: "aengstlich", w: ["froh", "gelangweilt", "wuetend"], ev: [4, 5] },
+      teile: [[0, 1], [2, 3], [4, 5, 6], [7, 8]], ti: { a: "Ein Schreck im Dunkeln", w: ["Ein Tag am Strand", "Der verlorene Igel"] }, we: { a: "Die Kinder erzählen sich beim Kakao von ihrem Schreck.", w: ["Die Kinder fahren sofort nach Hause.", "Der Igel trinkt den Kakao."] },
+      wb: [["kündigt … an", "sagt vorher, dass etwas kommt", ["sagt etwas ab", "verbietet etwas"]], ["erleichtert", "froh, dass die Angst vorbei ist", ["sehr müde", "ein bisschen traurig"]]] },
+    { id: "m_erfindung", lv: 1, t: "Milas Erfindung", ic: "⚙️",
+      s: ["Mila wohnt in einem gemütlichen Mauseloch hinter dem Küchenschrank.", "Jeden Tag muss sie ihre Vorräte mühsam die Treppe hinauftragen.", "Eines Tages hat sie eine Idee: Sie baut einen Aufzug!", "Aus einer Garnrolle, einem Faden und einer Streichholzschachtel bastelt sie eine Kiste, die man hochziehen kann.", "Beim ersten Versuch reißt der Faden.", "Mila ist enttäuscht, aber sie gibt nicht auf.", "Sie nimmt einen dickeren Faden und probiert es noch einmal.", "Diesmal klappt es: Die Kiste mit dem Käse fährt sicher nach oben.", "Ihr Nachbar Theo staunt und fragt, ob er den Aufzug auch benutzen darf."],
+      wf: [{ q: "Wo wohnt Mila?", a: "hinter dem Küchenschrank", w: ["im Keller", "unter dem Sofa", "im Garten"], ev: 0 }, { q: "Was passiert beim ersten Versuch?", a: "Der Faden reißt.", w: ["Die Kiste fällt um.", "Der Käse wird gestohlen.", "Theo lacht."], ev: 4 }, { q: "Was nimmt Mila beim zweiten Versuch?", a: "einen dickeren Faden", w: ["eine größere Kiste", "eine neue Garnrolle", "ein Seil von Theo"], ev: 6 }],
+      st: [["Mila baut einen Aufzug.", "j", 2], ["Der Aufzug klappt sofort beim ersten Versuch.", "n", 4], ["Mila benutzt eine Streichholzschachtel.", "j", 3], ["Theo ist Milas Bruder.", "n", 8], ["Der Aufzug kann zwei Mäuse tragen.", "x"]],
+      of: [{ q: "Was transportiert Mila mit dem Aufzug?", k: [["kaese", "vorrat"]], m: "Sie transportiert ihren Käse (ihre Vorräte).", ev: [1, 7] }],
+      zw: [{ q: "Was zeigt die Geschichte über Mila?", a: "Sie ist erfinderisch und gibt nicht auf.", w: ["Sie ist faul.", "Sie hat Angst vor Theo."], ev: [5, 6] }],
+      be: { q: "Würdest du Theo den Aufzug benutzen lassen? Begründe mit „weil“.", k: [["nachbar", "freund", "teilen", "nett", "hilf", "auch", "nein", "kaputt", "selbst", "ja"]], m: "Ja, weil man Nachbarn helfen und Dinge teilen kann." },
+      ge: { q: "Wie fühlt sich Mila, als der Faden reißt?", a: "enttaeuscht", w: ["froh", "stolz", "gelangweilt"], ev: [4, 5] },
+      teile: [[0, 1], [2, 3], [4, 5, 6], [7, 8]], ti: { a: "Nicht aufgeben!", w: ["Theos Geburtstag", "Ein Käse auf Reisen ans Meer"] }, we: { a: "Mila zeigt Theo, wie der Aufzug funktioniert.", w: ["Mila wirft den Aufzug weg.", "Mila zieht in eine andere Stadt."] },
+      wb: [["mühsam", "anstrengend und mit viel Arbeit", ["ganz leicht", "sehr schnell"]], ["staunt", "wundert sich und findet etwas toll", ["ärgert sich", "schläft ein"]]] },
+    { id: "m_ball", lv: 1, t: "Der verschwundene Pausenball", ic: "⚽",
+      s: ["In der großen Pause will die Klasse 4a Fußball spielen.", "Doch der Ball ist nicht in der Spielekiste.", "Tim vermutet, dass die Kinder aus der 4b ihn genommen haben.", "Wütend läuft er zu ihnen hinüber.", "Aber die 4b spielt gerade mit Springseilen.", "Da entdeckt Lea den Ball auf dem Dach der Turnhalle.", "Der Hausmeister holt ihn mit einer langen Leiter herunter.", "Tim entschuldigt sich bei der 4b für seinen Verdacht.", "Danach spielen beide Klassen zusammen ein Turnier."],
+      wf: [{ q: "Wo sollte der Ball eigentlich sein?", a: "in der Spielekiste", w: ["im Klassenzimmer", "in der Turnhalle", "beim Hausmeister"], ev: 1 }, { q: "Wo liegt der Ball wirklich?", a: "auf dem Dach der Turnhalle", w: ["bei der Klasse 4b", "im Gebüsch", "im Lehrerzimmer"], ev: 5 }, { q: "Wer holt den Ball herunter?", a: "der Hausmeister", w: ["Tim", "Lea", "die Lehrerin"], ev: 6 }],
+      st: [["Tim verdächtigt die 4b.", "j", 2], ["Die 4b spielt Fußball, als Tim kommt.", "n", 4], ["Lea entdeckt den Ball.", "j", 5], ["Der Ball ist rot.", "x"], ["Tim entschuldigt sich.", "j", 7]],
+      of: [{ q: "Womit spielt die 4b gerade?", k: [["springseil", "seil"]], m: "Sie spielt mit Springseilen.", ev: 4 }],
+      zw: [{ q: "Woran merkt Tim, dass die 4b den Ball nicht hat?", a: "Sie spielt mit Springseilen.", w: ["Die 4b sagt es ihm.", "Der Hausmeister verrät es."], ev: 4 }],
+      be: { q: "War es richtig, dass Tim sich entschuldigt? Begründe mit „weil“.", k: [["verdacht", "falsch", "beschuldig", "unrecht", "nicht genommen", "fair"]], m: "Ja, weil er die 4b zu Unrecht beschuldigt hat." },
+      ge: { q: "Wie fühlt sich Tim, als er zur 4b läuft?", a: "wuetend", w: ["froh", "muede", "stolz"], ev: 3 },
+      teile: [[0, 1], [2, 3, 4], [5, 6], [7, 8]], ti: { a: "Ein falscher Verdacht", w: ["Die neue Turnhalle", "Ein Ball für den Hausmeister"] }, we: { a: "Die Klassen spielen in Zukunft öfter zusammen.", w: ["Tim wechselt die Schule.", "Der Ball fliegt zum Mond."] },
+      wb: [["vermutet", "glaubt etwas, ohne es genau zu wissen", ["weiß es ganz sicher", "vergisst"]], ["Verdacht", "die Vermutung, dass jemand etwas getan hat", ["ein Geschenk", "ein Spiel"]]] },
+    // ---------- mittel ----------
+    { id: "m_muehle", lv: 2, t: "Das Geheimnis der alten Mühle", ic: "🏚️",
+      s: ["Am Ende des Dorfes steht eine alte Wassermühle, die seit vielen Jahren leer ist.", "Die Kinder erzählen sich, dass es dort spukt.", "Jonas und Aylin wollen herausfinden, was dahintersteckt.", "An einem Samstagnachmittag schleichen sie mit einer Taschenlampe hinein.", "Drinnen riecht es nach altem Holz und Staub.", "Plötzlich hören sie ein seltsames Klappern über ihren Köpfen.", "Aylins Herz klopft so laut, dass sie glaubt, Jonas könne es hören.", "Mutig steigt Jonas die knarrende Treppe hinauf.", "Oben entdeckt er ein Storchennest, das halb durch ein Loch im Dach ragt.", "Die jungen Störche klappern mit ihren Schnäbeln nach Futter.", "Erleichtert lachen die beiden über ihre Angst.", "Am Montag halten sie in der Klasse einen Vortrag über Störche."],
+      wf: [{ q: "Seit wann ist die Mühle leer?", a: "seit vielen Jahren", w: ["seit gestern", "seit einer Woche", "sie war nie leer"], ev: 0 }, { q: "Was hören die Kinder über ihren Köpfen?", a: "ein seltsames Klappern", w: ["ein lautes Heulen", "Schritte", "Musik"], ev: 5 }, { q: "Was entdeckt Jonas oben?", a: "ein Storchennest", w: ["ein Gespenst", "eine Fledermaus", "eine Schatzkiste"], ev: 8 }],
+      st: [["Die Kinder gehen am Samstagnachmittag in die Mühle.", "j", 3], ["Aylin steigt zuerst die Treppe hinauf.", "n", 7], ["In der Mühle riecht es nach Staub.", "j", 4], ["In der Mühle wohnt ein Müller.", "n", 0], ["Die Störche fliegen im Winter nach Afrika.", "x"]],
+      of: [{ q: "Woher kommt das Klappern?", k: [["storch", "schnab", "schnäb"]], m: "Die jungen Störche klappern mit ihren Schnäbeln.", ev: 9 }],
+      zw: [{ q: "Warum erzählen sich die Kinder, dass es spukt?", a: "Sie hören seltsame Geräusche und kennen den Grund nicht.", w: ["Sie haben ein Gespenst gesehen.", "Der Müller hat es ihnen erzählt."], ev: [1, 5] }, { q: "Was bedeutet: „Aylins Herz klopft so laut“?", a: "Aylin hat große Angst.", w: ["Aylin ist krank.", "Aylin ist gerannt."], ev: 6 }],
+      be: { q: "Waren Jonas und Aylin mutig oder leichtsinnig? Begründe mit „weil“.", k: [["mutig", "leichtsinnig", "gefaehrlich", "allein", "angst", "erwachsen", "alt", "treppe", "geheimnis"]], m: "Sie waren mutig, weil sie trotz ihrer Angst nachgeschaut haben – aber auch etwas leichtsinnig, weil die alte Mühle gefährlich sein kann." },
+      ge: { q: "Wie fühlt sich Aylin, als sie das Klappern hört?", a: "aengstlich", w: ["froh", "gelangweilt", "stolz"], ev: 6 },
+      teile: [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9], [10, 11]], ti: { a: "Spuk in der Mühle?", w: ["Ein Ausflug in den Zoo", "Wie man Brot backt"] }, we: { a: "Die Klasse besucht gemeinsam die Störche.", w: ["Die Kinder ziehen in die Mühle.", "Jonas fängt einen Storch."] },
+      wb: [["dahintersteckt", "was der wahre Grund ist", ["was hinter dem Haus liegt", "wer sich versteckt hat"]], ["ragt", "steht ein Stück heraus", ["fällt herunter", "wächst schnell"]]] },
+    { id: "m_lesewettbewerb", lv: 2, t: "Der Vorlesewettbewerb", ic: "🎤",
+      s: ["Jonas liest für sein Leben gern, aber vor anderen zu sprechen fällt ihm schwer.", "Trotzdem meldet ihn seine Lehrerin zum Vorlesewettbewerb der Schule an.", "Eine Woche lang übt er jeden Abend vor dem Spiegel.", "Seine kleine Schwester spielt das Publikum und klatscht nach jedem Absatz.", "Am Tag des Wettbewerbs sitzen über hundert Kinder in der Aula.", "Als Jonas aufgerufen wird, zittern seine Hände.", "Beim ersten Satz verliest er sich und einige Kinder kichern.", "Da denkt er an seine Schwester und atmet tief durch.", "Von da an liest er ruhig und mit verstellter Stimme für die Hexe.", "Am Ende ist es ganz still in der Aula – dann gibt es lauten Applaus.", "Jonas wird Zweiter.", "Auf dem Heimweg sagt er: „Nächstes Jahr mache ich wieder mit!“"],
+      wf: [{ q: "Wer meldet Jonas zum Wettbewerb an?", a: "seine Lehrerin", w: ["seine Schwester", "er selbst", "seine Mutter"], ev: 1 }, { q: "Wie lange übt Jonas?", a: "eine Woche lang jeden Abend", w: ["einen Monat", "nur einen Tag", "gar nicht"], ev: 2 }, { q: "Welchen Platz erreicht Jonas?", a: "den zweiten Platz", w: ["den ersten Platz", "den dritten Platz", "den letzten Platz"], ev: 10 }],
+      st: [["Jonas liest gern.", "j", 0], ["Jonas übt vor seiner Lehrerin.", "n", 2], ["In der Aula sitzen über hundert Kinder.", "j", 4], ["Jonas liest ein Buch über Piraten.", "x"], ["Jonas will nie wieder mitmachen.", "n", 11]],
+      of: [{ q: "Was hilft Jonas, als er sich verliest?", k: [["schwester", "atm"]], m: "Er denkt an seine Schwester und atmet tief durch.", ev: 7 }],
+      zw: [{ q: "Warum ist es am Ende „ganz still“ in der Aula?", a: "Alle sind von seinem Lesen beeindruckt.", w: ["Alle sind eingeschlafen.", "Die Aula ist leer."], ev: 9 }, { q: "Was zeigt der letzte Satz über Jonas?", a: "Er hat seine Angst überwunden.", w: ["Er ist enttäuscht.", "Er mag Lesen nicht mehr."], ev: 11 }],
+      be: { q: "Warum hat das Üben mit der Schwester geholfen? Begründe mit „weil“.", k: [["publikum", "zuhoer", "geuebt", "uebung", "sicher", "mut", "vorstell", "gewoehn", "klatscht"]], m: "Weil er sich schon an ein Publikum gewöhnt hatte und sicherer geworden ist." },
+      ge: { q: "Wie fühlt sich Jonas, als er aufgerufen wird?", a: "aengstlich", w: ["gelangweilt", "wuetend", "muede"], ev: 5 },
+      teile: [[0, 1], [2, 3], [4, 5, 6, 7], [8, 9, 10, 11]], ti: { a: "Mut vor Publikum", w: ["Die Hexe im Wald", "Ein Tag ohne Bücher"] }, we: { a: "Jonas sucht sich schon ein neues Buch für nächstes Jahr aus.", w: ["Jonas verkauft alle seine Bücher.", "Jonas zieht zu seiner Lehrerin."] },
+      wb: [["verliest sich", "liest aus Versehen ein falsches Wort", ["liest sehr laut", "liest gar nicht"]], ["Applaus", "Klatschen als Beifall", ["lautes Lachen", "Pfeifen und Buhen"]]] },
+    { id: "m_socke", lv: 2, t: "Ein Hund namens Socke", ic: "🐶",
+      s: ["Seit Jahren wünscht sich Paula einen Hund.", "Endlich fährt sie mit ihren Eltern ins Tierheim.", "Die meisten Hunde bellen laut und springen an den Gittern hoch.", "Nur ein kleiner, struppiger Hund liegt still in der Ecke und schaut traurig.", "„Der heißt Socke“, sagt die Tierpflegerin, „er wurde an einer Autobahn ausgesetzt.“", "Paula setzt sich vor das Gitter und redet leise mit ihm.", "Nach einer Weile kommt Socke vorsichtig näher und schnuppert an ihrer Hand.", "Die Eltern sehen sich an und nicken.", "Bevor Socke einziehen darf, kommt die Pflegerin zu Besuch, um die Wohnung anzusehen.", "Drei Wochen später holt Paula ihn endlich ab.", "In der ersten Nacht schläft Socke vor ihrem Bett.", "Seitdem gehen die beiden jeden Nachmittag zusammen spazieren."],
+      wf: [{ q: "Wo findet Paula ihren Hund?", a: "im Tierheim", w: ["an der Autobahn", "beim Züchter", "im Park"], ev: 1 }, { q: "Wie verhält sich Socke im Tierheim?", a: "Er liegt still in der Ecke.", w: ["Er bellt laut.", "Er springt am Gitter hoch.", "Er spielt mit einem Ball."], ev: 3 }, { q: "Warum besucht die Pflegerin Paulas Familie?", a: "Sie will die Wohnung ansehen.", w: ["Sie will Socke zurückholen.", "Sie bringt Hundefutter.", "Sie will Kaffee trinken."], ev: 8 }],
+      st: [["Paula wünscht sich schon lange einen Hund.", "j", 0], ["Socke bellt sehr laut.", "n", 3], ["Socke wurde ausgesetzt.", "j", 4], ["Paula holt Socke am selben Tag ab.", "n", 9], ["Socke ist drei Jahre alt.", "x"]],
+      of: [{ q: "Wo schläft Socke in der ersten Nacht?", k: [["bett"]], m: "Er schläft vor Paulas Bett.", ev: 10 }],
+      zw: [{ q: "Warum ist Socke wohl so still und traurig?", a: "Er wurde ausgesetzt und vertraut Menschen noch nicht.", w: ["Er ist sehr müde vom Spielen.", "Er mag keine Kinder."], ev: [3, 4] }, { q: "Was bedeutet es, dass die Eltern sich ansehen und nicken?", a: "Sie sind einverstanden, Socke zu nehmen.", w: ["Sie wollen nach Hause.", "Sie haben Angst vor Socke."], ev: 7 }],
+      be: { q: "Warum war es gut, dass Paula leise mit Socke geredet hat? Begründe mit „weil“.", k: [["angst", "vertrau", "ruhig", "leise", "erschreck", "vorsichtig", "traurig"]], m: "Weil Socke Angst hatte und so Vertrauen zu ihr fassen konnte." },
+      ge: { q: "Wie fühlt sich Paula, als sie Socke abholt?", a: "froh", w: ["wuetend", "aengstlich", "gelangweilt"], ev: 9 },
+      teile: [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]], ti: { a: "Ein neues Zuhause für Socke", w: ["Paulas Socken", "Ein Ausflug an die Autobahn"] }, we: { a: "Socke wird immer mutiger und spielt mit Paula im Garten.", w: ["Socke läuft zurück an die Autobahn.", "Paula schenkt Socke weiter."] },
+      wb: [["struppig", "mit zerzaustem, ungekämmtem Fell", ["sehr dick", "ganz glatt und weich"]], ["ausgesetzt", "einfach allein zurückgelassen", ["gerettet", "verkauft"]]] },
+    // ---------- schwer ----------
+    { id: "m_flaschenpost", lv: 3, t: "Die Flaschenpost", ic: "🍾",
+      s: ["In den Sommerferien besucht Mira ihre Großeltern an der Nordsee.", "Bei einem Spaziergang am Strand entdeckt sie zwischen Muscheln und Algen eine grüne Glasflasche.", "Im Inneren steckt ein zusammengerolltes Papier, das mit einer Schnur zugebunden ist.", "Vorsichtig zieht Mira den Zettel heraus, obwohl ihre Finger vor Aufregung zittern.", "Die Schrift ist verwischt, aber sie kann eine Adresse in Dänemark erkennen.", "„Wer das findet, bitte schreib mir! Ich möchte wissen, wie weit meine Flasche gereist ist. Liebe Grüße, Lasse, 10 Jahre“, steht dort.", "Mira rechnet nach: Das Datum auf dem Zettel liegt schon zwei Jahre zurück.", "Gemeinsam mit ihrem Opa sucht sie Dänemark auf der Landkarte und misst die Entfernung.", "Über dreihundert Kilometer ist die Flasche geschwommen!", "Noch am selben Abend schreibt Mira einen Brief und legt ein Foto vom Strand dazu.", "Wochen vergehen, ohne dass eine Antwort kommt.", "Mira hat die Hoffnung schon fast aufgegeben, als eines Morgens ein dicker Umschlag mit dänischen Briefmarken im Briefkasten liegt.", "Lasse ist inzwischen zwölf und freut sich riesig, dass seine Flasche gefunden wurde.", "Seitdem schreiben sich die beiden regelmäßig – manchmal sogar auf Englisch."],
+      wf: [{ q: "Wo verbringt Mira die Sommerferien?", a: "bei ihren Großeltern an der Nordsee", w: ["in Dänemark", "zu Hause", "an der Ostsee"], ev: 0 }, { q: "Wie weit ist die Flasche geschwommen?", a: "über dreihundert Kilometer", w: ["genau dreißig Kilometer", "über dreitausend Kilometer", "zwei Kilometer"], ev: 8 }, { q: "Woran erkennt Mira, dass die Antwort aus Dänemark kommt?", a: "an den dänischen Briefmarken", w: ["an der grünen Farbe", "an Lasses Foto", "an der Schnur"], ev: 11 }],
+      st: [["Die Flasche ist grün.", "j", 1], ["Lasse war beim Werfen der Flasche zwölf Jahre alt.", "n", [5, 12]], ["Mira legt ein Foto in ihren Brief.", "j", 9], ["Die Antwort kommt schon am nächsten Tag.", "n", 10], ["Lasse wohnt in Kopenhagen.", "x"]],
+      of: [{ q: "Wie alt ist Lasse, als er Miras Brief bekommt?", k: [["zwoelf", "12"]], m: "Er ist inzwischen zwölf Jahre alt.", ev: 12 }],
+      zw: [{ q: "Warum zittern Miras Finger?", a: "Sie ist aufgeregt und neugierig.", w: ["Ihr ist kalt.", "Sie hat sich verletzt."], ev: 3 }, { q: "Woher weiß Mira, dass der Zettel zwei Jahre alt ist?", a: "Auf dem Zettel steht ein Datum.", w: ["Opa hat es geraten.", "Die Flasche ist kaputt."], ev: 6 }],
+      be: { q: "Warum hat sich Lasse so gefreut? Begründe mit „weil“.", k: [["gefunden", "lange", "zwei jahre", "weit", "antwort", "erfahren", "wissen", "brief"]], m: "Weil er nach zwei Jahren endlich erfährt, dass und wo seine Flasche gefunden wurde." },
+      ge: { q: "Wie fühlt sich Mira, als Wochen ohne Antwort vergehen?", a: "enttaeuscht", w: ["wuetend", "stolz", "gelangweilt"], ev: [10, 11] },
+      teile: [[0, 1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12, 13]], ti: { a: "Ein Brief über das Meer", w: ["Opas Landkarte", "Ferien in den Bergen"] }, we: { a: "Mira und Lasse planen, sich einmal zu besuchen.", w: ["Mira wirft alle Briefe ins Meer.", "Lasse schreibt nie wieder."] },
+      wb: [["verwischt", "unscharf und schwer zu lesen", ["frisch geschrieben", "mit Gold verziert"]], ["regelmäßig", "immer wieder in ähnlichen Abständen", ["nur ein einziges Mal", "ganz selten und zufällig"]]] },
+    { id: "m_baumhausstreit", lv: 3, t: "Streit im Baumhaus", ic: "🌳",
+      s: ["Leon und Can haben im Frühling zusammen ein Baumhaus gebaut und verbringen dort jede freie Minute.", "Seit Kurzem kommt auch Finn, der neu in die Klasse gekommen ist, regelmäßig mit.", "Can findet, dass Finn sich überall einmischt.", "Als Finn vorschlägt, das Baumhaus blau anzustreichen, platzt Can der Kragen.", "„Das ist unser Baumhaus, nicht deins!“, ruft er und klettert wütend hinunter.", "Leon steht zwischen den Stühlen: Er mag beide Freunde.", "Am Abend kann er lange nicht einschlafen.", "Am nächsten Tag schlägt er ein Treffen am Baumhaus vor, bei dem jeder sagen darf, was ihn stört.", "Can gibt zu, dass er Angst hatte, seinen besten Freund an Finn zu verlieren.", "Finn erzählt, dass er an seiner alten Schule kaum Freunde hatte und sich deshalb so sehr über das Baumhaus freut.", "Nach dem Gespräch ist die Stimmung wie verwandelt.", "Gemeinsam beschließen sie Regeln für das Baumhaus, zum Beispiel, dass Entscheidungen abgestimmt werden.", "Über die Farbe stimmen sie gleich ab: Es wird grün – mit blauen Fensterläden.", "Can malt die Fensterläden selbst an."],
+      wf: [{ q: "Wann haben Leon und Can das Baumhaus gebaut?", a: "im Frühling", w: ["im Herbst", "im Winter", "letztes Jahr im Sommer"], ev: 0 }, { q: "Was schlägt Finn vor?", a: "das Baumhaus blau anzustreichen", w: ["ein zweites Baumhaus zu bauen", "Regeln aufzuschreiben", "das Baumhaus abzureißen"], ev: 3 }, { q: "Welche Farbe bekommt das Baumhaus am Ende?", a: "grün mit blauen Fensterläden", w: ["ganz blau", "rot mit weißen Fenstern", "es bleibt unbemalt"], ev: 12 }],
+      st: [["Finn ist neu in der Klasse.", "j", 1], ["Leon ist auf Finn wütend.", "n", [5]], ["Die Jungen beschließen Regeln für das Baumhaus.", "j", 11], ["Das Baumhaus steht in einer Eiche.", "x"], ["Can weigert sich, beim Anmalen zu helfen.", "n", 13]],
+      of: [{ q: "Wovor hatte Can Angst?", k: [["freund", "verlier"]], m: "Er hatte Angst, seinen besten Freund an Finn zu verlieren.", ev: 8 }],
+      zw: [{ q: "Was bedeutet „Leon steht zwischen den Stühlen“?", a: "Er möchte zu keinem der beiden halten müssen.", w: ["Er sitzt auf dem Boden.", "Er hat keine Stühle im Baumhaus."], ev: 5 }, { q: "Warum malt Can die Fensterläden wohl selbst an?", a: "Er will zeigen, dass er mit der Lösung einverstanden ist.", w: ["Er malt gern allein.", "Finn darf keinen Pinsel halten."], ev: [12, 13] }],
+      be: { q: "War Leons Idee mit dem Treffen gut? Begründe mit „weil“.", k: [["reden", "gespraech", "sagen", "zuhoer", "verstand", "loesung", "gefuehl", "stoert", "regeln", "vertragen"]], m: "Ja, weil jeder sagen konnte, was ihn stört, und sie so eine gemeinsame Lösung gefunden haben." },
+      ge: { q: "Wie fühlt sich Leon am Abend nach dem Streit?", a: "traurig", w: ["froh", "gelangweilt", "stolz"], ev: [5, 6] },
+      teile: [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9], [10, 11, 12, 13]], ti: { a: "Drei Freunde, ein Baumhaus", w: ["Wie man ein Baumhaus anstreicht", "Finns alte Schule"] }, we: { a: "Die drei verbringen den Sommer gemeinsam im Baumhaus.", w: ["Can baut sich ein eigenes Baumhaus im Garten.", "Finn zieht sofort wieder weg."] },
+      wb: [["platzt der Kragen", "wird plötzlich sehr wütend", ["zerreißt das Hemd", "muss laut lachen"]], ["wie verwandelt", "ganz anders als vorher", ["verzaubert von einer Hexe", "genau wie vorher"]]] },
+    { id: "m_plastik", lv: 3, t: "Lisas Plan", ic: "♻️",
+      s: ["Nach jeder großen Pause liegen auf dem Schulhof Brotpapiere, Trinkpäckchen und Plastiktüten.", "Lisa aus der 4c ärgert sich darüber schon lange.", "Im Sachunterricht lernt sie, dass Plastik mehrere hundert Jahre braucht, bis es zerfällt.", "Daraufhin entwickelt sie einen Plan und stellt ihn im Klassenrat vor.", "Jede Klasse soll eine Woche lang ihren Müll sammeln, wiegen und auf einem Plakat festhalten.", "Einige Kinder finden die Idee übertrieben und lachen.", "Doch die Lehrerin unterstützt Lisa, und die Klasse stimmt mit knapper Mehrheit zu.", "Nach einer Woche ist das Ergebnis erschreckend: Die Schule produziert über zwölf Kilogramm Verpackungsmüll.", "Lisa schreibt einen Brief an die Schulleiterin und schlägt eine „Brotdosen-Woche“ vor.", "Die Schulleiterin ist begeistert und erlaubt die Aktion für die ganze Schule.", "In der Brotdosen-Woche sinkt der Müll auf weniger als drei Kilogramm.", "Sogar die Kinder, die zuerst gelacht haben, bringen nun Trinkflaschen mit.", "Am Ende des Schuljahres bekommt die Schule eine Urkunde als „Umweltschule“.", "Lisa ist stolz – aber sie hat schon den nächsten Plan im Kopf."],
+      wf: [{ q: "Was liegt nach den Pausen auf dem Schulhof?", a: "Brotpapiere, Trinkpäckchen und Plastiktüten", w: ["Laub und Äste", "verlorene Mützen", "Kreide und Bälle"], ev: 0 }, { q: "Wie viel Müll sammelt die Schule in der ersten Woche?", a: "über zwölf Kilogramm", w: ["weniger als drei Kilogramm", "genau zwei Kilogramm", "über hundert Kilogramm"], ev: 7 }, { q: "An wen schreibt Lisa einen Brief?", a: "an die Schulleiterin", w: ["an den Bürgermeister", "an ihre Eltern", "an eine Zeitung"], ev: 8 }],
+      st: [["Lisa geht in die Klasse 4c.", "j", 1], ["Alle Kinder finden Lisas Idee sofort toll.", "n", 5], ["In der Brotdosen-Woche gibt es weniger Müll.", "j", 10], ["Lisa will Ärztin werden.", "x"], ["Die Schule bekommt eine Medaille.", "n", 12]],
+      of: [{ q: "Wie lange braucht Plastik, bis es zerfällt?", k: [["hundert"]], m: "Plastik braucht mehrere hundert Jahre, bis es zerfällt.", ev: 2 }],
+      zw: [{ q: "Was bedeutet „mit knapper Mehrheit“?", a: "Nur wenig mehr als die Hälfte war dafür.", w: ["Alle waren dafür.", "Niemand war dafür."], ev: 6 }, { q: "Was zeigt, dass Lisas Plan wirklich überzeugt hat?", a: "Auch die Kinder, die gelacht haben, bringen Trinkflaschen mit.", w: ["Lisa bekommt eine gute Note.", "Die Lehrerin hat es befohlen."], ev: 11 }],
+      be: { q: "Warum war es klug, den Müll zuerst zu wiegen? Begründe mit „weil“.", k: [["zahl", "zeigen", "beweis", "sehen", "wie viel", "kilogramm", "ueberzeug", "glaub"]], m: "Weil man mit den Zahlen allen zeigen konnte, wie viel Müll wirklich entsteht." },
+      ge: { q: "Wie fühlt sich Lisa am Ende des Schuljahres?", a: "stolz", w: ["traurig", "gelangweilt", "aengstlich"], ev: 13 },
+      teile: [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9], [10, 11, 12, 13]], ti: { a: "Weniger Müll an unserer Schule", w: ["Lisas Lieblingsessen", "Ein Ausflug in den Wald"] }, we: { a: "Lisa schlägt vor, auf dem Schulhof Bäume zu pflanzen.", w: ["Lisa wirft ihre Brotdose weg.", "Die Schule wird geschlossen."] },
+      wb: [["übertrieben", "zu viel, mehr als nötig", ["sehr wichtig", "ganz einfach"]], ["erschreckend", "so, dass man sich erschreckt", ["lustig", "langweilig"]]] }
+  ];
+  const M_SACH = [
+    { id: "m_hausmaus", t: "Die Hausmaus", ic: "🐭", all: true,
+      s: ["Die Hausmaus gehört zu den Nagetieren und lebt seit Jahrtausenden in der Nähe von Menschen.", "Ohne Schwanz ist sie etwa acht bis zehn Zentimeter lang, der Schwanz ist fast genauso lang wie der Körper.", "Ihr Fell ist graubraun, der Bauch etwas heller.", "Mäuse fressen vor allem Getreide, Samen und Krümel, die Menschen liegen lassen.", "Ihre Nagezähne wachsen ein Leben lang nach und nutzen sich beim Nagen ab.", "Mit ihren Schnurrhaaren tasten Mäuse im Dunkeln ihre Umgebung ab.", "Eine Hausmaus kann bis zu achtmal im Jahr Junge bekommen.", "Die Jungen kommen nackt und blind zur Welt und sind nach etwa drei Wochen selbstständig.", "Feinde der Maus sind vor allem Katzen, Eulen und Greifvögel."],
+      sb: [{ f: "Größe ohne Schwanz", a: "8 bis 10 Zentimeter", w: ["2 bis 3 Zentimeter", "30 Zentimeter"], ev: 1 }, { f: "Nahrung", a: "Getreide, Samen und Krümel", w: ["nur Käse", "Fleisch und Fisch"], ev: 3 }, { f: "Besonderheit der Zähne", a: "wachsen ein Leben lang nach", w: ["fallen jedes Jahr aus", "sind aus Gold"], ev: 4 }, { f: "Feinde", a: "Katzen, Eulen und Greifvögel", w: ["Kühe und Schafe", "Bienen"], ev: 8 }],
+      of: { q: "Wozu benutzen Mäuse ihre Schnurrhaare?", k: [["tast"]], m: "Sie tasten damit im Dunkeln ihre Umgebung ab.", ev: 5 } },
+    { id: "m_wasser", t: "Der Wasserkreislauf", ic: "💧",
+      all: true, s: ["Das Wasser auf der Erde ist immer in Bewegung.", "Die Sonne erwärmt das Wasser in Meeren, Seen und Flüssen.", "Dabei verdunstet es und steigt als unsichtbarer Wasserdampf in die Luft.", "Weiter oben ist die Luft kälter, deshalb kühlt der Dampf ab.", "Es bilden sich winzige Tröpfchen, die sich zu Wolken sammeln.", "Werden die Tropfen zu schwer, fallen sie als Regen, Schnee oder Hagel zur Erde.", "Ein Teil des Wassers versickert im Boden und wird zu Grundwasser.", "Ein anderer Teil fließt über Bäche und Flüsse zurück ins Meer.", "Dann beginnt der Kreislauf von vorn."],
+      sb: [{ f: "Antrieb", a: "die Sonne erwärmt das Wasser", w: ["der Mond zieht das Wasser an", "Fische bewegen das Wasser"], ev: 1 }, { f: "Verdunsten", a: "Wasser wird zu unsichtbarem Dampf", w: ["Wasser wird zu Eis", "Wasser versickert"], ev: 2 }, { f: "Wolken entstehen", a: "Dampf kühlt ab und bildet Tröpfchen", w: ["Rauch steigt aus Schornsteinen", "Wind bläst Staub hoch"], ev: [3, 4] }, { f: "Niederschlag", a: "Regen, Schnee oder Hagel", w: ["Nebel und Tau", "nur Gewitter"], ev: 5 }],
+      of: { q: "Was passiert mit dem Regen, der im Boden versickert?", k: [["grundwasser"]], m: "Er wird zu Grundwasser.", ev: 6 } },
+    { id: "m_papier", t: "Wie entsteht Papier?", ic: "📄", all: true,
+      s: ["Papier wird heute vor allem aus Holz hergestellt.", "Zuerst werden Baumstämme entrindet und in kleine Schnitzel zerkleinert.", "Die Holzschnitzel werden mit Wasser und Chemikalien gekocht, bis sich die Holzfasern lösen.", "So entsteht ein dicker Brei, den man Zellstoff nennt.", "Der Brei wird auf ein großes, bewegliches Sieb gegossen.", "Dort läuft das Wasser ab und die Fasern verfilzen zu einer dünnen Schicht.", "Heiße Walzen pressen und trocknen die Bahn, bis daraus Papier wird.", "Für Recyclingpapier verwendet man statt Holz altes Papier.", "Das spart Bäume, Wasser und Energie."],
+      sb: [{ f: "Rohstoff", a: "vor allem Holz", w: ["vor allem Sand", "vor allem Plastik"], ev: 0 }, { f: "Zellstoff", a: "ein dicker Brei aus Holzfasern", w: ["ein harter Stein", "eine Holzplatte"], ev: [2, 3] }, { f: "Trocknen", a: "heiße Walzen pressen das Papier", w: ["die Sonne trocknet es", "Ventilatoren pusten es trocken"], ev: 6 }, { f: "Recyclingpapier", a: "aus altem Papier", w: ["aus frischen Bäumen", "aus Baumwolle"], ev: 7 }],
+      of: { q: "Warum ist Recyclingpapier gut für die Umwelt?", k: [["baum", "baeum", "wasser", "energie", "spart"]], m: "Es spart Bäume, Wasser und Energie.", ev: 8 } }
+  ];
+  // Textsorten erkennen: [Textauszug, richtige Textsorte, Merkmal]
+  const M_SORTE = [
+    ["Es war einmal eine arme Müllerstochter. Eines Tages sprach der König zu ihr: „Spinne dieses Stroh zu Gold, sonst musst du sterben!“", "Märchen", "Märchen beginnen oft mit „Es war einmal“. Es gibt Könige, Zauberei und Gut gegen Böse."],
+    ["Ein Fuchs sah einen Raben mit einem Stück Käse im Schnabel. „Wie schön du bist!“, schmeichelte der Fuchs. „Sing doch ein Lied!“ Der Rabe öffnete den Schnabel – und der Käse fiel hinunter. Lehre: Trau keinem Schmeichler!", "Fabel", "In Fabeln sprechen Tiere wie Menschen, und am Ende steht eine Lehre."],
+    ["Der Rotfuchs lebt in Wäldern, auf Feldern und sogar in Städten. Er ist ein Allesfresser und frisst Mäuse, Beeren und Insekten.", "Sachtext", "Ein Sachtext informiert über Tatsachen – ohne erfundene Geschichte."],
+    ["Liebe Oma,\nvielen Dank für dein tolles Geschenk! Das Buch habe ich schon fast ausgelesen.\nViele Grüße\ndein Lukas", "Brief", "Ein Brief hat eine Anrede, einen Brieftext und einen Gruß mit Unterschrift."],
+    ["Der Herbstwind singt sein Lied,\ndie Blätter tanzen mit,\nsie wirbeln bunt im Kreis\nund flüstern leise, leis.", "Gedicht", "Ein Gedicht hat Verse und Strophen und oft Reime."],
+    ["Neuerburg. Am Samstag fand das Sommerfest der Grundschule statt. Rund 300 Besucher kamen auf den Schulhof. Die Kinder hatten Spiele vorbereitet. Der Erlös geht an das Tierheim.", "Zeitungsbericht", "Ein Bericht beantwortet die W-Fragen: Wer? Was? Wann? Wo? – sachlich und ohne Meinung."],
+    ["Du brauchst: 1 Blatt Papier, eine Schere.\n1. Falte das Blatt in der Mitte.\n2. Schneide eine halbe Herzform aus.\n3. Klappe das Blatt auf.", "Anleitung", "Eine Anleitung hat eine Materialliste und Schritte in der richtigen Reihenfolge."],
+    ["Montag, 14. Mai\nHeute war der schlimmste Tag überhaupt! Erst habe ich mein Pausenbrot vergessen, dann ist mir auch noch der Füller ausgelaufen …", "Tagebuch", "Im Tagebuch schreibt man mit Datum über eigene Erlebnisse und Gefühle (ich-Form)."],
+    ["NEU! Der Super-Füller 3000 – schreibt wie von selbst! Nie wieder Kleckse! Jetzt nur 4,99 € – greif zu!", "Werbung", "Werbung will dich überzeugen, etwas zu kaufen – mit Ausrufen und Übertreibungen."]
+  ];
+  const M_SORTEN = ["Märchen", "Fabel", "Sachtext", "Brief", "Gedicht", "Zeitungsbericht", "Anleitung", "Tagebuch", "Werbung"];
+  // Tabellen und Diagramme: lv = ab welcher Stufe
+  const M_TAB = [
+    { t: "Busfahrplan Linie 7", ic: "🚌", typ: "tab", head: ["Haltestelle", "Bus 1", "Bus 2", "Bus 3"], rows: [["Bahnhof", "7:05", "7:35", "8:05"], ["Marktplatz", "7:12", "7:42", "8:12"], ["Grundschule", "7:20", "7:50", "8:20"], ["Schwimmbad", "7:31", "8:01", "8:31"]],
+      q: [{ q: "Wann fährt Bus 2 am Marktplatz ab?", a: "um 7:42 Uhr", w: ["um 7:35 Uhr", "um 7:12 Uhr", "um 8:12 Uhr"], lv: 1 }, { q: "Welcher Bus ist um 7:50 Uhr an der Grundschule?", a: "Bus 2", w: ["Bus 1", "Bus 3", "keiner"], lv: 1 },
+        { q: "Wie lange braucht ein Bus vom Bahnhof bis zur Grundschule?", a: "15 Minuten", w: ["20 Minuten", "7 Minuten", "26 Minuten"], lv: 2 }, { q: "Die Schule beginnt um 8:00 Uhr. Welcher Bus ist der letzte, mit dem du pünktlich bist?", a: "Bus 2", w: ["Bus 1", "Bus 3", "keiner"], lv: 3 }] },
+    { t: "Lieblingstiere der Klasse 4b", ic: "📊", typ: "bar", data: [["Hund", 8], ["Katze", 6], ["Pferd", 4], ["Hamster", 5], ["Maus", 3]],
+      q: [{ q: "Welches Tier ist am beliebtesten?", a: "Hund", w: ["Katze", "Pferd", "Maus"], lv: 1 }, { q: "Wie viele Kinder mögen Hamster am liebsten?", a: "5", w: ["4", "6", "3"], lv: 1 },
+        { q: "Wie viele Kinder mehr mögen Hunde als Katzen?", a: "2", w: ["8", "14", "6"], lv: 2 }, { q: "Wie viele Kinder wurden insgesamt befragt?", a: "26", w: ["8", "24", "30"], lv: 3 }] },
+    { t: "Wetter der Woche", ic: "🌦️", typ: "tab", head: ["Tag", "Wetter", "Höchsttemperatur"], rows: [["Montag", "☀️ sonnig", "24 °C"], ["Dienstag", "⛅ bewölkt", "19 °C"], ["Mittwoch", "🌧️ Regen", "15 °C"], ["Donnerstag", "🌧️ Regen", "14 °C"], ["Freitag", "☀️ sonnig", "22 °C"]],
+      q: [{ q: "An welchem Tag ist es am wärmsten?", a: "am Montag", w: ["am Freitag", "am Mittwoch", "am Dienstag"], lv: 1 }, { q: "An wie vielen Tagen regnet es?", a: "an 2 Tagen", w: ["an 1 Tag", "an 3 Tagen", "an keinem Tag"], lv: 1 },
+        { q: "Um wie viel Grad ist es am Montag wärmer als am Donnerstag?", a: "10 Grad", w: ["4 Grad", "14 Grad", "24 Grad"], lv: 2 }, { q: "Für welchen Tag sollte man den Ausflug ins Freibad planen, wenn Montag schon vorbei ist?", a: "Freitag", w: ["Dienstag", "Mittwoch", "Donnerstag"], lv: 3 }] },
+    { t: "Kinoprogramm am Samstag", ic: "🎬", typ: "tab", head: ["Film", "Beginn", "Dauer", "ab Jahren"], rows: [["Die Mäusebande", "14:00", "90 min", "0"], ["Drachenflug", "15:30", "105 min", "6"], ["Das Geisterschloss", "17:00", "95 min", "12"], ["Fußball-Helden", "16:15", "80 min", "6"]],
+      q: [{ q: "Wann beginnt „Drachenflug“?", a: "um 15:30 Uhr", w: ["um 14:00 Uhr", "um 16:15 Uhr", "um 17:00 Uhr"], lv: 1 }, { q: "Welchen Film darf ein 9-jähriges Kind nicht sehen?", a: "Das Geisterschloss", w: ["Die Mäusebande", "Drachenflug", "Fußball-Helden"], lv: 2 },
+        { q: "Wann endet „Die Mäusebande“?", a: "um 15:30 Uhr", w: ["um 15:00 Uhr", "um 14:90 Uhr", "um 16:00 Uhr"], lv: 3 }, { q: "Welcher Film ist am längsten?", a: "Drachenflug", w: ["Die Mäusebande", "Das Geisterschloss", "Fußball-Helden"], lv: 2 }] },
+    { t: "Gelesene Bücher im Lesewettbewerb", ic: "📚", typ: "bar", data: [["4a", 34], ["4b", 41], ["4c", 27], ["4d", 38]],
+      q: [{ q: "Welche Klasse hat die meisten Bücher gelesen?", a: "4b", w: ["4a", "4c", "4d"], lv: 1 }, { q: "Welche Klasse hat am wenigsten gelesen?", a: "4c", w: ["4a", "4b", "4d"], lv: 1 },
+        { q: "Wie viele Bücher hat die 4d mehr gelesen als die 4a?", a: "4", w: ["38", "72", "3"], lv: 2 }, { q: "Wie viele Bücher fehlen der 4c, um die 4a einzuholen?", a: "7", w: ["27", "34", "61"], lv: 3 }] }
+  ];
+  // Absätze: Zwischenüberschriften zuordnen
+  const M_ABS = [
+    { t: "Der Biber", ic: "🦫", p: ["Biber sind die größten Nagetiere Europas. Sie werden über einen Meter lang und bis zu 30 Kilogramm schwer.", "Biber bauen Burgen aus Ästen und Schlamm. Der Eingang liegt immer unter Wasser, damit keine Feinde hineinkommen.", "Biber fressen keine Fische, sondern Rinde, Zweige und Wasserpflanzen. Im Herbst legen sie Vorräte an.", "Früher wurden Biber wegen ihres Fells gejagt. Heute sind sie geschützt und breiten sich wieder aus."],
+      h: ["Aussehen und Größe", "Die Biberburg", "Nahrung", "Gefahr und Schutz"], x: "Biber im Zoo" },
+    { t: "Ein Tag im Mittelalter", ic: "🏰", p: ["Auf der Burg begann der Tag früh. Schon bei Sonnenaufgang mussten die Knechte das Feuer anzünden und Wasser holen.", "Die Kinder der Ritter lernten reiten, kämpfen und gute Manieren. Lesen und Schreiben konnten nur wenige.", "Gegessen wurde mit den Fingern und einem Messer. Gabeln kannte man kaum.", "Abends erzählten Spielleute Geschichten und sangen Lieder. Das war die Unterhaltung des Mittelalters."],
+      h: ["Früh am Morgen", "Was Kinder lernten", "Beim Essen", "Feierabend auf der Burg"], x: "Ritterturniere heute" },
+    { t: "Unser Klassenausflug", ic: "🚌", p: ["Um acht Uhr trafen wir uns am Bahnhof. Alle waren aufgeregt, weil wir zum ersten Mal mit dem Zug fuhren.", "Im Zoo besuchten wir zuerst die Elefanten. Ein Elefantenbaby spritzte mit Wasser und wir wurden nass.", "Mittags picknickten wir auf einer Wiese. Leider klaute eine freche Gans Bens Brot.", "Müde, aber glücklich kamen wir am Abend zurück. Alle wollen bald wieder einen Ausflug machen."],
+      h: ["Die Abfahrt", "Bei den Elefanten", "Picknick mit Überraschung", "Die Heimkehr"], x: "Hausaufgaben am Wochenende" }
+  ];
+  // Redewendungen: was ist gemeint?
+  const M_REDEW = [
+    ["Tomaten auf den Augen haben", "etwas Offensichtliches nicht sehen", ["rote Augen haben", "gern Tomaten essen"]], ["jemandem einen Bären aufbinden", "jemandem eine Lüge erzählen", ["jemandem ein Stofftier schenken", "jemandem beim Anziehen helfen"]],
+    ["die Daumen drücken", "jemandem Glück wünschen", ["sich die Finger einklemmen", "jemanden ärgern"]], ["ins Fettnäpfchen treten", "aus Versehen etwas Unpassendes sagen oder tun", ["in eine Pfütze treten", "zu viel Butter essen"]],
+    ["auf dem Schlauch stehen", "etwas gerade nicht verstehen", ["den Garten gießen", "ganz still stehen"]], ["Hals über Kopf", "ganz plötzlich und überstürzt", ["einen Purzelbaum schlagen", "mit dem Kopf zuerst"]],
+    ["zwei Fliegen mit einer Klappe schlagen", "zwei Dinge auf einmal erledigen", ["Insekten fangen", "laut mit der Tür knallen"]], ["etwas auf die lange Bank schieben", "etwas immer wieder verschieben", ["Möbel umstellen", "sich auf eine Bank setzen"]],
+    ["jemandem die Daumen halten", "jemandem Glück wünschen", ["jemandem die Hand schütteln", "jemanden festhalten"]], ["die Nase voll haben", "genug von etwas haben", ["Schnupfen haben", "gut riechen können"]],
+    ["mit jemandem durch dick und dünn gehen", "in guten und schlechten Zeiten zusammenhalten", ["zusammen abnehmen", "zusammen spazieren gehen"]], ["Schmetterlinge im Bauch haben", "verliebt sein", ["Bauchschmerzen haben", "ein Insekt verschluckt haben"]],
+    ["sich die Haare raufen", "verzweifelt sein", ["sich kämmen", "zum Friseur gehen"]], ["eine Extrawurst bekommen", "eine Sonderbehandlung bekommen", ["ein Würstchen mehr essen", "beim Metzger einkaufen"]]
+  ];
+  function mlItems(id, d) {
+    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, T = shuffle(M_TEXTE.filter(t => t.lv === lv)), it = [];
+    const add = (kind, o) => it.push(Object.assign({ kind, lab: kind + ":" + ((o.tx && o.tx.id) || (o.sx && o.sx.id) || Math.random()) }, o));
+    if (id === "fragen") { T.slice(0, 2).forEach(tx => { const wf = shuffle(tx.wf.slice()); add("ldwf", { tx, q: wf[0] }); add("ldst", { tx, q: chPickOne(tx.st) }); add("ldwf", { tx, q: wf[1] }); }); add("ldof", { tx: T[2] || T[0], q: (T[2] || T[0]).of[0] }); }
+    else if (id === "zeilen") { T.slice(0, 2).forEach(tx => { add("ldzw", { tx, q: chPickOne(tx.zw) }); add("ldge", { tx }); add("ldwe", { tx }); }); add("ldbe", { tx: T[2] || T[0] }); }
+    else if (id === "sorten") shuffle(M_SORTE.slice()).slice(0, 6).forEach((s, k) => add("mlsorte", { s, merk: lv === 3 && k % 2 === 1 }));
+    else if (id === "grafik") shuffle(M_TAB.slice()).slice(0, 4).forEach(tb => { const qs = shuffle(tb.q.filter(q => q.lv <= lv)); qs.slice(0, lv === 1 ? 1 : 2).forEach(q => add("mltab", { tb, q })); });
+    else if (id === "absatz") { shuffle(M_ABS.slice()).slice(0, 2).forEach(ab => add("mlabs", { ab })); T.slice(0, 2).forEach(tx => { add("ldord", { tx }); add("ldti", { tx }); }); }
+    else if (id === "woerter") { T.slice(0, 2).forEach(tx => (tx.wb || []).forEach(([wd, a, w]) => add("ldquiz", { tx, q: { q: `Was bedeutet „${wd}“ im Text?`, a, w: w.concat(["Das steht nicht im Text."]), typ: "wb", wd: wd.split(" … ")[0] } }))); shuffle(M_REDEW.slice()).slice(0, 4).forEach(r => add("mlredew", { r })); }
+    else if (id === "sach") { const S2 = shuffle(M_SACH.slice()); add("ldsb", { sx: S2[0] }); add("ldsof", { sx: S2[0] }); add("ldsb", { sx: S2[1] }); add("ldsof", { sx: S2[1] }); add("ldsb", { sx: S2[2] }); }
+    return it;
+  }
+  function mlRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; };
+    if (!/^ld/.test(x.kind)) ["openAns", "ordNext", "sagWho", "sagFig", "stolWord", "malSolve", "matSolve", "ldEvSpan", "ldOkBtn"].forEach(k => { L[k] = null; });
+    if (x.kind === "mlsorte") {
+      const [txt, sorte, merk] = x.s;
+      task(x.merk ? "Woran erkennst du die Textsorte?" : "Welche Textsorte ist das?");
+      const c = el("div", "ld-text ml-sorte"); c.appendChild(el("p", "ld-p")).textContent = txt; stage.appendChild(c);
+      if (!x.merk) {
+        const opts = [sorte].concat(shuffle(M_SORTEN.filter(z => z !== sorte)).slice(0, d === "leicht" ? 2 : 3));
+        choiceTask(stage, { opts: opts.map(o => ({ label: o, correct: o === sorte, cls: "mw-gk", wrongText: `Achte auf die Merkmale: Wie beginnt der Text? Wer spricht? Gibt es Reime, eine Lehre oder eine Anrede?` })), factor: 1, okText: merk, okSpeak: sorte, delay: 2400 });
+      } else {
+        stage.appendChild(el("div", "card mq mw-q", `Das ist ein <b>${sorte}</b>. Welches Merkmal passt?`));
+        const others = shuffle(M_SORTE.filter(z => z[1] !== sorte)).slice(0, 3).map(z => z[2]);
+        choiceTask(stage, { opts: [{ label: merk, correct: true, cls: "mr-opt" }].concat(others.map(m => ({ label: m, cls: "mr-opt", wrongText: "Dieses Merkmal gehört zu einer anderen Textsorte." }))), factor: 2, okText: "Genau das macht diese Textsorte aus." });
+      }
+      L.speakNow = () => speak(x.merk ? "Woran erkennst du die Textsorte?" : "Welche Textsorte ist das?");
+      return;
+    }
+    if (x.kind === "mltab") {
+      const tb = x.tb; task("📊 Lies die Tabelle oder das Diagramm genau!");
+      const { left, right } = ldLayout(stage), box = el("div", "ld-text ml-tab"); box.appendChild(el("div", "ld-th", `<span class="ld-ic">${tb.ic}</span><b>${tb.t}</b>`));
+      if (tb.typ === "tab") box.insertAdjacentHTML("beforeend", `<table class="ml-table"><tr>${tb.head.map(h => `<th>${h}</th>`).join("")}</tr>${tb.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`);
+      else { const mx = Math.max(...tb.data.map(z => z[1])); box.insertAdjacentHTML("beforeend", `<div class="ml-bars">${tb.data.map(([n, v]) => `<div class="ml-bar"><span class="ml-bv">${v}</span><i style="height:${Math.round(v / mx * 100)}%"></i><span class="ml-bn">${n}</span></div>`).join("")}</div>`); }
+      left.appendChild(box); ldQ(right, x.q.q);
+      ldChoice(right, [{ label: x.q.a, ok: true }].concat(x.q.w.map(w => ({ label: w }))), (b) => ldFinish(b, "Genau abgelesen!"), () => tb.typ === "tab" ? "Fahre mit dem Finger die Zeile und die Spalte entlang. Wo treffen sie sich?" : "Vergleiche die Höhe der Säulen und lies die Zahlen genau ab.");
+      L.speakNow = () => speak(x.q.q);
+      return;
+    }
+    if (x.kind === "mlabs") {
+      const ab = x.ab; task("📑 Welche Überschrift passt zu welchem Absatz?");
+      const wrap = el("div", "ml-abs"); wrap.appendChild(el("div", "ld-th", `<span class="ld-ic">${ab.ic}</span><b>${ab.t}</b>`));
+      const boxes = ab.p.map((p, i) => { const b = el("div", "ml-ab"); b.innerHTML = `<div class="ml-abh">?</div>`; b.appendChild(el("p")).textContent = p; wrap.appendChild(b); return b; });
+      stage.appendChild(wrap); const qbox = el("div", "ml-absq"); stage.appendChild(qbox); let k = 0;
+      const ask = () => { qbox.innerHTML = ""; boxes.forEach((b, i) => b.classList.toggle("act", i === k)); ldQ(qbox, `Welche Überschrift passt zu Absatz ${k + 1}?`);
+        const left = ab.h.slice(k).concat(d === "schwer" ? [ab.x] : []);
+        ldChoice(qbox, shuffle(left).map(h => ({ label: h, ok: h === ab.h[k] })), (b) => { boxes[k].querySelector(".ml-abh").textContent = ab.h[k]; boxes[k].classList.add("ok"); tone([660, 880], 0.05); k++;
+          if (k >= ab.p.length) { boxes.forEach(z => z.classList.remove("act")); qbox.innerHTML = ""; ldFinish(b, "Jeder Absatz hat seine Überschrift – so findet man sich im Text schnell zurecht!", 2000); } else setTimeout(() => { if (!L.locked) ask(); }, 500); },
+          () => "Lies den markierten Absatz noch einmal: Worum geht es darin hauptsächlich?");
+        L.speakNow = () => speak(`Welche Überschrift passt zu Absatz ${k + 1}?`); };
+      ask(); return;
+    }
+    if (x.kind === "mlredew") {
+      const [r, a, w] = x.r; task("💬 Redewendungen: Was ist gemeint?");
+      stage.appendChild(el("div", "ld-luck ml-redew", `„${r}“`));
+      choiceTask(stage, { opts: [{ label: a, correct: true, cls: "mw-gk" }].concat(w.map(z => ({ label: z, cls: "mw-gk", wrongText: "Redewendungen meint man nicht wörtlich! Was könnte im übertragenen Sinn gemeint sein?" }))), factor: 1, okText: `„${r}“ heißt: ${a}.` });
+      L.speakNow = () => speak("Was ist mit dieser Redewendung gemeint? " + r);
+      return;
+    }
+    return ldRender(x, stage, d);
+  }
+  const mlLevel = (id, name, icon, color, intro, ex, xp) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], say: (d) => chPlain(intro[DK.indexOf(d)] || intro[2]), ex: () => ex,
+    build(d) { return mlItems(id, d === "experte" ? "schwer" : d); }, render: mlRender, explain: () => xp });
+  const ML_XP = { html: "<p><b>Lesestrategien für Profis:</b></p><p>1. Überschrift und Bilder ansehen: Worum geht es wohl?<br>2. Den Text Absatz für Absatz lesen.<br>3. Die Frage genau lesen – Schlüsselwörter suchen.<br>4. Die Textstelle finden und als Beleg nutzen.<br>5. Steht es nicht direkt da? Hinweise kombinieren und begründen.</p>", say: "Lesestrategien: Überschrift ansehen, Absatz für Absatz lesen, Frage genau lesen, Textstelle als Beleg finden und Hinweise kombinieren." };
+  const MAUSLESEN = [
+    mlLevel("fragen", "Fragen mit Beleg", "🔍", "#3a86ff", ["Längere Geschichten: Antworte und zeige die Textstelle.", "Mit Beleg: Wo steht das im Text?", "Lange Texte, genaue Belege und eigene Antworten."], "Wo steht das? → <b>Beleg im Text</b>", ML_XP),
+    mlLevel("zeilen", "Zwischen den Zeilen", "🧠", "#d1495b", ["Was ist gemeint? Wie fühlen sich die Figuren?", "Schlussfolgern, Gefühle belegen und Meinungen begründen.", "Bildhafte Sprache verstehen und gut begründen."], "„Herz klopft laut“ → <b>Angst</b>", ML_XP),
+    mlLevel("sorten", "Textsorten", "📚", "#7b4fc9", ["Märchen, Brief, Sachtext … Welche Textsorte ist das?", "Neun Textsorten – erkennst du sie an ihren Merkmalen?", "Textsorte und Merkmal – wie ein Profi."], "„Es war einmal …“ → <b>Märchen</b>",
+      { html: "<p><b>Märchen</b>: Es war einmal … · <b>Fabel</b>: Tiere sprechen, am Ende eine Lehre · <b>Sachtext</b>: informiert · <b>Brief</b>: Anrede und Gruß · <b>Gedicht</b>: Verse, Strophen, Reime · <b>Bericht</b>: W-Fragen, sachlich · <b>Anleitung</b>: Material und Schritte · <b>Tagebuch</b>: Datum, ich-Form · <b>Werbung</b>: will überzeugen</p>", say: "Jede Textsorte hat Merkmale: Märchen beginnen mit Es war einmal, Fabeln haben eine Lehre, Briefe eine Anrede und einen Gruß." }),
+    mlLevel("grafik", "Tabellen und Diagramme", "📊", "#2a9d8f", ["Lies einen Wert aus der Tabelle ab.", "Ablesen und vergleichen: Wie viel mehr? Wie lange?", "Ablesen, rechnen und entscheiden."], "Bus 2 am Marktplatz → <b>7:42 Uhr</b>",
+      { html: "<p>Bei einer <b>Tabelle</b> suchst du die richtige <b>Zeile</b> und die richtige <b>Spalte</b> – wo sie sich treffen, steht die Antwort.</p><p>Bei einem <b>Säulendiagramm</b> vergleichst du die Höhe der Säulen.</p>", say: "Bei einer Tabelle suchst du Zeile und Spalte. Bei einem Diagramm vergleichst du die Säulen." }),
+    mlLevel("absatz", "Absätze und Überschriften", "📑", "#e76f51", ["Ordne die Überschriften den Absätzen zu.", "Zwischenüberschriften, Reihenfolge und die beste Überschrift.", "Achtung: Eine Überschrift passt gar nicht!"], "Absatz 2 → <b>Die Biberburg</b>", ML_XP),
+    mlLevel("woerter", "Wörter und Redewendungen", "💬", "#e0a400", ["Was bedeutet das Wort im Text? Was meint die Redewendung?", "Wortbedeutungen aus dem Zusammenhang erschließen.", "Schwierige Wörter und bildhafte Redewendungen."], "„Tomaten auf den Augen“ → <b>etwas nicht sehen</b>",
+      { html: "<p>Kennst du ein Wort nicht, lies den <b>ganzen Satz</b> und den Satz davor und danach – oft verrät der Zusammenhang die Bedeutung.</p><p><b>Redewendungen</b> meint man nicht wörtlich: „Die Nase voll haben“ heißt „genug haben“.</p>", say: "Ein unbekanntes Wort erschließt du aus dem Zusammenhang. Redewendungen meint man nicht wörtlich." }),
+    mlLevel("sach", "Sachtexte erschließen", "🔬", "#6d597a", ["Steckbriefe zu Hausmaus, Wasserkreislauf und Papier.", "Informationen finden und in eigenen Worten antworten.", "Informationen finden und in eigenen Worten antworten."], "Hausmaus: Nahrung → <b>Getreide, Samen</b>", ML_XP)
+  ];
+  Object.assign(MERK, {
+    "mauswort:wortarten": [{ s: "Ob ein Wort ein Nomen ist, prüfe ich mit der ___.", a: "Artikelprobe", w: ["Personenprobe", "Steigerungsprobe", "Silbenprobe"], tip: "der Tisch, die Freude, das Laufen", ic: "🧩" }, { s: "Pronomen stehen ___ ein Nomen.", a: "für", w: ["neben", "hinter", "ohne"], tip: "Mila liest. Sie liebt Bücher.", ic: "🟪" }],
+    "mauswort:grossklein": [{ s: "Nach den Signalwörtern das, beim, zum und etwas schreibe ich ___.", a: "groß", w: ["klein", "kursiv", "doppelt"], tip: "beim Lesen, etwas Schönes", ic: "🔠" }],
+    "mauswort:mehrzahl": [{ s: "Wörter mit -nis bekommen in der Mehrzahl die Endung ___.", a: "-nisse", w: ["-nise", "-nissen", "-nis"], tip: "das Ergebnis – die Ergebnisse", ic: "👯" }],
+    "mauswort:bausteine": [{ s: "Wörter mit -nis, -tum und -schaft sind immer ___.", a: "Nomen", w: ["Verben", "Adjektive", "Pronomen"], tip: "das Erlebnis, der Reichtum, die Freundschaft", ic: "🧱" }],
+    "mauswort:proben": [{ s: "Adjektive erkenne ich an der ___.", a: "Steigerungsprobe", w: ["Artikelprobe", "Personenprobe", "Pluralprobe"], tip: "schnell – schneller – am schnellsten", ic: "🏅" }],
+    "mauslesen:fragen": [{ s: "Eine Antwort ist am stärksten, wenn ich sie mit einer ___ belege.", a: "Textstelle", w: ["Vermutung", "Zeichnung", "Überschrift"], tip: "Im dritten Satz steht …", ic: "🔍" }],
+    "mauslesen:zeilen": [{ s: "Um Dinge zwischen den Zeilen zu verstehen, kombiniere ich ___ aus dem Text.", a: "Hinweise", w: ["Seitenzahlen", "Überschriften", "Satzzeichen"], tip: "zittern + Herz klopft → Angst", ic: "🧠" }],
+    "mauslesen:sorten": [{ s: "Eine Fabel endet oft mit einer ___.", a: "Lehre", w: ["Unterschrift", "Rechnung", "Anrede"], tip: "Trau keinem Schmeichler!", ic: "📚" }],
+    "mauslesen:grafik": [{ s: "In einer Tabelle steht die Antwort dort, wo sich Zeile und ___ treffen.", a: "Spalte", w: ["Seite", "Überschrift", "Linie"], tip: "Mit dem Finger entlangfahren!", ic: "📊" }],
+    "mauslesen:absatz": [{ s: "Eine Zwischenüberschrift fasst den ___ eines Absatzes zusammen.", a: "Hauptgedanken", w: ["ersten Buchstaben", "letzten Satz", "Seitenrand"], tip: "Worum geht es hauptsächlich?", ic: "📑" }],
+    "mauslesen:woerter": [{ s: "Redewendungen versteht man nicht ___.", a: "wörtlich", w: ["laut", "schnell", "rückwärts"], tip: "Die Nase voll haben = genug haben", ic: "💬" }],
+    "mauslesen:sach": [{ s: "Ein Sachtext informiert über ___.", a: "Tatsachen", w: ["Träume", "Märchenwesen", "Witze"], tip: "Die Hausmaus wird 8 bis 10 cm lang.", ic: "🔬" }],
+    "mausrede:erkennen": [{ s: "Der Redebegleitsatz verrät, ___ spricht.", a: "wer", w: ["wann", "warum", "wie laut"], tip: "Mila fragt: „…“", ic: "🔎" }],
+    "mausrede:vorne": [{ s: "Steht der Begleitsatz vorne, folgt ein ___.", a: "Doppelpunkt", w: ["Komma", "Punkt", "Fragezeichen"], tip: "Mila sagt: „Hallo.“", ic: "⬅️" }],
+    "mausrede:hinten": [{ s: "Steht der Begleitsatz hinten, fällt der ___ der wörtlichen Rede weg.", a: "Punkt", w: ["Fragezeichen", "Ausrufezeichen", "Doppelpunkt"], tip: "„Hallo“, sagt Mila.", ic: "➡️" }],
+    "mausrede:mitte": [{ s: "Beim eingeschobenen Begleitsatz brauche ich zwei Paar ___.", a: "Anführungszeichen", w: ["Doppelpunkte", "Klammern", "Fragezeichen"], tip: "„Ich“, sagt Mila, „lese gern.“", ic: "↔️" }],
+    "mausrede:sagen": [{ s: "Statt immer „sagt“ schreibe ich passende Verben aus dem ___ „sagen“.", a: "Wortfeld", w: ["Wörterbuch", "Satzbau", "Steckbrief"], tip: "flüstert, ruft, jubelt …", ic: "🗣️" }],
+    "mausrede:umbauen": [{ s: "Nach der wörtlichen Rede und vor dem nachgestellten Begleitsatz steht ein ___.", a: "Komma", w: ["Doppelpunkt", "Punkt", "Bindestrich"], tip: "„Hallo“, sagt Mila.", ic: "🔧" }]
+  });
   /* ======================= Otterklasse: Zahlenraum bis 20 mit Olli, dem Otter =======================
      Zahlen bis 20: zählen und strukturiert sehen (Fünfer, Zehner), mit Plättchen legen, Zehner und Einer, Nachbarn, Zahlenstrahl,
      vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, verliebte Zahlen, Analogie (3 + 4 → 13 + 4),
@@ -12690,6 +13324,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // ---- Waschbärklasse (Rosa, 3. Klasse Deutsch): Leseverständnis ----
     { id: "lesedetektive", world: "waschbaer", name: "Rosas Lesedetektive", title: "Detektiv-Inseln", sub: "Texte genau lesen und verstehen", icon: "🔍", ready: true, levels: LESEDETEKTIVE, award: "Meisterdetektiv", hunter: "Detektiv", noExpert: true,
       bonusPlan: [["spuren", "schwer", 2], ["zeilen", "schwer", 2], ["sach", "schwer", 2]] },
+    // ---- Mausklasse (Mila, 4. Klasse Deutsch) ----
+    { id: "mauswort", world: "maus", name: "Wort-Werkstatt", title: "Wort-Inseln", sub: "Wortarten, Mehrzahl, Wortbausteine", icon: "🔤", ready: true, levels: MAUSWORT, award: "Wort-Profi", hunter: "Wort", noExpert: true,
+      bonusPlan: [["wortarten", "schwer", 2], ["grossklein", "schwer", 2], ["bausteine", "schwer", 2]] },
+    { id: "mauslesen", world: "maus", name: "Milas Lese-Labor", title: "Lese-Inseln", sub: "Texte verstehen wie ein Profi", icon: "📚", ready: true, levels: MAUSLESEN, award: "Lese-Profi", hunter: "Lese", noExpert: true,
+      bonusPlan: [["fragen", "schwer", 2], ["zeilen", "schwer", 2], ["grafik", "schwer", 2]] },
+    { id: "mausrede", world: "maus", name: "Wörtliche Rede", title: "Rede-Inseln", sub: "Redebegleitsätze und Satzzeichen", icon: "💬", ready: true, levels: MAUSREDE, award: "Rede-Profi", hunter: "Rede", noExpert: true,
+      bonusPlan: [["hinten", "schwer", 2], ["mitte", "schwer", 2], ["umbauen", "schwer", 2]] },
     { id: "eulecken", world: "eule", levels: ECKEN_E, name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
       bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["eddie", "schwer", 1]] },
     { id: "eddiewerk", world: "eule", name: "Eddies Werkstatt", title: "Eddies Werkstatt", sub: "Einmaleins-Wiederholung", icon: "🛠️", ready: true, levels: EDDIEWERK, award: "Einmaleins-Profi", hunter: "Einmaleins",
@@ -13664,6 +14305,60 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     else if (w.fx === "lid") { tone([392, 523, 659], 0.1); confetti(["💎", "✨", "🪙"]); }
     else tone([660, 880], 0.05);
   }
+  /* ======================= Mausklasse: Mila und das Mauseloch ======================= */
+  // Mila, die Maus: große runde Ohren, Brille (sie liest gern), langer Schwanz
+  ART.mila = `<path d="M66 86 Q92 88 92 70 Q92 56 82 58" fill="none" stroke="#17324a" stroke-opacity=".72" stroke-width="7" stroke-linecap="round"/><path d="M66 86 Q92 88 92 70 Q92 56 82 58" fill="none" stroke="#f2a7b8" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="50" cy="73" rx="21" ry="19" fill="#b9aea3" ${OL}/><ellipse cx="50" cy="77" rx="12" ry="11" fill="#efe7dc"/>
+    <circle cx="27" cy="22" r="15" fill="#b9aea3" ${OL}/><circle cx="27" cy="22" r="9" fill="#f6b3c4"/><circle cx="73" cy="22" r="15" fill="#b9aea3" ${OL}/><circle cx="73" cy="22" r="9" fill="#f6b3c4"/>
+    <ellipse cx="50" cy="40" rx="23" ry="20" fill="#c4b9ae" ${OL}/><ellipse cx="50" cy="49" rx="10" ry="7" fill="#efe7dc"/><circle cx="50" cy="45.5" r="3.6" fill="#ff7aa2" ${OL}/>
+    ${EYE(42, 37, 3.8)}${EYE(58, 37, 3.8)}<circle cx="42" cy="37" r="7.5" fill="none" stroke="#3d405b" stroke-width="2.4"/><circle cx="58" cy="37" r="7.5" fill="none" stroke="#3d405b" stroke-width="2.4"/><path d="M49.5 37 h1" stroke="#3d405b" stroke-width="2.4"/>
+    <path d="M40 50 h-14 M40 53 l-13 4 M60 50 h14 M60 53 l13 4" stroke="#17324a" stroke-opacity=".45" stroke-width="1.4"/><path d="M46 53 Q50 56 54 53" stroke="#17324a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="28" y="62" width="14" height="18" rx="2" fill="#3a86ff" ${OL} transform="rotate(-12 35 71)"/><path d="M31 66 h8 M31 70 h8" stroke="#fff" stroke-width="1.4" transform="rotate(-12 35 71)"/>
+    <ellipse cx="40" cy="92" rx="7" ry="4" fill="#f2a7b8" ${OL}/><ellipse cx="60" cy="92" rx="7" ry="4" fill="#f2a7b8" ${OL}/>`;
+  const M_ART = {
+    bett: `<rect x="8" y="52" width="84" height="34" rx="3" fill="#e63946" ${OL}/><rect x="12" y="46" width="76" height="12" rx="3" fill="#ffd166" ${OL}/><rect x="14" y="40" width="22" height="12" rx="5" fill="#fff" ${OL}/><path d="M34 44 Q60 36 86 46 L86 54 L34 54 Z" fill="#8ecae6" ${OL}/><text x="50" y="76" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">ZÜNDHOLZ</text>`,
+    garnrolle: `<rect x="26" y="38" width="48" height="10" rx="3" fill="#c9965b" ${OL}/><rect x="32" y="48" width="36" height="32" fill="#9b5de5" ${OL}/><path d="M32 54 h36 M32 60 h36 M32 66 h36 M32 72 h36" stroke="#7b3fc5" stroke-width="1.6"/><rect x="26" y="80" width="48" height="10" rx="3" fill="#c9965b" ${OL}/>`,
+    knopftisch: `<rect x="44" y="56" width="12" height="32" rx="3" fill="#d9b382" ${OL}/><ellipse cx="50" cy="90" rx="16" ry="4" fill="#d9b382" ${OL}/><ellipse cx="50" cy="52" rx="38" ry="10" fill="#f77f00" ${OL}/><ellipse cx="50" cy="50" rx="30" ry="7" fill="#ff9e3d"/>${[[43, 48], [57, 48], [43, 53], [57, 53]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#b05a00"/>`).join("")}`,
+    fingerhut: `<path d="M30 88 L34 40 Q50 26 66 40 L70 88 Z" fill="#c0c7d0" ${OL}/>${[48, 58, 68, 78].map(y => [40, 48, 56].map(x => `<circle cx="${x + (y % 20 ? 4 : 0)}" cy="${y}" r="2" fill="#8d99a6"/>`).join("")).join("")}<rect x="28" y="84" width="44" height="6" rx="3" fill="#ffd166" ${OL}/>`,
+    teelicht: `<ellipse cx="50" cy="82" rx="28" ry="8" fill="#c0c7d0" ${OL}/><rect x="22" y="66" width="56" height="16" fill="#e9ecef" ${OL}/><ellipse cx="50" cy="66" rx="28" ry="7" fill="#fff8e7" ${OL}/><path d="M50 64 v-6" stroke="#17324a" stroke-width="2"/><path class="fx-flame" d="M50 36 Q58 48 50 58 Q42 48 50 36 Z" fill="#ffb703" ${OL}/><circle class="fx-glow" cx="50" cy="48" r="26" fill="#ffd166" opacity=".18"/>`,
+    korken: `<path d="M28 88 L32 44 H68 L72 88 Z" fill="#c9965b" ${OL}/>${[[40, 56], [56, 64], [46, 76], [62, 80], [38, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#8a5a33"/>`).join("")}<ellipse cx="50" cy="44" rx="18" ry="5" fill="#e0b47a" ${OL}/><path d="M30 40 Q50 20 70 40" fill="#e63946" ${OL}/>`,
+    briefmarke: `<rect x="18" y="14" width="64" height="76" fill="#fff" stroke="#17324a" stroke-width="2" stroke-dasharray="4 3"/><rect x="26" y="22" width="48" height="52" fill="#8ecae6"/><circle cx="50" cy="44" r="10" fill="#ffd166"/><path d="M26 74 L42 56 L54 66 L64 54 L74 74 Z" fill="#2a9d8f"/><text x="50" y="86" text-anchor="middle" font-size="9" font-weight="900" fill="#e63946">80 CENT</text>`,
+    dose: `<path d="M8 56 H92 L86 86 H14 Z" fill="#c0c7d0" ${OL}/><path d="M12 56 H88" stroke="#fff" stroke-width="3"/><path d="M14 52 Q50 40 86 52 L86 58 H14 Z" fill="#7bdff2" opacity=".8"/><circle cx="34" cy="44" r="5" fill="#fff" opacity=".8" ${OL}/><circle cx="46" cy="38" r="3.5" fill="#fff" opacity=".8" ${OL}/><circle cx="64" cy="42" r="4" fill="#fff" opacity=".8" ${OL}/><path d="M86 60 q10 -6 6 -14" stroke="#8d99a6" stroke-width="4" fill="none"/>`,
+    socke: `<path d="M30 20 H58 V60 Q58 70 68 74 L84 80 Q92 84 88 90 H34 Q28 90 30 80 Z" fill="#ff8fab" ${OL}/><path d="M30 28 H58 M30 36 H58" stroke="#fff" stroke-width="4"/><path d="M66 78 Q80 82 86 88" stroke="#e5577b" stroke-width="4" fill="none"/>`,
+    karte: `<g transform="rotate(-8 50 70)"><rect x="14" y="54" width="72" height="36" rx="4" fill="#fff" ${OL}/><text x="26" y="70" font-size="12" font-weight="900" fill="#e63946">A</text><text x="50" y="78" text-anchor="middle" font-size="18" fill="#e63946">♥</text><text x="76" y="86" text-anchor="end" font-size="12" font-weight="900" fill="#e63946">A</text></g>`,
+    regal: `<rect x="16" y="20" width="68" height="70" fill="#b07a4a" ${OL}/><path d="M16 44 H84 M16 68 H84" stroke="#6b4e35" stroke-width="3"/>${[[20, 26, "#e63946"], [28, 24, "#3a86ff"], [36, 28, "#2a9d8f"], [56, 26, "#ffd166"], [64, 24, "#9b5de5"], [22, 50, "#f77f00"], [30, 50, "#3a86ff"], [44, 52, "#e63946"], [62, 50, "#2a9d8f"], [70, 52, "#ffd166"]].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="7" height="${(y < 44 ? 44 : 68) - y}" fill="${c}" stroke="#17324a" stroke-width="1"/>`).join("")}<text x="50" y="84" text-anchor="middle" font-size="12">📜</text>`,
+    // Leckereien
+    kaese: `<path d="M10 80 L80 46 L92 80 Z" fill="#ffd166" ${OL}/><path d="M80 46 L92 80" stroke="#e0a400" stroke-width="3"/><ellipse cx="40" cy="70" rx="6" ry="4" fill="#e0a400"/><ellipse cx="64" cy="64" rx="4" ry="3" fill="#e0a400"/><ellipse cx="70" cy="76" rx="5" ry="3" fill="#e0a400"/>`,
+    laib: `<ellipse cx="50" cy="74" rx="42" ry="14" fill="#e0a400" ${OL}/><rect x="8" y="50" width="84" height="24" fill="#ffd166" ${OL}/><ellipse cx="50" cy="50" rx="42" ry="14" fill="#ffe08a" ${OL}/><path d="M50 50 L92 50 L92 74 L50 74 Z" fill="#ffd166" opacity=".0"/><ellipse cx="34" cy="48" rx="6" ry="3" fill="#e0a400"/><ellipse cx="62" cy="54" rx="5" ry="2.5" fill="#e0a400"/><ellipse cx="24" cy="62" rx="4" ry="5" fill="#e0a400"/>`,
+    erdbeere: `<path d="M50 90 Q20 70 28 46 Q50 36 72 46 Q80 70 50 90 Z" fill="#e63946" ${OL}/><path d="M34 40 L44 30 L50 40 L56 30 L66 40 Q50 48 34 40 Z" fill="#2b9348" ${OL}/>${[[40, 56], [56, 56], [48, 68], [38, 70], [60, 70], [50, 80]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.4" fill="#ffd166"/>`).join("")}`,
+    nuesse: `${[[34, 74], [62, 78], [48, 56]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="14" fill="#a0612b" ${OL}/><path d="M${x - 14} ${y - 4} Q${x} ${y - 18} ${x + 14} ${y - 4}" fill="#6b3f1d"/>`).join("")}`,
+    keks: `<circle cx="50" cy="66" r="30" fill="#d9a35b" ${OL}/>${[[40, 56], [58, 54], [48, 72], [64, 72], [36, 74]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#5e3a22"/>`).join("")}`,
+    honig: `<path d="M26 50 Q24 88 50 90 Q76 88 74 50 Z" fill="#f4a261" ${OL}/><rect x="24" y="40" width="52" height="12" rx="5" fill="#e76f51" ${OL}/><path class="fx-drip" d="M38 52 q2 10 0 14" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/><text x="50" y="76" text-anchor="middle" font-size="10" font-weight="900" fill="#6b3f1d">HONIG</text>`,
+    kirschen: `<path d="M46 20 Q40 44 34 62 M46 20 Q58 40 66 60" stroke="#2b9348" stroke-width="3" fill="none"/><path d="M46 20 q10 -8 18 -2 q-8 6 -18 2 Z" fill="#2b9348"/><circle cx="32" cy="72" r="14" fill="#c1121f" ${OL}/><circle cx="68" cy="70" r="14" fill="#c1121f" ${OL}/><circle cx="27" cy="67" r="3" fill="#fff" opacity=".6"/><circle cx="63" cy="65" r="3" fill="#fff" opacity=".6"/>`,
+    // Freunde
+    theo: `<path d="M66 86 Q88 86 88 72" stroke="#f2a7b8" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="72" rx="20" ry="18" fill="#8d7b6a" ${OL}/><circle cx="30" cy="26" r="13" fill="#8d7b6a" ${OL}/><circle cx="30" cy="26" r="7" fill="#f6b3c4"/><circle cx="70" cy="26" r="13" fill="#8d7b6a" ${OL}/><circle cx="70" cy="26" r="7" fill="#f6b3c4"/><ellipse cx="50" cy="42" rx="21" ry="18" fill="#9c8a78" ${OL}/>${EYE(43, 39, 3.6)}${EYE(57, 39, 3.6)}<circle cx="50" cy="48" r="3.2" fill="#ff7aa2"/><path d="M30 20 L50 6 L70 20" fill="#3a86ff" ${OL}/><circle cx="50" cy="6" r="3" fill="#ffd166"/>`,
+    grille: `<ellipse cx="44" cy="66" rx="24" ry="12" fill="#2b9348" ${OL}/><circle cx="22" cy="58" r="10" fill="#38b000" ${OL}/>${EYE(19, 56, 3)}<path d="M16 50 Q6 30 18 18 M22 49 Q20 28 32 18" stroke="#17324a" stroke-width="1.8" fill="none"/><path d="M58 70 L76 50 L84 78 M36 74 L30 88 M48 76 L46 90" stroke="#17324a" stroke-width="2.4" fill="none"/><g class="fx-wave2" style="transform-origin:70px 40px"><path d="M58 52 L88 26" stroke="#8a5a33" stroke-width="3"/><ellipse cx="66" cy="44" rx="8" ry="5" fill="#c9965b" ${OL} transform="rotate(-40 66 44)"/></g><text class="fx-note" x="78" y="20" font-size="14">🎵</text>`,
+    marienkaefer: `<ellipse cx="50" cy="64" rx="26" ry="22" fill="#e63946" ${OL}/><path d="M50 42 V86" stroke="#17324a" stroke-width="2.4"/><circle cx="50" cy="40" r="11" fill="#17324a"/>${[[38, 56], [62, 56], [40, 74], [60, 74]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#17324a"/>`).join("")}<circle cx="46" cy="38" r="2.4" fill="#fff"/><circle cx="54" cy="38" r="2.4" fill="#fff"/>`,
+    schnecke: `<path d="M14 84 Q14 72 30 72 H80 Q88 72 88 80 Q88 86 80 86 H20 Q14 86 14 84 Z" fill="#e9c46a" ${OL}/><circle cx="56" cy="58" r="22" fill="#d4a373" ${OL}/><path d="M56 58 m-4 0 a4 4 0 1 1 8 0 a9 9 0 1 1 -18 0 a14 14 0 1 1 28 0" fill="none" stroke="#8a5a33" stroke-width="3"/><path d="M22 72 L16 56 M28 72 L28 56" stroke="#e9c46a" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="54" r="3.5" fill="#17324a"/><circle cx="28" cy="54" r="3.5" fill="#17324a"/>`,
+    gluehwuermchen: `<circle class="fx-glow" cx="50" cy="60" r="24" fill="#d9ed92" opacity=".4"/><ellipse cx="50" cy="60" rx="10" ry="14" fill="#b5e48c" ${OL}/><circle cx="50" cy="44" r="7" fill="#3d405b" ${OL}/><ellipse cx="38" cy="54" rx="10" ry="6" fill="#fff" opacity=".7" ${OL}/><ellipse cx="62" cy="54" rx="10" ry="6" fill="#fff" opacity=".7" ${OL}/>`,
+    raupe: `${[20, 34, 48, 62].map((x, i) => `<circle cx="${x}" cy="${74 - (i % 2) * 6}" r="10" fill="${i % 2 ? "#80b918" : "#55a630"}" ${OL}/>`).join("")}<circle cx="78" cy="62" r="13" fill="#80b918" ${OL}/>${EYE(82, 59, 3.4)}<path d="M74 50 l-4 -10 M84 50 l4 -10" stroke="#17324a" stroke-width="2"/><path d="M76 70 Q81 74 86 70" stroke="#17324a" stroke-width="1.8" fill="none"/>`,
+    // Schätze
+    taschenuhr: `<path d="M50 10 V20" stroke="#c9971f" stroke-width="4"/><circle cx="50" cy="8" r="5" fill="none" stroke="#c9971f" stroke-width="3"/><circle cx="50" cy="56" r="34" fill="#ffd166" ${OL}/><circle cx="50" cy="56" r="27" fill="#fff8e7" ${OL}/><g class="fx-spin" style="transform-origin:50px 56px"><path d="M50 56 V36" stroke="#17324a" stroke-width="2.6" stroke-linecap="round"/></g><path d="M50 56 L62 62" stroke="#17324a" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="56" r="3" fill="#17324a"/>`,
+    murmel: `<circle class="fx-glow2" cx="50" cy="60" r="28" fill="#7bdff2" fill-opacity=".7" ${OL}/><path d="M30 64 Q50 40 70 58 Q56 78 30 64 Z" fill="#9b5de5" opacity=".7"/><circle cx="40" cy="48" r="6" fill="#fff" opacity=".7"/>`,
+    feder: `<path class="fx-glow2" d="M76 12 Q40 24 30 70 L24 90 L34 72 Q66 60 76 12 Z" fill="#ffd166" ${OL}/><path d="M74 16 L28 86" stroke="#c9971f" stroke-width="2"/><text class="fx-twinkle" x="80" y="40" font-size="13">✨</text>`,
+    schatzkarte: `<path d="M12 30 Q30 24 50 30 T88 30 V84 Q70 78 50 84 T12 84 Z" fill="#f3e2c3" ${OL}/><path d="M24 70 Q36 52 50 60 T76 44" stroke="#8a5a33" stroke-width="2.4" stroke-dasharray="4 4" fill="none"/><text x="76" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#e63946">✕</text><text x="24" y="44" font-size="12">🧀</text>`
+  };
+  Object.keys(M_ART).forEach(k => { ART["m_" + k] = M_ART[k]; });
+  const SHOP_M = [
+    ["Spielkarten-Teppich", "karte", 5, "deco", "moebel", 88], ["Käse-Ecke", "kaese", 5, "deco", "lecker", 64, "bounce"], ["Garnrollen-Hocker", "garnrolle", 6, "deco", "moebel", 60], ["Haselnüsse", "nuesse", 6, "deco", "lecker", 60],
+    ["Fingerhut-Becher", "fingerhut", 8, "deco", "moebel", 52], ["Keks", "keks", 8, "deco", "lecker", 56, "bounce"], ["Briefmarken-Bild", "briefmarke", 10, "float", "moebel", 64], ["Erdbeere", "erdbeere", 10, "deco", "lecker", 56],
+    ["Knopf-Tisch", "knopftisch", 12, "deco", "moebel", 76], ["Teelicht-Lampe", "teelicht", 12, "deco", "moebel", 64, "glow"], ["Marienkäfer", "marienkaefer", 12, "swim", "freunde", 44], ["Kirschen", "kirschen", 14, "deco", "lecker", 60],
+    ["Korken-Sessel", "korken", 15, "deco", "moebel", 68], ["Socken-Schlafsack", "socke", 16, "deco", "moebel", 76], ["Schnecke", "schnecke", 16, "swim", "freunde", 60], ["Honigtopf", "honig", 18, "deco", "lecker", 64, "bounce"],
+    ["Raupe Rolf", "raupe", 18, "swim", "freunde", 64], ["Glühwürmchen", "gluehwuermchen", 20, "float", "freunde", 56, "glow"], ["Streichholz-Bett", "bett", 22, "deco", "moebel", 104], ["Sardinendosen-Wanne", "dose", 25, "deco", "moebel", 96, "bounce"],
+    ["Käselaib", "laib", 28, "deco", "lecker", 92, "bounce"], ["Grille Gustav", "grille", 30, "deco", "freunde", 72, "music"], ["Mäusefreund Theo", "theo", 35, "swim", "freunde", 64], ["Mini-Bibliothek", "regal", 40, "deco", "moebel", 100, "bounce"],
+    ["Taschenuhr", "taschenuhr", 45, "deco", "schatz", 72, "spin"], ["Kristallmurmel", "murmel", 60, "deco", "schatz", 56, "glow"], ["Schatzkarte", "schatzkarte", 80, "float", "schatz", 84, "bounce"], ["Goldene Feder", "feder", 150, "deco", "schatz", 84, "glow"]
+  ].map(([n, src, p, k, c, z, fx]) => ({ id: "m_" + src, n, p, k, c, z, fx, w: "maus" }));
+  const SHOP_CATS_M = [["moebel", "🧵 Möbel aus Fundstücken"], ["lecker", "🧀 Leckereien"], ["freunde", "🐞 Freunde im Mauseloch"], ["schatz", "💎 Schätze"]];
   const SHOP_W = SHOP_E.map(w => Object.assign({}, w, { id: "w_" + w.id, w: "werk" }));
   SHOP_W.forEach(w => { const src = w.id.slice(2); if (ART[src] && !ART[w.id]) ART[w.id] = ART[src]; });
   const treasureOf = (ch) => TREASURES.find(t => t.ch === (ch.treasureAs || ch.rulesAs || ch.id));
@@ -13749,15 +14444,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   }
   Object.assign(ART, PALAST_ART);
   // Nemo sammelt im Aquarium (S.aqua), Polly im Dschungel (S.jungle), Eddie im Wald (S.wald), Lino in der Savanne (S.savanne). Die Münzen gelten in allen Welten.
-  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O_NEU : W.id === "werk" ? SHOP_W : W.id === "waschbaer" ? SHOP_R : SHOP;
+  const shopW = () => isPolly() ? SHOP_P : W.id === "eule" ? SHOP_E : W.id === "schach" ? SHOP_S : savW() ? SHOP_L : W.id === "otter" ? SHOP_O_NEU : W.id === "werk" ? SHOP_W : W.id === "waschbaer" ? SHOP_R : W.id === "maus" ? SHOP_M : SHOP;
   const treasW = () => TREASURES.filter(t => (t.w || "nemo") === W.id);
-  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } if (w.w === "waschbaer") { if (!Array.isArray(S.dach)) S.dach = []; return S.dach; } return S.aqua; };
+  const invOf = (w) => { if (w.w === "schach") return palastInv(); if (w.w === "polly") { if (!Array.isArray(S.jungle)) S.jungle = []; return S.jungle; } if (w.w === "eule") { if (!Array.isArray(S.wald)) S.wald = []; return S.wald; } if (w.w === "werk") { if (!Array.isArray(S.biber)) S.biber = []; return S.biber; } if (w.w === "loewe") { if (!Array.isArray(S.savanne)) S.savanne = []; return S.savanne; } if (w.w === "otter") { if (!Array.isArray(S.bach)) S.bach = []; return S.bach; } if (w.w === "waschbaer") { if (!Array.isArray(S.dach)) S.dach = []; return S.dach; } if (w.w === "maus") { if (!Array.isArray(S.loch)) S.loch = []; return S.loch; } return S.aqua; };
   const invW = () => invOf({ w: W.id });
   const MAX_EACH = 5;
   const countOf = (w) => (invOf(w) || []).filter(a => a.id === w.id).length;
   const owned = (w) => countOf(w) > 0;
   const aquaCount = () => shopW().filter(owned).length;
-  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || SHOP_W.find(w => w.id === id) || SHOP_R.find(w => w.id === id) || TREASURES.find(w => w.id === id);
+  const shopItem = (id) => SHOP.find(w => w.id === id) || SHOP_P.find(w => w.id === id) || SHOP_E.find(w => w.id === id) || SHOP_S.find(w => w.id === id) || SHOP_L.find(w => w.id === id) || SHOP_O.find(w => w.id === id) || SHOP_W.find(w => w.id === id) || SHOP_R.find(w => w.id === id) || SHOP_M.find(w => w.id === id) || TREASURES.find(w => w.id === id);
   const maxOf = (w) => w.max || MAX_EACH;
   let newbie = null, editMode = false;
   function renderStat() {
@@ -13794,13 +14489,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "schach") return renderPalast();
     const t = $("tank"), pol = isPolly(), eu = W.id === "eule", sa = savW(), wk = W.id === "werk", inv = invW();
     t.classList.toggle("edit", editMode);
-    t.innerHTML = W.id === "waschbaer" ? `<div class="ds-wall"></div><div class="ds-light"></div><div class="ds-win"><i></i></div><div class="ds-beam l"></div><div class="ds-beam r"></div><div class="ds-frame">?</div><div class="ds-web"></div><div class="ds-web2"></div><div class="ground ds-floor"></div><div class="ds-eyes"><i></i><i></i></div><div class="ds-vig"></div>`
+    t.innerHTML = W.id === "maus" ? `<div class="mh-out"></div><div class="mh-room"><i class="mh-paper"></i></div><div class="mh-hole"></div><div class="mh-lamp"></div><div class="ground mh-floor"></div>`
+      : W.id === "waschbaer" ? `<div class="ds-wall"></div><div class="ds-light"></div><div class="ds-win"><i></i></div><div class="ds-beam l"></div><div class="ds-beam r"></div><div class="ds-frame">?</div><div class="ds-web"></div><div class="ds-web2"></div><div class="ground ds-floor"></div><div class="ds-eyes"><i></i><i></i></div><div class="ds-vig"></div>`
       : W.id === "otter" ? `<div class="bach-sky"></div><div class="bach-far"></div><div class="item bgplant" style="left:0%">${artSVG("eiche")}</div><div class="item bgplant" style="right:1%">${artSVG("schilf")}</div><div class="bach-water"><i></i><i class="b"></i></div><div class="ground bachufer"></div>`
       : sa ? `<div class="sav-sky"></div><div class="sav-hills"></div><div class="item bgplant" style="left:1%">${artSVG("akazie")}</div><div class="item bgplant" style="right:2%">${artSVG("baobab")}</div><div class="ground sav"></div>`
       : wk ? `<div class="sun"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("w_tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("w_eiche")}</div><div class="biberteich"></div><div class="ground wald"></div>`
       : eu ? `<div class="moon"></div><div class="stars"></div><div class="firs"></div><div class="item bgplant" style="left:1%">${artSVG("tanne")}</div><div class="item bgplant" style="right:2%">${artSVG("eiche")}</div><div class="ground wald"></div>` : pol ? `<div class="sun"></div><div class="hills"></div><div class="item bgplant" style="left:1%">${artSVG("palme")}</div><div class="item bgplant" style="right:2%">${artSVG("bananen")}</div><div class="ground"></div>`
       : `<div class="rays"></div><div class="item bgplant" style="left:2%">${artSVG("seegras")}</div><div class="item bgplant" style="right:3%">${artSVG("seegras")}</div><div class="gravel"></div>`;
     for (let i = 0; i < (pol || eu || sa ? 4 : 6); i++) {
+      if (W.id === "maus") { if (i > 3) continue; const b = el("i", "ds-dust mh-dust"); b.style.left = (20 + i * 18) + "%"; b.style.top = (24 + (i % 2) * 16) + "%"; b.style.animationDelay = (-i * 1.9) + "s"; t.appendChild(b); continue; }
       if (W.id === "waschbaer") { if (i > 4) continue; const b = el("i", "ds-dust"); b.style.left = (12 + i * 17) + "%"; b.style.top = (18 + (i % 3) * 14) + "%"; b.style.animationDelay = (-i * 1.7) + "s"; t.appendChild(b); continue; }
       if (W.id === "otter") { if (i > 3) continue; const b = el("span", "tdrift", i % 2 ? "🍃" : "🌼"); b.style.top = (34 + i * 11) + "%"; b.style.animationDuration = (14 + i * 3) + "s"; b.style.animationDelay = (-i * 4.5) + "s"; t.appendChild(b); continue; }
       if (sa) { const b = el("span", "tleaf", i % 2 ? "🦋" : "🌾"); b.style.left = (10 + i * 22) + "%"; b.style.animationDuration = (8 + i * 1.6) + "s"; b.style.animationDelay = (-i * 2.4) + "s"; t.appendChild(b); continue; }
@@ -13826,15 +14523,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       }
       it.style.height = w.z + "px"; if (!it.classList.contains("swim")) it.style.width = w.z + "px";
       if (editMode) makeDraggable(it, a, w);
-      else if (W.id === "waschbaer" && w.k !== "swim") { it.classList.add("tapme"); it.addEventListener("click", () => gadgetFx(it, w)); }
+      else if ((W.id === "waschbaer" || W.id === "maus") && w.k !== "swim") { it.classList.add("tapme"); it.addEventListener("click", () => gadgetFx(it, w)); }
       t.appendChild(it);
     });
     if (!editMode) {
-      const ds = W.id === "waschbaer", nm = el("div", "item swim" + (sa || ds ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
+      const ds = W.id === "waschbaer" || W.id === "maus", nm = el("div", "item swim" + (sa || ds ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
       nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : ds ? "66%" : pol || eu ? "22%" : W.id === "otter" ? "46%" : "34%";
       nm.style.animationDelay = nm.firstChild.style.animationDelay = "-3s"; t.appendChild(nm);
     }
-    if (!inv.length) t.appendChild(el("div", "empty", W.id === "waschbaer" ? "Rosas Dachboden ist noch leer. Kauf im Laden coole Gadgets, Möbel und Freunde! 🛒" : sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
+    if (!inv.length) t.appendChild(el("div", "empty", W.id === "maus" ? "Milas Mauseloch ist noch leer. Kauf im Laden Möbel aus Fundstücken, Leckereien und Freunde! 🛒" : W.id === "waschbaer" ? "Rosas Dachboden ist noch leer. Kauf im Laden coole Gadgets, Möbel und Freunde! 🛒" : sa ? "Linos Savanne ist noch leer. Kauf im Laden Tiere, Bäume und schöne Sachen! 🛒" : eu ? "Eddies Wald ist noch leer. Kauf im Laden Bäume, Waldtiere und schöne Sachen! 🛒" : pol ? "Polly wartet auf Freunde. Kauf im Laden Vögel, Tiere und schöne Sachen! 🛒" : W.id === "werk" ? "Bennos Biberbau ist noch leer. Kauf im Laden Bäume, Tiere und schöne Sachen! 🛒" : W.id === "otter" ? "Olli ist noch allein im Bach. Kauf ihm im Laden Freunde und schöne Sachen! 🛒" : "Nemo ist noch allein. Kauf ihm im Laden Freunde und schöne Sachen! 🛒"));
   }
   // Einrichten: Sachen mit dem Finger verschieben
   function makeDraggable(it, a, w) {
@@ -13861,7 +14558,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderShop() {
     const box = $("shop"); box.innerHTML = "";
     box.appendChild(el("div", "shop-title", "🛒 Laden – tippe zweimal zum Kaufen"));
-    (W.id === "waschbaer" ? SHOP_CATS_R : W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
+    (W.id === "maus" ? SHOP_CATS_M : W.id === "waschbaer" ? SHOP_CATS_R : W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
       box.appendChild(el("div", "head s", title));
       const grid = el("div", "shop");
       shopW().filter(w => w.c === cat).forEach(w => {
@@ -13941,7 +14638,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const free = (x, y, k) => !cfg.nodes.some(n => Math.hypot(n.x - x, n.y - y) < n.r * k);
     const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg", ds = W.id === "waschbaer";
     if (ds) drawDachboden(svg, cfg, rnd, free);
-    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot || ds ? "" : "wv w" + k }, svg));
+    const mh = W.id === "maus"; if (mh) drawMausland(svg, cfg, rnd, free);
+    const wg = [1, 2, 3].map(k => sv("g", { class: sav || jun || ot || ds || mh ? "" : "wv w" + k }, svg));
     if (ot) drawBachland(svg, cfg, rnd, free);
     if (jun) {   // Pollys Dschungel: Farne, Palmen, Blüten und Tiere statt Wellen
       for (let i = 0; i < 44; i++) {
@@ -13975,7 +14673,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         else { sv("ellipse", { cx: x, cy: y + 14, rx: 16, ry: 4, fill: "rgba(90,50,10,.2)" }, dg); const t = sv("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 34, opacity: 0.9 }, dg); t.textContent = kind; }
       }
     }
-    for (let i = 0; i < (sav || jun || ot || ds ? 0 : 38); i++) {
+    for (let i = 0; i < (sav || jun || ot || ds || mh ? 0 : 38); i++) {
       const x = 30 + rnd() * (cfg.w - 60), y = 20 + rnd() * (cfg.h - 40);
       if (!free(x, y, 1.9)) continue;
       sv("path", { d: `M${x - 21} ${y} c4 -6 10 -6 14 0 s10 6 14 0 s10 -6 14 0`, class: "wave" }, wg[i % 3]);
@@ -14024,8 +14722,15 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const g = sv("g", { class: "isl", transform: `translate(${n.x} ${n.y})`, tabindex: "0", role: "button", "aria-label": n.aria || n.label }, svg);
     const r = n.r, P = cfg.pid, U = (id) => `url(#${P}-${id})`;
     const rnd = seeded(i * 37 + (cfg.seed || 1) * 7 + 11), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
-    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg", ds = W.id === "waschbaer";
-    if (ds) {   // Dachboden: runde Flickenteppiche statt Inseln
+    const sav = savW(), jun = W.id === "polly", ot = W.id === "otter" || W.id === "burg", ds = W.id === "waschbaer" || W.id === "maus", mh = W.id === "maus";
+    if (mh) {   // Mauseloch: Kammern mit einem runden Käselaib
+      sv("ellipse", { cy: r * 0.18, rx: r * 1.08, ry: r * 0.8, fill: "rgba(30,15,5,.35)" }, g);
+      if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
+      sv("ellipse", { cy: r * 0.12, rx: r * 1.02, ry: r * 0.74, fill: "#e0a400", stroke: "#a87400", "stroke-width": 3 }, g);
+      sv("ellipse", { rx: r * 1.02, ry: r * 0.7, fill: "#ffd166", stroke: "#e0a400", "stroke-width": 3 }, g);
+      sv("ellipse", { rx: r * 0.78, ry: r * 0.52, fill: n.grass || "#ffe8a3", opacity: 0.55 }, g);
+      [[-0.62, 0.1, 0.12], [0.66, -0.06, 0.1], [-0.3, 0.42, 0.08], [0.4, 0.4, 0.09], [0.1, -0.5, 0.07]].forEach(([x, y, q]) => sv("ellipse", { cx: x * r, cy: y * r, rx: q * r * 1.3, ry: q * r, fill: "#e0a400" }, g));
+    } else if (ds) {   // Dachboden: runde Flickenteppiche statt Inseln
       sv("ellipse", { cy: r * 0.14, rx: r * 1.16, ry: r * 0.84, fill: "rgba(40,20,10,.28)" }, g);
       if (n.next) sv("ellipse", { rx: r * 1.3, ry: r * 0.98, class: "nextring" }, g);
       sv("ellipse", { rx: r * 1.1, ry: r * 0.8, fill: "none", stroke: "#f3dfb6", "stroke-width": r * 0.07, "stroke-dasharray": `${(r * 0.03).toFixed(1)} ${(r * 0.06).toFixed(1)}` }, g);
@@ -14406,6 +15111,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (W.id === "otter") return renderHomeOtter();
     if (W.id === "burg") return renderHomeBurg();
     if (W.id === "waschbaer") return renderHomeWasch();
+    if (W.id === "maus") return renderHomeMaus();
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Nemo schwimmen?` : S.name ? `Hallo ${S.name}! Wohin soll Nemo schwimmen?` : "Wohin soll Nemo schwimmen?";
     updateFoot(); freiHello();
@@ -14663,6 +15369,47 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""]], at: S.homeAtR == null ? 0 : S.homeAtR, label: "Rosas Dachboden", seed: 31, nemo: 64, wrapBig: true, clouds: 0, dsDeco: P ? 14 : 12 });
     setCoins(false);
   }
+  // Milas Gänge unter der Erde: Erdschichten, Wurzeln, Steine, Gänge zwischen den Kammern
+  function drawMausland(svg, cfg, rnd, free) {
+    const g = sv("g", { "aria-hidden": "true" }, svg), W0 = cfg.w, H0 = cfg.h;
+    sv("rect", { x: 0, y: 0, width: W0, height: H0, fill: "#6e4c30" }, g);
+    for (let k = 0; k < 7; k++) { const y0 = H0 * (k / 7); sv("path", { d: `M0 ${y0.toFixed(0)} ` + Array.from({ length: 9 }, (_, i) => `Q${(W0 * (i + 0.5) / 9).toFixed(0)} ${(y0 + (rnd() * 30 - 15)).toFixed(0)} ${(W0 * (i + 1) / 9).toFixed(0)} ${y0.toFixed(0)}`).join(" ") + ` V${H0} H0 Z`, fill: ["#7a5536", "#6a4a2f", "#75502f", "#5f4129", "#6d4b2e", "#5a3d26", "#634329"][k], opacity: 0.85 }, g); }
+    for (let i = 0; i < 40; i++) { const x = rnd() * W0, y = rnd() * H0; if (!free(x, y, 1.5)) continue; sv("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (4 + rnd() * 9).toFixed(0), ry: (3 + rnd() * 6).toFixed(0), fill: ["#8d7b6a", "#a39382", "#7a6a5a"][i % 3], opacity: 0.8 }, g); }
+    for (let i = 0; i < 6; i++) { const x = 40 + rnd() * (W0 - 80); sv("path", { d: `M${x.toFixed(0)} 0 q${(rnd() * 30 - 15).toFixed(0)} 40 ${(rnd() * 20 - 10).toFixed(0)} ${(70 + rnd() * 60).toFixed(0)} q${(rnd() * 20 - 10).toFixed(0)} 30 ${(rnd() * 30 - 15).toFixed(0)} 50`, stroke: "#a0764a", "stroke-width": 4, fill: "none", "stroke-linecap": "round", opacity: 0.8 }, g); }
+    // Gänge zwischen den Kammern
+    (cfg.edges || []).forEach(([a, b]) => { const A = cfg.nodes[a], B = cfg.nodes[b]; if (!A || !B) return; sv("path", { d: `M${A.x} ${A.y} L${B.x} ${B.y}`, stroke: "#3e2a1a", "stroke-width": 64, "stroke-linecap": "round", opacity: 0.55 }, g); sv("path", { d: `M${A.x} ${A.y} L${B.x} ${B.y}`, stroke: "#b48a5c", "stroke-width": 50, "stroke-linecap": "round" }, g); });
+    cfg.nodes.forEach(n => { sv("circle", { cx: n.x, cy: n.y, r: n.r * 1.35, fill: "#3e2a1a", opacity: 0.45 }, g); sv("circle", { cx: n.x, cy: n.y, r: n.r * 1.25, fill: "#c49a69" }, g); });
+    const deco = ["🌰", "🍄", "🪱", "🧀", "🔑", "🧵", "🪡", "🍓", "📮", "🐞"];
+    for (let i = 0, made = 0; i < 160 && made < (cfg.mhDeco || 10); i++) {
+      const x = 40 + rnd() * (W0 - 80), y = 40 + rnd() * (H0 - 80); if (!free(x, y, 1.9)) continue;
+      const t = sv("text", { x: x.toFixed(0), y: y.toFixed(0), "text-anchor": "middle", "dominant-baseline": "central", "font-size": (24 + rnd() * 10).toFixed(0), opacity: 0.95 }, g); t.textContent = deco[made % deco.length]; made++;
+    }
+  }
+  // Karte der Mausklasse: Schule, Milas Mauseloch, drei Themen-Inseln
+  function renderHomeMaus() {
+    const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
+    $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Wohin soll Mila flitzen?` : S.name ? `Hallo ${S.name}! Wohin soll Mila flitzen?` : "Wohin soll Mila flitzen?";
+    updateFoot(); freiHello(); show("scrHome");
+    const P = portrait(), C_ = (id) => CHAPTERS.find(c => c.id === id), A = C_("mauswort"), B = C_("mauslesen"), C = C_("mausrede");
+    const pos = P ? { hof: [150, 1180], loch: [440, 850], a: [160, 620], b: [440, 400], c: [190, 160], w: 600, h: 1300, r0: 96 } : { hof: [150, 480], loch: [540, 180], a: [780, 480], b: [1060, 220], c: [1330, 480], w: 1480, h: 690, r0: 104 };
+    const D = invOf({ w: "maus" }), canBuy = SHOP_M.some(w => !owned(w) && S.coins >= w.p);
+    const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
+    const enter = (ch) => (i) => { CH = ch; S.homeAtM = i; save(); swimTo(i, renderMap); };
+    const isl = (ch, xy, icon, grass, label, aria, deco, first, prev) => ({ x: xy[0], y: xy[1], r: pos.r0, icon, grass, label, big: true, sub: starTotal(ch) ? chapSub(ch) : first ? "✨ Hier geht's los!" : "✨ Neu!", subGold: !starTotal(ch), next: first ? !starTotal(ch) : !!prev && !!starTotal(prev) && !starTotal(ch), deco, aria, ch, tap: enter(ch) });
+    const nodes = [
+      { x: pos.hof[0], y: pos.hof[1], r: pos.r0 * 0.78, icon: "🏫", grass: "#9bd27f", label: "Schule", big: true, sub: FREI ? "" : "Zurück zur Schule", aria: "Zurück zur Schule",
+        deco: [[-0.55, -0.26, "🌱", 0.4]], tap: (i) => { S.homeAtM = i; if (FREI) swimTo(i); else swimTo(i, renderWorlds); } },
+      { x: pos.loch[0], y: pos.loch[1], r: pos.r0 * 0.9, icon: "🕳️", grass: "#ffe08a", label: "Milas Mauseloch", big: true, subGold: canBuy, next: canBuy,
+        sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (D.length ? `🧀 ${D.length} ${D.length === 1 ? "Sache" : "Sachen"} im Mauseloch` : "Sammle Münzen für dein Mauseloch! 🪙"),
+        deco: [[-0.58, -0.26, "🧀", 0.34], [0.6, -0.22, "🕯️", 0.3]], aria: "Milas Mauseloch mit dem Laden", aqua: true, tap: (i) => { S.homeAtM = i; swimTo(i, renderAqua); } },
+      isl(A, pos.a, "🔤", "#cde7ff", "Wort-Werkstatt", "Wort-Werkstatt: Wortarten, Mehrzahl und Wortbausteine", [[-0.58, -0.26, "🧩", 0.32], [0.6, -0.22, "✏️", 0.3]], true),
+      isl(B, pos.b, "📚", "#ffd6a5", "Milas Lese-Labor", "Lese-Labor: Texte genau lesen und verstehen", [[-0.58, -0.26, "🔬", 0.32], [0.6, -0.22, "📰", 0.3]], false, A),
+      isl(C, pos.c, "💬", "#e9d8fd", "Wörtliche Rede", "Wörtliche Rede: Redebegleitsätze und Satzzeichen", [[-0.58, -0.26, "„“", 0.3], [0.6, -0.22, "🗣️", 0.3]], false, B)
+    ];
+    if (FREI) freiLock(nodes);
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges: [[0, 1, ""], [1, 2, ""], [2, 3, islandsDoneCount(A) ? "done" : ""], [3, 4, islandsDoneCount(B) ? "done" : ""]], at: S.homeAtM == null ? 0 : S.homeAtM, label: "Milas Gänge", seed: 37, nemo: 64, wrapBig: true, clouds: 0, mhDeco: P ? 12 : 10 });
+    setCoins(false);
+  }
   function renderHomeBurg() {
     const tier = ACC && ACC.kind ? TIERE[ACC.kind.tier] : null;
     $("homeHello").textContent = tier ? `Hallo ${tier[1]} ${tier[0]}! Willkommen auf der Neuerburg!` : S.name ? `Hallo ${S.name}! Willkommen auf der Neuerburg!` : "Willkommen auf der Neuerburg!";
@@ -14842,11 +15589,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     CH.levels.forEach((lv, li) => {
       const st = dkOf(CH).reduce((a, d) => a + (S.stars[skey(CH, li, d)] || 0), 0);
       nodes.push({ ...lay.pts[li + 1], r: 56 * k, icon: lv.icon, iconFont: lv.iconFont, iconScale: lv.iconFont ? 0.7 : undefined, label: lv.name, num: li + 1, sub: st ? `⭐ ${st}/${dkOf(CH).length * 3}` : "", badge: S.perfect[pkey(CH, li)] ? "💎" : (islandDone(CH, li) ? "🚩" : ""),
-        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : W.id === "waschbaer" ? [[0.58, -0.22, ["📚", "🕯️", "🧸", "🗝️", "🧶", "📜", "🔦"][li % 7], 0.34]] : eu || W.id === "burg" ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
+        next: li === firstOpen, aria: `Insel ${li + 1}: ${lv.name}`, deco: lv.iconFont ? [] : W.id === "maus" ? [[0.58, -0.22, ["🧀", "🌰", "🍓", "🧵", "📮", "🔑", "🍄"][li % 7], 0.32]] : W.id === "waschbaer" ? [[0.58, -0.22, ["📚", "🕯️", "🧸", "🗝️", "🧶", "📜", "🔦"][li % 7], 0.34]] : eu || W.id === "burg" ? [[0.56, -0.2, "🌲", 0.42], [-0.6, -0.22, "⭐", 0.26]] : sc ? [[0.56, -0.2, "🌳", 0.42], [-0.6, -0.22, "⭐", 0.26]] : pol ? [[0.56, -0.2, "🌴", 0.42], [-0.6, -0.22, "🌺", 0.28]] : [[0.56, -0.2, "🌴", 0.42]], grass: eu ? "#b9a6e8" : sc ? "#e9d3a4" : pol ? "#7fd36b" : undefined,
         tap: (i) => { S.at = S.at || {}; S.at[CH.id] = i; save(); swimTo(i, () => islandSheet(li)); } });
     });
     nodes.push({ ...lay.pts[n + 1], r: 64 * k, icon: S.bonus[CH.id] ? "👑" : "🎁", grass: "#e9c46a", label: "Schatzinsel", fog: !open, fogIcon: "🔒",
-      sub: open ? (S.bonus[CH.id] ? "Schatz gefunden!" : "Offen!") : `💎 ${pc}/${n}`, deco: [[0.55, -0.25, W.id === "waschbaer" ? "🧳" : "🌴", 0.45]], aria: "Schatzinsel",
+      sub: open ? (S.bonus[CH.id] ? "Schatz gefunden!" : "Offen!") : `💎 ${pc}/${n}`, deco: [[0.55, -0.25, W.id === "waschbaer" ? "🧳" : W.id === "maus" ? "🧀" : "🌴", 0.45]], aria: "Schatzinsel",
       tap: (i) => { swimTo(i, () => treasureSheet()); } });
     const xs = S.expert[CH.id] || 0;
     if (!CH.noExpert) nodes.push({ ...lay.pts[n + 2], r: 62 * k, icon: "⚓", grass: "#b8c0ff", label: "Experten-Insel", sub: xs ? `⭐ ${xs}/3${xs >= 2 ? " · 🏆" : ""}` : "Für Profis!", subGold: xs >= 2,
@@ -14856,7 +15603,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     else for (let k = 0; k < n + 1; k++) edges.push([k, k + 1, k < n ? (islandDone(CH, k) ? "done" : "") : (S.bonus[CH.id] ? "done" : "")]);
     if (!CH.noExpert) edges.push([n + 1, n + 2, xs >= 2 ? "done" : ""]);
     const at = Math.min((S.at && S.at[CH.id]) || 0, nodes.length - 1);
-    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, zones: lay.zones, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol && !CH.rows && W.id !== "waschbaer" ? 4 : 0 });
+    drawSea($("chapMap"), { w: lay.w, h: lay.h, nodes, edges, zones: lay.zones, at, label: `Inselkarte ${CH.name}`, seed: 9, nemo: P ? 58 : 52, fs: P ? 25 : 23, clouds: pol && !CH.rows && W.id !== "waschbaer" && W.id !== "maus" ? 4 : 0 });
     if (CH.rows && P) { const sg = $("chapMap").querySelector("svg.sea"); if (sg) sg.style.maxHeight = "none"; }   // im Hochformat: ganze Breite, nach unten scrollen
     $("certBtn").hidden = !CH.levels.every((_, li) => islandDone(CH, li));
     setCoins(false);
@@ -15844,7 +16591,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const ROOMS = [
     { id: "polly", floor: "og", x: 740, name: "Pollys Klasse", world: "polly", door: "#ffd166", line: "#e0a400" },
     { id: "eule", floor: "og", x: 450, name: "Eulenklasse", art: "der", emo: "🦉", world: "eule", door: "#b9a6e8", line: "#6f4fa0" },
-    { id: "maus", floor: "og", x: 160, name: "Mausklasse", art: "der", emo: "🐭", mouse: true, door: "#c3cad1", line: "#8a939c" },
+    { id: "maus", floor: "og", x: 160, name: "Mausklasse", art: "der", emo: "🐭", mouse: true, world: "maus", door: "#c3cad1", line: "#8a939c" },
     { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, name: "Lernwerkstatt", art: "der", emo: "🦫", world: "werk", door: "#f9d48b", line: "#c98a1d" },
     { id: "loewe", floor: "eg", x: 335, k: .84, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
     { id: "otter", floor: "eg", x: 550, k: .84, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
@@ -15909,6 +16656,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         <svg x="${px + 76}" y="${py - 54}" width="52" height="52" viewBox="0 0 100 100">${ART.leo ? shade3d(ART.leo) : ""}</svg>`;
       else if (r.world === "otter") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#2d6a4f" stroke="#8d6346" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="chalk" style="font-size:21px">7 + 3 = 10</text><text x="${px + 62}" y="${py + 63}" text-anchor="middle" class="chalk" style="font-size:21px">10 + 8 = 18</text>
         <svg x="${px + 70}" y="${py - 56}" width="56" height="56" viewBox="0 0 100 100">${birdArt(r)}</svg>`;
+      else if (r.world === "maus") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#8a939c" stroke-width="5"/><text x="${px + 62}" y="${py + 32}" text-anchor="middle" class="board" style="font-size:17px">„Hallo!“,</text><text x="${px + 62}" y="${py + 60}" text-anchor="middle" class="board" style="font-size:17px">ruft Mila.</text>
+        <svg x="${px + 72}" y="${py - 54}" width="52" height="52" viewBox="0 -8 100 108">${MOUSE}</svg>`;
       else if (r.world === "waschbaer") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#7a73a8" stroke-width="5"/><text x="${px + 62}" y="${py + 34}" text-anchor="middle" class="board" style="font-size:20px">Lies genau!</text><text x="${px + 62}" y="${py + 66}" text-anchor="middle" class="emo" font-size="26">🔍📖</text>
         <svg x="${px + 70}" y="${py - 56}" width="56" height="56" viewBox="0 0 100 100">${birdArt(r)}</svg>`;
       else if (r.world === "nemo") s += `<rect x="${px}" y="${py}" width="124" height="80" rx="5" fill="#fff" stroke="#219ebc" stroke-width="5"/><text x="${px + 62}" y="${py + 33}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-die">die</tspan> Katze</text><text x="${px + 62}" y="${py + 62}" text-anchor="middle" class="board" style="font-size:19px"><tspan class="ra-der">der</tspan> Hund</text>
@@ -16468,7 +17217,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const where = r ? `vor der ${r.world === "werk" ? "Lernwerkstatt" : r.world ? "Klasse von " + WORLDS[r.world].hero : r.name}` : Math.abs(hero.x - ST.entry) < 2 ? "am Eingang" : "im Treppenhaus";
     info.textContent = msg || `📍 ${FLOOR_NAME[hero.floor]} · ${where}`;
     info.classList.toggle("warn", !!msg);
-    go.disabled = !r; go.textContent = r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world === "waschbaer" ? "die Waschbärklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
+    go.disabled = !r; go.textContent = r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world === "waschbaer" ? "die Waschbärklasse" : r.world === "maus" ? "die Mausklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
     go.classList.toggle("live", !!(r && r.world));
     const st = stopsOf(hero.floor);
     $("mvL").disabled = !st.some(x => x < hero.x - 1); $("mvR").disabled = !st.some(x => x > hero.x + 1) && !(hero.floor === "eg" && Math.abs(hero.x - ST.entry) < 2);
@@ -16509,6 +17258,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const sl = st("loewe"); $("wtLoewe").textContent = `⭐ ${sl}`; $("wtLoewe").hidden = !sl;
     const sw = st("werk"); $("wtWerk").textContent = `⭐ ${sw}`; $("wtWerk").hidden = !sw; const so = st("otter"); $("wtOtter").textContent = `⭐ ${so}`; $("wtOtter").hidden = !so;
     const sr = st("waschbaer"); $("wtWasch").textContent = `⭐ ${sr}`; $("wtWasch").hidden = !sr;
+    const sm = st("maus"); $("wtMaus").textContent = `⭐ ${sm}`; $("wtMaus").hidden = !sm;
     updateFoot(); $("resetBtn2").textContent = $("resetBtn").textContent; $("whoTag2").hidden = $("whoTag").hidden; $("whoTag2").textContent = $("whoTag").textContent;
     setCoins(false); show("scrWorld");
     walking = null; entering = false; if (S.fig == null) { hero = { floor: "eg", x: ST.entry }; inside = false; outX = OUT_X; outY = GROUND; }
@@ -16525,6 +17275,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       : "Da ist unsere Schule: Neugierburg. Oben auf dem Berg steht die Burg Neuerburg. Tippe auf Rein, dann gehen wir hinein!"));
   }
   function enterWorld(id) { setWorld(id); tone(id === "polly" ? [660, 880, 990] : [520, 660], 0.08); if (id === "loewe" && S.homeAtL == null) speak("Hallo! Ich bin Lino, der Löwe. Willkommen in der Löwenklasse! Hier hörst du genau hin und lernst die ersten Buchstaben."); if (id === "werk" && S.homeAtW == null) speak("Hallo! Ich bin Benno, der Biber. Willkommen in der Lernwerkstatt! Hier trainierst du die Schreibschrift und das Einmaleins.");
+    if (id === "maus" && S.homeAtM == null) speak("Hallo! Ich bin Mila, die Maus. Willkommen in der Mausklasse! Hier werden wir echte Sprach-Profis.");
     if (id === "waschbaer" && S.homeAtR == null) speak("Hallo! Ich bin Rosa, die Waschbärin. Willkommen in der Waschbärklasse! Hier werden wir zu Lesedetektiven.");
     if (id === "otter" && S.homeAtO == null) speak("Hallo! Ich bin Olli, der Otter. Willkommen in der Otterklasse! Hier entdeckst du die Zahlen bis 20.");
     if (id === "burg" && S.homeAtB == null) speak("Krah! Ich bin Rudi, der Burgrabe. Willkommen auf der Neuerburg! Hier lernst du unsere echte Burg und das Mittelalter kennen.");
@@ -16627,7 +17378,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   $("goPolly").addEventListener("click", () => goRoom("polly"));
   $("goEule").addEventListener("click", () => goRoom("eule"));
   $("goLoewe").addEventListener("click", () => goRoom("loewe"));
-  $("goWerk").addEventListener("click", () => goRoom("werk")); $("goOtter").addEventListener("click", () => goRoom("otter")); $("goWasch").addEventListener("click", () => goRoom("waschbaer"));
+  $("goWerk").addEventListener("click", () => goRoom("werk")); $("goOtter").addEventListener("click", () => goRoom("otter")); $("goWasch").addEventListener("click", () => goRoom("waschbaer")); $("goMaus").addEventListener("click", () => goRoom("maus"));
   $("goSchach").addEventListener("click", () => goChess());
   $("goBurgBtn").addEventListener("click", () => { if (inside) { goOut(); setTimeout(goBurg, reducedMotion() ? 0 : 1000); } else goBurg(); });
   $("goOutBtn").addEventListener("click", () => leaveSchool());
