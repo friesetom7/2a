@@ -827,6 +827,15 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 .wr-satz { font-size: clamp(24px, 4vw, 36px); }
 .wr-klecks { display: inline-grid; place-items: center; min-width: 3.2em; padding: 0 .3em; border-radius: 45% 55% 50% 40%; background: #2c2c54; color: #fff; font-weight: 900; }
 .wr-hit { text-decoration: underline; text-decoration-thickness: 4px; animation: pop-in .4s; }
+.merk-card { width: 100%; max-width: 720px; margin: 0 auto 14px; background: #fffbea; border: 4px dashed #e0a400; border-radius: 22px; padding: 12px 18px 16px; box-shadow: 0 6px 0 #e9d18a; box-sizing: border-box; }
+.merk-card.done { border-style: solid; border-color: var(--good); background: #effbf1; box-shadow: 0 6px 0 #b6e2c0; }
+.merk-head { display: flex; align-items: center; gap: 8px; font-size: clamp(16px, 2.4vw, 20px); color: #9a6b00; }
+.merk-card.done .merk-head { color: #145c2c; }
+.merk-ic { font-size: 1.6em; line-height: 1; }
+.merk-s { margin: 8px 0 0; font-size: clamp(20px, 3.4vw, 30px); font-weight: 800; line-height: 1.45; color: var(--ink); }
+.merk-gap { display: inline-block; min-width: 3.5em; padding: 0 .35em; margin: 0 .1em; border-bottom: 4px solid #e0a400; background: #fff; border-radius: 10px 10px 0 0; text-align: center; color: #b07d00; }
+.merk-gap.ok { color: #145c2c; border-color: var(--good); background: #d9f5df; animation: pop-in .4s; }
+.merk-opt { font-size: clamp(17px, 2.6vw, 22px); }
 .figopt { background: #fff; border: none; border-radius: 22px; padding: 6px; box-shadow: 0 5px 0 var(--sand-edge), 0 8px 16px var(--shadow); cursor: pointer; aspect-ratio: 3 / 4; touch-action: manipulation; }
 .figopt svg { display: block; width: 100%; height: 100%; }
 .figopt { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -1635,7 +1644,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.17 · Eckenrechnen für Polly, Eddie und Olli</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.18 · Merksätze am Ende der Inseln</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -9347,6 +9356,101 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     wrLevel("wort", "Welches Wort bin ich?", "🔎", "#7b4fc9", ["Hör auf die Tipps und finde das Wort!", "Vier Wörter – nur eins passt zu allen Tipps.", "Jetzt ohne Bilder: Lies die Wörter genau!"], "„Ich sage, wie etwas ist.“ + „So ist Schnee.“ → <b>kalt</b>"),
     wrLevel("klecks", "Was steckt im Klecks?", "🫥", "#2a9d8f", ["Ein Klecks verdeckt ein Wort. Ist es ein Nomen oder ein Verb?", "Nomen, Verb oder Adjektiv – was passt in die Lücke?", "Auch Begleiter verstecken sich im Klecks!"], "Der <b>?</b> bellt. → <b>Nomen</b>")
   ];
+  /* ======================= Merksätze am Ende mancher Inseln =======================
+     Wie im Unterricht: Nach dem Üben wird die Regel gesichert. Satz mit Lücke, mehrere Antworten zur Auswahl.
+     Nach einem Fehler gibt es einen Tipp mit Beispiel; nach der richtigen Antwort wird der ganze Merksatz gezeigt und vorgelesen.
+     Schlüssel: "Kapitel:Insel". s = Satz mit ___, a = richtige Antwort, w = falsche Antworten, tip = Beispiel als Hilfe. */
+  const MERK = {
+    // Nemo (Deutsch)
+    "nomen:grossklein": [{ s: "Nomen schreibt man ___.", a: "groß", w: ["klein", "schräg", "rückwärts"], tip: "Hund, Katze, Haus – der erste Buchstabe ist groß.", ic: "🔠" }],
+    "nomen:artikel": [{ s: "Vor ein Nomen passt ___.", a: "der, die oder das", w: ["ich, du oder er", "schnell oder langsam", "und oder aber"], tip: "der Hund, die Katze, das Haus", ic: "👫" }],
+    "nomen:mehrzahl": [{ s: "Die meisten Nomen gibt es in der Einzahl und in der ___.", a: "Mehrzahl", w: ["Hausnummer", "Rechenzahl", "Schreibschrift"], tip: "ein Hund – viele Hunde", ic: "🐟" }],
+    "nomen:detektiv": [{ s: "Nomen sind Namen für Menschen, Tiere, Pflanzen und ___.", a: "Dinge", w: ["Farben", "Zahlen", "Tätigkeiten"], tip: "Mama, Hund, Baum, Ball – das sind Nomen.", ic: "🔎" },
+      { s: "Nomen schreibt man immer ___.", a: "groß", w: ["klein", "doppelt", "bunt"], tip: "der Ball, die Blume – groß!", ic: "🔠" }],
+    "verben:erkennen": [{ s: "Verben sagen, was jemand ___.", a: "tut", w: ["heißt", "für eine Farbe hat", "wie groß ist"], tip: "laufen, malen, singen – das kann man tun.", ic: "🏃" }],
+    "verben:veraendern": [{ s: "Verben verändern sich, je nachdem ___ etwas tut.", a: "wer", w: ["wo", "wann", "wie oft"], tip: "ich lache, du lachst, er lacht", ic: "🔄" }],
+    "verben:konjugieren": [{ s: "Verben schreibt man ___ – außer am Satzanfang.", a: "klein", w: ["groß", "doppelt", "rückwärts"], tip: "Ich spiele. Du malst.", ic: "🔡" },
+      { s: "Bei du endet das Verb meistens auf ___.", a: "-st", w: ["-e", "-en", "-t"], tip: "du lachst, du spielst, du malst", ic: "🔄" }],
+    "adjektive:wieist": [{ s: "Adjektive sagen, ___ etwas ist.", a: "wie", w: ["wer", "wo", "wann"], tip: "Der Ball ist rot. Die Maus ist klein.", ic: "🎨" }],
+    "adjektive:gegenteil": [{ s: "Viele Adjektive haben ein ___.", a: "Gegenteil", w: ["Fahrrad", "Zuhause", "Lieblingsessen"], tip: "heiß – kalt, groß – klein", ic: "↔️" }],
+    "adjektive:klein": [{ s: "Adjektive schreibt man ___ – außer am Satzanfang.", a: "klein", w: ["groß", "doppelt", "schräg"], tip: "der rote Ball, das kleine Haus", ic: "🔡" }],
+    "adjektive:steigern": [{ s: "Mit Adjektiven kann man ___: groß – größer – am größten.", a: "vergleichen", w: ["zählen", "malen", "turnen"], tip: "schnell – schneller – am schnellsten", ic: "📏" }],
+    "rechtschreibung:doppel": [{ s: "Nach einem kurzen Selbstlaut hört man oft ___ Mitlaute.", a: "zwei", w: ["keine", "fünf", "nur Selbstlaute als"], tip: "Ball, Tanne, Sonne – kurz gesprochen, zwei Mitlaute.", ic: "👯" }],
+    "rechtschreibung:ck": [{ s: "Nach einem kurzen Selbstlaut schreibt man ck statt ___.", a: "kk", w: ["gg", "ch", "ss"], tip: "Socke, Decke, backen", ic: "🧦" }],
+    "rechtschreibung:tz": [{ s: "Nach einem kurzen Selbstlaut schreibt man tz statt ___.", a: "zz", w: ["ss", "ts", "dz"], tip: "Katze, Mütze, sitzen", ic: "🐱" }],
+    "rechtschreibung:ie": [{ s: "Das lange i schreibt man meistens ___.", a: "ie", w: ["ei", "ii", "e"], tip: "Biene, Wiese, Liebe", ic: "🐝" }],
+    "rechtschreibung:verlaengern": [{ s: "Ob am Ende d oder t, g oder k, b oder p steht, höre ich beim ___.", a: "Verlängern", w: ["Flüstern", "Rückwärtslesen", "Abschreiben"], tip: "Hund – die Hunde: Jetzt hörst du das d!", ic: "🔍" }],
+    "rechtschreibung:ableiten": [{ s: "Wörter mit ä oder äu leite ich von einem verwandten Wort mit ___ ab.", a: "a oder au", w: ["o oder u", "i oder ie", "e oder ei"], tip: "Äpfel kommt von Apfel, Bäume von Baum.", ic: "🌳" }],
+    "rechtschreibung:spst": [{ s: "Am Wortanfang spricht man schp und scht, aber man schreibt ___.", a: "Sp und St", w: ["Schp und Scht", "Sb und Sd", "Shp und Sht"], tip: "Spinne, Stein, Stuhl", ic: "🕷️" }],
+    "rechtschreibung:er": [{ s: "Am Wortende hört man oft a, aber man schreibt ___.", a: "er", w: ["a", "ar", "ah"], tip: "Vater, Mutter, Butter", ic: "🧈" }],
+    "rechtschreibung:vogel": [{ s: "Vogel, vor und viel schreibt man mit ___.", a: "V", w: ["F", "W", "Pf"], tip: "Merkwörter mit V: Vogel, Vater, vier, vor, viel", ic: "🐦" }],
+    "rechtschreibung:zeichen": [{ s: "Am Ende einer Frage steht ein ___.", a: "Fragezeichen", w: ["Punkt", "Komma", "Ausrufezeichen"], tip: "Wie heißt du?", ic: "❓" },
+      { s: "Am Satzanfang schreibt man ___.", a: "groß", w: ["klein", "schräg", "mit Punkt"], tip: "Heute scheint die Sonne.", ic: "🔠" }],
+    // Polly (Mathe Klasse 2)
+    "zahlen:nachbarn": [{ s: "Der Nachbar nach einer Zahl ist immer um ___ größer.", a: "1", w: ["10", "2", "100"], tip: "Nach 45 kommt 46.", ic: "🏠" }],
+    "zahlen:nachbarzehner": [{ s: "Die Nachbarzehner sind die Zehnerzahlen direkt ___ einer Zahl.", a: "vor und nach", w: ["über und unter", "neben dem Einer", "am Ende"], tip: "47 liegt zwischen 40 und 50.", ic: "🔟" }],
+    "plus10:freunde": [{ s: "Verliebte Zahlen ergeben zusammen immer ___.", a: "10", w: ["100", "20", "5"], tip: "7 + 3 = 10, 6 + 4 = 10", ic: "💕" }],
+    "plus10:schritte": [{ s: "Über den Zehner rechne ich erst bis zum ___ und dann den Rest.", a: "Zehner", w: ["Hunderter", "Ende", "Anfang"], tip: "8 + 5: erst 8 + 2 = 10, dann 10 + 3 = 13", ic: "🪜" }],
+    "minus10:schritte": [{ s: "Bei Minus über den Zehner rechne ich erst zurück bis zum ___.", a: "Zehner", w: ["Hunderter", "Anfang", "Einer"], tip: "13 − 5: erst 13 − 3 = 10, dann 10 − 2 = 8", ic: "🪜" }],
+    "rechnen:zehner": [{ s: "Bei 34 + 20 rechne ich nur mit den ___. Die Einer bleiben gleich.", a: "Zehnern", w: ["Einern", "Hundertern", "Fingern"], tip: "3 Zehner + 2 Zehner = 5 Zehner → 54", ic: "🔟" }],
+    "rechnen:einer": [{ s: "Bei 34 + 5 rechne ich nur mit den ___. Die Zehner bleiben gleich.", a: "Einern", w: ["Zehnern", "Hundertern", "Nachbarn"], tip: "4 Einer + 5 Einer = 9 Einer → 39", ic: "1️⃣" }],
+    "schrittweise:kopf": [{ s: "In Schritten rechne ich zuerst mit den ___ und dann mit den Einern.", a: "Zehnern", w: ["Hundertern", "Einern", "Punkten"], tip: "34 + 25: 34 + 20 = 54, dann 54 + 5 = 59", ic: "🪜" }],
+    "werkstatt:tauschen": [{ s: "10 Einer sind ___.", a: "1 Zehner", w: ["10 Zehner", "1 Hunderter", "100 Einer"], tip: "10 Plättchen = 1 Zehnerstange", ic: "🔄" }],
+    "werkstatt:bauen": [{ s: "Bei der Zahl 47 steht der Zehner ___.", a: "vorne", w: ["hinten", "oben", "gar nicht"], tip: "47 = 4 Zehner und 7 Einer", ic: "🧱" }],
+    "verdoppeln:spiegel": [{ s: "Verdoppeln heißt: Ich nehme die Zahl noch einmal ___.", a: "dazu", w: ["weg", "rückwärts", "mal 10"], tip: "Das Doppelte von 6: 6 + 6 = 12", ic: "🪞" }],
+    "verdoppeln:halbieren": [{ s: "Halbieren heißt: Ich teile in zwei ___ Teile.", a: "gleich große", w: ["verschiedene", "winzige", "bunte"], tip: "Die Hälfte von 8 ist 4, denn 4 + 4 = 8.", ic: "✂️" }],
+    "verdoppeln:gerade": [{ s: "Gerade Zahlen kann man ohne Rest ___.", a: "halbieren", w: ["verdoppeln", "zählen", "malen"], tip: "Gerade Zahlen enden auf 0, 2, 4, 6 oder 8.", ic: "⚖️" }],
+    "zaubermal:gleich": [{ s: "Mal rechnen kann ich, wenn alle Gruppen ___ groß sind.", a: "gleich", w: ["verschieden", "ganz", "nicht"], tip: "3 Teller mit je 4 Äpfeln: 3 · 4", ic: "🍎" }],
+    "zaubermal:plus": [{ s: "Eine Malaufgabe ist eine kurze ___-Aufgabe mit lauter gleichen Zahlen.", a: "Plus", w: ["Minus", "Geteilt", "Zähl"], tip: "4 + 4 + 4 = 3 · 4", ic: "➕" }],
+    "zaubermal:mal": [{ s: "3 · 4 heißt: 3 Gruppen mit je ___.", a: "4", w: ["3", "7", "12"], tip: "3 · 4 = 4 + 4 + 4", ic: "✨" }],
+    // Otter (Klasse 1)
+    "zahlen20:nachbarn": [{ s: "Der Nachbar nach einer Zahl ist um ___ größer.", a: "1", w: ["10", "2"], tip: "Nach 7 kommt 8.", ic: "🏠" }],
+    "zahlen20:zehner": [{ s: "Zehn Einer sind ein ___.", a: "Zehner", w: ["Hunderter", "Fünfer", "Einer"], tip: "10 Plättchen = 1 Zehner", ic: "🔟" }],
+    "rechnen20:plus10": [{ s: "Plus heißt: Es kommt etwas ___.", a: "dazu", w: ["weg", "raus", "nie"], tip: "3 Enten, 2 kommen dazu: 3 + 2 = 5", ic: "➕" }],
+    "rechnen20:minus10": [{ s: "Minus heißt: Es geht etwas ___.", a: "weg", w: ["dazu", "rein", "hoch"], tip: "5 Enten, 2 schwimmen weg: 5 − 2 = 3", ic: "➖" }],
+    "rechnen20:freunde": [{ s: "Verliebte Zahlen ergeben zusammen ___.", a: "10", w: ["20", "5", "100"], tip: "7 + 3 = 10", ic: "💕" }],
+    "rechnen20:doppel": [{ s: "Verdoppeln heißt: noch einmal ___ viel dazu.", a: "genauso", w: ["halb so", "gar nicht so", "weniger"], tip: "Doppelt 4: 4 + 4 = 8", ic: "🪞" }],
+    // Eule (Klasse 3/4)
+    "million:stellenwert": [{ s: "Eine Stelle weiter links ist eine Ziffer ___ so viel wert.", a: "zehnmal", w: ["zweimal", "halb", "genauso"], tip: "1 Hunderter = 10 Zehner, 1 Tausender = 10 Hunderter", ic: "🧮" }],
+    "million:nachbartausender": [{ s: "1 000 Tausender sind eine ___.", a: "Million", w: ["Milliarde", "Hunderttausend", "Billion"], tip: "1 000 · 1 000 = 1 000 000", ic: "🔢" }],
+    "daten:runden": [{ s: "Ist die nächste Ziffer 0, 1, 2, 3 oder 4, runde ich ___.", a: "ab", w: ["auf", "gar nicht", "doppelt"], tip: "343 ≈ 340", ic: "⬇️" },
+      { s: "Ist die nächste Ziffer 5, 6, 7, 8 oder 9, runde ich ___.", a: "auf", w: ["ab", "gar nicht", "halb"], tip: "347 ≈ 350", ic: "⬆️" }],
+    "daten:saeulen": [{ s: "Bei einem Säulendiagramm stehen die Säulen ___.", a: "senkrecht", w: ["waagerecht", "schräg", "im Kreis"], tip: "Säulen stehen wie Türme.", ic: "📊" }],
+    "daten:balken": [{ s: "Bei einem Balkendiagramm liegen die Balken ___.", a: "waagerecht", w: ["senkrecht", "schräg", "im Kreis"], tip: "Balken liegen wie Holzbalken.", ic: "📶" }],
+    "geometrie:senkrecht": [{ s: "Zwei senkrechte Geraden bilden einen ___ Winkel.", a: "rechten", w: ["spitzen", "stumpfen", "runden"], tip: "Wie die Ecke eines Blattes", ic: "📐" }],
+    "geometrie:parallel": [{ s: "Parallele Geraden haben überall den gleichen ___ und schneiden sich nie.", a: "Abstand", w: ["Winkel", "Anfang", "Namen"], tip: "Wie Bahngleise", ic: "🛤️" }],
+    "geometrie:vierecke": [{ s: "Ein Quadrat hat vier gleich lange Seiten und vier ___ Winkel.", a: "rechte", w: ["spitze", "stumpfe", "runde"], tip: "Jedes Quadrat ist auch ein Rechteck.", ic: "⬛" },
+      { s: "Ein Parallelogramm hat zwei Paare ___ Seiten.", a: "paralleler", w: ["runder", "senkrechter", "fehlender"], tip: "Gegenüberliegende Seiten sind parallel.", ic: "▱" }],
+    "geometrie:kreis": [{ s: "Der Durchmesser ist ___ so lang wie der Radius.", a: "doppelt", w: ["halb", "dreimal", "genauso"], tip: "Radius 3 cm → Durchmesser 6 cm", ic: "⭕" }],
+    "geometrie:zirkel": [{ s: "Der Abstand zwischen Zirkelspitze und Mine ist der ___.", a: "Radius", w: ["Durchmesser", "Mittelpunkt", "Umfang"], tip: "Die Spitze steht im Mittelpunkt.", ic: "🧭" }],
+    "eulerechnen:mal": [{ s: "Bei Malaufgaben darf man die Zahlen ___.", a: "tauschen", w: ["weglassen", "halbieren", "verdoppeln"], tip: "3 · 7 = 7 · 3", ic: "🔄" }],
+    "eulerechnen:geteilt": [{ s: "Geteilt ist die ___ vom Malnehmen.", a: "Umkehraufgabe", w: ["Tauschaufgabe", "Nachbaraufgabe", "Plusaufgabe"], tip: "6 · 4 = 24, also 24 : 4 = 6", ic: "➗" }],
+    "eddiewerk:kern": [{ s: "Kernaufgaben sind die Aufgaben mal 1, mal 2, mal 5 und mal ___.", a: "10", w: ["3", "7", "9"], tip: "Aus Kernaufgaben kann ich alle anderen ableiten.", ic: "🔨" }],
+    "sachrechnen:einschritt": [{ s: "Zu einer Sachaufgabe gehören Frage, Rechnung und ___.", a: "Antwort", w: ["Überschrift", "Datum", "Bild"], tip: "F: Wie viele …? R: 12 + 8 = 20 A: Es sind 20 …", ic: "📝" }],
+    "sachrechnen:pruefen": [{ s: "Zum Schluss prüfe ich: Passt die Antwort zur ___?", a: "Frage", w: ["Farbe", "Seite", "Überschrift"], tip: "Frage: Wie viel kostet …? Antwort: Es kostet … €", ic: "✅" }]
+  };
+  function merkItems(ch, lv, d) {
+    const list = MERK[`${ch.id}:${lv.id}`];
+    if (!list || lv.score || d === "experte") return [];
+    const n = d === "schwer" ? list.length : 1;
+    return shuffle(list.slice()).slice(0, n).map(m => ({ kind: "merk", m, lab: m.s }));
+  }
+  function merkRender(x, stage, d) {
+    const m = x.m, nW = d === "leicht" ? 2 : 3, full = m.s.replace("___", m.a);
+    $("taskText").textContent = "📌 Merksatz: Ergänze den Satz!";
+    const card = el("div", "merk-card"), gap = el("span", "merk-gap", "?");
+    const [l, r] = m.s.split("___");
+    card.appendChild(el("div", "merk-head", `<span class="merk-ic">${m.ic || "📌"}</span><b>Merke dir!</b>`));
+    const p = el("p", "merk-s"); p.appendChild(document.createTextNode(l)); p.appendChild(gap); p.appendChild(document.createTextNode(r));
+    card.appendChild(p); stage.appendChild(card);
+    const opts = [{ label: m.a, cls: "merk-opt", correct: true }].concat(shuffle(m.w.slice()).slice(0, nW).map(w => ({ label: w, cls: "merk-opt", correct: false,
+      wrongText: `„${m.s.replace("___", w)}“ – das stimmt nicht. Tipp: ${m.tip}` })));
+    choiceTask(stage, { opts, factor: 1, delay: 2600, okText: `📌 ${full}`, okSpeak: `Richtig! ${full}`,
+      onRight: () => { gap.textContent = m.a; gap.classList.add("ok"); card.classList.add("done"); } });
+    const readOut = () => speak(m.s.replace("___", "Lücke") + " Was passt: " + opts.map(o => o.label).join(", oder ") + "?");
+    L.speakNow = readOut;
+    if (W.id === "otter" || W.id === "loewe") setTimeout(() => { if (L.items[L.pos] === x) readOut(); }, 350);
+  }
   /* ======================= Otterklasse: Zahlenraum bis 20 mit Olli, dem Otter =======================
      Zahlen bis 20: zählen und strukturiert sehen (Fünfer, Zehner), mit Plättchen legen, Zehner und Einer, Nachbarn, Zahlenstrahl,
      vergleichen, ordnen, zerlegen. Rechnen bis 20: Plus und Minus bis 10, verliebte Zahlen, Analogie (3 + 4 → 13 + 4),
@@ -13532,6 +13636,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (li === "expert" && CH.noExpert) return renderMap();
     const lv = li === "bonus" ? BONUS : li === "expert" ? EXPERTISLE : view(levelOf(li), d);
     L = { li, d, lv, items: lv.build(d), pos: 0, mistakes: 0, earned: 0, locked: false, speakNow: null, mult: li === "bonus" ? 3 : li === "expert" ? 0 : DIFFS[d].mult, wrong: [], pearls: [] };
+    if (typeof li === "number") L.items = L.items.concat(merkItems(CH, lv, d));
     L.n0 = L.items.length; L.total0 = S.total || 0;
     const badge = $("playBadge");
     if (li === "bonus") { badge.className = "badge bonus"; badge.textContent = "🎁 Bonus"; }
@@ -13548,7 +13653,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function renderItem() {
     renderProgress(); L.locked = false; L.speakNow = null; L.padKey = null; L.typeKey = null; L.mAt = L.mistakes; L.missWords = []; L.noted = false;
     const stage = $("stage"); stage.innerHTML = ""; $("hint").innerHTML = "";
-    L.lv.render(L.items[L.pos], stage, L.d);
+    const it = L.items[L.pos];
+    if (it && it.kind === "merk") merkRender(it, stage, L.d); else L.lv.render(it, stage, L.d);
     updateRuleBtn(); updSylBtn();
   }
   function finishLevel() {
