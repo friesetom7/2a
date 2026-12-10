@@ -755,6 +755,8 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 .school .door.shake { animation: doorShake .4s ease-in-out; transform-box: fill-box; transform-origin: center; }
 @keyframes doorShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .school .soon { font-size: 15px; font-weight: 900; fill: #b45309; }
+.school .grdk { font-size: 12px; font-weight: 800; fill: #4a5568; }
+.school .grdn { font-size: 30px; font-weight: 900; fill: #1b2a4a; }
 .school .flrt { font-size: 15px; font-weight: 900; fill: #fff; }
 .school .flrs { font-size: 18px; font-weight: 900; fill: #55606a; }
 .school .schoolname { font-size: 28px; font-weight: 900; fill: #fff; letter-spacing: 2px; }
@@ -1889,7 +1891,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.21 · Mausklasse: Wort-Werkstatt, Lese-Labor, Wörtliche Rede</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.22 · Klassenstufen an den Türen</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -16586,17 +16588,17 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const mouseSVG = (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 -8 100 108">${MOUSE}</svg>`;
   const birdArt = (r) => { const a = ART[r.world === "eule" ? "eddie" : r.world === "otter" ? "olli" : r.world === "werk" ? "benno" : r.world === "waschbaer" ? "rosa" : "polly"]; return a ? shade3d(a) : ""; };
   const critSVG = (r, x, y, w) => r.lynx ? lynxSVG(x, y, w) : mouseSVG(x, y, w);
-  // Die Klassen und die Lernwerkstatt. Räume ohne Welt sind angelegt und noch leer.
+  // Die Klassen und die Lernwerkstatt. Räume ohne Welt sind angelegt und noch leer. gr = Klassenstufe (steht als Schild an der Tür)
   const FLOORS = { og: 410, eg: 640, kg: 860 }, FLOOR_NAME = { og: "Obergeschoss", eg: "Erdgeschoss", kg: "Keller" };
   const ROOMS = [
-    { id: "polly", floor: "og", x: 740, name: "Pollys Klasse", world: "polly", door: "#ffd166", line: "#e0a400" },
-    { id: "eule", floor: "og", x: 450, name: "Eulenklasse", art: "der", emo: "🦉", world: "eule", door: "#b9a6e8", line: "#6f4fa0" },
-    { id: "maus", floor: "og", x: 160, name: "Mausklasse", art: "der", emo: "🐭", mouse: true, world: "maus", door: "#c3cad1", line: "#8a939c" },
-    { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, name: "Lernwerkstatt", art: "der", emo: "🦫", world: "werk", door: "#f9d48b", line: "#c98a1d" },
-    { id: "loewe", floor: "eg", x: 335, k: .84, name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
-    { id: "otter", floor: "eg", x: 550, k: .84, name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
-    { id: "nemo", floor: "eg", x: 765, k: .84, name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
-    { id: "waschbaer", floor: "kg", x: 260, name: "Waschbärklasse", art: "der", emo: "🦝", world: "waschbaer", door: "#b3aed3", line: "#7a73a8" },
+    { id: "polly", floor: "og", x: 740, gr: "2", name: "Pollys Klasse", world: "polly", door: "#ffd166", line: "#e0a400" },
+    { id: "eule", floor: "og", x: 450, gr: "4", name: "Eulenklasse", art: "der", emo: "🦉", world: "eule", door: "#b9a6e8", line: "#6f4fa0" },
+    { id: "maus", floor: "og", x: 160, gr: "4", name: "Mausklasse", art: "der", emo: "🐭", mouse: true, world: "maus", door: "#c3cad1", line: "#8a939c" },
+    { id: "werk", floor: "eg", x: 120, k: .84, sx: 12, gr: "1–4", name: "Lernwerkstatt", art: "der", emo: "🦫", world: "werk", door: "#f9d48b", line: "#c98a1d" },
+    { id: "loewe", floor: "eg", x: 335, k: .84, gr: "1", name: "Löwenklasse", art: "der", emo: "🦁", world: "loewe", door: "#f6b26b", line: "#d9822b" },
+    { id: "otter", floor: "eg", x: 550, k: .84, gr: "1", name: "Otterklasse", art: "der", emo: "🦦", world: "otter", door: "#86cfc6", line: "#3c9d91" },
+    { id: "nemo", floor: "eg", x: 765, k: .84, gr: "2", name: "Nemos Klasse", world: "nemo", door: "#8ecae6", line: "#219ebc" },
+    { id: "waschbaer", floor: "kg", x: 260, gr: "3", name: "Waschbärklasse", art: "der", emo: "🦝", world: "waschbaer", door: "#b3aed3", line: "#7a73a8" },
     { id: "luchs", floor: "kg", x: 630, name: "Luchsklasse", art: "der", lynx: true, door: "#e6bd85", line: "#b88a4a" }
   ];
   // Treppenhaus im Altbau: hoch bei x 1010, runter bei x 1240, Eingang dazwischen
@@ -16636,9 +16638,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Türen, Schilder und Bilder neben den Türen
     ROOMS.forEach(r => {
       const y = FLOORS[r.floor], t = y - 150, x = r.x;
-      s += `<g class="door${r.world ? " open" : ""}" data-room="${r.id}">
+      s += `<g class="door${r.world ? " open" : ""}" data-room="${r.id}"><title>${r.name}${r.gr ? ` – Klasse ${r.gr}` : ""}</title>
         <rect x="${x - 47}" y="${t - 5}" width="94" height="155" rx="4" fill="#6b4e35"/><rect x="${x - 40}" y="${t}" width="80" height="150" rx="3" fill="${r.door}"/>
-        <rect x="${x - 26}" y="${t + 16}" width="52" height="44" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 27}" cy="${t + 82}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>
+        ${r.gr ? `<rect x="${x - 31}" y="${t + 7}" width="62" height="46" rx="7" fill="#fff" stroke="${r.line}" stroke-width="3"/><text x="${x}" y="${t + 22}" text-anchor="middle" class="grdk">Klasse</text><text x="${x}" y="${t + 48}" text-anchor="middle" class="grdn"${r.gr.length > 1 ? ` style="font-size:24px"` : ""}>${r.gr}</text>
+        <rect x="${x - 24}" y="${t + 60}" width="48" height="36" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 28}" cy="${t + 108}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>`
+        : `<rect x="${x - 26}" y="${t + 16}" width="52" height="44" rx="4" fill="#d9eef9" stroke="${r.line}" stroke-width="3"/><circle cx="${x + 27}" cy="${t + 82}" r="5" fill="#f1f1f1" stroke="#6b4e35" stroke-width="2"/>`}
         ${r.world ? "" : `<g transform="translate(${x - 4} ${t + 96})"><path d="M0 -6 L26 -14" stroke="#8d6346" stroke-width="2"/><rect x="-18" y="-6" width="44" height="26" rx="5" fill="#fff" stroke="#e0a400" stroke-width="2"/><text x="4" y="12" text-anchor="middle" class="soon">bald</text></g>`}
         <g transform="translate(${x + (r.sx || 0)} ${t - 32}) scale(${r.k || 1}) translate(${-x} ${-(t - 32)})"><rect x="${x - 118}" y="${t - 52}" width="236" height="40" rx="20" fill="#fff" stroke="${r.line}" stroke-width="4"/>
         ${r.world === "polly" || r.world === "eule" || r.world === "otter" || r.world === "werk" || r.world === "waschbaer" ? `<svg x="${x - 114}" y="${t - 58}" width="46" height="46" viewBox="0 0 100 100">${birdArt(r)}</svg>` : r.lynx || r.mouse ? critSVG(r, x - 112, t - 52, 40) : `<text x="${x - 90}" y="${t - 21}" text-anchor="middle" class="emo" font-size="27">${r.world === "nemo" ? "🦈" : r.emo}</text>`}
