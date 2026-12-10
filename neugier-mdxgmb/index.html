@@ -998,6 +998,53 @@ body.maus .aqua-card { background: linear-gradient(180deg, #c49a69, #6e4c30); }
 .mr-segs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .mr-seg { font: inherit; font-size: clamp(19px, 2.6vw, 26px); font-weight: 800; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 14px; border: 2px solid #eadfca; box-shadow: 0 4px 0 var(--sand-edge); cursor: pointer; }
 .mr-seg.ok { background: #d9f5df; border-color: var(--good); }
+/* Rechtschreibstrategien: Verlängern (d oder t?) */
+.vrl-card { background: var(--sand); border-radius: 26px; padding: 16px 24px 18px; box-shadow: 0 6px 0 var(--sand-edge), 0 12px 24px var(--shadow); text-align: center; max-width: 100%; box-sizing: border-box; position: relative; }
+.vrl-row { display: flex; align-items: center; justify-content: center; gap: 10px 24px; flex-wrap: wrap; }
+.vrl-side { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.vrl-pic { font-size: clamp(44px, 9vw, 70px); line-height: 1.15; white-space: nowrap; }
+.vrl-word { font-family: Futura, "Century Gothic", "Avenir Next", var(--font); font-weight: 700; font-size: clamp(34px, 6.6vw, 54px); color: var(--ink); line-height: 1.35; white-space: nowrap; }
+.vrl-word small { font-size: .6em; color: #5a6675; font-weight: 600; }
+.vrl-g { display: inline-block; min-width: .5em; padding: 0 .04em; border-bottom: 5px solid #f4a261; color: #e76f51; text-align: center; line-height: 1.05; }
+.vrl-g.ok { color: #0f9d8a; border-color: #0f9d8a; min-width: 0; padding: 0; animation: pop-in .35s ease-out; }
+.vrl-g.peek { color: rgba(231,111,81,.55); }
+.sy .vrl-g { border-bottom: none; background: #ffe3cf; border-radius: 6px; min-width: .55em; }
+.sy .vrl-g.ok { background: #d3f3ea; min-width: 0; padding: 0 .04em; }
+.vrl-hl0 { transition: color .2s; } .vrl-hl { color: #0f9d8a; text-decoration: underline; text-decoration-thickness: 4px; }
+.vrl-arrow { font-size: 44px; color: #0f9d8a; font-weight: 900; }
+.vrl-card.open .vrl-lg { animation: pop-in .4s ease-out; }
+.vrl-long .sy { padding-bottom: 10px; }
+.vrl-step { margin: 2px auto 0; font-size: clamp(19px, 3.4vw, 25px); font-weight: 800; color: var(--ink); background: #fff; border-radius: 18px; padding: 8px 18px; box-shadow: 0 4px 0 var(--sand-edge); max-width: 760px; text-align: center; }
+.vrl-step.good { background: #e3f6e8; }
+.vrl-dt { display: flex; gap: 26px; justify-content: center; }
+.vrl-dt .opt.vrl-l { min-width: 120px; font-size: clamp(46px, 8vw, 64px); padding: 6px 30px; font-family: Futura, "Century Gothic", "Avenir Next", var(--font); }
+.vrl-help.sm { font-size: 19px; padding: 8px 18px; margin-top: 8px; }
+.vrl-q { font-size: clamp(18px, 3vw, 24px); }
+.vrl-pairs { display: flex; gap: 18px; justify-content: center; width: min(760px, 100%); }
+.vrl-col { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 0; }
+.vrl-pb { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--sand); border-radius: 20px; padding: 8px 14px; box-shadow: 0 5px 0 var(--sand-edge), 0 8px 14px var(--shadow); border: 4px solid transparent; min-height: 74px; }
+.vrl-pb .vrl-pp { font-size: clamp(28px, 5vw, 40px); white-space: nowrap; }
+.vrl-pb .vrl-pw { font-family: Futura, "Century Gothic", "Avenir Next", var(--font); font-weight: 700; font-size: clamp(24px, 4.4vw, 36px); color: var(--ink); white-space: nowrap; }
+.vrl-pb .vrl-pw .sy { padding-bottom: 8px; } .vrl-pb .vrl-pw .sy::after { height: 8px; border-width: 3px; }
+.vrl-pb.on { border-color: #3a86ff; background: #e3eeff; }
+.vrl-pb.ok { border-color: var(--good); background: #e3f6e8; opacity: .85; }
+.vrl-sortcard { min-width: min(420px, 100%); padding-top: 26px; }
+.vrl-cnt { position: absolute; top: 8px; right: 16px; font-size: 16px; font-weight: 800; color: #7b8794; }
+.vrl-lgs { margin-top: 6px; font-size: clamp(26px, 4.8vw, 38px); }
+.vrl-lgs small { font-size: .55em; color: #5a6675; }
+.vrl-lgs.solo { background: #fffdf6; border-radius: 20px; padding: 4px 20px 12px; box-shadow: 0 5px 0 var(--sand-edge); margin: 0; }
+.vrl-baskets { display: flex; gap: 18px; justify-content: center; width: min(760px, 100%); }
+.vrl-bk { flex: 1; min-width: 0; min-height: 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff7e6; border-radius: 22px 22px 34px 34px; padding: 6px 10px 14px; border: 5px solid #c98a1d; box-shadow: 0 6px 0 #a06a12, 0 10px 18px var(--shadow); }
+.vrl-bkl { font-family: Futura, "Century Gothic", "Avenir Next", var(--font); font-size: clamp(44px, 8vw, 60px); font-weight: 800; color: #c2410c; line-height: 1.1; }
+.vrl-bkw { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.vrl-chip { background: #fff; border: 2px solid #eadfca; border-radius: 12px; padding: 2px 10px; font-size: clamp(17px, 2.8vw, 22px); font-weight: 800; color: var(--ink); animation: pop-in .3s ease-out; }
+.vrl-chip b { color: #0f9d8a; }
+.vrl-done { font-size: clamp(22px, 4vw, 30px); font-weight: 900; color: #145c2c; padding: 10px 0; }
+.vrl-sent .vrl-sw { white-space: nowrap; }
+.vrl-tw { margin-top: 4px; }
+.vrl-xp { font-size: 1.15em; }
+.vrl-xp .sy { padding-bottom: 10px; }
+@media (max-width: 560px) { .vrl-pairs, .vrl-baskets { gap: 10px; } .vrl-pb { padding: 6px 8px; gap: 6px; min-height: 62px; } .vrl-pr { flex-direction: column; gap: 0; } .vrl-pb .vrl-pw { font-size: 22px; } .vrl-pb .vrl-pp { font-size: 26px; } .vrl-arrow { transform: rotate(90deg); font-size: 34px; } .vrl-row { flex-direction: column; } .vrl-sortcard .vrl-row { flex-direction: row; } }
 .mr-opt { font-size: clamp(16px, 2.2vw, 21px); text-align: left; }
 .ml-sorte .ld-p { white-space: pre-line; }
 .ml-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: clamp(15px, 2vw, 19px); }
@@ -1891,7 +1938,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.22 · Klassenstufen an den Türen</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.23 · Rechtschreibstrategien: Verlängern</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -9632,6 +9679,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "rechtschreibung:ck": [{ s: "Nach einem kurzen Selbstlaut schreibt man ck statt ___.", a: "kk", w: ["gg", "ch", "ss"], tip: "Socke, Decke, backen", ic: "🧦" }],
     "rechtschreibung:tz": [{ s: "Nach einem kurzen Selbstlaut schreibt man tz statt ___.", a: "zz", w: ["ss", "ts", "dz"], tip: "Katze, Mütze, sitzen", ic: "🐱" }],
     "rechtschreibung:ie": [{ s: "Das lange i schreibt man meistens ___.", a: "ie", w: ["ei", "ii", "e"], tip: "Biene, Wiese, Liebe", ic: "🐝" }],
+    "strategien:verlaengern": [{ s: "Weiß ich nicht, ob am Ende d oder t steht, dann ___ ich das Wort.", a: "verlängere", w: ["flüstere", "male", "kürze"], tip: "ein Hund – zwei Hunde: Jetzt hörst du das d!", ic: "↔️" },
+      { s: "Ein Nomen verlängere ich mit der ___: das Zelt – die Zelte.", a: "Mehrzahl", w: ["Einzahl", "Großschreibung", "Silbe"], tip: "ein Zelt – zwei Zelte: Jetzt hörst du das t!", ic: "⛺" }],
     "rechtschreibung:verlaengern": [{ s: "Ob am Ende d oder t, g oder k, b oder p steht, höre ich beim ___.", a: "Verlängern", w: ["Flüstern", "Rückwärtslesen", "Abschreiben"], tip: "Hund – die Hunde: Jetzt hörst du das d!", ic: "🔍" }],
     "rechtschreibung:ableiten": [{ s: "Wörter mit ä oder äu leite ich von einem verwandten Wort mit ___ ab.", a: "a oder au", w: ["o oder u", "i oder ie", "e oder ei"], tip: "Äpfel kommt von Apfel, Bäume von Baum.", ic: "🌳" }],
     "rechtschreibung:spst": [{ s: "Am Wortanfang spricht man schp und scht, aber man schreibt ___.", a: "Sp und St", w: ["Schp und Scht", "Sb und Sd", "Shp und Sht"], tip: "Spinne, Stein, Stuhl", ic: "🕷️" }],
@@ -13265,6 +13314,270 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     buLevel("neuerburg", "Die echte Neuerburg", "🏰", "#9c6b5c", BURG_Q, ["Hör zu: Was weißt du über unsere Burg?", "Lies und lerne: Wie sah die Neuerburg aus?", "Lies die Sachtexte zur Neuerburg und rechne mit.", "Die Geschichte der Neuerburg: Zeitstrahl, Jahrhunderte, Rechnen."], "🏰 um 1170 · Bergfried mit 5 Ecken"),
     buLevel("mittelalter", "Im Mittelalter", "⚔️", "#7b4fc9", MA_Q, ["Hör zu: Wie lebten die Menschen früher?", "Berufe und Burgteile im Mittelalter.", "Ritter, Bauern, Mönche: Wer lebte wie?", "Zeitalter, Lehnswesen, Rechnen und Quellen."], "🕯️ 🐴 🛡️ 🪶")
   ];
+  /* ======================= Nemos Klasse: Rechtschreibstrategien =======================
+     Insel 1 „Verlängern“ (Klasse 2): Am Wortende klingt d wie t. Wer das Wort verlängert, hört den Laut deutlich:
+     ein Hund – zwei Hun-de. Bei Adjektiven hilft ein Nomen dahinter: rund – der run-de Ball.
+     leicht: Schritt für Schritt (erst verlängern, dann hören), Paare finden, sortieren – nur Nomen mit Bild.
+     mittel: selbst verlängern, auch Adjektive und Sätze. schwer: ganze Wörter wählen, Fehler finden, selbst schreiben.
+     Nach Fehlern kommt Hilfe: das lange Wort erscheint (mit Silbenbögen) und wird vorgelesen. */
+  // [Wort, Endlaut, Bild, verlängert, Silben der Verlängerung, Begleiter, Stufe] – Stufe 2: mit Umlaut oder seltener
+  const VRL_N = [
+    ["Hund", "d", "🐕", "Hunde", ["Hun", "de"], "der", 1], ["Kind", "d", "🧒", "Kinder", ["Kin", "der"], "das", 1], ["Bild", "d", "🖼️", "Bilder", ["Bil", "der"], "das", 1],
+    ["Kleid", "d", "👗", "Kleider", ["Klei", "der"], "das", 1], ["Pferd", "d", "🐴", "Pferde", ["Pfer", "de"], "das", 1], ["Mond", "d", "🌙", "Monde", ["Mon", "de"], "der", 1],
+    ["Lied", "d", "🎵", "Lieder", ["Lie", "der"], "das", 1], ["Hemd", "d", "👕", "Hemden", ["Hem", "den"], "das", 1], ["Freund", "d", "🤝", "Freunde", ["Freun", "de"], "der", 1],
+    ["Feld", "d", "🌾", "Felder", ["Fel", "der"], "das", 1], ["Schild", "d", "🪧", "Schilder", ["Schil", "der"], "das", 1],
+    ["Wind", "d", "🌬️", "Winde", ["Win", "de"], "der", 2], ["Rind", "d", "🐄", "Rinder", ["Rin", "der"], "das", 2], ["Hand", "d", "✋", "Hände", ["Hän", "de"], "die", 2],
+    ["Wald", "d", "🌲", "Wälder", ["Wäl", "der"], "der", 2], ["Mund", "d", "👄", "Münder", ["Mün", "der"], "der", 2], ["Rad", "d", "🚲", "Räder", ["Rä", "der"], "das", 2],
+    ["Strand", "d", "🏖️", "Strände", ["Strän", "de"], "der", 2], ["Land", "d", "🗺️", "Länder", ["Län", "der"], "das", 2], ["Bad", "d", "🛁", "Bäder", ["Bä", "der"], "das", 2],
+    ["Abend", "d", "🌆", "Abende", ["A", "ben", "de"], "der", 2], ["Wand", "d", "🧱", "Wände", ["Wän", "de"], "die", 2],
+    ["Brot", "t", "🍞", "Brote", ["Bro", "te"], "das", 1], ["Zelt", "t", "⛺", "Zelte", ["Zel", "te"], "das", 1], ["Boot", "t", "🛶", "Boote", ["Boo", "te"], "das", 1],
+    ["Heft", "t", "📓", "Hefte", ["Hef", "te"], "das", 1], ["Licht", "t", "💡", "Lichter", ["Lich", "ter"], "das", 1], ["Paket", "t", "📦", "Pakete", ["Pa", "ke", "te"], "das", 1],
+    ["Salat", "t", "🥗", "Salate", ["Sa", "la", "te"], "der", 1], ["Fest", "t", "🎉", "Feste", ["Fes", "te"], "das", 1], ["Elefant", "t", "🐘", "Elefanten", ["E", "le", "fan", "ten"], "der", 1],
+    ["Hut", "t", "👒", "Hüte", ["Hü", "te"], "der", 2], ["Saft", "t", "🧃", "Säfte", ["Säf", "te"], "der", 2], ["Wurst", "t", "🌭", "Würste", ["Würs", "te"], "die", 2],
+    ["Pilot", "t", "🧑‍✈️", "Piloten", ["Pi", "lo", "ten"], "der", 2], ["Welt", "t", "🌍", "Welten", ["Wel", "ten"], "die", 2], ["Wort", "t", "💬", "Wörter", ["Wör", "ter"], "das", 2],
+    ["Bart", "t", "🧔", "Bärte", ["Bär", "te"], "der", 2], ["Ast", "t", "🌿", "Äste", ["Äs", "te"], "der", 2], ["Monat", "t", "📅", "Monate", ["Mo", "na", "te"], "der", 2],
+    ["Gespenst", "t", "👻", "Gespenster", ["Ge", "spens", "ter"], "das", 2]
+  ].map(([w, e, p, l, s, a, lv]) => ({ w, e, p, l, s, a, lv }));
+  // Adjektive: verlängern mit einem Nomen dahinter – [Wort, Endlaut, Bild, verlängert, Silben, Wortgruppe]
+  const VRL_A = [
+    ["rund", "d", "⚽", "runde", ["run", "de"], "der runde Ball"], ["wild", "d", "🐯", "wilde", ["wil", "de"], "der wilde Tiger"], ["gesund", "d", "🍎", "gesunde", ["ge", "sun", "de"], "das gesunde Obst"],
+    ["fremd", "d", "🏙️", "fremde", ["frem", "de"], "die fremde Stadt"], ["blond", "d", "👱", "blonden", ["blon", "den"], "die blonden Haare"],
+    ["kalt", "t", "❄️", "kalte", ["kal", "te"], "der kalte Winter"], ["laut", "t", "🥁", "laute", ["lau", "te"], "die laute Trommel"], ["gut", "t", "🍰", "gute", ["gu", "te"], "der gute Kuchen"],
+    ["rot", "t", "🍓", "rote", ["ro", "te"], "die rote Erdbeere"], ["bunt", "t", "🌈", "bunte", ["bun", "te"], "der bunte Regenbogen"], ["alt", "t", "🏚️", "alte", ["al", "te"], "das alte Haus"],
+    ["breit", "t", "🏞️", "breite", ["brei", "te"], "der breite Fluss"], ["leicht", "t", "🪶", "leichte", ["leich", "te"], "die leichte Feder"], ["hart", "t", "🪨", "harte", ["har", "te"], "der harte Stein"],
+    ["spät", "t", "🚌", "späte", ["spä", "te"], "der späte Bus"]
+  ].map(([w, e, p, l, s, ph]) => ({ w, e, p, l, s, ph, adj: true, lv: 2 }));
+  // Sätze: # steht für das Wort
+  const VRL_SATZ = {
+    Hund: "Der # bellt laut.", Kind: "Das # spielt im Sand.", Bild: "Ich male ein # für Oma.", Kleid: "Lisa trägt ein gelbes #.", Pferd: "Das # frisst Heu im Stall.",
+    Mond: "Nachts leuchtet der #.", Lied: "Wir singen ein #.", Hemd: "Papa trägt ein blaues #.", Freund: "Mein # heißt Ben.", Feld: "Auf dem # wächst Mais.",
+    Schild: "Das # zeigt den Weg zum Zoo.", Wind: "Der # weht die Blätter weg.", Rind: "Das # steht auf der Weide.", Hand: "Ich gebe dir die #.", Wald: "Im # wohnt ein Fuchs.",
+    Mund: "Das Baby macht den # weit auf.", Rad: "Ich fahre mit dem # zur Schule.", Strand: "Am # bauen wir eine Sandburg.", Land: "Oma wohnt auf dem #.",
+    Bad: "Nach dem Spielen gehe ich ins #.", Abend: "Am # lese ich ein Buch.", Wand: "An der # hängt eine Uhr.",
+    Brot: "Zum Frühstück esse ich ein #.", Zelt: "Im Urlaub schlafen wir im #.", Boot: "Das # schaukelt auf dem See.", Heft: "Ich schreibe in mein #.", Licht: "Mach bitte das # an.",
+    Paket: "Der Postbote bringt ein #.", Salat: "Mama macht einen # mit Gurken.", Fest: "Wir feiern ein großes #.", Elefant: "Der # hat einen langen Rüssel.",
+    Hut: "Der Zauberer trägt einen #.", Saft: "Ich trinke ein Glas #.", Wurst: "Auf dem Grill liegt eine #.", Pilot: "Der # fliegt das Flugzeug.", Welt: "Die # ist groß.",
+    Wort: "Schreibe das # in dein Heft.", Bart: "Opa hat einen weißen #.", Ast: "Der Vogel sitzt auf dem #.", Monat: "Der Mai ist ein schöner #.", Gespenst: "Im alten Schloss spukt ein #.",
+    rund: "Der Ball ist #.", wild: "Der Tiger ist #.", gesund: "Obst und Gemüse sind #.", fremd: "In der neuen Stadt ist alles #.", blond: "Lenas Haare sind #.",
+    kalt: "Im Winter ist es #.", laut: "Die Trommel ist sehr #.", gut: "Der Kuchen schmeckt #.", rot: "Die Erdbeere ist #.", bunt: "Der Regenbogen ist #.",
+    alt: "Unser Haus ist schon sehr #.", breit: "Der Fluss ist #.", leicht: "Die Feder ist ganz #.", hart: "Der Stein ist #.", spät: "Es ist schon #, ich muss ins Bett."
+  };
+  // Fehler-Detektiv mit zwei Fehlern (oder einer Falle): {falsch|richtig}
+  const VRL_F2 = ["Das {Kint|Kind} malt ein {Bilt|Bild}.", "Der {Hunt|Hund} rennt in den {Walt|Wald}.", "Am {Abent|Abend} leuchtet der {Mont|Mond}.", "Wir essen {Brod|Brot} und {Salad|Salat}.",
+    "Mein {Freunt|Freund} schläft im {Zeld|Zelt}.", "Das {Pfert|Pferd} läuft über das {Felt|Feld}.", "Der {Pilod|Pilot} trägt einen {Hud|Hut}.", "Im {Bat|Bad} schwimmt ein {Bood|Boot} aus Plastik.",
+    "Der Ball ist {runt|rund} und bunt.", "Am {Strant|Strand} weht ein kalter {Wint|Wind}.", "Die Erdbeere ist {rod|rot} und {gud|gut}.", "Mein {Munt|Mund} ist {kald|kalt} vom Eis.",
+    "Das {Gespensd|Gespenst} macht das {Lichd|Licht} aus.", "Der Elefant hat ein {Hemt|Hemd} an."];
+  const VRL_BYW = {}; VRL_N.concat(VRL_A).forEach(v => { VRL_BYW[v.w] = v; });
+  const VRL_EIN = { der: "ein", das: "ein", die: "eine" };
+  const vrlOther = (e) => e === "d" ? "t" : "d";
+  const vrlWrongW = (v) => v.w.slice(0, -1) + vrlOther(v.e);
+  const vrlGapH = (v) => `${escH(v.w.slice(0, -1))}<span class="vrl-g">?</span>`;
+  // langes Wort mit Silbenbögen; der wichtige Laut (Anfang der letzten Silbe) ist eine Lücke – oder markiert
+  const vrlLongH = (v, show) => { const k = v.s.length - 1; return `<span class="vrl-lw">${v.s.map((sy, i) => `<span class="sy ${i % 2 ? "b" : "a"}">${i === k ? (show ? `<span class="vrl-hl0">${escH(sy[0])}</span>` : `<span class="vrl-g vrl-gl">?</span>`) + escH(sy.slice(1)) : escH(sy)}</span>`).join("")}</span>`; };
+  const vrlLongPhrase = (v, show) => { if (!v.adj) return `zwei ${vrlLongH(v, show)}`; const i = v.ph.indexOf(v.l); return `${escH(v.ph.slice(0, i))}${vrlLongH(v, show)}${escH(v.ph.slice(i + v.l.length))}`; };
+  const vrlSayLong = (v) => v.adj ? v.ph : `zwei ${v.l}`;
+  const vrlPair = (v) => v.adj ? `${v.w} – ${v.ph}` : `${v.w} – zwei ${v.l}`;
+  const vrlFill = (root, v) => root.querySelectorAll(".vrl-g").forEach(g => { g.textContent = v.e; g.classList.remove("peek"); g.classList.add("ok"); });
+  const vrlPeek = (root, v) => root.querySelectorAll(".vrl-gl").forEach(g => { g.textContent = v.e; g.classList.add("peek"); });
+  // Karte: kurzes Wort (mit Bild) – Pfeil – verlängertes Wort (bei Nomen zwei Bilder)
+  function vrlCard(stage, v, o) {
+    o = o || {};
+    const lead = v.adj ? "" : o.art ? `<small>${v.a}</small> ` : o.ein ? `<small>${VRL_EIN[v.a]}</small> ` : "";
+    const c = el("div", "vrl-card");
+    c.innerHTML = `<div class="vrl-row"><div class="vrl-side"><div class="vrl-pic">${v.p}</div><div class="vrl-word">${lead}${vrlGapH(v)}</div></div>
+      <div class="vrl-arrow" hidden>➜</div><div class="vrl-side vrl-lg" hidden><div class="vrl-pic">${v.adj ? v.p : `<span>${v.p}</span><span>${v.p}</span>`}</div><div class="vrl-word vrl-long">${vrlLongPhrase(v)}</div></div></div>`;
+    stage.appendChild(c);
+    const open = () => { c.querySelector(".vrl-arrow").hidden = false; c.querySelector(".vrl-lg").hidden = false; c.classList.add("open"); };
+    return { c, open };
+  }
+  // d und t immer in derselben Reihenfolge (links d, rechts t)
+  function vrlDT(stage, v, o) {
+    const row = el("div", "vrl-dt"); let tries = 0;
+    ["d", "t"].forEach(z => { const b = el("button", "opt vrl-l", z); b.addEventListener("click", () => { if (L.locked) return;
+      if (z === v.e) { L.locked = true; b.classList.add("right"); o.right(b); } else { tries++; o.wrong(b, tries); } }); row.appendChild(b); });
+    stage.appendChild(row);
+    return row;
+  }
+  function vrlItems(d) {
+    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, used = new Set();
+    // abwechselnd d und t, möglichst ohne Wiederholung
+    const pick = (pool, n) => {
+      const D = shuffle(pool.filter(v => v.e === "d")), T = shuffle(pool.filter(v => v.e === "t")), out = [], s0 = rint(0, 1);
+      for (let i = 0; i < n; i++) { let arr = (i + s0) % 2 ? T : D; if (!arr.length) arr = arr === T ? D : T;
+        const v = arr.find(u => !used.has(u.w)) || arr[rint(0, arr.length - 1)]; used.add(v.w); out.push(v); }
+      return shuffle(out);
+    };
+    const one = (kind, pool) => { const v = pick(pool, 1)[0]; return { kind, v, lab: kind + ":" + v.w }; };
+    const many = (kind, pool, n, extra) => { const vs = pick(pool, n); return Object.assign({ kind, vs, lab: kind + ":" + vs.map(v => v.w).join(",") }, extra || {}); };
+    const N1 = VRL_N.filter(v => v.lv === 1), N2 = VRL_N.filter(v => v.lv === 2), NA = VRL_N;
+    if (lv === 1) return [one("vrlschritt", N1), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlpaar", N1, 3, { pics: true }), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlsort", N1, 5, { help: true })];
+    if (lv === 2) return [one("vrlschritt", VRL_A), one("vrlwahl", NA), one("vrlwahl", N2), many("vrlpaar", NA, 4), one("vrlsatz", NA), one("vrlwahl", VRL_A), one("vrlsatz", VRL_A), many("vrlsort", N1.concat(N2.slice(0, 4), VRL_A), 6), one("vrlwahl", N2)];
+    return [one("vrlsatzw", NA), one("vrlsatzw", VRL_A), vrlFehler1(pick(NA.concat(VRL_A), 1)[0]), one("vrltipp", NA), many("vrlsort", N2.concat(VRL_A), 8), vrlFehler2(used), one("vrltipp", NA), one("vrlsatzw", N2), one("vrltipp", VRL_A)];
+  }
+  function vrlFehler1(v) {
+    const s = VRL_SATZ[v.w], toks = s.split(" "), i = toks.findIndex(t => t.includes("#"));
+    return { kind: "vrlfehler", shown: s.replace("#", vrlWrongW(v)), targets: [i], fixes: [toks[i].replace("#", v.w)], fixed: s.replace("#", v.w), why: vrlPair(v), lab: "vrlfehler:" + v.w };
+  }
+  function vrlFehler2(used) {
+    const s = chPickOne(VRL_F2), toks = s.split(" "), targets = [], fixes = [], words = [];
+    const shown = toks.map((t, i) => { const m = t.match(/\{([^|]+)\|([^}]+)\}/); if (!m) return t; targets.push(i); fixes.push(t.replace(m[0], m[2])); words.push(m[2]); return t.replace(m[0], m[1]); });
+    words.forEach(w => used.add(w));
+    return { kind: "vrlfehler", shown: shown.join(" "), targets, fixes, fixed: s.replace(/\{[^|]+\|([^}]+)\}/g, "$1"), why: words.map(w => VRL_BYW[w] ? vrlPair(VRL_BYW[w]) : w).join(" · "), lab: "vrlfehler2:" + s };
+  }
+  // Schreibfeld: „der Hund“ oder „Hund.“ gilt auch – geprüft wird das Wort
+  function vrlInput(box, want, okText, onWrong) {
+    const f = el("div", "ld-open mw-inp"), inp = el("input", "ld-inp"); inp.type = "text"; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("spellcheck", "false");
+    const chk = el("button", "big-btn ld-chk", "✅ Prüfen"); f.appendChild(inp); f.appendChild(chk); box.appendChild(f); let tries = 0;
+    const go = () => { if (L.locked) return; const v = inp.value.trim().replace(/\s+/g, " ").replace(/^(der|die|das|ein|eine) /i, "").replace(/[.!?]$/, ""); if (!v) { hint("Schreibe zuerst das Wort."); return; }
+      if (v === want) { L.locked = true; inp.disabled = true; chk.disabled = true; award(chk, 2); hint(praise() + " " + okText, true); speak(want); done(1900); return; }
+      tries++; miss(chk, onWrong(v, tries)); if (tries >= 2) { inp.value = ""; inp.placeholder = want; } };
+    chk.addEventListener("click", go); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    setTimeout(() => { try { if (!("ontouchstart" in window)) inp.focus(); } catch (e) {} }, 300);
+    L.typeAns = () => { inp.value = want; chk.click(); };
+  }
+  function vrlRender(x, stage, d) {
+    const task = (t) => { $("taskText").textContent = t; }; L.vrlSolve = null; L.typeAns = null;
+    const v = x.v;
+    const okMsg = (u) => `${praise()} ${u.adj ? cap(u.ph) : "Zwei " + u.l} – also ${u.w} mit ${u.e}!`;
+    const okSay = (u) => `${vrlSayLong(u)}. Also ${u.adj ? u.w : u.a + " " + u.w}, mit ${u.e}.`;
+    if (x.kind === "vrlschritt") {
+      task(v.adj ? "Verlängere das Adjektiv!" : "Verlängere das Wort!");
+      const { c, open } = vrlCard(stage, v, { ein: true });
+      const step = el("div", "vrl-step", "1️⃣ Tippe auf <b>Verlängern</b>!"); stage.appendChild(step);
+      const go = el("button", "big-btn vrl-go", "↔️ Verlängern"); stage.appendChild(go);
+      const ear = el("button", "big-btn ghost vrl-ear", "🔊 Nochmal hören"); ear.addEventListener("click", () => speak(vrlSayLong(v)));
+      let row = null;
+      go.addEventListener("click", () => {
+        if (row || L.locked) return; open(); go.remove(); speak(vrlSayLong(v));
+        step.innerHTML = "2️⃣ Sprich das lange Wort deutlich mit. Was hörst du: <b>d</b>&nbsp;oder&nbsp;<b>t</b>?";
+        row = vrlDT(stage, v, {
+          right: (b) => { vrlFill(c, v); step.innerHTML = `3️⃣ Also schreibst du <b>${escH(v.w)}</b> mit <b>${v.e}</b>!`; step.classList.add("good"); award(b, 1); hint(okMsg(v), true); speak(okSay(v)); done(2300); },
+          wrong: (b, t) => { speak(vrlSayLong(v)); if (t >= 2) { vrlPeek(c, v); miss(b, `Schau ins lange Wort: Da steht ein ${v.e}. Das ${v.e} bleibt auch im kurzen Wort!`); } else miss(b, "Hör noch einmal ganz genau hin! Sprich das lange Wort langsam mit."); } });
+        stage.appendChild(ear);
+      });
+      L.vrlSolve = () => { if (!row) go.click(); [...row.children].find(b => b.textContent === v.e).click(); };
+      L.speakNow = () => speak(row ? vrlSayLong(v) : "Verlängere das Wort. Tippe auf Verlängern.");
+      return;
+    }
+    if (x.kind === "vrlwahl") {
+      task(v.adj ? "d oder t? Stell ein Nomen dahinter!" : "d oder t? Verlängere das Wort!");
+      const { c, open } = vrlCard(stage, v, { art: true });
+      let opened = false; const help = el("button", "big-btn ghost vrl-help", "↔️ Verlängern-Hilfe");
+      const show = () => { if (opened) return; opened = true; open(); help.remove(); speak(vrlSayLong(v)); };
+      help.addEventListener("click", show);
+      const row = vrlDT(stage, v, { right: (b) => { vrlFill(c, v); if (!opened) open(); award(b, 1); hint(okMsg(v), true); speak(okSay(v)); done(2100); },
+        wrong: (b, t) => { show(); if (t >= 2) { vrlPeek(c, v); miss(b, `Schau ins lange Wort: Da steht ein ${v.e}. Das ${v.e} bleibt!`); } else miss(b, "Verlängere das Wort und sprich es deutlich. Was hörst du jetzt?"); } });
+      stage.appendChild(help);
+      L.vrlSolve = () => [...row.children].find(b => b.textContent === v.e).click();
+      L.speakNow = () => speak(v.adj ? v.w : `${v.a} ${v.w}`);
+      return;
+    }
+    if (x.kind === "vrlpaar") {
+      task("Finde die Verlängerung!");
+      stage.appendChild(el("div", "card mq vrl-q", "Tippe links ein kurzes Wort an – und dann rechts das lange Wort, das dazugehört."));
+      const box = el("div", "vrl-pairs"), colL = el("div", "vrl-col"), colR = el("div", "vrl-col"); box.appendChild(colL); box.appendChild(colR); stage.appendChild(box);
+      let sel = null, left = x.vs.length; const lb = [], rb = [];
+      x.vs.forEach((u, i) => { const b = el("button", "vrl-pb", `<span class="vrl-pp">${u.p}</span><span class="vrl-pw">${vrlGapH(u)}</span>`);
+        b.addEventListener("click", () => { if (L.locked || b.classList.contains("ok")) return; lb.forEach(z => z.classList.remove("on")); sel = i; b.classList.add("on"); speak(u.w); });
+        colL.appendChild(b); lb.push(b); });
+      shuffle(x.vs.map((u, i) => ({ u, i }))).forEach(({ u, i }) => {
+        const b = el("button", "vrl-pb vrl-pr", `${x.pics ? `<span class="vrl-pp">${u.p}${u.p}</span>` : ""}<span class="vrl-pw">${vrlLongH(u, true)}</span>`);
+        b.addEventListener("click", () => {
+          if (L.locked || b.classList.contains("ok")) return; speak(u.l);
+          if (sel === null) { hint("Tippe zuerst links ein kurzes Wort an."); return; }
+          if (sel !== i) { miss(b, `„${u.l}“ gehört nicht dazu. Lies beide Wörter genau: Welches lange Wort passt?`); return; }
+          b.classList.add("ok"); lb[i].classList.remove("on"); lb[i].classList.add("ok"); vrlFill(lb[i], u); b.querySelectorAll(".vrl-hl0").forEach(h => h.classList.add("vrl-hl"));
+          sel = null; left--; tone([620 + (x.vs.length - left) * 60], 0.05);
+          if (!left) { L.locked = true; award(box, 2); hint(praise() + " Im langen Wort hörst und siehst du, was am Ende steht!", true); speak("Super! Im langen Wort hörst du, was am Ende steht."); done(1900); }
+        });
+        colR.appendChild(b); rb[i] = b; });
+      L.vrlSolve = () => { x.vs.forEach((u, i) => { if (!lb[i].classList.contains("ok")) { lb[i].click(); rb[i].click(); } }); };
+      L.speakNow = () => speak("Tippe ein kurzes Wort an und dann das lange Wort, das dazugehört.");
+      return;
+    }
+    if (x.kind === "vrlsort") {
+      task("Sortiere: d oder t?");
+      const cur = el("div", "vrl-card vrl-sortcard"); stage.appendChild(cur);
+      const bk = el("div", "vrl-baskets"), B = {}; stage.appendChild(bk);
+      ["d", "t"].forEach(z => { const b = el("button", "vrl-bk", `<span class="vrl-bkl">${z}</span><span class="vrl-bkw"></span>`); bk.appendChild(b); B[z] = b; });
+      let k = 0, tries = 0;
+      const lgOf = () => cur.querySelector(".vrl-lgs");
+      const showCur = () => {
+        const u = x.vs[k]; tries = 0;
+        cur.innerHTML = `<span class="vrl-cnt">${k + 1} / ${x.vs.length}</span><div class="vrl-row"><span class="vrl-pic">${u.p}</span><span class="vrl-word">${u.adj ? "" : `<small>${u.a}</small> `}${vrlGapH(u)}</span></div><div class="vrl-lgs vrl-word vrl-long" hidden>${vrlLongPhrase(u)}</div>`;
+        if (x.help) { const h = el("button", "big-btn ghost vrl-help sm", "↔️ Verlängern"); h.addEventListener("click", () => { lgOf().hidden = false; h.remove(); speak(vrlSayLong(u)); }); cur.appendChild(h); }
+      };
+      Object.entries(B).forEach(([z, b]) => b.addEventListener("click", () => {
+        if (L.locked) return; const u = x.vs[k];
+        if (z !== u.e) { tries++; lgOf().hidden = false; const h = cur.querySelector(".vrl-help"); if (h) h.remove(); speak(vrlSayLong(u)); if (tries >= 2) vrlPeek(cur, u);
+          miss(b, tries >= 2 ? `Schau ins lange Wort: Da steht ein ${u.e}.` : "Verlängere das Wort und sprich es deutlich. Was hörst du?"); return; }
+        b.querySelector(".vrl-bkw").appendChild(el("span", "vrl-chip", `${escH(u.w.slice(0, -1))}<b>${u.e}</b>`)); tone([600 + k * 40], 0.05); speak(u.w); k++;
+        if (k >= x.vs.length) { L.locked = true; cur.innerHTML = `<div class="vrl-done">✅ Alle Wörter sind sortiert!</div>`; award(bk, 2); hint(praise() + " Alle Wörter sind im richtigen Korb!", true); done(1900); }
+        else showCur();
+      }));
+      showCur();
+      L.vrlSolve = () => { let n = 0; while (!L.locked && k < x.vs.length && n++ < 20) B[x.vs[k].e].click(); };
+      L.speakNow = () => speak(x.vs[k] ? (x.vs[k].adj ? x.vs[k].w : x.vs[k].a + " " + x.vs[k].w) : "");
+      return;
+    }
+    if (x.kind === "vrlsatz" || x.kind === "vrlsatzw") {
+      const s = VRL_SATZ[v.w], [pre, post] = s.split("#"), full = s.replace("#", v.w);
+      task(x.kind === "vrlsatz" ? "d oder t? Verlängere!" : "Welches Wort ist richtig geschrieben?");
+      const c = el("div", "card rs-sent vrl-sent"); stage.appendChild(c);
+      c.innerHTML = escH(pre) + (x.kind === "vrlsatz" ? `<span class="vrl-sw">${vrlGapH(v)}</span>` : `<span class="gap vrl-gapw">&nbsp;</span>`) + escH(post);
+      const lg = el("div", "vrl-lgs solo vrl-word vrl-long", `<small>Verlängert:</small> ${vrlLongPhrase(v)}`); lg.hidden = true; stage.appendChild(lg);
+      const right = (b) => { if (x.kind === "vrlsatzw") c.querySelector(".vrl-gapw").textContent = v.w; vrlFill(c, v); vrlFill(lg, v); lg.hidden = false; award(b, x.kind === "vrlsatz" ? 1 : 2); hint(`${praise()} ${vrlPair(v)}`, true); speak(full); done(2200); };
+      const wrong = (b, t) => { lg.hidden = false; speak(vrlSayLong(v)); if (t >= 2) { vrlPeek(lg, v); miss(b, `Schau ins lange Wort: Da steht ein ${v.e}.`); } else miss(b, v.adj ? "Stell ein Nomen dahinter und sprich deutlich. Was hörst du?" : "Verlängere das Wort: zwei … – Was hörst du jetzt?"); };
+      if (x.kind === "vrlsatz") { const row = vrlDT(stage, v, { right, wrong }); L.vrlSolve = () => [...row.children].find(b => b.textContent === v.e).click(); }
+      else {
+        const row = el("div", "opts"); let t = 0;
+        shuffle([[v.w, true], [vrlWrongW(v), false]]).forEach(([w, good]) => { const b = el("button", "opt small", escH(w)); b.addEventListener("click", () => { if (L.locked) return; if (good) { L.locked = true; b.classList.add("right"); right(b); } else { t++; wrong(b, t); } }); row.appendChild(b); if (good) L.vrlSolve = () => b.click(); });
+        stage.appendChild(row);
+      }
+      L.speakNow = () => speak(full);
+      return;
+    }
+    if (x.kind === "vrlfehler") {
+      task("Fehler-Detektiv: Welches Wort ist falsch?");
+      chipTask(stage, { sentence: x.shown, targets: x.targets, factor: 2, countText: x.targets.length > 1 ? `🔎 ${x.targets.length} Fehler verstecken sich` : "🔎 Ein Fehler versteckt sich",
+        okText: "Verlängert: " + x.why, extraText: (w) => `„${w}“ ist richtig geschrieben.`,
+        missText: (m) => `Es ${m.length === 1 ? "fehlt noch ein Fehler" : "fehlen noch " + m.length + " Fehler"}. Verlängere alle Wörter mit d oder t am Ende!`, sayExtra: "",
+        onSolved: (chips) => { x.targets.forEach((i, k) => { const ch = chips.children[i]; ch.textContent = x.fixes[k]; ch.classList.add("fixed"); }); }, speakSolved: x.fixed });
+      L.vrlSolve = () => { const chips = stage.querySelector(".chips"); x.targets.forEach(i => chips.children[i].click()); [...stage.querySelectorAll(".big-btn")].pop().click(); };
+      return;
+    }
+    if (x.kind === "vrltipp") {
+      const s = VRL_SATZ[v.w], full = v.adj ? s.replace("#", v.w) : `${v.a} ${v.w}`;
+      task("Hör zu und schreibe das Wort!");
+      const c = el("div", "vrl-card"); c.innerHTML = `<div class="vrl-pic">${v.p}</div><div class="vrl-word vrl-tw">${v.adj ? escH(s.split("#")[0].trim()) + " …" : `<small>${v.a}</small> …`}</div>`; stage.appendChild(c);
+      const ear = el("button", "big-btn ghost vrl-ear", "🔊 Nochmal hören"); ear.addEventListener("click", () => speak(full)); stage.appendChild(ear);
+      const lg = el("div", "vrl-lgs solo vrl-word vrl-long", `<small>Verlängert:</small> ${vrlLongPhrase(v)}`); lg.hidden = true;
+      vrlInput(stage, v.w, vrlPair(v), (val, t) => {
+        if (t >= 2) { lg.hidden = false; vrlPeek(lg, v); return `So schreibt man es: ${v.w}. Schreibe es ab!`; }
+        if (val.toLowerCase() === v.w.toLowerCase()) return v.adj ? "Fast! Adjektive schreibt man klein." : "Fast! Nomen schreibt man groß.";
+        if (val.slice(0, -1).toLowerCase() === v.w.slice(0, -1).toLowerCase()) { lg.hidden = false; speak(vrlSayLong(v)); return "Am Ende: d oder t? Verlängere das Wort und hör genau hin!"; }
+        speak(full); return "Hör noch einmal genau hin und sprich das Wort langsam mit.";
+      });
+      stage.appendChild(lg);
+      setTimeout(() => { if (L && !L.locked) speak(full); }, 450);
+      L.vrlSolve = () => L.typeAns && L.typeAns();
+      L.speakNow = () => speak(full);
+      return;
+    }
+  }
+  const VRL_XP = { html: `<p>Am Wortende klingt <b>d</b> wie <b>t</b>. Darum: <b>Verlängere</b> das Wort! Dann hörst du den Laut deutlich.</p>
+      <p class="vrl-xp">🐕 ein Hun<b>d</b> ➜ zwei <span class="sy a">Hun</span><span class="sy b"><b>d</b>e</span></p><p class="vrl-xp">⛺ ein Zel<b>t</b> ➜ zwei <span class="sy a">Zel</span><span class="sy b"><b>t</b>e</span></p>
+      <p>Bei <b>Adjektiven</b> hilft ein Nomen dahinter:</p><p class="vrl-xp">⚽ run<b>d</b> ➜ der <span class="sy a">run</span><span class="sy b"><b>d</b>e</span> Ball</p>`,
+    say: "Am Wortende klingt d wie t. Darum verlängerst du das Wort. Dann hörst du den Laut deutlich. Ein Hund, zwei Hunde. Bei Adjektiven hilft ein Nomen dahinter: der runde Ball." };
+  const VRL_SHORT = ["Am Wortende hörst du t – aber steht da d oder t? Verlängere das Wort, dann hörst du es!", "Verlängere selbst: zwei Hunde, der runde Ball. Dann weißt du: d oder t?", "Verlängere im Kopf: in Sätzen, beim Fehler-Finden und beim Schreiben."];
+  const STRATEGIEN = [{
+    id: "verlaengern", name: "Verlängern", icon: "↔️", color: "#0f9d8a",
+    task: () => "Verlängere das Wort!",
+    short: (d) => VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2], intro: (d) => VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2],
+    say: (d) => (VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2]).replace(/–/g, ","),
+    ex: () => `🐕 Hun<b>?</b> ➜ zwei Hun<b>d</b>e ➜ Hun<b>d</b>`,
+    build(d) { return vrlItems(d === "experte" ? "schwer" : d); }, render: vrlRender, explain: () => VRL_XP
+  }];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -13288,6 +13601,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "rechtschreibung", name: "Rechtschreib", title: "Rechtschreib-Inseln", sub: "Richtig schreiben", icon: "✍️", ready: true, levels: RSLEVELS, award: "Rechtschreib-Profi",
       bonusPlan: [["doppel", "schwer", 1], ["ck", "schwer", 1], ["tz", "mittel", 1], ["ie", "schwer", 1], ["verlaengern", "schwer", 1], ["ableiten", "schwer", 1],
                   ["spst", "schwer", 1], ["vogel", "mittel", 1], ["er", "schwer", 1], ["zeichen", "schwer", 1]] },
+    { id: "strategien", name: "Rechtschreibstrategien", title: "Rechtschreibstrategien", sub: "Verlängern: d oder t?", icon: "🧰", ready: true, levels: STRATEGIEN, award: "Strategie-Profi", hunter: "Strategie", noExpert: true,
+      bonusPlan: [["verlaengern", "schwer", 8]] },
     // ---- Pollys Spielplatz (Mathe) ----
     { id: "zahlen", world: "polly", name: "Zahlen", title: "Zahlen-Inseln", sub: "Zahlenraum bis 100", icon: "🔢", ready: true, levels: ZAHLLEVELS, award: "Zahlen-Profi", hunter: "Zahlen",
       bonusPlan: [["hunderterfeld", "schwer", 2], ["zahlenstrahl", "schwer", 2], ["nachbarn", "schwer", 2], ["nachbarzehner", "schwer", 2], ["ordnen", "mittel", 2]] },
@@ -14799,7 +15114,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (n.badge) { const bt = sv("text", { x: r * 0.98, y: -r * 0.62, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 36 }, g); bt.textContent = n.badge; }
     // Beschriftung
-    const fs = n.big ? 30 : (cfg.fs || 23), lines = (n.big && !(cfg.wrapBig && n.label.length > 13)) ? [n.label] : wrapLabel(n.label);
+    const fs = n.big ? 30 : (cfg.fs || 23), lines = n.lines || ((n.big && !(cfg.wrapBig && n.label.length > 13)) ? [n.label] : wrapLabel(n.label));
     const lw = Math.max(...lines.map(l => l.length)) * fs * 0.58 + 30, lh = lines.length * fs * 1.15 + 14;
     const ly = r * 0.74 + 10;
     const lg = sv("g", { class: "lbl" }, g);
@@ -15123,11 +15438,11 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Nach Themen geordnet: oben die Wortarten (Nomen, Begleiter, Verben), unten Richtig schreiben (Lernwörter, Rechtschreibung) und Lesen.
     // Hochformat: Nemos Riff unten, die Bereiche darüber gestapelt.
     const ad = CHAPTERS.find(c => c.id === "adjektive");
-    const wr = CHAPTERS.find(c => c.id === "wortraten");
-    const pos = P ? { bay: [300, 2130], nomen: [150, 1770], lt: [450, 1770], adj: [150, 1440], adk: [450, 1440], wr: [300, 1110], lern: [150, 680], rs: [450, 680], fog: [300, 230], w: 600, h: 2330, r: 84,
-                      zones: [{ x: 14, y: 950, w: 572, h: 1030, label: "🔤 Wortarten" }, { x: 14, y: 520, w: 572, h: 380, label: "✏️ Richtig schreiben" }, { x: 120, y: 70, w: 360, h: 380, label: "📖 Lesen" }] }
-                  : { bay: [190, 400], nomen: [530, 210], lt: [880, 210], adj: [1230, 210], adk: [1580, 210], lern: [530, 590], rs: [880, 590], fog: [1250, 590], w: 1780, h: 800, r: 90,
-                      zones: [{ x: 360, y: 56, w: 1400, h: 330, label: "🔤 Wortarten" }, { x: 360, y: 436, w: 700, h: 340, label: "✏️ Richtig schreiben" }, { x: 1090, y: 436, w: 320, h: 340, label: "📖 Lesen" }, { x: 1440, y: 436, w: 320, h: 340, label: "🕵️ Raten" }], wr: [1600, 610] };
+    const wr = CHAPTERS.find(c => c.id === "wortraten"), stg = CHAPTERS.find(c => c.id === "strategien");
+    const pos = P ? { bay: [300, 2450], nomen: [150, 2090], lt: [450, 2090], adj: [150, 1760], adk: [450, 1760], wr: [300, 1430], lern: [150, 1000], rs: [450, 1000], stg: [300, 690], fog: [300, 230], w: 600, h: 2650, r: 84,
+                      zones: [{ x: 14, y: 1270, w: 572, h: 1030, label: "🔤 Wortarten" }, { x: 14, y: 520, w: 572, h: 700, label: "✏️ Richtig schreiben" }, { x: 120, y: 70, w: 360, h: 380, label: "📖 Lesen" }] }
+                  : { bay: [190, 400], nomen: [560, 210], lt: [960, 210], adj: [1360, 210], adk: [1760, 210], lern: [510, 590], rs: [860, 590], stg: [1180, 590], fog: [1495, 590], w: 2000, h: 800, r: 90,
+                      zones: [{ x: 360, y: 56, w: 1625, h: 330, label: "🔤 Wortarten" }, { x: 360, y: 436, w: 960, h: 340, label: "✏️ Richtig schreiben" }, { x: 1340, y: 436, w: 310, h: 340, label: "📖 Lesen" }, { x: 1668, y: 436, w: 317, h: 340, label: "🕵️ Raten" }], wr: [1826, 610] };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAt = i; save(); swimTo(i, renderMap); };
     const canBuy = SHOP.some(w => !owned(w) && S.coins >= w.p);
@@ -15152,11 +15467,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.adk[0], y: pos.adk[1], r: pos.r * 0.9, icon: "🎨", grass: "#e9d8fd", label: "Adjektiv-Inseln", big: true, sub: starTotal(ad) ? chapSub(ad) : "✨ Neu!", subGold: !starTotal(ad), next: !starTotal(ad),
         deco: [[-0.52, -0.3, "🌈", 0.4], [0.54, -0.28, "🌴", 0.44]], aria: "Adjektiv-Inseln: Wiewörter", ch: ad, tap: enter(ad) },
       { x: pos.wr[0], y: pos.wr[1], r: pos.r * 0.9, icon: "🕵️", grass: "#cde7ff", label: "Wortarten-Rätsel", big: true, sub: starTotal(wr) ? chapSub(wr) : "✨ Neu!", subGold: !starTotal(wr), next: !starTotal(wr),
-        deco: [[-0.52, -0.3, "❓", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Wortarten-Rätsel: Nomen, Verb und Adjektiv raten", ch: wr, tap: enter(wr) }
+        deco: [[-0.52, -0.3, "❓", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Wortarten-Rätsel: Nomen, Verb und Adjektiv raten", ch: wr, tap: enter(wr) },
+      { x: pos.stg[0], y: pos.stg[1], r: pos.r * 0.9, icon: "🧰", grass: "#c7f0e4", label: "Rechtschreibstrategien", lines: ["Rechtschreib-", "strategien"], big: true, sub: starTotal(stg) ? chapSub(stg) : "✨ Neu!", subGold: !starTotal(stg), next: !starTotal(stg),
+        deco: [[-0.52, -0.3, "🔍", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Rechtschreibstrategien: Verlängern – d oder t?", ch: stg, tap: enter(stg) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
-    const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 8, dn(wr)], [2, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]]
-                    : [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [7, 8, dn(wr)], [0, 3, dnL], [3, 6, dn(rs)], [6, 5, dn(lese)]];
+    const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 8, dn(wr)], [2, 3, dnL], [3, 6, dn(rs)], [6, 9, dn(stg)], [9, 5, dn(lese)]]
+                    : [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [7, 8, dn(wr)], [0, 3, dnL], [3, 6, dn(rs)], [6, 9, dn(stg)], [9, 5, dn(lese)]];
     if (FREI) freiLock(nodes);
     drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges, zones: pos.zones, at: S.homeAt || 0, label: "Ozean-Karte", seed: 5, nemo: 64, wrapBig: P });
     setCoins(false);
@@ -15853,6 +16170,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "rechtschreibung:tz": "Ich weiß, wann ich tz oder z schreibe.",
     "rechtschreibung:ie": "Ich höre, ob ich i oder ie schreibe.",
     "rechtschreibung:verlaengern": "Ich verlängere Wörter, um am Ende richtig zu schreiben.",
+    "strategien:verlaengern": "Ich verlängere Wörter und weiß dann, ob am Ende d oder t steht.",
     "rechtschreibung:ableiten": "Ich finde verwandte Wörter und schreibe ä und äu richtig.",
     "rechtschreibung:spst": "Ich schreibe Sp und St, obwohl ich schp und scht höre.",
     "rechtschreibung:vogel": "Ich kenne die Wörter mit V wie Vogel.",
@@ -16015,6 +16333,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       ex: [["🐱", "Ka*t|z*e"], ["🧢", "Mü*t|z*e"], ["❤️", "Her*z*", "nach r: nur z"]], v: "🎵 Nach l, n, r – das merke ja – steht nie tz und nie ck!" },
     "rechtschreibung:ie": { k: "merk", t: "Langes i – ie", s: "Klingt das i <b>lang</b> wie bei Biene? Dann schreibst du meistens <b>ie</b>. Klingt es <b>kurz</b> wie bei Fisch, schreibst du nur <b>i</b>.",
       ex: [["🐝", "B*ie*|ne", "langes i"], ["✉️", "Br*ie*f", "langes i"], ["🐟", "F*i*sch", "kurzes i"]], v: "Merkwörter: Tiger, Igel und Kino haben ein langes i – aber nur i!" },
+    "strategien:verlaengern": { k: "tipp", t: "Verlängern: d oder t?", s: "Am Wortende klingt <b>d</b> wie <b>t</b>. <b>Verlängere</b> das Wort – dann hörst du, was du schreibst.",
+      ex: [["🐕", "Hun*d*", "zwei Hun|*d*e"], ["⛺", "Zel*t*", "zwei Zel|*t*e"], ["⚽", "run*d*", "der run|*d*e Ball"]], v: "Nomen: zwei … sagen. Adjektive: ein Nomen dahinter.",
+      say: "Am Wortende klingt d wie t. Verlängere das Wort, dann hörst du, was du schreibst. Ein Hund, zwei Hunde. Ein Zelt, zwei Zelte. Der runde Ball." },
     "rechtschreibung:verlaengern": { k: "merk", t: "Verlängern hilft", s: "Am Wortende klingt d wie t, g wie k und b wie p. <b>Verlängere</b> das Wort, dann hörst du, was du schreibst.",
       ex: [["🐕", "Hun*d*", "die Hun|*d*e"], ["⛰️", "Ber*g*", "die Ber|*g*e"], ["🧺", "Kor*b*", "die Kör|*b*e"]] },
     "rechtschreibung:ableiten": { k: "merk", t: "ä und äu: verwandte Wörter", s: "Gibt es ein verwandtes Wort mit <b>a</b> oder <b>au</b>? Dann schreibst du <b>ä</b> oder <b>äu</b>.",
