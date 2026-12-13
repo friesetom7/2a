@@ -998,6 +998,16 @@ body.maus .aqua-card { background: linear-gradient(180deg, #c49a69, #6e4c30); }
 .mr-segs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .mr-seg { font: inherit; font-size: clamp(19px, 2.6vw, 26px); font-weight: 800; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 14px; border: 2px solid #eadfca; box-shadow: 0 4px 0 var(--sand-edge); cursor: pointer; }
 .mr-seg.ok { background: #d9f5df; border-color: var(--good); }
+/* Zweierreihe, Kernaufgaben, Zehnerreihe mit den Krabben */
+.pz-crabs { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; max-width: min(520px, 92vw); background: #f2d49b; border-radius: 26px; padding: 10px 14px; box-shadow: 0 6px 0 #d9b46b, 0 10px 18px var(--shadow); }
+.pz-cr { display: flex; flex-direction: column; align-items: center; } .pz-cr b { font-size: 18px; font-weight: 900; color: #9a3412; background: #fff7ed; border-radius: 10px; padding: 0 8px; margin-top: -4px; }
+.pz-big { display: flex; justify-content: center; } .pz-big svg { filter: drop-shadow(0 6px 10px var(--shadow)); }
+.pz-feld { background: #fffdf6; border-radius: 20px; padding: 10px; box-shadow: 0 6px 0 var(--sand-edge), 0 10px 18px var(--shadow); display: flex; justify-content: center; }
+.pz-feld svg { height: auto; max-width: 80vw; display: block; }
+.pz-d.core { fill: #3a86ff; } .pz-d.add { fill: #2a9d8f; } .pz-d.sub { fill: #c9d1da; } .pz-cut { stroke: #e76f51; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.pz-sep { margin: 0 -2px 0 -6px; } .pz-ml { font-size: 13px; font-weight: 900; fill: #9a6a00; }
+.pz-q { font-size: clamp(19px, 3.2vw, 25px); max-width: 760px; }
+.pz-keys { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } .pz-keys span { background: #fff3c4; border: 2px solid #e0a400; border-radius: 14px; padding: 4px 12px; font-weight: 900; font-size: 18px; color: #7a5200; }
 /* Rechtschreibstrategien: Verlängern (d oder t?) */
 .vrl-card { background: var(--sand); border-radius: 26px; padding: 16px 24px 18px; box-shadow: 0 6px 0 var(--sand-edge), 0 12px 24px var(--shadow); text-align: center; max-width: 100%; box-sizing: border-box; position: relative; }
 .vrl-row { display: flex; align-items: center; justify-content: center; gap: 10px 24px; flex-wrap: wrap; }
@@ -1850,6 +1860,7 @@ body.werk .tank { background: linear-gradient(180deg, #a9dcf7 0%, #dff3ff 36%, #
 .lwgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: min(620px, 100%); }
 @media (max-width: 560px) { .lwgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .lwcell { aspect-ratio: 1; background: var(--sand); border-radius: 18px; font-size: clamp(34px, 6vw, 52px); color: var(--ink); box-shadow: 0 5px 0 var(--sand-edge); }
+.lwcell.lw2 { font-size: clamp(28px, 5vw, 44px); } .lwcell.lw3 { font-size: clamp(20px, 3.8vw, 32px); }
 .lwcell.right { background: #c9f0d4; box-shadow: 0 5px 0 #8fd3a3; }
 .lwpos .opt { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 130px; }
 .lwbar { display: flex; gap: 4px; } .lwbar i { width: 22px; height: 22px; border-radius: 6px; background: rgba(0,0,0,.12); } .lwbar i.on { background: #2b9348; }
@@ -1938,7 +1949,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.23 · Rechtschreibstrategien: Verlängern</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.24 · Sch P F, Zweierreihe, Kernaufgaben, Zehnerreihe, Verlängern b/d/g</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -8116,7 +8127,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       u: ["M30 50 L30 74 C30 85 38 91 48 91 C60 91 70 84 70 72 L70 50 L70 90"],                                    // runter – Bogen – rauf – runter
       r: ["M36 50 L36 90 L36 64 C39 55 46 49 56 49 C61 49 65 51 68 54"],                                           // runter – zurück – kleiner Bogen
       n: ["M30 50 L30 90 L30 62 C33 54 41 49 51 49 C62 49 70 55 70 66 L70 90"],                                    // runter – zurück – Bogen runter
-      d: ["M69 57 C64 51 57 48 50 48 C36 48 28 58 28 70 C28 82 37 91 49 91 C60 91 68 84 70 74", "M70 12 L70 90"]    // rundherum – langer Strich
+      d: ["M69 57 C64 51 57 48 50 48 C36 48 28 58 28 70 C28 82 37 91 49 91 C60 91 68 84 70 74", "M70 12 L70 90"],   // rundherum – langer Strich
+      P: ["M28 12 L28 90", "M28 12 L52 12 C68 12 76 21 76 32 C76 44 67 52 52 52 L28 52"],                          // Strich runter – Bauch oben
+      F: ["M30 12 L30 90", "M30 12 L72 12", "M30 51 L66 51"],                                                     // Strich runter – rüber, rüber
+      p: ["M30 50 L30 108", "M30 62 C33 54 41 49 51 49 C64 49 72 58 72 70 C72 82 64 91 51 91 C41 91 33 86 30 78"], // langer Strich nach unten – Bauch
+      f: ["M66 17 C63 13 59 12 55 12 C48 12 44 17 44 26 L44 90", "M30 50 L62 50"],                                // Haken – runter, Querstrich
+      c: ["M70 57 C65 51 58 49 51 49 C37 49 29 59 29 70 C29 82 37 91 51 91 C58 91 65 88 70 82"],                    // halb herum
+      h: ["M30 12 L30 90 L30 62 C33 54 41 49 51 49 C62 49 70 55 70 66 L70 90"]                                    // runter – zurück – Bogen runter
     },
     // Lateinische Ausgangsschrift nach der Schrifttafel der Klasse (Schräglage, Schleifen, An- und Ausstrich): Mittelachse der Tafel-Buchstaben nachgezogen.
     // Alle Buchstaben a–z, ä ö ü ß, A–Z, Ä Ö Ü. Lineatur wie im Heft: Oberlinie 12, Mittellinie 50, Grundlinie 90, Unterlinie 128 (Unterlängen g, j, p, q, y, f, ß, G, J, Y).
@@ -8205,11 +8222,19 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     Schal: "🧣", Spiegel: "🪞", Schnee: "❄️", Schokolade: "🍫", Schmetterling: "🦋", Schnecke: "🐌",
     Tomate: "🍅", Tiger: "🐯", Tasse: "☕", Taxi: "🚕", Teddy: "🧸", Trommel: "🥁", Tee: "🍵", Tor: "🥅", Torte: "🎂", Tonne: "🗑️", Tür: "🚪", Tanne: "🌲", Tatze: "🐾",
     Ufo: "🛸", Uhr: "⌚", Unterhose: "🩲", Vase: "🏺", Wal: "🐋", Wolke: "☁️", Würfel: "🎲", Zebra: "🦓", Zitrone: "🍋", Zahn: "🦷", Ziege: "🐐", Zug: "🚂", Avocado: "🥑" };
+  Object.assign(PIX, { Schaf: "🐑", Schule: "🏫", Tasche: "👜", Dusche: "🚿", Schere: "✂️", Schlange: "🐍", Schiff: "🚢", Papagei: "🦜", Tulpe: "🌷", Puma: "🐆", Pudel: "🐩",
+    Post: "📮", Paket: "📦", Pommes: "🍟", Popcorn: "🍿", Fee: "🧚", Fuchs: "🦊", Faden: "🧵", Fass: "🛢️", Papa: "👨" });
   const pix = (w) => PIX[w] || "❓";
   const ALLPIX = Object.keys(PIX).filter(w => w !== "Lino" && w !== "Löwe");
 
   /* ---------- Nachspuren: Buchstaben mit dem Finger nachfahren ---------- */
   // Lineatur: Druckschrift im Feld 0–112 (Unterlinie 108), Schreibschrift wie im Heft mit gleich großem Unterband (Unterlinie 128, Feld −6 bis 136)
+  // Sch/sch: die drei Buchstaben nebeneinander (in Schreibschrift jeder mit eigenem Anstrich)
+  const trShift = (strokes, dx) => strokes.map(d => d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (m, a, b) => `${+(+a + dx).toFixed(1)} ${b}`));
+  TRACE.print.Sch = TRACE.print.S.concat(trShift(TRACE.print.c, 62), trShift(TRACE.print.h, 114));
+  TRACE.print.sch = TRACE.print.s.concat(trShift(TRACE.print.c, 46), trShift(TRACE.print.h, 96));
+  TRACE.la.Sch = TRACE.la.S.concat(trShift(TRACE.la.c, 67), trShift(TRACE.la.h, 127));
+  TRACE.la.sch = TRACE.la.s.concat(trShift(TRACE.la.c, 52), trShift(TRACE.la.h, 112));
   const trLines = (lo, hi, tall) => [[12, ""], [50, " mid"], [90, " base"], [tall ? 128 : 108, ""]].map(([y, c]) => `<line class="tl${c}" x1="${lo + 2}" x2="${hi - 2}" y1="${y}" y2="${y}"/>`).join("");
   const isLA = (strokes) => Object.values(TRACE.la).includes(strokes);
   // Breite des Schreibfelds: normal 0–100; breite Buchstaben (Schreibschrift-M/N) bekommen ein breiteres Feld
@@ -8411,29 +8436,36 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { k: "u", K: "U", key: "Ufo", anl: ["Ufo", "Uhr", "Unterhose"], pos: [["Ufo", "A"], ["Uhr", "A"], ["Hut", "M"], ["Buch", "M"], ["Kuh", "E"], ["Schuh", "E"]], sim: ["n", "v", "a", "o"], SIM: ["V", "J", "O", "W"] },
     { k: "r", K: "R", key: "Rose", anl: ["Rose", "Rakete", "Ring", "Roboter", "Raupe", "Regenbogen"], pos: [["Rose", "A"], ["Ring", "A"], ["Birne", "M"], ["Torte", "M"], ["Tür", "E"], ["Uhr", "E"]], sim: ["n", "v", "f", "t"], SIM: ["P", "B", "K", "A"] },
     { k: "n", K: "N", key: "Nase", anl: ["Nase", "Nuss", "Nudeln", "Nashorn", "Nilpferd"], pos: [["Nase", "A"], ["Nuss", "A"], ["Ente", "M"], ["Hund", "M"], ["Zahn", "E"], ["Schwein", "E"]], sim: ["m", "h", "u", "r"], SIM: ["M", "H", "Z", "W"] },
-    { k: "d", K: "D", key: "Dose", anl: ["Dose", "Dino", "Daumen", "Drache", "Delfin", "Diamant"], pos: [["Dose", "A"], ["Dino", "A"], ["Daumen", "A"], ["Nudeln", "M"], ["Feder", "M"], ["Nadel", "M"]], sim: ["b", "p", "q", "a"], SIM: ["O", "B", "P", "Q"] }
+    { k: "d", K: "D", key: "Dose", anl: ["Dose", "Dino", "Daumen", "Drache", "Delfin", "Diamant"], pos: [["Dose", "A"], ["Dino", "A"], ["Daumen", "A"], ["Nudeln", "M"], ["Feder", "M"], ["Nadel", "M"]], sim: ["b", "p", "q", "a"], SIM: ["O", "B", "P", "Q"] },
+    { k: "sch", K: "Sch", key: "Schaf", anl: ["Schaf", "Schuh", "Schere", "Schwein", "Schnecke", "Schlange", "Schiff", "Schal"], pos: [["Schaf", "A"], ["Schuh", "A"], ["Tasche", "M"], ["Dusche", "M"], ["Fisch", "E"], ["Frosch", "E"]], sim: ["ch", "sh", "sc", "s"], SIM: ["Ch", "Sh", "Sc", "S"] },
+    { k: "p", K: "P", key: "Papagei", anl: ["Papagei", "Pinsel", "Pilz", "Pizza", "Pinguin", "Palme", "Paket", "Popcorn"], pos: [["Pilz", "A"], ["Palme", "A"], ["Pinsel", "A"], ["Lupe", "M"], ["Tulpe", "M"], ["Suppe", "M"], ["Raupe", "M"]], sim: ["q", "b", "d", "g"], SIM: ["R", "B", "F", "D"] },
+    { k: "f", K: "F", key: "Fisch", anl: ["Fisch", "Feder", "Fuß", "Feuer", "Fuchs", "Fee", "Frosch", "Fliege"], pos: [["Fisch", "A"], ["Fuchs", "A"], ["Giraffe", "M"], ["Affe", "M"], ["Schaf", "E"], ["Schiff", "E"]], sim: ["t", "l", "k", "r"], SIM: ["E", "P", "T", "R"] }
   ];
   // Lesewörter: werden nur benutzt, wenn alle Buchstaben schon gelernt sind
-  const LW_READ = ["Oma", "Mama", "Lama", "Oase", "Tomate", "Tasse", "Tee", "Salat", "Atlas", "Auto", "Maus", "Rose", "Ratte", "Tor", "Torte", "Meer", "Nase", "Sonne", "Tonne", "Ente", "Mann", "Note", "Laterne", "Dose", "Mond", "Rad", "Sand", "Nadel", "Daumen"];
+  const LW_READ = ["Oma", "Mama", "Lama", "Oase", "Tomate", "Tasse", "Tee", "Salat", "Atlas", "Auto", "Maus", "Rose", "Ratte", "Tor", "Torte", "Meer", "Nase", "Sonne", "Tonne", "Ente", "Mann", "Note", "Laterne", "Dose", "Mond", "Rad", "Sand", "Nadel", "Daumen",
+    "Schal", "Tasche", "Dusche", "Schule", "Schere", "Papa", "Opa", "Lupe", "Suppe", "Tulpe", "Puma", "Pudel", "Post", "Fee", "Feder", "Sofa", "Schaf", "Faden", "Fass", "Affe"];
+  // Wörter in Laute zerlegen: „sch“ zählt als ein Laut (ein Baustein)
+  const lwTok = (w) => w.match(/sch|./gi);
   const LW_VOW = ["a", "e", "o", "u"];
   const lwKnown = (i) => LETTERS.slice(0, i + 1).map(l => l.k);
-  const lwWords = (i) => { const k = lwKnown(i); return LW_READ.filter(w => Array.from(w.toLowerCase()).every(c => k.includes(c))); };
+  const lwWords = (i) => { const k = lwKnown(i); return LW_READ.filter(w => lwTok(w.toLowerCase()).every(c => k.includes(c))); };
   const lwSyls = (i) => { const k = lwKnown(i), C = k.filter(c => !LW_VOW.includes(c)), V = k.filter(c => LW_VOW.includes(c)), me = LETTERS[i].k, out = [];
     C.forEach(c => V.forEach(v => { if (c === me || v === me) out.push(c + v); })); return out; };
   const lwFont = (t) => `<span class="lwfont">${t}</span>`;
   const POSN = { A: "am Anfang", M: "in der Mitte", E: "am Ende" };
   function lwItems(i, d) {
     const Lt = LETTERS[i], words = lwWords(i), syls = lwSyls(i), pick = (a) => a[rint(0, a.length - 1)], out = [];
-    const anlautPick = (n) => { const right = pickN(Lt.anl, n === 8 ? 4 : 3), others = pickN(LETTERS.filter(q => q.k !== Lt.k).flatMap(q => q.anl).concat(ANL.B, ANL.H, ANL.K, ANL.F), n - right.length, Lt.anl); return { kind: "anlaut", right, opts: shuffle(right.concat(others)) }; };
+    const anlautPick = (n) => { const right = pickN(Lt.anl, n === 8 ? 4 : 3), others = pickN(LETTERS.filter(q => q.k !== Lt.k).flatMap(q => q.anl).concat(ANL.B, ANL.H, ANL.K, ANL.F).filter(w => !w.toLowerCase().startsWith(Lt.k)), n - right.length, Lt.anl); return { kind: "anlaut", right, opts: shuffle(right.concat(others)) }; };
     const find = (mode) => { const tg = mode === "up" ? [Lt.K] : mode === "lo" ? [Lt.k] : [Lt.K, Lt.k], dis = mode === "up" ? Lt.SIM : mode === "lo" ? Lt.sim : Lt.sim.concat(Lt.SIM);
       const right = Array.from({ length: mode === "both" ? 5 : 4 }, (_, q) => tg[q % tg.length]), cells = shuffle(right.concat(Array.from({ length: 12 - right.length }, () => pick(dis)))); return { kind: "find", mode, cells }; };
     const trace = (font, ch) => ({ kind: "trace", font, ch });
     const posQ = () => { const p = pick(Lt.pos); return { kind: "pos", w: p[0], at: p[1] }; };
-    const gap = () => { const mid = Lt.pos.filter(p => p[1] === "M"), useMid = mid.length && rint(0, 1), w = useMid ? pick(mid)[0] : pick(Lt.anl), at = useMid ? Array.from(w.toLowerCase()).indexOf(Lt.k, 1) : 0;
-      if (at < 0) return { kind: "gap", w: pick(Lt.anl), at: 0 }; return { kind: "gap", w, at }; };
+    const gap = () => { const mid = Lt.pos.filter(p => p[1] === "M"), useMid = mid.length && rint(0, 1), w = useMid ? pick(mid)[0] : pick(Lt.anl), at = useMid ? w.toLowerCase().indexOf(Lt.k, 1) : 0;
+      if (at < 0) return { kind: "gap", w: pick(Lt.anl), at: 0, len: Lt.k.length }; return { kind: "gap", w, at, len: Lt.k.length }; };
     const syl = () => { const k = lwKnown(i), all = []; k.filter(c => !LW_VOW.includes(c)).forEach(c => k.filter(v => LW_VOW.includes(v)).forEach(v => all.push(c + v))); const t = pick(syls), opts = shuffle([t].concat(pickN(all.filter(q => q[0] === t[0] || q[1] === t[1]).concat(pickN(all, 2)), 2, [t]))); return { kind: "syl", t, opts: [...new Set(opts)].length === 3 ? opts : shuffle([t].concat(pickN(all, 2, [t]))) }; };
-    const read = () => { const w = pick(words); return { kind: "read", w, opts: shuffle([w].concat(pickN(ALLPIX, 2, [w]))) }; };
-    const build = () => { const w = pick(words); return { kind: "build", w }; };
+    const mine = words.filter(w => lwTok(w.toLowerCase()).includes(Lt.k)), pickW = () => pick(mine.length && rint(0, 3) ? mine : words);   // meist ein Wort mit dem neuen Buchstaben
+    const read = () => { const w = pickW(); return { kind: "read", w, opts: shuffle([w].concat(pickN(ALLPIX, 2, [w]))) }; };
+    const build = () => { const w = pickW(); return { kind: "build", w }; };
     if (d === "leicht") out.push(anlautPick(6), find("up"), trace("print", Lt.K), anlautPick(6), find("lo"), trace("print", Lt.k));
     else if (d === "mittel") out.push(posQ(), gap(), trace("print", Lt.k), posQ(), find("both"), syls.length >= 3 ? syl() : gap(), gap());
     else out.push(words.length ? read() : posQ(), words.length && i >= 4 ? build() : gap(), trace("print", Lt.K), syls.length >= 3 ? syl() : anlautPick(8), words.length ? read() : find("both"), trace("la", Lt.k));
@@ -8446,7 +8478,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (x.kind === "find") {
       const t = x.mode === "up" ? Lt.K : x.mode === "lo" ? Lt.k : `${Lt.K} und ${Lt.k}`; task(`Tippe alle ${t} an!`);
       const need = x.cells.filter(c => c === Lt.k || c === Lt.K).length, got = new Set(), cnt = el("div", "counter", `Noch ${need}`), grid = el("div", "lwgrid");
-      x.cells.forEach((c, q) => { const b = el("button", "lwcell", lwFont(c)); b.addEventListener("click", () => {
+      x.cells.forEach((c, q) => { const b = el("button", "lwcell" + (c.length > 2 ? " lw3" : c.length > 1 ? " lw2" : ""), lwFont(c)); b.addEventListener("click", () => {
         if (L.locked || got.has(q)) return;
         if (c === Lt.k || c === Lt.K) { got.add(q); b.classList.add("right"); tone([600 + got.size * 50], 0.05); cnt.textContent = `Noch ${need - got.size}`; if (got.size === need) { L.locked = true; award(b, f); hint(praise() + ` Das ist das ${Lt.K}!`, true); done(1300); } }
         else miss(b, `Das ist kein ${Lt.K}. Schau genau hin!`);
@@ -8474,9 +8506,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (x.kind === "gap") {
       task("Welcher Buchstabe fehlt?");
-      const chars = Array.from(x.w), right = chars[x.at], isUp = right !== right.toLowerCase(), pool = (isUp ? LETTERS.map(q => q.K) : LETTERS.map(q => q.k)).filter(c => c !== right);
+      const n = x.len || 1, right = x.w.substr(x.at, n), isUp = right !== right.toLowerCase(), pool = (isUp ? LETTERS.map(q => q.K) : LETTERS.map(q => q.k)).filter(c => c !== right && LETTERS.findIndex(q => q.k === c.toLowerCase()) <= x.li + 1);
       stage.appendChild(el("div", "lw-top", `<span class="lw-big">${pix(x.w)}</span>`));
-      stage.appendChild(el("div", "rcard read lwword", lwFont(chars.map((c, q) => q === x.at ? '<span class="lwgap">?</span>' : c).join(""))));
+      stage.appendChild(el("div", "rcard read lwword", lwFont(x.w.slice(0, x.at) + '<span class="lwgap">?</span>' + x.w.slice(x.at + n))));
       choiceTask(stage, { opts: [{ label: lwFont(right), correct: true }].concat(pickN(pool, 2).map(c => ({ label: lwFont(c), wrongText: `Sprich langsam: ${x.w}. Welchen Laut hörst du da?` }))), factor: f, okText: x.w, okSpeak: x.w });
       L.speakNow = () => speak(x.w); setTimeout(() => { if (!L.locked) speak(x.w); }, 350); return;
     }
@@ -8493,7 +8525,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (x.kind === "build") {
       task(`Schreib das Wort: ${x.w}`);
-      const chars = Array.from(x.w), known = lwKnown(x.li), extra = pickN(known, 2, Array.from(x.w.toLowerCase())), line = el("div", "rcard read lwword lwbuild", chars.map(() => '<span class="lwslot">_</span>').join(""));
+      const chars = lwTok(x.w), known = lwKnown(x.li), extra = pickN(known, 2, lwTok(x.w.toLowerCase())), line = el("div", "rcard read lwword lwbuild", chars.map(() => '<span class="lwslot">_</span>').join(""));
       stage.appendChild(el("div", "lw-top", `<span class="lw-big">${pix(x.w)}</span>`)); stage.appendChild(line);
       const row = el("div", "tiles"), slots = [...line.querySelectorAll(".lwslot")]; let n = 0;
       shuffle(chars.concat(extra)).forEach(c => { const t = el("button", "stile read lwtile", lwFont(c)); t.addEventListener("click", () => {
@@ -8507,7 +8539,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
   }
   const BUCH = LETTERS.map((Lt, i) => ({
-    id: "b_" + Lt.k, name: `${Lt.K} ${Lt.k} wie ${Lt.key}`, icon: pix(Lt.key), color: ["#e63946", "#f77f00", "#2a9d8f", "#3a86ff", "#9b5de5", "#e76f51", "#43aa8b", "#1f6fd1", "#d1495b", "#6a994e", "#8d6346"][i],
+    id: "b_" + Lt.k, name: `${Lt.K} ${Lt.k} wie ${Lt.key}`, icon: pix(Lt.key), color: ["#e63946", "#f77f00", "#2a9d8f", "#3a86ff", "#9b5de5", "#e76f51", "#43aa8b", "#1f6fd1", "#d1495b", "#6a994e", "#8d6346", "#5e60ce", "#e85d75", "#1d8a99"][i % 14],
     task: () => `Das ${Lt.K}`,
     intro: (d) => `${Lt.K} wie ${Lt.key}! ` + (d === "leicht" ? `Hör den Laut, finde das ${Lt.K} und spur es nach.` : d === "mittel" ? `Wo hörst du das ${Lt.K}? Welcher Buchstabe fehlt?` : `Lesen und Schreiben mit dem ${Lt.K} – und ein erster Blick auf die Schreibschrift.`),
     ex: () => `${lwFont(Lt.K + " " + Lt.k)} ${pix(Lt.key)} ${Lt.key}`,
@@ -9204,6 +9236,192 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     ex: () => "🦜 Polly · 🐢 Oma Otti · 🪶 Mampf", say: (d) => ["Hör dir die Geschichte von Polly an und mach mit!", "Was weißt du noch von Pollys Geschichte?", "Bring die Bilder in die richtige Reihenfolge."][DK.indexOf(d)] || "",
     build(d) { return zgItems(d === "experte" ? "schwer" : d); }, render: zgRender,
     explain: () => ({ html: `<p>${ZG_SUMMARY}</p><p class="zm-merk">Sind in jeder Gruppe gleich viele, darf ich <b>MAL</b> rechnen. MAL schreibe ich als Punkt: <b class="malpunkt">·</b></p>`, say: ZG_SUMMARY }) };
+  /* ======================= Pollys Klasse: Zweierreihe, Kernaufgaben, Zehnerreihe mit den Krabben =======================
+     Zweierreihe mit Taler-Säckchen (je 2), Zehnerreihe mit Krabben (jede hat 10 Beine: 8 zum Laufen und 2 Scheren).
+     Kernaufgaben (Schlüsselaufgaben) 1 ·, 2 ·, 5 ·, 10 ·: erkennen, ausrechnen und daraus Nachbaraufgaben ableiten (6 · 2 = 5 · 2 + 2).
+     Das Punktefeld zeigt, welcher Teil die Kernaufgabe ist (blau) und was dazukommt (grün) oder weggeht (grau). */
+  // Krabbe mit 10 Beinen: 4 Laufbeine auf jeder Seite und 2 Scheren
+  const pzCrab = (s) => {
+    const leg = (i, m) => { const X = (x) => m ? 100 - x : x; return `<path d="M${X(31)} ${49 + i * 5} L${X(15 - i)} ${45 + i * 8} L${X(9 - i)} ${57 + i * 8}" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; };
+    const claw = (m) => { const X = (x) => m ? 100 - x : x; return `<path d="M${X(36)} ${40} L${X(24)} ${26}" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/><path d="M${X(24)} ${27} C${X(10)} ${28} ${X(8)} ${12} ${X(18)} ${8} L${X(22)} ${17} L${X(28)} ${10} C${X(34)} ${16} ${X(32)} ${26} ${X(24)} ${27} Z" fill="#e4572e" stroke="#17324a" stroke-width="2.2" stroke-linejoin="round"/>`; };
+    return `<svg class="pz-crab" viewBox="0 0 100 92" width="${s}" height="${Math.round(s * .92)}" aria-hidden="true">${[0, 1, 2, 3].map(i => leg(i, 0) + leg(i, 1)).join("")}${claw(0)}${claw(1)}
+      <path d="M44 38 L42 27 M56 38 L58 27" stroke="#17324a" stroke-width="2.5"/><circle cx="42" cy="25" r="5" fill="#fff" stroke="#17324a" stroke-width="2"/><circle cx="58" cy="25" r="5" fill="#fff" stroke="#17324a" stroke-width="2"/><circle cx="43" cy="26" r="2.2" fill="#17324a"/><circle cx="57" cy="26" r="2.2" fill="#17324a"/>
+      <ellipse cx="50" cy="54" rx="25" ry="17" fill="#e4572e" stroke="#17324a" stroke-width="2.5"/><path d="M43 58 Q50 64 57 58" fill="none" stroke="#17324a" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="50" r="2.4" fill="#ff9e80"/><circle cx="62" cy="50" r="2.4" fill="#ff9e80"/></svg>`;
+  };
+  const pzCrabs = (a, lab) => el("div", "pz-crabs", Array.from({ length: a }, () => `<span class="pz-cr">${pzCrab(a > 6 ? 58 : 72)}${lab ? '<b>10</b>' : ""}</span>`).join(""));
+  // Bild zur Aufgabe a · r: Zehner = Krabben, sonst Taler-Säckchen
+  const pzPic = (r, a, lab) => r === 10 ? pzCrabs(a, lab) : talerSVG(Array(a).fill(r), { lab });
+  // Punktefeld: a Reihen mit je r Punkten; die ersten c Reihen sind die Kernaufgabe
+  function pzFeld(a, r, c, marks) {
+    const rows = Math.max(a, c || a), cell = r > 5 ? 17 : 24, W0 = r * cell + 16 + (marks ? 34 : 0), H0 = rows * cell + 16; let s = "";
+    if (marks) marks.forEach(m => { const y = 8 + m * cell; if (m < rows) s += `<path d="M4 ${y} H${r * cell + 14}" class="pz-cut"/>`; s += `<text x="${r * cell + 20}" y="${y - cell / 2 + 5}" class="pz-ml">${m} ${MAL}</text>`; });
+    for (let i = 0; i < rows; i++) { const k = c == null || i < Math.min(a, c) ? "core" : a > c ? "add" : "sub";
+      for (let j = 0; j < r; j++) s += `<circle cx="${8 + cell / 2 + j * cell + (r > 5 && j >= 5 ? 3 : 0)}" cy="${8 + cell / 2 + i * cell}" r="${cell * .36}" class="pz-d ${k}"/>`; }
+    if (c != null && c !== a) s += `<path d="M4 ${8 + Math.min(a, c) * cell} H${W0 + (r > 5 ? 2 : -4)}" class="pz-cut"/>`;
+    return el("div", "pz-feld", `<svg viewBox="0 0 ${W0 + (r > 5 ? 6 : 0)} ${H0}" style="width:${Math.min(W0 * 1.25, 300)}px" role="img" aria-label="Punktefeld ${a} mal ${r}">${s}</svg>`);
+  }
+  const PZ_SACH = {
+    2: [(a) => [`Polly hat 2 Füße. Auf der Stange sitzen ${a} Papageien. Wie viele Füße sind das?`, "🦜", "Papageien", "Füße"],
+      (a) => [`${a} Kinder haben je 2 Socken an. Wie viele Socken sind das?`, "🧦", "Kinder", "Socken"],
+      (a) => [`Oma Otti legt ${a} Säckchen mit je 2 Talern hin. Wie viele Taler sind das?`, "💰", "Säckchen", "Taler"],
+      (a) => [`Vor der Tür stehen ${a} Paar Schuhe. Wie viele Schuhe sind das?`, "👟", "Paare", "Schuhe"]],
+    10: [(a) => [`Am Strand krabbeln ${a} Krabben. Jede Krabbe hat 10 Beine. Wie viele Beine sind das?`, "🦀", "Krabben", "Beine"],
+      (a) => [`Polly findet ${a} Säckchen mit je 10 Talern. Wie viele Taler sind das?`, "💰", "Säckchen", "Taler"],
+      (a) => [`${a} Kinder zeigen beide Hände. Jedes Kind hat 10 Finger. Wie viele Finger sind das?`, "🙌", "Kinder", "Finger"],
+      (a) => [`Mampf klaut ${a} Packungen mit je 10 Keksen. Wie viele Kekse sind das?`, "🍪", "Packungen", "Kekse"]]
+  };
+  const PZ_KERN = [1, 2, 5, 10];
+  // Ableiten aus einer Kernaufgabe: [Aufgabe, Kernaufgabe] – 3 · r = 2 · r + r, 4 · r = 5 · r − r, 6 · r = 5 · r + r, 9 · r = 10 · r − r (schwer: 7 und 8)
+  const PZ_ABL = { leicht: [[3, 2], [6, 5], [9, 10]], mittel: [[3, 2], [6, 5], [9, 10], [4, 5]], schwer: [[3, 2], [4, 5], [6, 5], [9, 10], [7, 5], [8, 10]] };
+  function pzItems(id, d) {
+    const L1 = d === "leicht", M = d === "mittel";
+    if (id === "zweier" || id === "zehner") {
+      const r = id === "zweier" ? 2 : 10;
+      const plan = L1 ? (r === 10 ? ["beine", "bild", "schritt", "bild", "sach", "bild"] : ["bild", "bild", "schritt", "bild", "sach", "schritt"])
+        : M ? ["bild", "mal", "schritt", "luecke", "mal", "sach"] : ["mal", "luecke", "tausch", "schritt", "sach", "luecke"];
+      return gen(plan.length, (k) => {
+        const t = plan[k], a = L1 ? rint(1, 6) : rint(2, 10);
+        if (t === "beine") return { kind: "pzbeine", r, lab: "beine" };
+        if (t === "schritt") { const back = !L1 && !M && rint(0, 1) === 1, s0 = rint(1, 6), gaps = L1 ? 2 : 3; return { kind: "pzschritt", r, s0, back, gaps: shuffle([1, 2, 3, 4]).slice(0, gaps), lab: `s${s0}${back}` }; }
+        if (t === "sach") { const f = PZ_SACH[r][rint(0, PZ_SACH[r].length - 1)], aa = rint(2, L1 ? 5 : 9), s = f(aa); return { kind: "pzsach", r, a: aa, s, lab: "sach" + s[3] + aa }; }
+        return { kind: "pz" + t, r, a, lab: t + a };
+      });
+    }
+    // Kernaufgaben
+    const rows = L1 ? [2] : M ? [2, 10] : [2, 10, 5], R = () => rows[rint(0, rows.length - 1)];
+    const plan = L1 ? ["kreihe", "kerk", "kpic", "kerk", "kabl", "kerk"] : M ? ["kreihe", "kwahl", "kabl", "kerk", "kabl", "kwahl"] : ["kabl", "kwahl", "kabl", "kreihe", "kabl", "kwahl"];
+    return gen(plan.length, (k) => {
+      const t = plan[k], r = t === "kreihe" ? rows[(k === 0 ? 0 : 1) % rows.length] : R();
+      if (t === "kreihe") return { kind: "pzkreihe", r, lab: "kr" + r };
+      if (t === "kerk") { const a = k % 2 ? PZ_KERN[rint(0, 3)] : rint(1, 10); return { kind: "pzkerk", r, a, lab: "ke" + a + r }; }
+      if (t === "kpic") { const a = PZ_KERN[rint(1, 3)]; return { kind: "pzkpic", r, a, lab: "kp" + a + r }; }
+      if (t === "kwahl") { const a = [3, 4, 6, 9][rint(0, 3)]; return { kind: "pzkwahl", r, a, lab: "kw" + a + r }; }
+      const [a, c] = PZ_ABL[d][rint(0, PZ_ABL[d].length - 1)];
+      return { kind: "pzkabl", r, a, c, lab: "ka" + a + r };
+    });
+  }
+  const pzRule = (r) => r === 10 ? "Eine Krabbe hat 10 Beine. In der Zehnerreihe kommen immer 10 dazu: 10, 20, 30 … Bei · 10 hängst du an die Zahl eine 0 an."
+    : "In der Zweierreihe kommen immer 2 dazu: 2, 4, 6, 8 … · 2 ist das Doppelte: 6 · 2 = 6 + 6.";
+  function pzRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; }, r = x.r, n = (x.a || 0) * r;
+    const word = r === 10 ? "Krabben" : "Säckchen", per = r === 10 ? "Beine" : "Taler";
+    const mal = (a, b) => [{ a }, { t: MAL, c: "malpunkt" }, { a: b }];
+    if (x.kind === "pzbeine") {
+      task("Wie viele Beine hat eine Krabbe?");
+      stage.appendChild(el("div", "pz-big", pzCrab(190)));
+      choiceTask(stage, { opts: [6, 8, 10].map(v => ({ label: String(v), cls: "numopt", correct: v === 10, wrongText: "Zähl alle Beine – die 2 Scheren zählen mit!" })), factor: f,
+        okText: "Eine Krabbe hat 10 Beine: 8 zum Laufen und 2 Scheren.", okSpeak: "Richtig! Eine Krabbe hat 10 Beine. 8 zum Laufen und 2 Scheren." });
+      L.speakNow = () => speak("Zähl genau: Wie viele Beine hat eine Krabbe? Die Scheren zählen mit."); return;
+    }
+    if (x.kind === "pzbild" || x.kind === "pzmal") {
+      const pic = x.kind === "pzbild";
+      task(pic ? `Wie viele ${per}? Schreib die Malaufgabe!` : "Rechne die Malaufgabe!");
+      const col = mathRow(stage, pic ? pzPic(r, x.a, d === "leicht") : null), terms = Array(x.a).fill(r);
+      const lines = pic && d === "leicht" && x.a > 1 ? [{ t: terms.reduce((acc, v, i) => (i ? acc.concat(["+"]) : acc).concat([v]), []).concat(["=", n]), c: "small" }, { t: mal(x.a, r).concat(["=", { a: n }]) }]
+        : [{ t: (pic ? mal(x.a, r) : [x.a, { t: MAL, c: "malpunkt" }, r]).concat(["=", { a: n }]) }];
+      padTask(col, { layout: eqLayout(lines), factor: f,
+        say: pic ? (r === 10 ? `${x.a} Krabben. Jede hat 10 Beine. Schreib die Malaufgabe.` : `${x.a} Säckchen mit je 2 Talern. Schreib die Malaufgabe.`) : `${x.a} mal ${r}.`,
+        why: (k, v) => { if (!pic) helpPic(stage, () => pzPic(r, x.a, true));
+          return pic && k === 0 ? `Wie viele ${word} siehst du?` : pic && k === 1 ? `Wie viele ${per} hat jede${r === 10 ? " Krabbe" : "s Säckchen"}?` : numWhy(n, v, r === 10 ? `Zähl in Zehnerschritten: ${terms.map((_, i) => (i + 1) * 10).join(", ")}.` : `Zähl in Zweierschritten: ${terms.map((_, i) => (i + 1) * 2).join(", ")}.`); },
+        okText: `${x.a} ${MAL} ${r} = ${n}`, okSay: `${x.a} mal ${r} gleich ${n}.` });
+      return;
+    }
+    if (x.kind === "pzschritt") {
+      task(r === 10 ? "Zähl in Zehnerschritten weiter!" : "Zähl in Zweierschritten weiter!");
+      const vals = Array.from({ length: 5 }, (_, i) => (x.back ? x.s0 + 4 - i : x.s0 + i) * r), toks = [];
+      vals.forEach((v, i) => { if (i) toks.push({ t: ",", c: "pz-sep" }); toks.push(x.gaps.includes(i) ? { a: v } : v); });
+      const col = mathRow(stage, d === "leicht" ? (r === 10 ? pzCrabs(Math.min(5, x.s0 + 4), false) : null) : null);
+      padTask(col, { layout: eqLayout([{ t: toks }]), factor: f, say: x.back ? `Zähl rückwärts in ${r === 10 ? "Zehner" : "Zweier"}schritten.` : `Zähl in ${r === 10 ? "Zehner" : "Zweier"}schritten weiter.`,
+        why: () => x.back ? `Rückwärts: immer ${r} weniger.` : `Immer ${r} mehr.`,
+        okText: vals.join(", "), okSay: vals.join(", ") });
+      return;
+    }
+    if (x.kind === "pzluecke") {
+      task(r === 10 ? "Wie viele Krabben?" : "Wie viele Säckchen?");
+      const col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout([{ t: [{ a: x.a }, { t: MAL, c: "malpunkt" }, r, "=", n] }]), factor: f,
+        say: r === 10 ? `Wie viele Krabben haben zusammen ${n} Beine?` : `Wie viele Säckchen mit je 2 Talern sind ${n} Taler?`,
+        why: () => { helpPic(stage, () => pzPic(r, x.a, true)); return `Zähl in ${r === 10 ? "Zehner" : "Zweier"}schritten bis ${n} und zähl die Schritte mit.`; },
+        okText: `${x.a} ${MAL} ${r} = ${n}`, okSay: `${x.a} mal ${r} gleich ${n}.` });
+      stage.insertBefore(el("div", "card mq pz-q", r === 10 ? `🦀 Wie viele Krabben haben zusammen <b>${n}</b> Beine?` : `💰 Wie viele Säckchen mit je 2 Talern sind <b>${n}</b> Taler?`), stage.firstChild);
+      return;
+    }
+    if (x.kind === "pztausch") {
+      task("Tauschaufgabe: Rechne geschickt!");
+      const col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout([{ t: [x.a, { t: MAL, c: "malpunkt" }, r, "=", n], c: "small" }, { t: [r, { t: MAL, c: "malpunkt" }, x.a, "=", { a: n }] }]), factor: f,
+        say: `${x.a} mal ${r} gleich ${n}. Wie viel ist ${r} mal ${x.a}?`, why: () => `Tauschaufgabe: ${r} ${MAL} ${x.a} hat dasselbe Ergebnis wie ${x.a} ${MAL} ${r}.`,
+        okText: `${r} ${MAL} ${x.a} = ${x.a} ${MAL} ${r} = ${n}`, okSay: `${r} mal ${x.a} gleich ${n}. Tauschaufgaben haben dasselbe Ergebnis.` });
+      return;
+    }
+    if (x.kind === "pzsach") {
+      const [txt, emo, grp, thing] = x.s;
+      task("Rechengeschichte: Schreib die Malaufgabe!");
+      stage.appendChild(el("div", "card mq pz-q", `${emo} ${txt}`));
+      const col = mathRow(stage, d === "leicht" ? (r === 10 && emo === "🦀" ? pzCrabs(x.a, true) : el("div", "zmall", Array.from({ length: x.a }, () => `<div class="zmall-row g"><span>${emo}</span><span class="zmall-dots">${"<i></i>".repeat(r)}</span></div>`).join(""))) : null);
+      padTask(col, { layout: eqLayout([{ t: mal(x.a, r).concat(["=", { a: n }]) }]), factor: f, say: txt,
+        why: (k, v) => k === 0 ? `Wie viele ${grp} sind es? Das ist die erste Zahl.` : k === 1 ? `Wie viele ${thing} hat jedes?` : numWhy(n, v, `Zähl in ${r === 10 ? "Zehner" : "Zweier"}schritten.`),
+        okText: `${x.a} ${MAL} ${r} = ${n} ${thing}`, okSay: `${x.a} mal ${r} gleich ${n}. Das sind ${n} ${thing}.` });
+      return;
+    }
+    if (x.kind === "pzkreihe") {
+      task(`🔑 Die Kernaufgaben der ${r === 10 ? "Zehner" : r === 5 ? "Fünfer" : "Zweier"}reihe`);
+      const col = mathRow(stage, d === "leicht" ? pzFeld(10, r, null, PZ_KERN) : null);
+      padTask(col, { layout: eqLayout(PZ_KERN.map(m => ({ t: [m, { t: MAL, c: "malpunkt" }, r, "=", { a: m * r }] }))), factor: f,
+        say: `Rechne die Kernaufgaben: 1 mal ${r}, 2 mal ${r}, 5 mal ${r} und 10 mal ${r}.`,
+        why: (k) => { const m = PZ_KERN[k]; return m === 1 ? `1 ${MAL} ${r}: einmal die ${r}.` : m === 2 ? `2 ${MAL} ${r} ist das Doppelte von ${r}: ${r} + ${r}.` : m === 5 ? `5 ${MAL} ${r} ist die Hälfte von 10 ${MAL} ${r} = ${10 * r}.` : `10 ${MAL} ${r}: Hänge an die ${r} eine 0 an.`; },
+        okText: `Die Kernaufgaben: ${PZ_KERN.map(m => `${m} ${MAL} ${r} = ${m * r}`).join(" · ")}`, okSay: "Super! Das sind die Kernaufgaben. Mit ihnen kannst du alle anderen ausrechnen." });
+      return;
+    }
+    if (x.kind === "pzkerk") {
+      const core = PZ_KERN.includes(x.a);
+      task("Ist das eine Kernaufgabe?");
+      stage.appendChild(el("div", "rcard read zmtask", `${x.a} ${MAL} ${r}`));
+      stage.appendChild(el("div", "pz-keys", PZ_KERN.map(m => `<span>🔑 ${m} ${MAL}</span>`).join("")));
+      choiceTask(stage, { opts: [{ label: "🔑 Ja, Kernaufgabe", correct: core, wrongText: `Die Kernaufgaben sind 1 ${MAL}, 2 ${MAL}, 5 ${MAL} und 10 ${MAL}. Steht da vorne eine ${x.a}?` }, { label: "Nein", correct: !core, wrongText: `Schau auf die erste Zahl: ${x.a}. Die gehört zu den Kernaufgaben!` }],
+        factor: f, okText: core ? `${x.a} ${MAL} ${r} = ${x.a * r} ist eine Kernaufgabe.` : `${x.a} ${MAL} ${r} ist keine Kernaufgabe. Du kannst sie aus einer Kernaufgabe ausrechnen.`,
+        okSpeak: core ? `Ja! ${x.a} mal ${r} ist eine Kernaufgabe.` : `Richtig, ${x.a} mal ${r} ist keine Kernaufgabe.` });
+      L.speakNow = () => speak(`Ist ${x.a} mal ${r} eine Kernaufgabe? Kernaufgaben sind 1 mal, 2 mal, 5 mal und 10 mal.`); return;
+    }
+    if (x.kind === "pzkpic") {
+      task("Welche Kernaufgabe siehst du?");
+      const col = mathRow(stage, pzFeld(x.a, r));
+      padTask(col, { layout: eqLayout([{ t: mal(x.a, r).concat(["=", { a: n }]) }]), factor: f, say: `Wie viele Reihen sind es? Wie viele Punkte sind in jeder Reihe?`,
+        why: (k, v) => k === 0 ? "Zähl die Reihen." : k === 1 ? "Wie viele Punkte sind in einer Reihe?" : numWhy(n, v, `${x.a} Reihen mit je ${r}.`), okText: `${x.a} ${MAL} ${r} = ${n} – eine Kernaufgabe!`, okSay: `${x.a} mal ${r} gleich ${n}.` });
+      return;
+    }
+    if (x.kind === "pzkwahl") {
+      const right = x.a === 3 || x.a === 4 ? 2 : x.a === 6 ? 5 : 10, pool = x.a === 4 ? [1, 2, 10] : [2, 5, 10];
+      task(`Welche Kernaufgabe hilft bei ${x.a} ${MAL} ${r}?`);
+      stage.appendChild(el("div", "rcard read zmtask", `${x.a} ${MAL} ${r} = ?`));
+      const how = (c) => c === x.a ? "" : c === 2 && x.a === 4 ? `4 ${MAL} ${r} ist das Doppelte von 2 ${MAL} ${r}: ${2 * r} + ${2 * r} = ${4 * r}` : x.a > c ? `${c} ${MAL} ${r} = ${c * r}, dazu ${x.a - c} ${MAL} ${r}: ${c * r} + ${(x.a - c) * r} = ${n}` : `${c} ${MAL} ${r} = ${c * r}, weg ${c - x.a} ${MAL} ${r}: ${c * r} − ${(c - x.a) * r} = ${n}`;
+      choiceTask(stage, { opts: pool.map(c => ({ label: `🔑 ${c} ${MAL} ${r}`, correct: c === right, wrongText: `Welche Kernaufgabe liegt ganz nah bei ${x.a} ${MAL} ${r}?` })), factor: f, okText: how(right), okSpeak: how(right).replace(/·/g, "mal").replace(/−/g, "minus") });
+      L.speakNow = () => speak(`Welche Kernaufgabe hilft dir bei ${x.a} mal ${r}? Sie liegt ganz nah dran.`); return;
+    }
+    if (x.kind === "pzkabl") {
+      const c = x.c, cn = c * r, diff = Math.abs(x.a - c) * r, plus = x.a > c;
+      task("Rechne mit der Kernaufgabe!");
+      const col = mathRow(stage, pzFeld(x.a, r, c));
+      padTask(col, { layout: eqLayout([{ t: ["🔑", c, { t: MAL, c: "malpunkt" }, r, "=", cn], c: "small" }, { t: [x.a, { t: MAL, c: "malpunkt" }, r, "=", cn, plus ? "+" : "−", { a: diff }, "=", { a: n }] }]), factor: f,
+        say: `${c} mal ${r} gleich ${cn}. Wie viel ist ${x.a} mal ${r}?`,
+        why: (k) => k === 0 ? (plus ? `Es kommen ${x.a - c} Reihe${x.a - c > 1 ? "n" : ""} mit je ${r} dazu (grün).` : `Es geht ${c - x.a} Reihe${c - x.a > 1 ? "n" : ""} mit je ${r} weg (grau).`) : `${cn} ${plus ? "+" : "−"} ${diff}`,
+        okText: `${x.a} ${MAL} ${r} = ${c} ${MAL} ${r} ${plus ? "+" : "−"} ${Math.abs(x.a - c)} ${MAL} ${r} = ${cn} ${plus ? "+" : "−"} ${diff} = ${n}`, okSay: `${x.a} mal ${r} gleich ${n}.` });
+      return;
+    }
+  }
+  const pzExplain = (x) => {
+    if (x && /^pzk/.test(x.kind)) return { html: `<p class="zm-merk">🔑 <b>Kernaufgaben</b> sind 1 ${MAL}, 2 ${MAL}, 5 ${MAL} und 10 ${MAL}. Mit ihnen rechnest du die anderen Aufgaben aus.</p><p>6 ${MAL} 2 = 5 ${MAL} 2 + 2 = 10 + 2 = 12<br>9 ${MAL} 2 = 10 ${MAL} 2 − 2 = 20 − 2 = 18</p>`,
+      say: "Kernaufgaben sind 1 mal, 2 mal, 5 mal und 10 mal. Mit ihnen rechnest du die anderen Aufgaben aus. 6 mal 2 ist 5 mal 2 plus 2." };
+    const r = (x && x.r) || 2;
+    return { html: `${r === 10 ? `<div class="pz-big">${pzCrab(120)}</div>` : ""}<p class="zm-merk">${pzRule(r)}</p>${x && x.a ? `<p>${Array(x.a).fill(r).join(" + ")} = <b>${x.a * r}</b></p>` : ""}`, say: pzRule(r) };
+  };
+  const pzLevel = (id, name, icon, color, intro, ex) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => (intro[DK.indexOf(d)] || intro[2]).replace(/·/g, "mal"),
+    build(d) { return pzItems(id, d === "experte" ? "schwer" : d); }, render: pzRender, explain: pzExplain });
+  const PZ_LEVELS = [
+    pzLevel("zweier", "Die Zweierreihe", "2️⃣", "#e85d75", ["Säckchen mit je 2 Talern: Zähl in Zweierschritten!", "Die Zweierreihe ohne Bilder – und Rechengeschichten.", "Rückwärts zählen, Tauschaufgaben und fehlende Zahlen."], "2, 4, 6, 8, 10 · 4 · 2 = <b>8</b>"),
+    pzLevel("kern", "Kernaufgaben", "🔑", "#e0a400", ["Die Schlüssel-Aufgaben: 1 ·, 2 ·, 5 · und 10 ·.", "Mit der Kernaufgabe die Nachbaraufgabe rechnen.", "Kernaufgaben der Zweier-, Zehner- und Fünferreihe nutzen."], "🔑 5 · 2 = 10 → 6 · 2 = 10 + 2 = <b>12</b>"),
+    pzLevel("zehner", "Zehnerreihe mit den Krabben", "🦀", "#e4572e", ["Jede Krabbe hat 10 Beine: Zähl in Zehnerschritten!", "Wie viele Beine haben die Krabben?", "Wie viele Krabben? Tauschaufgaben und Rückwärtszählen."], "🦀🦀🦀 → 3 · 10 = <b>30</b>")
+  ];
   const ZAUBERMAL = [
     ZG_LEVEL,
     zmLevel("gleich", "Gleich viele?", "🪶", "#8d99ae", ["Sind in jedem Häufchen gleich viele Taler? Nur dann geht das Zauberwort.", "Schau genau: Manchmal fehlt nur ein Taler!", "Mehr Häufchen – war Mampf da?"], "👍 Zauberwort geht · 👎 Mampf war da"),
@@ -9213,7 +9431,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     zmLevel("bild", "Welches Bild passt?", "🖼️", "#3a86ff", ["Finde das Bild zur Malaufgabe.", "Achtung, Mampf hat ein Bild durcheinandergebracht!", "3 · 4 oder 4 · 3? Zuerst kommt die Zahl der Säckchen."], "3 · 4 = 3 Säckchen mit je 4"),
     zmLevel("reparieren", "Mampf-Schatz reparieren", "🔧", "#d1495b", ["Leg die Taler um, bis alle Häufchen gleich groß sind.", "Erst gerecht umlegen, dann die Malaufgabe schreiben.", "Größere Schätze reparieren."], "2, 6, 4 → 4, 4, 4 → 3 · 4"),
     zmLevel("legen", "Schatz legen", "🧺", "#f77f00", ["Leg den Schatz mit Säckchen und Talern.", "Leg die Malaufgabe – zuerst die Säckchen!", "Große Schätze legen."], "3 · 4 → 3 Säckchen, je 4 Taler"),
-    zmLevel("alltag", "Mal im Alltag", "🥚", "#43aa8b", ["Malaufgaben verstecken sich überall: im Eierkarton, in der Schokolade …", "Finde die Gruppen und schreib die Malaufgabe.", "Wo ist Mal im Alltag?"], "🥚🥚🥚🥚🥚🥚 / 🥚🥚🥚🥚🥚🥚 → 2 · 6")
+    zmLevel("alltag", "Mal im Alltag", "🥚", "#43aa8b", ["Malaufgaben verstecken sich überall: im Eierkarton, in der Schokolade …", "Finde die Gruppen und schreib die Malaufgabe.", "Wo ist Mal im Alltag?"], "🥚🥚🥚🥚🥚🥚 / 🥚🥚🥚🥚🥚🥚 → 2 · 6"),
+    ...PZ_LEVELS
   ];
   /* ======================= Nemos Klasse: Adjektiv-Inseln (Wiewörter) =======================
      Adjektive sagen, wie etwas ist. Vom Bild zum Wort, Adjektive unter Nomen und Verben erkennen, Gegenteile, Kleinschreibung,
@@ -9679,6 +9898,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "rechtschreibung:ck": [{ s: "Nach einem kurzen Selbstlaut schreibt man ck statt ___.", a: "kk", w: ["gg", "ch", "ss"], tip: "Socke, Decke, backen", ic: "🧦" }],
     "rechtschreibung:tz": [{ s: "Nach einem kurzen Selbstlaut schreibt man tz statt ___.", a: "zz", w: ["ss", "ts", "dz"], tip: "Katze, Mütze, sitzen", ic: "🐱" }],
     "rechtschreibung:ie": [{ s: "Das lange i schreibt man meistens ___.", a: "ie", w: ["ei", "ii", "e"], tip: "Biene, Wiese, Liebe", ic: "🐝" }],
+    "strategien:gk": [{ s: "Weiß ich nicht, ob am Ende g oder k steht, dann ___ ich das Wort.", a: "verlängere", w: ["flüstere", "male", "kürze"], tip: "ein Berg – zwei Berge: Jetzt hörst du das g!", ic: "⛰️" },
+      { s: "Ein Adjektiv verlängere ich mit einem ___ dahinter: die kluge Eule.", a: "Nomen", w: ["Verb", "Punkt", "Komma"], tip: "klug – die kluge Eule", ic: "🦉" }],
+    "strategien:bdg": [{ s: "Am Wortende klingt b wie ___.", a: "p", w: ["d", "m", "s"], tip: "ein Korb – zwei Körbe: Jetzt hörst du das b!", ic: "🧺" },
+      { s: "Bei b, d und g am Ende hilft das ___.", a: "Verlängern", w: ["Abschreiben", "Flüstern", "Rückwärtslesen"], tip: "Korb – Körbe, Hund – Hunde, Berg – Berge", ic: "↔️" }],
     "strategien:verlaengern": [{ s: "Weiß ich nicht, ob am Ende d oder t steht, dann ___ ich das Wort.", a: "verlängere", w: ["flüstere", "male", "kürze"], tip: "ein Hund – zwei Hunde: Jetzt hörst du das d!", ic: "↔️" },
       { s: "Ein Nomen verlängere ich mit der ___: das Zelt – die Zelte.", a: "Mehrzahl", w: ["Einzahl", "Großschreibung", "Silbe"], tip: "ein Zelt – zwei Zelte: Jetzt hörst du das t!", ic: "⛺" }],
     "rechtschreibung:verlaengern": [{ s: "Ob am Ende d oder t, g oder k, b oder p steht, höre ich beim ___.", a: "Verlängern", w: ["Flüstern", "Rückwärtslesen", "Abschreiben"], tip: "Hund – die Hunde: Jetzt hörst du das d!", ic: "🔍" }],
@@ -9702,6 +9925,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "verdoppeln:spiegel": [{ s: "Verdoppeln heißt: Ich nehme die Zahl noch einmal ___.", a: "dazu", w: ["weg", "rückwärts", "mal 10"], tip: "Das Doppelte von 6: 6 + 6 = 12", ic: "🪞" }],
     "verdoppeln:halbieren": [{ s: "Halbieren heißt: Ich teile in zwei ___ Teile.", a: "gleich große", w: ["verschiedene", "winzige", "bunte"], tip: "Die Hälfte von 8 ist 4, denn 4 + 4 = 8.", ic: "✂️" }],
     "verdoppeln:gerade": [{ s: "Gerade Zahlen kann man ohne Rest ___.", a: "halbieren", w: ["verdoppeln", "zählen", "malen"], tip: "Gerade Zahlen enden auf 0, 2, 4, 6 oder 8.", ic: "⚖️" }],
+    "zaubermal:zweier": [{ s: "In der Zweierreihe kommen immer ___ dazu: 2, 4, 6, 8 …", a: "2", w: ["10", "1", "5"], tip: "6 · 2 = 12, 7 · 2 = 14", ic: "2️⃣" },
+      { s: "6 · 2 ist das ___ von 6.", a: "Doppelte", w: ["Halbe", "Gleiche", "Zehnfache"], tip: "6 · 2 = 6 + 6 = 12", ic: "🪞" }],
+    "zaubermal:kern": [{ s: "Die Kernaufgaben sind 1 ·, 2 ·, 5 · und ___ ·.", a: "10", w: ["3", "7", "4"], tip: "🔑 1 · 2, 2 · 2, 5 · 2, 10 · 2", ic: "🔑" },
+      { s: "9 · 2 rechne ich mit der Kernaufgabe ___.", a: "10 · 2", w: ["1 · 2", "2 · 2", "5 · 2"], tip: "9 · 2 = 10 · 2 − 2 = 18", ic: "🔑" }],
+    "zaubermal:zehner": [{ s: "Bei · 10 hänge ich an die Zahl eine ___ an.", a: "0", w: ["1", "2", "5"], tip: "4 · 10 = 40, 7 · 10 = 70", ic: "🦀" },
+      { s: "Eine Krabbe hat ___ Beine.", a: "10", w: ["8", "6", "4"], tip: "8 zum Laufen und 2 Scheren", ic: "🦀" }],
     "zaubermal:gleich": [{ s: "Mal rechnen kann ich, wenn alle Gruppen ___ groß sind.", a: "gleich", w: ["verschieden", "ganz", "nicht"], tip: "3 Teller mit je 4 Äpfeln: 3 · 4", ic: "🍎" }],
     "zaubermal:plus": [{ s: "Eine Malaufgabe ist eine kurze ___-Aufgabe mit lauter gleichen Zahlen.", a: "Plus", w: ["Minus", "Geteilt", "Zähl"], tip: "4 + 4 + 4 = 3 · 4", ic: "➕" }],
     "zaubermal:mal": [{ s: "3 · 4 heißt: 3 Gruppen mit je ___.", a: "4", w: ["3", "7", "12"], tip: "3 · 4 = 4 + 4 + 4", ic: "✨" }],
@@ -13367,9 +13596,43 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "Mein {Freunt|Freund} schläft im {Zeld|Zelt}.", "Das {Pfert|Pferd} läuft über das {Felt|Feld}.", "Der {Pilod|Pilot} trägt einen {Hud|Hut}.", "Im {Bat|Bad} schwimmt ein {Bood|Boot} aus Plastik.",
     "Der Ball ist {runt|rund} und bunt.", "Am {Strant|Strand} weht ein kalter {Wint|Wind}.", "Die Erdbeere ist {rod|rot} und {gud|gut}.", "Mein {Munt|Mund} ist {kald|kalt} vom Eis.",
     "Das {Gespensd|Gespenst} macht das {Lichd|Licht} aus.", "Der Elefant hat ein {Hemt|Hemd} an."];
-  const VRL_BYW = {}; VRL_N.concat(VRL_A).forEach(v => { VRL_BYW[v.w] = v; });
+  // g oder k? – [Wort, Endlaut, Bild, verlängert, Silben, Begleiter, Stufe]
+  const VRL_GN = [
+    ["Berg", "g", "⛰️", "Berge", ["Ber", "ge"], "der", 1], ["Tag", "g", "☀️", "Tage", ["Ta", "ge"], "der", 1], ["Weg", "g", "🛤️", "Wege", ["We", "ge"], "der", 1], ["Burg", "g", "🏰", "Burgen", ["Bur", "gen"], "die", 1],
+    ["Flugzeug", "g", "✈️", "Flugzeuge", ["Flug", "zeu", "ge"], "das", 1], ["König", "g", "🤴", "Könige", ["Kö", "ni", "ge"], "der", 1], ["Zug", "g", "🚂", "Züge", ["Zü", "ge"], "der", 2],
+    ["Krug", "g", "🏺", "Krüge", ["Krü", "ge"], "der", 2], ["Sieg", "g", "🏆", "Siege", ["Sie", "ge"], "der", 2],
+    ["Geschenk", "k", "🎁", "Geschenke", ["Ge", "schen", "ke"], "das", 1], ["Getränk", "k", "🥤", "Getränke", ["Ge", "trän", "ke"], "das", 1], ["Fink", "k", "🐦", "Finken", ["Fin", "ken"], "der", 2],
+    ["Fabrik", "k", "🏭", "Fabriken", ["Fa", "bri", "ken"], "die", 2], ["Bank", "k", "🏦", "Banken", ["Ban", "ken"], "die", 2]
+  ].map(([w, e, p, l, s, a, lv]) => ({ w, e, p, l, s, a, lv }));
+  const VRL_GA = [["klug", "g", "🦉", "kluge", ["klu", "ge"], "die kluge Eule"], ["lustig", "g", "🤡", "lustige", ["lus", "ti", "ge"], "der lustige Clown"], ["mutig", "g", "🦁", "mutige", ["mu", "ti", "ge"], "der mutige Löwe"],
+    ["eckig", "g", "🎲", "eckige", ["e", "cki", "ge"], "der eckige Würfel"], ["witzig", "g", "😂", "witzige", ["wit", "zi", "ge"], "das witzige Buch"],
+    ["stark", "k", "💪", "starke", ["star", "ke"], "der starke Bär"], ["krank", "k", "🤒", "kranke", ["kran", "ke"], "das kranke Kind"], ["flink", "k", "🐇", "flinke", ["flin", "ke"], "der flinke Hase"]
+  ].map(([w, e, p, l, s, ph]) => ({ w, e, p, l, s, ph, adj: true, lv: 2 }));
+  // b oder p? – am Wortende hört man p, geschrieben wird oft b
+  const VRL_BN = [["Korb", "b", "🧺", "Körbe", ["Kör", "be"], "der", 1], ["Stab", "b", "🪄", "Stäbe", ["Stä", "be"], "der", 1], ["Kalb", "b", "🐮", "Kälber", ["Käl", "ber"], "das", 1], ["Dieb", "b", "🦹", "Diebe", ["Die", "be"], "der", 2]
+  ].map(([w, e, p, l, s, a, lv]) => ({ w, e, p, l, s, a, lv }));
+  const VRL_BA = [["gelb", "b", "🍌", "gelbe", ["gel", "be"], "die gelbe Banane"], ["lieb", "b", "🐶", "liebe", ["lie", "be"], "der liebe Hund"], ["halb", "b", "🍕", "halbe", ["hal", "be"], "die halbe Pizza"]
+  ].map(([w, e, p, l, s, ph]) => ({ w, e, p, l, s, ph, adj: true, lv: 2 }));
+  Object.assign(VRL_SATZ, { Berg: "Wir wandern auf einen hohen #.", Tag: "Heute ist ein schöner #.", Weg: "Der # führt zum See.", Burg: "Auf dem Hügel steht eine alte #.", Flugzeug: "Das # fliegt über die Stadt.",
+    König: "Der # trägt eine Krone.", Zug: "Der # fährt in den Bahnhof.", Krug: "Im # ist frische Milch.", Sieg: "Unser Team feiert den #.", Geschenk: "Ich packe ein # aus.", Getränk: "Ein kaltes # tut gut.",
+    Fink: "Ein # singt im Garten.", Fabrik: "In der # werden Autos gebaut.", Bank: "Mama holt Geld von der #.", klug: "Die Eule ist sehr #.", lustig: "Der Clown ist #.", mutig: "Der Löwe ist #.",
+    eckig: "Der Würfel ist #.", witzig: "Das Buch ist #.", stark: "Der Bär ist #.", krank: "Das Kind ist #.", flink: "Der Hase ist #.",
+    Korb: "Im # liegen Äpfel.", Stab: "Der Zauberer schwingt seinen #.", Kalb: "Das # trinkt Milch.", Dieb: "Der # rennt davon.", gelb: "Die Banane ist #.", lieb: "Mein Hund ist #.", halb: "Die Pizza ist nur noch #." });
+  const VRL_F2G = ["Am {Tak|Tag} fahren wir mit dem {Zuk|Zug}.", "Der {Könik|König} wohnt in der {Burk|Burg}.", "Der {Wek|Weg} führt auf den {Berk|Berg}.", "Die Eule ist {kluk|klug} und {mutik|mutig}.",
+    "Der Bär ist stark und {mutik|mutig}.", "Das {Flugzeuk|Flugzeug} fliegt über den {Berk|Berg}.", "Der {lustike|lustige} Clown bringt ein Geschenk.", "Am {Tak|Tag} kauft Opa ein Getränk."];
+  const VRL_F2B = ["Im {Korp|Korb} liegt ein {Brod|Brot}.", "Der {Diep|Dieb} rennt über den {Wek|Weg}.", "Das {Kalp|Kalb} steht auf dem {Felt|Feld}.", "Der {Hunt|Hund} ist {liep|lieb}.",
+    "Der Zauberer hat einen {Stap|Stab} und einen {Hud|Hut}.", "Am {Abent|Abend} kommt der {Zuk|Zug}.", "Die Banane ist {gelp|gelb}.", "Der {Könik|König} isst eine halbe Pizza.", "Der {Stap|Stab} ist {gelp|gelb}."];
+  const VRL_PR = { d: ["d", "t"], t: ["d", "t"], g: ["g", "k"], k: ["g", "k"], b: ["b", "p"], p: ["b", "p"] };
+  const vrlOr = (v) => VRL_PR[v.e].join(" oder ");
+  // Die drei Inseln: d/t, g/k und die Mischung b, d, g
+  const VRL_SETS = {
+    dt: { N: VRL_N, A: VRL_A, F2: VRL_F2, pr: ["d", "t"] },
+    gk: { N: VRL_GN, A: VRL_GA, F2: VRL_F2G, pr: ["g", "k"] },
+    bdg: { N: VRL_BN.concat(VRL_N.filter(v => v.lv === 1 && ["Hund", "Kind", "Bild", "Brot", "Zelt", "Boot", "Heft"].includes(v.w)), VRL_GN.filter(v => v.lv === 1)), A: VRL_BA.concat(VRL_A.filter(v => ["rund", "wild", "kalt", "rot"].includes(v.w)), VRL_GA.filter(v => ["klug", "mutig", "stark"].includes(v.w))), F2: VRL_F2B, mix: true }
+  };
+  const VRL_BYW = {}; VRL_N.concat(VRL_A, VRL_GN, VRL_GA, VRL_BN, VRL_BA).forEach(v => { VRL_BYW[v.w] = v; });
   const VRL_EIN = { der: "ein", das: "ein", die: "eine" };
-  const vrlOther = (e) => e === "d" ? "t" : "d";
+  const vrlOther = (e) => { const p = VRL_PR[e]; return p[0] === e ? p[1] : p[0]; };
   const vrlWrongW = (v) => v.w.slice(0, -1) + vrlOther(v.e);
   const vrlGapH = (v) => `${escH(v.w.slice(0, -1))}<span class="vrl-g">?</span>`;
   // langes Wort mit Silbenbögen; der wichtige Laut (Anfang der letzten Silbe) ist eine Lücke – oder markiert
@@ -13390,19 +13653,19 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const open = () => { c.querySelector(".vrl-arrow").hidden = false; c.querySelector(".vrl-lg").hidden = false; c.classList.add("open"); };
     return { c, open };
   }
-  // d und t immer in derselben Reihenfolge (links d, rechts t)
+  // die beiden Buchstaben immer in derselben Reihenfolge (links d/g/b, rechts t/k/p)
   function vrlDT(stage, v, o) {
     const row = el("div", "vrl-dt"); let tries = 0;
-    ["d", "t"].forEach(z => { const b = el("button", "opt vrl-l", z); b.addEventListener("click", () => { if (L.locked) return;
+    VRL_PR[v.e].forEach(z => { const b = el("button", "opt vrl-l", z); b.addEventListener("click", () => { if (L.locked) return;
       if (z === v.e) { L.locked = true; b.classList.add("right"); o.right(b); } else { tries++; o.wrong(b, tries); } }); row.appendChild(b); });
     stage.appendChild(row);
     return row;
   }
-  function vrlItems(d) {
-    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, used = new Set();
-    // abwechselnd d und t, möglichst ohne Wiederholung
+  function vrlItems(d, set) {
+    const lv = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, used = new Set(), S = VRL_SETS[set || "dt"], VRL_N = S.N, VRL_A = S.A;
+    // abwechselnd weich (d, g, b) und hart (t, k, p), möglichst ohne Wiederholung
     const pick = (pool, n) => {
-      const D = shuffle(pool.filter(v => v.e === "d")), T = shuffle(pool.filter(v => v.e === "t")), out = [], s0 = rint(0, 1);
+      const D = shuffle(pool.filter(v => VRL_PR[v.e][0] === v.e)), T = shuffle(pool.filter(v => VRL_PR[v.e][0] !== v.e)), out = [], s0 = rint(0, 1);
       for (let i = 0; i < n; i++) { let arr = (i + s0) % 2 ? T : D; if (!arr.length) arr = arr === T ? D : T;
         const v = arr.find(u => !used.has(u.w)) || arr[rint(0, arr.length - 1)]; used.add(v.w); out.push(v); }
       return shuffle(out);
@@ -13410,16 +13673,22 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const one = (kind, pool) => { const v = pick(pool, 1)[0]; return { kind, v, lab: kind + ":" + v.w }; };
     const many = (kind, pool, n, extra) => { const vs = pick(pool, n); return Object.assign({ kind, vs, lab: kind + ":" + vs.map(v => v.w).join(",") }, extra || {}); };
     const N1 = VRL_N.filter(v => v.lv === 1), N2 = VRL_N.filter(v => v.lv === 2), NA = VRL_N;
-    if (lv === 1) return [one("vrlschritt", N1), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlpaar", N1, 3, { pics: true }), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlsort", N1, 5, { help: true })];
-    if (lv === 2) return [one("vrlschritt", VRL_A), one("vrlwahl", NA), one("vrlwahl", N2), many("vrlpaar", NA, 4), one("vrlsatz", NA), one("vrlwahl", VRL_A), one("vrlsatz", VRL_A), many("vrlsort", N1.concat(N2.slice(0, 4), VRL_A), 6), one("vrlwahl", N2)];
-    return [one("vrlsatzw", NA), one("vrlsatzw", VRL_A), vrlFehler1(pick(NA.concat(VRL_A), 1)[0]), one("vrltipp", NA), many("vrlsort", N2.concat(VRL_A), 8), vrlFehler2(used), one("vrltipp", NA), one("vrlsatzw", N2), one("vrltipp", VRL_A)];
+    if (S.mix) {
+      const B = VRL_BN, B1 = B.filter(v => v.lv === 1);
+      if (lv === 1) return [one("vrlschritt", B1), one("vrlschritt", N1), one("vrlschritt", B1), many("vrlpaar", N1, 3, { pics: true }), one("vrlschritt", B), one("vrlschritt", N1), many("vrlpaar", B1.concat(N1), 3, { pics: true })];
+      if (lv === 2) return [one("vrlschritt", VRL_BA), one("vrlwahl", B), one("vrlwahl", NA), many("vrlpaar", NA, 4), one("vrlsatz", B), one("vrlwahl", VRL_A), one("vrlsatz", VRL_A), one("vrlsatz", NA), one("vrlwahl", NA)];
+      return [one("vrlsatzw", NA), one("vrlsatzw", VRL_A), vrlFehler1(pick(NA.concat(VRL_A), 1)[0]), one("vrltipp", B), vrlFehler2(used, S.F2), one("vrltipp", NA), one("vrlsatzw", B), one("vrltipp", VRL_A), one("vrlwahl", NA)];
+    }
+    if (lv === 1) return [one("vrlschritt", N1), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlpaar", N1, 3, { pics: true }), one("vrlschritt", N1), one("vrlschritt", N1), many("vrlsort", N1, 5, { help: true, pr: S.pr })];
+    if (lv === 2) return [one("vrlschritt", VRL_A), one("vrlwahl", NA), one("vrlwahl", N2), many("vrlpaar", NA, 4), one("vrlsatz", NA), one("vrlwahl", VRL_A), one("vrlsatz", VRL_A), many("vrlsort", N1.concat(N2.slice(0, 4), VRL_A), 6, { pr: S.pr }), one("vrlwahl", N2)];
+    return [one("vrlsatzw", NA), one("vrlsatzw", VRL_A), vrlFehler1(pick(NA.concat(VRL_A), 1)[0]), one("vrltipp", NA), many("vrlsort", N2.concat(VRL_A), 8, { pr: S.pr }), vrlFehler2(used, S.F2), one("vrltipp", NA), one("vrlsatzw", N2), one("vrltipp", VRL_A)];
   }
   function vrlFehler1(v) {
     const s = VRL_SATZ[v.w], toks = s.split(" "), i = toks.findIndex(t => t.includes("#"));
     return { kind: "vrlfehler", shown: s.replace("#", vrlWrongW(v)), targets: [i], fixes: [toks[i].replace("#", v.w)], fixed: s.replace("#", v.w), why: vrlPair(v), lab: "vrlfehler:" + v.w };
   }
-  function vrlFehler2(used) {
-    const s = chPickOne(VRL_F2), toks = s.split(" "), targets = [], fixes = [], words = [];
+  function vrlFehler2(used, list) {
+    const s = chPickOne(list || VRL_F2), toks = s.split(" "), targets = [], fixes = [], words = [];
     const shown = toks.map((t, i) => { const m = t.match(/\{([^|]+)\|([^}]+)\}/); if (!m) return t; targets.push(i); fixes.push(t.replace(m[0], m[2])); words.push(m[2]); return t.replace(m[0], m[1]); });
     words.forEach(w => used.add(w));
     return { kind: "vrlfehler", shown: shown.join(" "), targets, fixes, fixed: s.replace(/\{[^|]+\|([^}]+)\}/g, "$1"), why: words.map(w => VRL_BYW[w] ? vrlPair(VRL_BYW[w]) : w).join(" · "), lab: "vrlfehler2:" + s };
@@ -13449,7 +13718,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       let row = null;
       go.addEventListener("click", () => {
         if (row || L.locked) return; open(); go.remove(); speak(vrlSayLong(v));
-        step.innerHTML = "2️⃣ Sprich das lange Wort deutlich mit. Was hörst du: <b>d</b>&nbsp;oder&nbsp;<b>t</b>?";
+        step.innerHTML = `2️⃣ Sprich das lange Wort deutlich mit. Was hörst du: <b>${VRL_PR[v.e][0]}</b>&nbsp;oder&nbsp;<b>${VRL_PR[v.e][1]}</b>?`;
         row = vrlDT(stage, v, {
           right: (b) => { vrlFill(c, v); step.innerHTML = `3️⃣ Also schreibst du <b>${escH(v.w)}</b> mit <b>${v.e}</b>!`; step.classList.add("good"); award(b, 1); hint(okMsg(v), true); speak(okSay(v)); done(2300); },
           wrong: (b, t) => { speak(vrlSayLong(v)); if (t >= 2) { vrlPeek(c, v); miss(b, `Schau ins lange Wort: Da steht ein ${v.e}. Das ${v.e} bleibt auch im kurzen Wort!`); } else miss(b, "Hör noch einmal ganz genau hin! Sprich das lange Wort langsam mit."); } });
@@ -13460,7 +13729,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "vrlwahl") {
-      task(v.adj ? "d oder t? Stell ein Nomen dahinter!" : "d oder t? Verlängere das Wort!");
+      task(v.adj ? `${vrlOr(v)}? Stell ein Nomen dahinter!` : `${vrlOr(v)}? Verlängere das Wort!`);
       const { c, open } = vrlCard(stage, v, { art: true });
       let opened = false; const help = el("button", "big-btn ghost vrl-help", "↔️ Verlängern-Hilfe");
       const show = () => { if (opened) return; opened = true; open(); help.remove(); speak(vrlSayLong(v)); };
@@ -13496,10 +13765,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "vrlsort") {
-      task("Sortiere: d oder t?");
+      const PR = x.pr || ["d", "t"]; task(`Sortiere: ${PR.join(" oder ")}?`);
       const cur = el("div", "vrl-card vrl-sortcard"); stage.appendChild(cur);
       const bk = el("div", "vrl-baskets"), B = {}; stage.appendChild(bk);
-      ["d", "t"].forEach(z => { const b = el("button", "vrl-bk", `<span class="vrl-bkl">${z}</span><span class="vrl-bkw"></span>`); bk.appendChild(b); B[z] = b; });
+      PR.forEach(z => { const b = el("button", "vrl-bk", `<span class="vrl-bkl">${z}</span><span class="vrl-bkw"></span>`); bk.appendChild(b); B[z] = b; });
       let k = 0, tries = 0;
       const lgOf = () => cur.querySelector(".vrl-lgs");
       const showCur = () => {
@@ -13522,7 +13791,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     }
     if (x.kind === "vrlsatz" || x.kind === "vrlsatzw") {
       const s = VRL_SATZ[v.w], [pre, post] = s.split("#"), full = s.replace("#", v.w);
-      task(x.kind === "vrlsatz" ? "d oder t? Verlängere!" : "Welches Wort ist richtig geschrieben?");
+      task(x.kind === "vrlsatz" ? `${vrlOr(v)}? Verlängere!` : "Welches Wort ist richtig geschrieben?");
       const c = el("div", "card rs-sent vrl-sent"); stage.appendChild(c);
       c.innerHTML = escH(pre) + (x.kind === "vrlsatz" ? `<span class="vrl-sw">${vrlGapH(v)}</span>` : `<span class="gap vrl-gapw">&nbsp;</span>`) + escH(post);
       const lg = el("div", "vrl-lgs solo vrl-word vrl-long", `<small>Verlängert:</small> ${vrlLongPhrase(v)}`); lg.hidden = true; stage.appendChild(lg);
@@ -13541,7 +13810,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       task("Fehler-Detektiv: Welches Wort ist falsch?");
       chipTask(stage, { sentence: x.shown, targets: x.targets, factor: 2, countText: x.targets.length > 1 ? `🔎 ${x.targets.length} Fehler verstecken sich` : "🔎 Ein Fehler versteckt sich",
         okText: "Verlängert: " + x.why, extraText: (w) => `„${w}“ ist richtig geschrieben.`,
-        missText: (m) => `Es ${m.length === 1 ? "fehlt noch ein Fehler" : "fehlen noch " + m.length + " Fehler"}. Verlängere alle Wörter mit d oder t am Ende!`, sayExtra: "",
+        missText: (m) => `Es ${m.length === 1 ? "fehlt noch ein Fehler" : "fehlen noch " + m.length + " Fehler"}. Verlängere die Wörter, bei denen du am Ende unsicher bist!`, sayExtra: "",
         onSolved: (chips) => { x.targets.forEach((i, k) => { const ch = chips.children[i]; ch.textContent = x.fixes[k]; ch.classList.add("fixed"); }); }, speakSolved: x.fixed });
       L.vrlSolve = () => { const chips = stage.querySelector(".chips"); x.targets.forEach(i => chips.children[i].click()); [...stage.querySelectorAll(".big-btn")].pop().click(); };
       return;
@@ -13555,7 +13824,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       vrlInput(stage, v.w, vrlPair(v), (val, t) => {
         if (t >= 2) { lg.hidden = false; vrlPeek(lg, v); return `So schreibt man es: ${v.w}. Schreibe es ab!`; }
         if (val.toLowerCase() === v.w.toLowerCase()) return v.adj ? "Fast! Adjektive schreibt man klein." : "Fast! Nomen schreibt man groß.";
-        if (val.slice(0, -1).toLowerCase() === v.w.slice(0, -1).toLowerCase()) { lg.hidden = false; speak(vrlSayLong(v)); return "Am Ende: d oder t? Verlängere das Wort und hör genau hin!"; }
+        if (val.slice(0, -1).toLowerCase() === v.w.slice(0, -1).toLowerCase()) { lg.hidden = false; speak(vrlSayLong(v)); return `Am Ende: ${vrlOr(v)}? Verlängere das Wort und hör genau hin!`; }
         speak(full); return "Hör noch einmal genau hin und sprich das Wort langsam mit.";
       });
       stage.appendChild(lg);
@@ -13570,14 +13839,20 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <p>Bei <b>Adjektiven</b> hilft ein Nomen dahinter:</p><p class="vrl-xp">⚽ run<b>d</b> ➜ der <span class="sy a">run</span><span class="sy b"><b>d</b>e</span> Ball</p>`,
     say: "Am Wortende klingt d wie t. Darum verlängerst du das Wort. Dann hörst du den Laut deutlich. Ein Hund, zwei Hunde. Bei Adjektiven hilft ein Nomen dahinter: der runde Ball." };
   const VRL_SHORT = ["Am Wortende hörst du t – aber steht da d oder t? Verlängere das Wort, dann hörst du es!", "Verlängere selbst: zwei Hunde, der runde Ball. Dann weißt du: d oder t?", "Verlängere im Kopf: in Sätzen, beim Fehler-Finden und beim Schreiben."];
-  const STRATEGIEN = [{
-    id: "verlaengern", name: "Verlängern", icon: "↔️", color: "#0f9d8a",
-    task: () => "Verlängere das Wort!",
-    short: (d) => VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2], intro: (d) => VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2],
-    say: (d) => (VRL_SHORT[DK.indexOf(d)] || VRL_SHORT[2]).replace(/–/g, ","),
-    ex: () => `🐕 Hun<b>?</b> ➜ zwei Hun<b>d</b>e ➜ Hun<b>d</b>`,
-    build(d) { return vrlItems(d === "experte" ? "schwer" : d); }, render: vrlRender, explain: () => VRL_XP
-  }];
+  const VRL_SHORT_GK = ["Am Wortende hörst du k – aber steht da g oder k? Verlängere: ein Berg – zwei Berge!", "Verlängere selbst: zwei Züge, die kluge Eule. Dann weißt du: g oder k?", "Verlängere im Kopf: Sätze, Fehler finden und selbst schreiben."];
+  const VRL_SHORT_BDG = ["Am Ende hörst du p, t oder k – geschrieben wird oft b, d oder g. Verlängere: ein Korb – zwei Körbe!", "b, d oder g? Verlängere, dann hörst du es.", "Alles gemischt: Verlängere im Kopf und schreibe richtig."];
+  const vrlXP = (ex, extra) => ({ html: `<p>Am Wortende klingen <b>b</b> wie <b>p</b>, <b>d</b> wie <b>t</b> und <b>g</b> wie <b>k</b>. Darum: <b>Verlängere</b> das Wort! Dann hörst du den Laut deutlich.</p>`
+      + ex.map(([p, a, b1, b2, rest]) => `<p class="vrl-xp">${p} ${a}<b>${b2}</b> ➜ ${rest} <span class="sy a">${b1}</span><span class="sy b"><b>${b2}</b>${extra[b1] || "e"}</span></p>`).join("")
+      + `<p>Bei <b>Adjektiven</b> hilft ein Nomen dahinter: klu<b>g</b> ➜ die <span class="sy a">klu</span><span class="sy b"><b>g</b>e</span> Eule</p>`,
+    say: "Am Wortende klingt b wie p, d wie t und g wie k. Darum verlängerst du das Wort. Dann hörst du den Laut deutlich. Ein Korb, zwei Körbe. Ein Hund, zwei Hunde. Ein Berg, zwei Berge." });
+  const vrlLevel = (id, set, name, icon, color, SH, ex, xp) => ({ id, name, icon, color, task: () => "Verlängere das Wort!",
+    short: (d) => SH[DK.indexOf(d)] || SH[2], intro: (d) => SH[DK.indexOf(d)] || SH[2], say: (d) => (SH[DK.indexOf(d)] || SH[2]).replace(/–/g, ","),
+    ex: () => ex, build(d) { return vrlItems(d === "experte" ? "schwer" : d, set); }, render: vrlRender, explain: () => xp });
+  const STRATEGIEN = [
+    vrlLevel("verlaengern", "dt", "Verlängern: d oder t?", "↔️", "#0f9d8a", VRL_SHORT, `🐕 Hun<b>?</b> ➜ zwei Hun<b>d</b>e ➜ Hun<b>d</b>`, VRL_XP),
+    vrlLevel("gk", "gk", "Verlängern: g oder k?", "⛰️", "#3a86ff", VRL_SHORT_GK, `⛰️ Ber<b>?</b> ➜ zwei Ber<b>g</b>e ➜ Ber<b>g</b>`, vrlXP([["⛰️", "Ber", "Ber", "g", "zwei"], ["🎁", "Geschen", "Geschen", "k", "zwei"]], {})),
+    vrlLevel("bdg", "bdg", "Verlängern: b, d oder g?", "🧺", "#9b5de5", VRL_SHORT_BDG, `🧺 Kor<b>?</b> ➜ zwei Kör<b>b</b>e ➜ Kor<b>b</b>`, vrlXP([["🧺", "Kor", "Kör", "b", "zwei"], ["🐕", "Hun", "Hun", "d", "zwei"], ["⛰️", "Ber", "Ber", "g", "zwei"]], {}))
+  ];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -13601,8 +13876,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "rechtschreibung", name: "Rechtschreib", title: "Rechtschreib-Inseln", sub: "Richtig schreiben", icon: "✍️", ready: true, levels: RSLEVELS, award: "Rechtschreib-Profi",
       bonusPlan: [["doppel", "schwer", 1], ["ck", "schwer", 1], ["tz", "mittel", 1], ["ie", "schwer", 1], ["verlaengern", "schwer", 1], ["ableiten", "schwer", 1],
                   ["spst", "schwer", 1], ["vogel", "mittel", 1], ["er", "schwer", 1], ["zeichen", "schwer", 1]] },
-    { id: "strategien", name: "Rechtschreibstrategien", title: "Rechtschreibstrategien", sub: "Verlängern: d oder t?", icon: "🧰", ready: true, levels: STRATEGIEN, award: "Strategie-Profi", hunter: "Strategie", noExpert: true,
-      bonusPlan: [["verlaengern", "schwer", 8]] },
+    { id: "strategien", name: "Rechtschreibstrategien", title: "Rechtschreibstrategien", sub: "Verlängern: d/t, g/k, b/p", icon: "🧰", ready: true, levels: STRATEGIEN, award: "Strategie-Profi", hunter: "Strategie", noExpert: true,
+      bonusPlan: [["verlaengern", "schwer", 3], ["gk", "schwer", 3], ["bdg", "schwer", 3]] },
     // ---- Pollys Spielplatz (Mathe) ----
     { id: "zahlen", world: "polly", name: "Zahlen", title: "Zahlen-Inseln", sub: "Zahlenraum bis 100", icon: "🔢", ready: true, levels: ZAHLLEVELS, award: "Zahlen-Profi", hunter: "Zahlen",
       bonusPlan: [["hunderterfeld", "schwer", 2], ["zahlenstrahl", "schwer", 2], ["nachbarn", "schwer", 2], ["nachbarzehner", "schwer", 2], ["ordnen", "mittel", 2]] },
@@ -13620,8 +13895,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Einführung des Malnehmens nach der Stunde „Polly und das Zauberwort MAL“ und Verdoppeln/Halbieren
     { id: "verdoppeln", world: "polly", name: "Verdoppeln und Halbieren", title: "Spiegel-Inseln", sub: "Verdoppeln · Halbieren", icon: "🪞", ready: true, levels: VERDOPPELN, award: "Verdoppel-Profi", hunter: "Spiegel", noExpert: true,
       bonusPlan: [["spiegel", "mittel", 2], ["halbieren", "mittel", 2], ["fast", "mittel", 1], ["gerade", "schwer", 1], ["raetsel", "mittel", 1], ["kette", "mittel", 1]] },
-    { id: "zaubermal", world: "polly", name: "Zauberwort MAL", title: "Schatz-Inseln", sub: "Einführung Malnehmen", icon: "✨", ready: true, levels: ZAUBERMAL, award: "Mal-Zauberer", hunter: "Mal", noExpert: true,
-      bonusPlan: [["gleich", "mittel", 2], ["satz", "mittel", 1], ["plus", "mittel", 1], ["mal", "mittel", 2], ["bild", "schwer", 1], ["alltag", "mittel", 2]] },
+    { id: "zaubermal", world: "polly", name: "Zauberwort MAL", title: "Schatz-Inseln", sub: "Malnehmen · Zweierreihe · Kernaufgaben · Zehnerreihe", icon: "✨", ready: true, levels: ZAUBERMAL, award: "Mal-Zauberer", hunter: "Mal", noExpert: true,
+      bonusPlan: [["gleich", "mittel", 2], ["satz", "mittel", 1], ["plus", "mittel", 1], ["mal", "mittel", 2], ["bild", "schwer", 1], ["alltag", "mittel", 2], ["zweier", "schwer", 2], ["kern", "mittel", 2], ["zehner", "schwer", 2]] },
     // Das Klassenspiel Eckenrechnen gegen drei Computerkinder (Stufe = wie schnell und sicher die Computerkinder rechnen)
     { id: "ecken", world: "polly", name: "Eckenrechnen", title: "Ecken-Inseln", sub: "Rechenspiel gegen drei Kinder", icon: "🏃", ready: true, levels: ECKEN, award: "Ecken-Champion", hunter: "Ecken", noExpert: true,
       bonusShort: "Großes Eckenrechnen gegen die schnellsten Computerkinder – dann öffnet sich die Schatztruhe!", bonusPlan: [["polly", "schwer", 1]] },
@@ -13679,8 +13954,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // ---- Löwenklasse (1. Klasse) mit Lino, dem Löwen ----
     { id: "vorlaeufer", world: "loewe", name: "Hören und Sehen", title: "Hör-Inseln", sub: "Laute, Reime und Silben", icon: "👂", ready: true, levels: VORL, award: "Hör-Profi", hunter: "Hör", noExpert: true,
       bonusPlan: [["hoerbild", "schwer", 2], ["reime", "mittel", 2], ["silbentrommel", "mittel", 2], ["anlautohr", "mittel", 2]] },
-    { id: "buchstaben", world: "loewe", name: "Buchstaben-Inseln", title: "ABC-Inseln", sub: "A L E O M S T U R N D", icon: "🔤", ready: true, levels: BUCH, award: "Buchstaben-Profi", hunter: "Buchstaben", noExpert: true,
-      bonusPlan: [["b_a", "mittel", 1], ["b_o", "mittel", 1], ["b_m", "schwer", 1], ["b_s", "schwer", 1], ["b_t", "schwer", 1], ["b_r", "schwer", 1], ["b_n", "schwer", 1], ["b_d", "schwer", 1]] },
+    { id: "buchstaben", world: "loewe", name: "Buchstaben-Inseln", title: "ABC-Inseln", sub: "A L E O M S T U R N D Sch P F", icon: "🔤", ready: true, levels: BUCH, award: "Buchstaben-Profi", hunter: "Buchstaben", noExpert: true,
+      bonusPlan: [["b_a", "mittel", 1], ["b_o", "mittel", 1], ["b_m", "schwer", 1], ["b_s", "schwer", 1], ["b_t", "schwer", 1], ["b_r", "schwer", 1], ["b_n", "schwer", 1], ["b_d", "schwer", 1], ["b_sch", "schwer", 1], ["b_p", "schwer", 1], ["b_f", "schwer", 1]] },
     { id: "loewelesen", world: "loewe", name: "Lese-Inseln", title: "Lese-Inseln", sub: "Erstlesen und Anlauttabelle", icon: "📖", ready: true, levels: LOEWELESEN, award: "Lese-Löwe", hunter: "Lese", noExpert: true,
       bonusPlan: [["silben", "mittel", 2], ["woerter", "mittel", 2], ["bogen", "mittel", 2], ["anlaut", "leicht", 1], ["anlaut", "mittel", 1], ["saetze", "leicht", 2]] },
     // ---- Lernwerkstatt (neben der Löwenklasse): Schreibschrift und Einmaleins ----
@@ -15469,7 +15744,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       { x: pos.wr[0], y: pos.wr[1], r: pos.r * 0.9, icon: "🕵️", grass: "#cde7ff", label: "Wortarten-Rätsel", big: true, sub: starTotal(wr) ? chapSub(wr) : "✨ Neu!", subGold: !starTotal(wr), next: !starTotal(wr),
         deco: [[-0.52, -0.3, "❓", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Wortarten-Rätsel: Nomen, Verb und Adjektiv raten", ch: wr, tap: enter(wr) },
       { x: pos.stg[0], y: pos.stg[1], r: pos.r * 0.9, icon: "🧰", grass: "#c7f0e4", label: "Rechtschreibstrategien", lines: ["Rechtschreib-", "strategien"], big: true, sub: starTotal(stg) ? chapSub(stg) : "✨ Neu!", subGold: !starTotal(stg), next: !starTotal(stg),
-        deco: [[-0.52, -0.3, "🔍", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Rechtschreibstrategien: Verlängern – d oder t?", ch: stg, tap: enter(stg) }
+        deco: [[-0.52, -0.3, "🔍", 0.38], [0.54, -0.28, "🌴", 0.44]], aria: "Rechtschreibstrategien: Verlängern – b, d und g", ch: stg, tap: enter(stg) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 8, dn(wr)], [2, 3, dnL], [3, 6, dn(rs)], [6, 9, dn(stg)], [9, 5, dn(lese)]]
@@ -16171,6 +16446,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     "rechtschreibung:ie": "Ich höre, ob ich i oder ie schreibe.",
     "rechtschreibung:verlaengern": "Ich verlängere Wörter, um am Ende richtig zu schreiben.",
     "strategien:verlaengern": "Ich verlängere Wörter und weiß dann, ob am Ende d oder t steht.",
+    "strategien:gk": "Ich verlängere Wörter und weiß dann, ob am Ende g oder k steht.",
+    "strategien:bdg": "Ich verlängere Wörter mit b, d oder g am Ende und schreibe sie richtig.",
     "rechtschreibung:ableiten": "Ich finde verwandte Wörter und schreibe ä und äu richtig.",
     "rechtschreibung:spst": "Ich schreibe Sp und St, obwohl ich schp und scht höre.",
     "rechtschreibung:vogel": "Ich kenne die Wörter mit V wie Vogel.",
