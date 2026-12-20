@@ -670,6 +670,14 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 .schstage.out { transform: scale(.72); }
 .school.scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
 .school.cut { position: relative; z-index: 1; }
+/* Weihnachten */
+.school .xbulb { animation: xTw 1.8s ease-in-out infinite; }
+@keyframes xTw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.school .xstar { animation: xGlow 2.4s ease-in-out infinite; }
+@keyframes xGlow { 0%, 100% { fill: #ffd166; } 50% { fill: #fff3b0; } }
+.school .xsleigh { animation: xSleigh 40s linear infinite; }
+@keyframes xSleigh { from { transform: translate(1900px, 0); } 50% { transform: translate(600px, -30px); } to { transform: translate(-800px, 0); } }
+@media (prefers-reduced-motion: reduce) { .school .xbulb, .school .xstar, .school .xsleigh { animation: none; } .school .xsleigh { display: none; } }
 .school .flake { animation: flakeFall linear infinite; }
 @keyframes flakeFall { from { transform: translate(0, 0); } to { transform: translate(40px, 980px); } }
 .school .leaf { animation: leafFall linear infinite; transform-box: fill-box; }
@@ -801,6 +809,45 @@ body.wasch .aqua-card { background: linear-gradient(180deg, #9a74c6, #b47c4a); }
 .tank .ground.ds-floor { height: 22%; background: repeating-linear-gradient(90deg, #c38f5c 0 96px, #a8743f 96px 99px), #c38f5c; border-top: 7px solid #5e3a22; }
 .tank .ds-dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 240, 200, .8); animation: dsdust 7s ease-in-out infinite; pointer-events: none; }
 @keyframes dsdust { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(16px, -24px); opacity: .9; } }
+/* Weihnachtsinseln */
+.xn-card { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; background: var(--sand); border-radius: 24px; padding: 14px 22px; box-shadow: 0 6px 0 var(--sand-edge), 0 10px 20px var(--shadow); }
+.xn-pic { font-size: clamp(42px, 8vw, 64px); } .xn-w { font-size: clamp(30px, 5.6vw, 46px); font-weight: 800; color: var(--ink); } .xn-w small { font-size: .55em; color: #5a6675; } .xn-arrow { font-size: 36px; color: #2a9d8f; font-weight: 900; }
+.xn-hint { background: #fff; border-radius: 14px; padding: 6px 14px; font-weight: 700; font-size: clamp(15px, 2.6vw, 19px); color: var(--ink); max-width: 760px; text-align: center; }
+.xn-story { max-width: 760px; font-size: clamp(18px, 3vw, 23px); line-height: 1.55; text-align: left; } .xn-st { font-weight: 900; margin-bottom: 4px; color: #7b4fc9; }
+.xn-q { font-size: clamp(19px, 3.2vw, 25px); font-weight: 800; }
+.xp-blech { display: flex; flex-wrap: wrap; gap: 2px 6px; max-width: 320px; justify-content: center; align-items: center; background: #c9cfd6; border-radius: 14px; padding: 10px; box-shadow: 0 5px 0 #9aa3ad; font-size: 28px; }
+.xp-blech .gone { opacity: .25; text-decoration: line-through; } .xp-blech .new { filter: drop-shadow(0 0 4px #ffd166); } .xp-blech b { font-size: 26px; color: #17324a; margin: 0 4px; }
+.xp-gifts { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; justify-content: center; } .xp-g { display: flex; flex-direction: column; align-items: center; background: #fff7e6; border-radius: 14px; padding: 4px 8px; box-shadow: 0 4px 0 #e6d3b0; }
+.xp-g i { font-style: normal; font-size: 34px; } .xp-g b { font-size: 16px; font-weight: 900; color: #9a3412; }
+.xp-cal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; background: #8b2635; padding: 10px; border-radius: 16px; box-shadow: 0 6px 0 #5e1822; }
+.xp-door { min-width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #fff3d6; border-radius: 6px; font-weight: 900; color: #8b2635; font-size: 17px; box-shadow: inset 0 -3px 0 #e8c98a; }
+.xp-door.gap { background: #ffd166; color: #17324a; animation: pop-in .5s ease-out; } .xp-door.open { background: #d9f2e2; color: #2a9d8f; } .xp-cal.sm .xp-door { min-width: 28px; height: 28px; font-size: 14px; }
+.xp-gap { display: inline-block; min-width: 1.2em; color: #e76f51; border-bottom: 4px solid #f4a261; text-align: center; }
+.xp-stand { position: relative; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; background: #fff7e6; border: 4px solid #8a5a33; border-radius: 0 0 18px 18px; padding: 26px 14px 12px; }
+.xp-roof { position: absolute; left: -10px; right: -10px; top: -14px; height: 24px; border-radius: 10px; background: repeating-linear-gradient(90deg, #e63946 0 22px, #fff 22px 44px); }
+.xp-ware { display: flex; flex-direction: column; align-items: center; font-weight: 800; color: var(--ink); font-size: 15px; } .xp-ware i { font-style: normal; font-size: 40px; } .xp-ware b { background: #2a9d8f; color: #fff; border-radius: 10px; padding: 0 8px; margin-top: 2px; }
+.xp-money { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.xp-coin { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe8a3, #e0a400); border: 3px solid #b8860b; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #5c4400; }
+.xp-note { width: 64px; height: 36px; border-radius: 6px; background: #b8d8c8; border: 3px solid #5c8f74; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #234; }
+.xp-plus { font-size: 26px; color: var(--ink); }
+/* Weihnachts-Sachen im Aquarium und Dschungel */
+.item .xa-bulb { animation: xTw 1.8s ease-in-out infinite; } .item.fx-on .xa-bulb { animation-duration: .4s; }
+@keyframes xTw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.item .xa-star { animation: xGlow 2.4s ease-in-out infinite; }
+@keyframes xGlow { 0%, 100% { fill: #ffd166; } 50% { fill: #fff3b0; } }
+.item.fx-on.fx-lights svg { filter: drop-shadow(0 0 12px #ffe58a) drop-shadow(0 0 4px #fff) !important; }
+.item.fx-on .xa-lid { transform: translateY(-16px) rotate(-14deg); transform-origin: 20px 40px; transition: transform .35s cubic-bezier(.3, 1.6, .6, 1); }
+.item.fx-on.fx-gift svg, .item.fx-on.fx-hat svg { animation: fxBounce .5s ease-in-out 3; }
+.item.fx-on.fx-bell svg { animation: xBell .3s ease-in-out 8 alternate; transform-origin: 50% 8%; }
+@keyframes xBell { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.item.fx-on.fx-snow svg { animation: xShake .14s linear 8 alternate; } @keyframes xShake { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.item.fx-on .xa-flake { animation: xFlake 1.2s ease-in-out 2; } @keyframes xFlake { 50% { transform: translateY(18px); } }
+.item .xa-fl { opacity: 0; transition: opacity .3s; } .item .xa-fl.on { opacity: 1; animation: xFlame .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes xFlame { from { transform: scale(1, 1); } to { transform: scale(.85, 1.15); } }
+.tank .xsnowf { position: absolute; top: -30px; color: #fff; pointer-events: none; z-index: 30; text-shadow: 0 0 4px rgba(120,160,200,.6); animation: xSnowF linear forwards; }
+@keyframes xSnowF { from { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } to { transform: translate(30px, 115vh) rotate(200deg); opacity: 0; } }
+.nemo-fish { position: relative; } .xhat-on { position: absolute; top: -18px; left: 14px; pointer-events: none; transform: rotate(-12deg); } .xhat-on.p { top: -16px; left: 26px; transform: rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) { .item .xa-bulb, .item .xa-star, .item .xa-fl.on { animation: none; } }
 .tank .item.tapme { cursor: pointer; }
 .tank .item.tapme:active svg { transform: scale(.94); }
 .item .fx-flame { animation: fxFlick .5s ease-in-out infinite alternate; transform-origin: 50px 40px; }
@@ -1949,7 +1996,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.24 · Sch P F, Zweierreihe, Kernaufgaben, Zehnerreihe, Verlängern b/d/g</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.25 · Weihnachten: Deko, Weihnachtsinseln, Weihnachts-Sachen</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -13790,7 +13837,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "vrlsatz" || x.kind === "vrlsatzw") {
-      const s = VRL_SATZ[v.w], [pre, post] = s.split("#"), full = s.replace("#", v.w);
+      const s = x.st || VRL_SATZ[v.w], [pre, post] = s.split("#"), full = s.replace("#", v.w);
       task(x.kind === "vrlsatz" ? `${vrlOr(v)}? Verlängere!` : "Welches Wort ist richtig geschrieben?");
       const c = el("div", "card rs-sent vrl-sent"); stage.appendChild(c);
       c.innerHTML = escH(pre) + (x.kind === "vrlsatz" ? `<span class="vrl-sw">${vrlGapH(v)}</span>` : `<span class="gap vrl-gapw">&nbsp;</span>`) + escH(post);
@@ -13816,7 +13863,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       return;
     }
     if (x.kind === "vrltipp") {
-      const s = VRL_SATZ[v.w], full = v.adj ? s.replace("#", v.w) : `${v.a} ${v.w}`;
+      const s = x.st || VRL_SATZ[v.w], full = v.adj ? s.replace("#", v.w) : `${v.a} ${v.w}`;
       task("Hör zu und schreibe das Wort!");
       const c = el("div", "vrl-card"); c.innerHTML = `<div class="vrl-pic">${v.p}</div><div class="vrl-word vrl-tw">${v.adj ? escH(s.split("#")[0].trim()) + " …" : `<small>${v.a}</small> …`}</div>`; stage.appendChild(c);
       const ear = el("button", "big-btn ghost vrl-ear", "🔊 Nochmal hören"); ear.addEventListener("click", () => speak(full)); stage.appendChild(ear);
@@ -13853,6 +13900,232 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     vrlLevel("gk", "gk", "Verlängern: g oder k?", "⛰️", "#3a86ff", VRL_SHORT_GK, `⛰️ Ber<b>?</b> ➜ zwei Ber<b>g</b>e ➜ Ber<b>g</b>`, vrlXP([["⛰️", "Ber", "Ber", "g", "zwei"], ["🎁", "Geschen", "Geschen", "k", "zwei"]], {})),
     vrlLevel("bdg", "bdg", "Verlängern: b, d oder g?", "🧺", "#9b5de5", VRL_SHORT_BDG, `🧺 Kor<b>?</b> ➜ zwei Kör<b>b</b>e ➜ Kor<b>b</b>`, vrlXP([["🧺", "Kor", "Kör", "b", "zwei"], ["🐕", "Hun", "Hun", "d", "zwei"], ["⛰️", "Ber", "Ber", "g", "zwei"]], {}))
   ];
+  /* ======================= Weihnachtsinseln bei Nemo (Deutsch) und Polly (Mathe) =======================
+     Wiederholung im Weihnachtskleid. Nemo: Nomen mit Begleiter und Mehrzahl, Wortarten im Schnee, eine Weihnachtsgeschichte, Verlängern.
+     Polly: Plätzchen-Plus-und-Minus, Geschenke packen (Malnehmen), der Adventskalender (Zahlen bis 100), der Weihnachtsmarkt (Geld).
+     Die Inseln sind in der Weihnachtszeit auf der Karte (1. Dezember bis nach den Ferien). */
+  // ---------- Nemo ----------
+  // [Wort, Begleiter, Bild, Mehrzahl]
+  const XN_W = [["Stern", "der", "⭐", "Sterne"], ["Kerze", "die", "🕯️", "Kerzen"], ["Geschenk", "das", "🎁", "Geschenke"], ["Schlitten", "der", "🛷", "Schlitten"], ["Glocke", "die", "🔔", "Glocken"],
+    ["Rentier", "das", "🦌", "Rentiere"], ["Tannenbaum", "der", "🎄", "Tannenbäume"], ["Schneemann", "der", "⛄", "Schneemänner"], ["Plätzchen", "das", "🍪", "Plätzchen"], ["Engel", "der", "👼", "Engel"],
+    ["Socke", "die", "🧦", "Socken"], ["Schneeflocke", "die", "❄️", "Schneeflocken"], ["Weihnachtsmann", "der", "🎅", "Weihnachtsmänner"], ["Paket", "das", "📦", "Pakete"], ["Schal", "der", "🧣", "Schals"],
+    ["Handschuh", "der", "🧤", "Handschuhe"], ["Lied", "das", "🎶", "Lieder"], ["Tanne", "die", "🌲", "Tannen"], ["Schlittschuh", "der", "⛸️", "Schlittschuhe"], ["Nuss", "die", "🥜", "Nüsse"], ["Apfel", "der", "🍎", "Äpfel"]
+  ].map(([w, a, p, m]) => ({ w, a, p, m }));
+  const XN_VERB = ["singen", "backen", "leuchten", "schmücken", "glitzern", "packen", "frieren", "rodeln"], XN_ADJ = ["hell", "kalt", "warm", "bunt", "leise", "golden", "glücklich", "süß"];
+  // Sätze: *Nomen  +Verb  ^Adjektiv
+  const XN_SATZ = ["Der kleine^ Engel* singt+ ein schönes^ Lied*.", "Im Wald* steht+ ein großer^ Tannenbaum*.", "Die Kinder* backen+ leckere^ Plätzchen*.", "Am Abend* leuchten+ die hellen^ Kerzen*.",
+    "Nemo* packt+ ein rotes^ Geschenk* aus.", "Polly* schmückt+ den grünen^ Baum*.", "Das Rentier* zieht+ den schweren^ Schlitten*.", "Wir singen+ fröhliche^ Lieder*.",
+    "Oma* strickt+ einen warmen^ Schal*.", "Leise^ fällt+ der weiße^ Schnee* auf das Dach*.", "Der Schneemann* trägt+ eine bunte^ Mütze*.", "Die Glocke* klingt+ hell^ durch die Nacht*."];
+  const XN_ART = { "*": ["Nomen", "🟦", "Nomen schreibt man groß. Man kann der, die oder das davorsetzen."], "+": ["Verben", "🟥", "Verben sagen, was jemand tut."], "^": ["Adjektive", "🟩", "Adjektive sagen, wie etwas ist."] };
+  // Weihnachtsgeschichten: Sätze, Fragen [Frage, richtig, falsch, falsch]
+  const XN_GESCH = {
+    leicht: { t: "Nemo und der Stern", s: ["Es ist kurz vor Weihnachten.", "Nemo schwimmt durch das Riff.", "Da sieht er einen hellen Stern im Wasser.", "Es ist ein Seestern mit einer kleinen Mütze!", "Nemo lacht.", "Zusammen schmücken sie das Riff mit bunten Muscheln."],
+      q: [["Wer schwimmt durch das Riff?", "Nemo", "Polly", "Rosa"], ["Was sieht Nemo im Wasser?", "einen Seestern", "einen Schneemann", "ein Schiff"], ["Was trägt der Seestern?", "eine kleine Mütze", "eine Krone", "einen Schal"], ["Womit schmücken sie das Riff?", "mit bunten Muscheln", "mit Kerzen", "mit Papier"], ["Wann spielt die Geschichte?", "kurz vor Weihnachten", "im Sommer", "an Ostern"]] },
+    mittel: { t: "Pollys Plätzchen", s: ["Am Samstag backt Polly mit Oma Otti Plätzchen.", "Sie rühren Mehl, Zucker und Butter zu einem Teig.", "Dann stechen sie Sterne und Herzen aus.", "Im Ofen wird es heiß und es duftet wunderbar.", "Doch dann klingelt es an der Tür.", "Als Polly zurückkommt, sind die Plätzchen ein bisschen zu dunkel.", "Oma Otti lacht: „Die knusprigen schmecken am besten!“"],
+      q: [["Wann backt Polly?", "am Samstag", "am Montag", "an Heiligabend"], ["Was rühren sie zu einem Teig?", "Mehl, Zucker und Butter", "Milch, Eier und Salz", "Äpfel, Nüsse und Honig"], ["Welche Formen stechen sie aus?", "Sterne und Herzen", "Tannen und Monde", "Glocken und Engel"], ["Warum werden die Plätzchen zu dunkel?", "Es klingelt und Polly geht zur Tür.", "Der Ofen ist kaputt.", "Oma Otti malt sie an."], ["Was sagt Oma Otti über die dunklen Plätzchen?", "Sie schmecken am besten.", "Sie muss man wegwerfen.", "Sie sind zu hart."]] },
+    schwer: { t: "Das verschwundene Geschenk", s: ["Am letzten Schultag vor den Ferien wollen die Kinder ihrer Lehrerin ein Geschenk geben.", "Mia hat es in rotes Papier gewickelt und unter den Tannenbaum gelegt.", "Doch nach der großen Pause ist das Geschenk weg!", "Alle suchen im Klassenzimmer.", "Ben findet goldenen Glitzer auf dem Boden.", "Die Glitzerspur führt zum Schrank.", "Dort liegt Bello, der Schulhund, und kaut auf der goldenen Schleife.", "Das Geschenk liegt sicher zwischen seinen Pfoten.", "Alle lachen erleichtert."],
+      q: [["Für wen ist das Geschenk?", "für die Lehrerin", "für Mia", "für Bello"], ["Wohin hat Mia das Geschenk gelegt?", "unter den Tannenbaum", "in den Schrank", "auf das Pult"], ["Wann merken die Kinder, dass das Geschenk weg ist?", "nach der großen Pause", "am Morgen", "nach der Schule"], ["Welche Spur führt zum Schrank?", "eine Glitzerspur", "eine Pfotenspur", "eine Krümelspur"], ["Wer hat das Geschenk weggenommen?", "Bello, der Schulhund", "Ben", "die Lehrerin"], ["Warum lachen am Ende alle erleichtert?", "Das Geschenk ist wieder da und nicht kaputt.", "Bello singt ein Lied.", "Die Ferien sind vorbei."]] }
+  };
+  // Verlängern mit Weihnachtswörtern (Sätze statt der normalen)
+  const XN_VERL = { Lied: "Unterm Tannenbaum singen wir ein #.", Kind: "Jedes # freut sich auf Weihnachten.", Abend: "Am Heiligen # leuchten die Kerzen.", Fest: "Weihnachten ist ein schönes #.", Licht: "Die Kerze macht ein warmes #.",
+    Geschenk: "Unter dem Baum liegt ein großes #.", Berg: "Der Schlitten saust den # hinunter.", Tag: "Morgen ist der letzte # vor den Ferien.", Wald: "Papa holt den Tannenbaum aus dem #.", Mond: "Über dem Schnee leuchtet der #.",
+    Korb: "Im # liegen viele Plätzchen.", König: "Der # trägt eine goldene Krone.", Wind: "Der # weht den Schnee vom Dach.", kalt: "Draußen ist es bitter #.", gut: "Die Plätzchen schmecken #.", rot: "Die Mütze vom Weihnachtsmann ist #.",
+    bunt: "Der Weihnachtsbaum ist # geschmückt.", lieb: "Mein kleiner Bruder ist heute sehr #.", Hund: "Der # trägt eine Schleife am Hals.", Zug: "Der # bringt Oma zu uns." };
+  function xnItems(id, d) {
+    const L1 = d === "leicht", M = d === "mittel";
+    if (id === "xwoerter") {
+      const plan = L1 ? ["art", "art", "nomen", "art", "mz", "art"] : M ? ["art", "mz", "nomen", "mz", "art", "mz"] : ["mz", "art", "mz", "nomen", "mz", "art"];
+      return gen(plan.length, (k) => { const t = plan[k], v = chPickOne(L1 ? XN_W.slice(0, 14) : XN_W); if (t === "mz" && v.w === v.m && L1) return null; return { kind: "xn" + t, v, lab: t + v.w }; });
+    }
+    if (id === "xwortart") {
+      const kinds = L1 ? ["*", "*", "*", "*", "+", "*"] : M ? ["*", "+", "*", "+", "^", "+"] : ["^", "+", "*", "^", "+", "^"];
+      return gen(kinds.length, (k) => { const s = chPickOne(XN_SATZ), m = kinds[k]; if (!s.includes(m)) return null; return { kind: "xnart2", s, m, lab: s + m }; });
+    }
+    if (id === "xlesen") { const G = XN_GESCH[d === "experte" ? "schwer" : d]; return G.q.map((q, i) => ({ kind: "xnles", g: G, q, i, lab: "q" + i })); }
+    // Verlängern: Wörter aus den Verlängern-Inseln, Sätze zu Weihnachten
+    const pool = Object.keys(XN_VERL).map(w => VRL_BYW[w]).filter(Boolean);
+    const plan = L1 ? ["vrlschritt", "vrlschritt", "vrlwahl", "vrlschritt", "vrlwahl", "vrlwahl"] : M ? ["vrlwahl", "vrlsatz", "vrlsatz", "vrlwahl", "vrlsatz", "vrlsatz"] : ["vrlsatzw", "vrlsatz", "vrlsatzw", "vrltipp", "vrlsatzw", "vrltipp"];
+    return gen(plan.length, (k) => { const v = chPickOne(L1 ? pool.filter(u => !u.adj) : pool); return { kind: plan[k], v, st: XN_VERL[v.w], lab: plan[k] + v.w }; });
+  }
+  function xnRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
+    if (/^vrl/.test(x.kind)) return vrlRender(x, stage, d);
+    if (x.kind === "xnart") {
+      const v = x.v; task("der, die oder das?");
+      stage.appendChild(el("div", "xn-card", `<span class="xn-pic">${v.p}</span><span class="xn-w">___ ${escH(v.w)}</span>`));
+      choiceTask(stage, { opts: ["der", "die", "das"].map(a => ({ label: a, cls: "ra-" + a, correct: a === v.a, wrongText: `Sprich laut: „${a} ${v.w}“ – klingt das richtig?` })), factor: f,
+        okText: `${v.a} ${v.w}`, okSpeak: `${v.a} ${v.w}`, onRight: () => { stage.querySelector(".xn-w").innerHTML = `<b class="ra-${v.a}">${v.a}</b> ${escH(v.w)}`; } });
+      L.speakNow = () => speak(`Der, die oder das? ${v.w}`); return;
+    }
+    if (x.kind === "xnmz") {
+      const v = x.v; task("Wie heißt die Mehrzahl?");
+      const w0 = v.w, cand = /e$/.test(w0) ? [w0 + "s", w0 + "r", w0.slice(0, -1) + "i"] : /(en|el|er|chen)$/.test(w0) ? [w0 + "s", w0 + "e", w0.replace(/(en|el|er)$/, "") + "i"] : [w0 + "s", w0 + "en", w0 + "er", w0 + "e"];
+      const wrong = shuffle(cand.filter((c, i, A) => c !== v.m && A.indexOf(c) === i)).slice(0, 2);
+      stage.appendChild(el("div", "xn-card", `<span class="xn-pic">${v.p}</span><span class="xn-w"><small>ein${v.a === "die" ? "e" : ""}</small> ${escH(v.w)}</span><span class="xn-arrow">➜</span><span class="xn-pic">${v.p}${v.p}${v.p}</span><span class="xn-w"><small>viele</small> ___</span>`));
+      choiceTask(stage, { opts: [{ label: v.m, correct: true }].concat(wrong.map(w => ({ label: w, wrongText: "Sprich laut: „viele …“ – welches Wort klingt richtig?" }))), factor: f,
+        okText: `ein${v.a === "die" ? "e" : ""} ${v.w} – viele ${v.m}`, okSpeak: `ein${v.a === "die" ? "e" : ""} ${v.w}, viele ${v.m}` });
+      L.speakNow = () => speak(`ein${v.a === "die" ? "e" : ""} ${v.w}, viele …?`); return;
+    }
+    if (x.kind === "xnnomen") {
+      const v = x.v; task("Welches Wort ist ein Nomen?");
+      const vb = chPickOne(XN_VERB), ad = chPickOne(XN_ADJ);
+      choiceTask(stage, { opts: [{ label: v.w, correct: true }, { label: vb, wrongText: `„${vb}“ sagt, was man tut – das ist ein Verb.` }, { label: ad, wrongText: `„${ad}“ sagt, wie etwas ist – das ist ein Adjektiv.` }], factor: f,
+        okText: `${v.a} ${v.w} – Nomen schreibt man groß.`, okSpeak: `Richtig! ${v.a} ${v.w} ist ein Nomen.` });
+      L.speakNow = () => speak("Welches Wort ist ein Nomen? Probier, ob der, die oder das davor passt."); return;
+    }
+    if (x.kind === "xnart2") {
+      const A = XN_ART[x.m], toks = x.s.split(" "), targets = [], clean = toks.map((t, i) => { if (t.includes(x.m)) targets.push(i); return t.replace(/[*+^]/g, ""); });
+      task(`Tippe alle ${A[0]} an!`);
+      stage.appendChild(el("div", "xn-hint", `${A[1]} ${A[2]}`));
+      chipTask(stage, { sentence: clean.join(" "), targets, factor: f, countText: `❄️ ${targets.length} ${A[0]} verstecken sich`, okText: `${A[0]}: ${targets.map(i => clean[i].replace(/[.,!?]/g, "")).join(", ")}`,
+        extraText: (w) => `„${w}“ gehört nicht zu den ${A[0]}.`, missText: (m) => `Es ${m.length === 1 ? "fehlt noch eins" : "fehlen noch " + m.length}. ${A[2]}`, speakSolved: clean.join(" ") });
+      L.vrlSolve = () => { const chips = stage.querySelector(".chips"); targets.forEach(i => chips.children[i].click()); [...stage.querySelectorAll(".big-btn")].pop().click(); };
+      L.speakNow = () => speak(`Tippe alle ${A[0]} an. ${clean.join(" ")}`); return;
+    }
+    if (x.kind === "xnles") {
+      const G = x.g; task(G.t);
+      const card = el("div", "card xn-story", `<div class="xn-st">📜 ${escH(G.t)}</div>` + G.s.map(z => `<span>${escH(z)}</span>`).join(" "));
+      stage.appendChild(card);
+      const rd = el("button", "big-btn ghost xn-read", "🔊 Vorlesen"); rd.addEventListener("click", () => speak(G.t + ". " + G.s.join(" "))); stage.appendChild(rd);
+      stage.appendChild(el("div", "card mq xn-q", `❓ ${escH(x.q[0])}`));
+      choiceTask(stage, { opts: [{ label: x.q[1], correct: true }].concat(x.q.slice(2).map(w => ({ label: w, wrongText: "Lies noch einmal genau nach!" }))), factor: f, small: true, okText: x.q[1], okSpeak: x.q[1] });
+      if (x.i === 0 && d === "leicht") setTimeout(() => { if (!L.locked) speak(G.t + ". " + G.s.join(" ")); }, 500);
+      L.speakNow = () => speak(x.q[0]); return;
+    }
+  }
+  const xnXP = (x) => ({ html: x && x.kind === "xnart2" ? `<p class="zm-merk">${Object.values(XN_ART).map(a => `${a[1]} <b>${a[0]}</b>: ${a[2]}`).join("<br>")}</p>` : x && /^vrl/.test(x.kind) ? VRL_XP.html
+      : `<p class="zm-merk">Nomen haben einen Begleiter: <b class="ra-der">der</b>, <b class="ra-die">die</b> oder <b class="ra-das">das</b>. Sie schreibt man groß.<br>Die Mehrzahl: ein Stern – viele Sterne.</p>`, say: "Nomen haben einen Begleiter: der, die oder das. Nomen schreibt man groß." });
+  const xLevel = (id, name, icon, color, intro, ex, items, render, xp) => ({ id, name, icon, color, task: () => name, intro: (d) => intro[DK.indexOf(d)] || intro[2], ex: () => ex, say: (d) => intro[DK.indexOf(d)] || intro[2],
+    build(d) { return items(id, d === "experte" ? "schwer" : d); }, render, explain: xp });
+  const XN_LEVELS = [
+    xLevel("xwoerter", "Weihnachts-Wörter", "🎁", "#e63946", ["der, die oder das? Und wie heißt die Mehrzahl?", "Begleiter und Mehrzahl von Weihnachtswörtern.", "Mehrzahl und Begleiter – auch schwierige Wörter."], "🎁 <b>das</b> Geschenk – viele Geschenk<b>e</b>", xnItems, xnRender, xnXP),
+    xLevel("xwortart", "Wortarten im Schnee", "❄️", "#3a86ff", ["Finde die Nomen in Weihnachtssätzen!", "Finde Nomen und Verben.", "Nomen, Verben und Adjektive."], "Der <b>Engel</b> <i>singt</i> ein <u>schönes</u> Lied.", xnItems, xnRender, xnXP),
+    xLevel("xlesen", "Weihnachtsgeschichte", "📜", "#7b4fc9", ["Hör oder lies die Geschichte und beantworte die Fragen.", "Lies die Geschichte genau.", "Eine längere Geschichte – denk mit!"], "📜 Lies und finde die Antwort.", xnItems, xnRender, xnXP),
+    xLevel("xverl", "Verlängern im Schnee", "⛄", "#0f9d8a", ["Am Ende d oder t, g oder k, b oder p? Verlängere!", "Verlängere die Weihnachtswörter im Satz.", "Welches Wort ist richtig? Schreib selbst!"], "⛄ Lie<b>?</b> ➜ zwei Lie<b>d</b>er ➜ Lie<b>d</b>", xnItems, xnRender, xnXP)
+  ];
+  // ---------- Polly ----------
+  const XP_BACK = [(a, b) => [`Auf dem Blech liegen ${a} Plätzchen. Polly legt noch ${b} dazu. Wie viele sind es jetzt?`, "+"], (a, b) => [`In der Dose sind ${a} Plätzchen. Mampf nascht ${b}. Wie viele sind noch da?`, "−"],
+    (a, b) => [`Oma Otti backt ${a} Sterne und ${b} Herzen. Wie viele Plätzchen sind das?`, "+"], (a, b) => [`Am Baum hängen ${a} Kugeln. ${b} fallen herunter. Wie viele hängen noch?`, "−"]];
+  // Weihnachtsmarkt: [Name, Bild, Preis in €]
+  const XP_MARKT = [["Kakao", "☕", 2], ["Lebkuchenherz", "🍪", 3], ["Bratapfel", "🍎", 4], ["Kerze", "🕯️", 5], ["Weihnachtskugel", "🔴", 6], ["Stern", "⭐", 7], ["Mütze", "🧢", 8], ["Schneekugel", "🔮", 12], ["Holzpferd", "🐴", 15], ["Teddy", "🧸", 18]];
+  function xpItems(id, d) {
+    const L1 = d === "leicht", M = d === "mittel";
+    if (id === "xplaetz") return gen(6, (k) => {
+      const plus = k % 2 === 0;
+      let a, b;
+      if (L1) { a = rint(3, 12); b = rint(2, 8); if (!plus) { a = rint(8, 20); b = rint(2, a - 2); } else if (a + b > 20) return null; }
+      else if (M) { if (plus) { a = rint(2, 8) * 10 + rint(1, 8); b = rint(2, 9); } else { a = rint(3, 9) * 10 + rint(0, 8); b = rint(2, 9); } }
+      else { if (plus) { a = rint(15, 60); b = rint(12, 38); } else { a = rint(50, 99); b = rint(12, 45); } }
+      if (plus && a + b > 100) return null; if (!plus && b >= a) return null;
+      const st = XP_BACK.filter(g => g(1, 1)[1] === (plus ? "+" : "−")); const s = chPickOne(st)(a, b);
+      return { kind: "xpback", a, b, plus, s: s[0], lab: `${a}${plus ? "+" : "-"}${b}` };
+    });
+    if (id === "xgeschenk") {
+      const plan = L1 ? ["bild", "bild", "bild", "bild", "bild", "bild"] : M ? ["bild", "pzmal", "bild", "pztausch", "pzmal", "pzluecke"] : ["pzkabl", "pzluecke", "pzmal", "pzkabl", "pztausch", "pzluecke"];
+      return gen(plan.length, (k) => { const r = [2, 10][rint(0, 1)], a = L1 ? rint(1, 6) : rint(2, 10), t = plan[k];
+        if (t === "bild") return { kind: "xpgift", r, a, lab: `g${a}${r}` };
+        if (t === "pzkabl") { const [aa, c] = chPickOne(PZ_ABL.schwer); return { kind: t, r, a: aa, c, lab: `ka${aa}${r}` }; }
+        return { kind: t, r, a, lab: t + a + r }; });
+    }
+    if (id === "xkalender") {
+      const plan = L1 ? ["tuer", "tuer", "noch", "tuer", "noch", "tuer"] : M ? ["tuer", "noch", "nachb", "noch", "nachb", "tuer"] : ["nachb", "vgl", "noch", "vgl", "nachb", "vgl"];
+      return gen(plan.length, (k) => { const t = plan[k];
+        if (t === "tuer") { const g = shuffle(Array.from({ length: 22 }, (_, i) => i + 2)).slice(0, L1 ? 1 : 2).sort((p, q) => p - q); return { kind: "xptuer", g, lab: "t" + g.join(",") }; }
+        if (t === "noch") { const n = rint(L1 ? 10 : 2, 21); return { kind: "xpnoch", n, lab: "n" + n }; }
+        if (t === "nachb") { const n = rint(M ? 11 : 21, 98); return { kind: "xpnachb", n, lab: "b" + n }; }
+        const a = rint(10, 99), b = rint(0, 3) ? rint(10, 99) : a; return { kind: "xpvgl", a, b, lab: `v${a},${b}` }; });
+    }
+    // Weihnachtsmarkt
+    return gen(6, (k) => {
+      const cheap = XP_MARKT.slice(0, L1 ? 6 : M ? 8 : 10), two = shuffle(cheap).slice(0, L1 || k % 2 ? 2 : 3), sum = two.reduce((s, w) => s + w[2], 0);
+      const back = !L1 && k % 2 === 1, pay = back ? [10, 20, 50].find(p => p > sum) : 0;
+      if (L1 && sum > 20) return null; if (back && !pay) return null;
+      return { kind: "xpmarkt", two, sum, pay, coins: L1 && k < 2, lab: two.map(w => w[0]).join() + pay };
+    });
+  }
+  // Münzen und Scheine zum Anschauen
+  const xpMoney = (v) => { const out = []; [20, 10, 5, 2, 1].forEach(m => { while (v >= m) { out.push(m); v -= m; } }); return out.map(m => m >= 5 ? `<span class="xp-note">${m} €</span>` : `<span class="xp-coin">${m} €</span>`).join(""); };
+  function xpRender(x, stage, d) {
+    const f = d === "leicht" ? 1 : d === "mittel" ? 2 : 3, task = (t) => { $("taskText").textContent = t; };
+    if (/^pz/.test(x.kind)) return pzRender(x, stage, d);
+    if (x.kind === "xpback") {
+      const n = x.plus ? x.a + x.b : x.a - x.b, op = x.plus ? "+" : "−";
+      task("Rechengeschichte aus der Weihnachtsbäckerei");
+      stage.appendChild(el("div", "card mq pz-q", `🍪 ${x.s}`));
+      const pic = d === "leicht" ? el("div", "xp-blech", Array.from({ length: x.a }, (_, i) => `<span class="${!x.plus && i >= x.a - x.b ? "gone" : ""}">${i % 3 === 2 ? "⭐" : "🍪"}</span>`).join("") + (x.plus ? `<b>+</b>` + Array.from({ length: x.b }, () => `<span class="new">🍪</span>`).join("") : "")) : null;
+      const col = mathRow(stage, pic);
+      padTask(col, { layout: eqLayout([{ t: [{ a: x.a }, op, { a: x.b }, "=", { a: n }] }]), factor: f, say: x.s,
+        why: (k, v) => k === 0 ? "Wie viele sind es am Anfang?" : k === 1 ? (x.plus ? "Wie viele kommen dazu?" : "Wie viele gehen weg?") : numWhy(n, v, x.plus ? "Erst die Einer, dann die Zehner." : "Rechne in Schritten."),
+        okText: `${x.a} ${op} ${x.b} = ${n}`, okSay: `${x.a} ${x.plus ? "plus" : "minus"} ${x.b} gleich ${n}.` });
+      return;
+    }
+    if (x.kind === "xpgift") {
+      const n = x.a * x.r, thing = x.r === 2 ? "🎀" : "⭐";
+      task(x.r === 2 ? "Jedes Geschenk hat 2 Schleifen. Schreib die Malaufgabe!" : "In jedem Päckchen sind 10 Sterne. Schreib die Malaufgabe!");
+      const pic = el("div", "xp-gifts", Array.from({ length: x.a }, () => `<span class="xp-g"><i>🎁</i><b>${thing.repeat(x.r === 2 ? 2 : 1)}${x.r === 10 ? "<small>×10</small>" : ""}</b></span>`).join(""));
+      const col = mathRow(stage, pic);
+      padTask(col, { layout: eqLayout([{ t: [{ a: x.a }, { t: MAL, c: "malpunkt" }, { a: x.r }, "=", { a: n }] }]), factor: f, say: x.r === 2 ? `${x.a} Geschenke mit je 2 Schleifen.` : `${x.a} Päckchen mit je 10 Sternen.`,
+        why: (k, v) => k === 0 ? "Wie viele Geschenke siehst du?" : k === 1 ? (x.r === 2 ? "Wie viele Schleifen hat ein Geschenk?" : "Wie viele Sterne sind in einem Päckchen?") : numWhy(n, v, `Zähl in ${x.r === 2 ? "Zweier" : "Zehner"}schritten.`),
+        okText: `${x.a} ${MAL} ${x.r} = ${n}`, okSay: `${x.a} mal ${x.r} gleich ${n}.` });
+      return;
+    }
+    if (x.kind === "xptuer") {
+      task(x.g.length > 1 ? "Welche Türchen fehlen?" : "Welches Türchen fehlt?");
+      const cal = el("div", "xp-cal", Array.from({ length: 24 }, (_, i) => x.g.includes(i + 1) ? `<span class="xp-door gap">?</span>` : `<span class="xp-door">${i + 1}</span>`).join(""));
+      const col = mathRow(stage, cal);
+      padTask(col, { layout: eqLayout(x.g.map(g => ({ t: ["Türchen", { a: g }] }))), factor: f, say: "Am Adventskalender fehlen Zahlen. Welche?",
+        why: (k) => `Schau auf die Zahl davor: ${x.g[k] - 1}. Was kommt danach?`, okText: `Türchen ${x.g.join(" und ")}`, okSay: `Richtig! Türchen ${x.g.join(" und ")}.` });
+      return;
+    }
+    if (x.kind === "xpnoch") {
+      const n = 24 - x.n;
+      task("Wie viele Türchen noch bis Heiligabend?");
+      stage.appendChild(el("div", "card mq pz-q", `📅 Heute öffnet Polly Türchen <b>${x.n}</b>. Wie viele Türchen sind es noch bis zum Türchen <b>24</b>?`));
+      const col = mathRow(stage, d === "leicht" ? el("div", "xp-cal sm", Array.from({ length: 24 }, (_, i) => `<span class="xp-door${i < x.n ? " open" : ""}">${i + 1}</span>`).join("")) : null);
+      padTask(col, { layout: eqLayout([{ t: [24, "−", x.n, "=", { a: n }] }]), factor: f, say: `Heute ist Türchen ${x.n}. Wie viele Türchen sind es noch bis 24?`,
+        why: (k, v) => numWhy(n, v, `Zähl von ${x.n} weiter bis 24.`), okText: `Noch ${n} Türchen!`, okSay: `Noch ${n} Türchen bis Heiligabend.` });
+      return;
+    }
+    if (x.kind === "xpnachb") {
+      task("Nachbarzahlen: davor und danach");
+      stage.appendChild(el("div", "card mq pz-q", `⭐ Welche Zahlen stehen neben <b>${x.n}</b>?`));
+      const col = mathRow(stage, null);
+      padTask(col, { layout: eqLayout([{ t: [{ a: x.n - 1 }, { t: "|", c: "pz-sep" }, x.n, { t: "|", c: "pz-sep" }, { a: x.n + 1 }] }]), factor: f, say: `Welche Zahl kommt vor ${x.n}, welche danach?`,
+        why: (k) => k === 0 ? "Die Zahl davor ist 1 weniger." : "Die Zahl danach ist 1 mehr.", okText: `${x.n - 1} – ${x.n} – ${x.n + 1}`, okSay: `${x.n - 1}, ${x.n}, ${x.n + 1}.` });
+      return;
+    }
+    if (x.kind === "xpvgl") {
+      const r = x.a < x.b ? "<" : x.a > x.b ? ">" : "=";
+      task("Größer, kleiner oder gleich?");
+      stage.appendChild(el("div", "rcard read zmtask", `${x.a} <span class="xp-gap">?</span> ${x.b}`));
+      choiceTask(stage, { opts: ["<", ">", "="].map(c => ({ label: c, cls: "numopt", correct: c === r, wrongText: "Vergleiche zuerst die Zehner, dann die Einer." })), factor: f,
+        okText: `${x.a} ${r} ${x.b}`, okSpeak: `${x.a} ist ${r === "<" ? "kleiner als" : r === ">" ? "größer als" : "gleich"} ${x.b}.`, onRight: () => { stage.querySelector(".xp-gap").textContent = r; } });
+      L.speakNow = () => speak(`Vergleiche ${x.a} und ${x.b}.`); return;
+    }
+    if (x.kind === "xpmarkt") {
+      const list = x.two.map(w => `${w[1]} ${w[0]} (${w[2]} €)`).join(" und ");
+      task(x.pay ? "Wie viel Rückgeld bekommt Polly?" : "Wie viel kostet das zusammen?");
+      stage.appendChild(el("div", "xp-stand", `<div class="xp-roof"></div>` + x.two.map(w => `<span class="xp-ware"><i>${w[1]}</i>${w[0]}<b>${w[2]} €</b></span>`).join("")));
+      stage.appendChild(el("div", "card mq pz-q", x.pay ? `🪙 Polly kauft ${list}. Sie bezahlt mit <b>${x.pay} €</b>.` : `🪙 Polly kauft ${list}.`));
+      if (x.coins) stage.appendChild(el("div", "xp-money", x.two.map(w => xpMoney(w[2])).join('<b class="xp-plus">+</b>')));
+      const col = mathRow(stage, null);
+      const lines = [{ t: x.two.flatMap((w, i) => (i ? ["+"] : []).concat([w[2]])).concat(["=", { a: x.sum }, "€"]) }];
+      if (x.pay) lines.push({ t: [x.pay, "−", x.sum, "=", { a: x.pay - x.sum }, "€"] });
+      padTask(col, { layout: eqLayout(lines), factor: f, say: x.pay ? `Polly kauft ${x.two.map(w => w[0]).join(" und ")}. Sie bezahlt mit ${x.pay} Euro. Wie viel Rückgeld bekommt sie?` : `Polly kauft ${x.two.map(w => w[0]).join(" und ")}. Wie viel kostet das zusammen?`,
+        why: (k, v) => k === 0 ? numWhy(x.sum, v, "Rechne die Preise zusammen.") : numWhy(x.pay - x.sum, v, `Ergänze von ${x.sum} bis ${x.pay}.`),
+        okText: x.pay ? `Rückgeld: ${x.pay - x.sum} €` : `Zusammen: ${x.sum} €`, okSay: x.pay ? `Polly bekommt ${x.pay - x.sum} Euro zurück.` : `Das kostet zusammen ${x.sum} Euro.` });
+      return;
+    }
+  }
+  const xpXP = (x) => x && /^pz/.test(x.kind) ? pzExplain(x) : ({ html: `<p class="zm-merk">${x && x.kind === "xpmarkt" ? "Rechne die Preise zusammen. Rückgeld: Wie viel fehlt vom Preis bis zum Geld, mit dem du bezahlst?"
+      : x && /^xp(tuer|noch|nachb|vgl)$/.test(x.kind) ? "Die Zahl davor ist 1 weniger, die Zahl danach 1 mehr. Beim Vergleichen schaust du zuerst auf die Zehner."
+      : "Plus: Erst die Einer, dann die Zehner. Minus: in Schritten rechnen."}</p>`, say: "Rechne in Schritten und schau genau hin." });
+  const XP_LEVELS = [
+    xLevel("xplaetz", "Plätzchen backen", "🍪", "#d98b3a", ["Plus und Minus bis 20 in der Weihnachtsbäckerei.", "Plus und Minus bis 100.", "Große Zahlen: plus und minus bis 100."], "🍪 34 + 8 = <b>42</b>", xpItems, xpRender, xpXP),
+    xLevel("xgeschenk", "Geschenke packen", "🎁", "#e63946", ["Geschenke mit je 2 Schleifen – Malaufgaben!", "Zweier- und Zehnerreihe, Tauschaufgaben.", "Kernaufgaben nutzen und fehlende Zahlen finden."], "🎁🎁🎁 → 3 · 2 = <b>6</b>", xpItems, xpRender, xpXP),
+    xLevel("xkalender", "Adventskalender", "📅", "#2a9d8f", ["Welches Türchen fehlt? Wie viele noch bis 24?", "Türchen, Nachbarzahlen und Rechnen bis 24.", "Nachbarzahlen und Vergleichen bis 100."], "📅 23 · <b>24</b> 🎄", xpItems, xpRender, xpXP),
+    xLevel("xmarkt", "Weihnachtsmarkt", "🪙", "#7b4fc9", ["Was kostet das zusammen?", "Zusammen rechnen und Rückgeld.", "Drei Sachen und Rückgeld von großen Scheinen."], "☕ 2 € + 🍪 3 € = <b>5 €</b>", xpItems, xpRender, xpXP)
+  ];
   const CHAPTERS = [
     { id: "nomen", name: "Nomen", sub: "Namenwörter", icon: "🐟", ready: true, levels: NOMEN, award: "Nomen-Profi",
       bonusPlan: [["fischen", "schwer", 1], ["versteckt", "mittel", 1], ["versteckt", "schwer", 1], ["grossklein", "schwer", 1], ["artikel", "schwer", 2],
@@ -13876,6 +14149,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "rechtschreibung", name: "Rechtschreib", title: "Rechtschreib-Inseln", sub: "Richtig schreiben", icon: "✍️", ready: true, levels: RSLEVELS, award: "Rechtschreib-Profi",
       bonusPlan: [["doppel", "schwer", 1], ["ck", "schwer", 1], ["tz", "mittel", 1], ["ie", "schwer", 1], ["verlaengern", "schwer", 1], ["ableiten", "schwer", 1],
                   ["spst", "schwer", 1], ["vogel", "mittel", 1], ["er", "schwer", 1], ["zeichen", "schwer", 1]] },
+    { id: "nweihnacht", name: "Weihnachtsinsel", title: "Weihnachtsinsel", sub: "Wörter, Wortarten, Geschichte, Verlängern", icon: "🎄", ready: true, levels: XN_LEVELS, award: "Weihnachts-Wortprofi", hunter: "Weihnachts", noExpert: true, seasonal: true,
+      bonusPlan: [["xwoerter", "schwer", 2], ["xwortart", "schwer", 2], ["xlesen", "schwer", 2], ["xverl", "schwer", 2]] },
     { id: "strategien", name: "Rechtschreibstrategien", title: "Rechtschreibstrategien", sub: "Verlängern: d/t, g/k, b/p", icon: "🧰", ready: true, levels: STRATEGIEN, award: "Strategie-Profi", hunter: "Strategie", noExpert: true,
       bonusPlan: [["verlaengern", "schwer", 3], ["gk", "schwer", 3], ["bdg", "schwer", 3]] },
     // ---- Pollys Spielplatz (Mathe) ----
@@ -13895,6 +14170,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     // Einführung des Malnehmens nach der Stunde „Polly und das Zauberwort MAL“ und Verdoppeln/Halbieren
     { id: "verdoppeln", world: "polly", name: "Verdoppeln und Halbieren", title: "Spiegel-Inseln", sub: "Verdoppeln · Halbieren", icon: "🪞", ready: true, levels: VERDOPPELN, award: "Verdoppel-Profi", hunter: "Spiegel", noExpert: true,
       bonusPlan: [["spiegel", "mittel", 2], ["halbieren", "mittel", 2], ["fast", "mittel", 1], ["gerade", "schwer", 1], ["raetsel", "mittel", 1], ["kette", "mittel", 1]] },
+    { id: "pweihnacht", world: "polly", name: "Weihnachtsinsel", title: "Weihnachtsinsel", sub: "Plätzchen, Geschenke, Adventskalender, Weihnachtsmarkt", icon: "🎄", ready: true, levels: XP_LEVELS, award: "Weihnachts-Rechenprofi", hunter: "Weihnachts", noExpert: true, seasonal: true,
+      bonusPlan: [["xplaetz", "schwer", 2], ["xgeschenk", "schwer", 2], ["xkalender", "schwer", 2], ["xmarkt", "schwer", 2]] },
     { id: "zaubermal", world: "polly", name: "Zauberwort MAL", title: "Schatz-Inseln", sub: "Malnehmen · Zweierreihe · Kernaufgaben · Zehnerreihe", icon: "✨", ready: true, levels: ZAUBERMAL, award: "Mal-Zauberer", hunter: "Mal", noExpert: true,
       bonusPlan: [["gleich", "mittel", 2], ["satz", "mittel", 1], ["plus", "mittel", 1], ["mal", "mittel", 2], ["bild", "schwer", 1], ["alltag", "mittel", 2], ["zweier", "schwer", 2], ["kern", "mittel", 2], ["zehner", "schwer", 2]] },
     // Das Klassenspiel Eckenrechnen gegen drei Computerkinder (Stufe = wie schnell und sicher die Computerkinder rechnen)
@@ -14661,6 +14938,69 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     { id: "goldpolly", n: "Goldene Polly", p: 400, k: "deco", c: "schatz", z: 114 }
   ].map(w => Object.assign(w, { w: "polly" }));
   // Eddies Wald (Eulenklasse): k wie im Aquarium (swim = fliegt hin und her, float = schwebt/hängt, deco = steht unten)
+  /* ======================= Weihnachts-Sachen für Nemos Aquarium und Pollys Dschungel =======================
+     Zum Antippen: Lichter funkeln, die Schneekugel lässt es schneien, das Geschenk springt auf, die Glocke läutet,
+     am Adventskranz geht bei jedem Tippen eine Kerze mehr an, die Mütze setzt Nemo bzw. Polly eine Weihnachtsmütze auf.
+     Im Laden gibt es sie in der Weihnachtszeit; was gekauft ist, bleibt. */
+  const XB = ["#e63946", "#ffd166", "#2a9d8f", "#3a86ff", "#f77f00"];
+  const X_ART = {
+    baum: `<rect x="44" y="80" width="12" height="14" fill="#8a5a33" ${OL}/><polygon points="16,82 84,82 50,46" fill="#2d6a4f" ${OL}/><polygon points="22,62 78,62 50,28" fill="#2d6a4f" ${OL}/><polygon points="30,42 70,42 50,14" fill="#2d6a4f" ${OL}/>
+      <path d="M24 78 Q50 70 76 78 M28 58 Q50 50 72 58 M34 39 Q50 33 66 39" fill="none" stroke="#ffd166" stroke-width="1.8"/>
+      ${[[30, 74, 0], [50, 68, 1], [68, 76, 2], [38, 54, 3], [62, 56, 4], [48, 36, 0]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.4" fill="${XB[c]}" ${OL}/>`).join("")}
+      ${[[40, 78], [58, 72], [32, 60], [54, 58], [44, 44], [58, 40]].map(([x, y], i) => `<circle class="xa-bulb" cx="${x}" cy="${y}" r="2.4" fill="#fff6a8" style="animation-delay:-${(i * .37).toFixed(2)}s"/>`).join("")}
+      <polygon class="xa-star" points="50,3 53,10 61,10 55,15 57,23 50,18 43,23 45,15 39,10 47,10" fill="#ffd166" ${OL}/>`,
+    lichter: `<path d="M6 30 Q28 52 50 30 Q72 52 94 30" fill="none" stroke="#2f3e46" stroke-width="2.4"/>${[[14, 38], [24, 44], [36, 44], [44, 38], [56, 38], [64, 44], [76, 44], [86, 38]].map(([x, y], i) => `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#55606a"/><ellipse class="xa-bulb" cx="${x}" cy="${y + 7}" rx="4.2" ry="6.2" fill="${XB[i % 5]}" ${OL} style="animation-delay:-${(i * .31).toFixed(2)}s"/>`).join("")}`,
+    schneekugel: `<rect x="24" y="76" width="52" height="16" rx="5" fill="#8a5a33" ${OL}/><circle cx="50" cy="48" r="32" fill="#cfe8f7" fill-opacity=".85" ${OL}/><path d="M24 62 Q50 54 76 62 Q72 74 50 78 Q28 74 24 62 Z" fill="#fff"/>
+      <polygon points="40,64 60,64 50,44" fill="#2d6a4f"/><rect x="47" y="64" width="6" height="6" fill="#8a5a33"/>${[[34, 34], [62, 30], [46, 26], [70, 46], [30, 50], [56, 40]].map(([x, y]) => `<circle class="xa-flake" cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join("")}<path d="M30 30 Q36 20 46 18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`,
+    geschenk: `<rect x="16" y="46" width="68" height="44" rx="4" fill="#e63946" ${OL}/><rect x="45" y="46" width="10" height="44" fill="#ffd166"/>
+      <g class="xa-lid"><rect x="12" y="34" width="76" height="14" rx="4" fill="#ef5b67" ${OL}/><rect x="45" y="34" width="10" height="14" fill="#ffd166"/><path d="M50 34 Q34 14 30 26 Q30 34 50 34 Q66 34 70 26 Q66 14 50 34 Z" fill="#ffd166" ${OL}/></g>`,
+    glocke: `<path d="M50 6 V14" stroke="#c9971f" stroke-width="3"/><path d="M28 70 Q26 30 50 18 Q74 30 72 70 L80 78 H20 Z" fill="#ffd166" ${OL}/><path d="M36 40 Q40 28 50 24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <circle cx="50" cy="84" r="7" fill="#c9971f" ${OL}/><path d="M34 16 Q26 8 22 16 Q24 22 34 20 Z M66 16 Q74 8 78 16 Q76 22 66 20 Z" fill="#e63946" ${OL}/>`,
+    kranz: `<ellipse cx="50" cy="76" rx="42" ry="14" fill="#2d6a4f" ${OL}/><ellipse cx="50" cy="74" rx="28" ry="7" fill="#1b4332"/>${[[18, 76], [34, 86], [66, 86], [82, 76], [50, 88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#e63946"/>`).join("")}
+      ${[[22, 54, "#e63946"], [40, 60, "#ffd166"], [60, 60, "#e63946"], [78, 54, "#ffd166"]].map(([x, y, c], i) => `<rect x="${x - 6}" y="${y}" width="12" height="${74 - y}" rx="2" fill="${c}" ${OL}/><path d="M${x} ${y} v-4" stroke="#17324a" stroke-width="1.6"/><path class="xa-fl xa-fl${i + 1}" d="M${x} ${y - 15} Q${x + 6} ${y - 7} ${x} ${y - 4} Q${x - 6} ${y - 7} ${x} ${y - 15} Z" fill="#ffb703"/>`).join("")}`,
+    muetze: `<path d="M14 80 Q20 30 56 18 Q84 14 88 46 Q76 34 68 40 L74 80 Z" fill="#e63946" ${OL}/><rect x="8" y="74" width="74" height="18" rx="9" fill="#fff" ${OL}/><circle cx="87" cy="48" r="10" fill="#fff" ${OL}/>`,
+    stern: `<circle class="fx-glow2" cx="50" cy="50" r="34" fill="#fff3b0" opacity=".45"/><polygon points="50,8 61,36 92,38 68,57 76,88 50,71 24,88 32,57 8,38 39,36" fill="#ffd166" ${OL}/><path d="M50 18 L56 38" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
+    schneemann: `<circle cx="50" cy="72" r="22" fill="#fff" ${OL}/><circle cx="50" cy="38" r="16" fill="#fff" ${OL}/><path d="M42 24 Q50 4 62 10 Q68 14 66 24 Z" fill="#e63946" ${OL}/><rect x="38" y="22" width="26" height="6" rx="3" fill="#fff" ${OL}/>
+      <circle cx="45" cy="36" r="2" fill="#17324a"/><circle cx="56" cy="36" r="2" fill="#17324a"/><path d="M50 41 L62 44 L50 45 Z" fill="#f77f00"/><path d="M34 54 Q50 60 66 54 L64 60 Q50 64 36 60 Z" fill="#2a9d8f" ${OL}/><path d="M60 58 l4 14 h6 l-4 -14" fill="#2a9d8f" ${OL}/>
+      ${[66, 74, 82].map(y => `<circle cx="50" cy="${y}" r="2.2" fill="#17324a"/>`).join("")}<path d="M30 66 L14 56 M70 66 L86 56" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/>`,
+    lebkuchen: `<rect x="20" y="46" width="60" height="44" fill="#c47f3a" ${OL}/><polygon points="12,50 50,16 88,50" fill="#a8622a" ${OL}/><path d="M16 50 Q24 56 32 50 Q40 56 48 50 Q56 56 64 50 Q72 56 80 50 Q86 54 88 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <rect x="42" y="66" width="16" height="24" rx="8" fill="#7a3f12" ${OL}/><rect x="26" y="56" width="12" height="12" fill="#fff6c9" ${OL}/><rect x="62" y="56" width="12" height="12" fill="#fff6c9" ${OL}/>${[[30, 80, "#e63946"], [70, 80, "#2a9d8f"], [50, 36, "#ffd166"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}" ${OL}/>`).join("")}`,
+    plaetzchen: `<ellipse cx="50" cy="76" rx="40" ry="12" fill="#e9ecef" ${OL}/>${[[34, 66, "star"], [56, 64, "heart"], [46, 52, "star"], [68, 54, "round"]].map(([x, y, f]) => f === "star" ? `<polygon points="${x},${y - 12} ${x + 4},${y - 3} ${x + 12},${y - 3} ${x + 6},${y + 3} ${x + 8},${y + 11} ${x},${y + 6} ${x - 8},${y + 11} ${x - 6},${y + 3} ${x - 12},${y - 3} ${x - 4},${y - 3}" fill="#e9b35b" ${OL}/>`
+      : f === "heart" ? `<path d="M${x} ${y + 10} L${x - 11} ${y - 1} Q${x - 12} ${y - 10} ${x - 5} ${y - 10} Q${x} ${y - 10} ${x} ${y - 4} Q${x} ${y - 10} ${x + 5} ${y - 10} Q${x + 12} ${y - 10} ${x + 11} ${y - 1} Z" fill="#d98b3a" ${OL}/>` : `<circle cx="${x}" cy="${y}" r="10" fill="#e9b35b" ${OL}/><circle cx="${x}" cy="${y}" r="4" fill="#e63946"/>`).join("")}`,
+    rentier: `<ellipse cx="52" cy="62" rx="26" ry="14" fill="#a0612b" ${OL}/><path d="M34 70 L32 90 M44 72 L44 92 M62 72 L64 92 M72 68 L76 88" stroke="#7a4419" stroke-width="5" stroke-linecap="round"/><path d="M74 56 Q84 40 80 30" stroke="#a0612b" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="82" cy="28" rx="11" ry="9" fill="#a0612b" ${OL}/><circle cx="90" cy="30" r="3.6" fill="#3d2a1a"/>${EYE(80, 24, 2.6)}<path d="M76 20 Q70 6 62 8 M70 12 L64 4 M82 20 Q88 6 96 8 M88 12 L94 4" stroke="#6b4226" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 56 Q24 52 26 46" stroke="#a0612b" stroke-width="5" stroke-linecap="round"/><path d="M60 52 Q66 60 74 54" stroke="#e63946" stroke-width="4" fill="none"/><circle cx="66" cy="58" r="3.4" fill="#ffd166" ${OL}/>`,
+    seepferd: `<path d="M48 20 Q66 18 66 36 Q66 50 54 56 Q66 64 60 78 Q54 92 42 86 Q50 82 50 74 Q42 66 46 56 Q38 48 40 36 Q34 34 30 38 Q26 30 36 26 Q40 20 48 20 Z" fill="#f4a261" ${OL}/>${EYE(52, 30, 3)}
+      <path d="M44 20 Q38 6 30 8 M40 12 L34 4 M52 18 Q56 4 64 4 M56 10 L62 2" stroke="#6b4226" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 54 Q56 58 64 52" stroke="#e63946" stroke-width="4" fill="none"/><circle cx="56" cy="58" r="3.2" fill="#ffd166" ${OL}/>`
+  };
+  Object.keys(X_ART).forEach(k => { ART["xn_" + k] = X_ART[k]; ART["xp_" + k] = X_ART[k]; });
+  // [Name, Bild, Preis, Art, Größe, Effekt] – Nemo und Polly bekommen je eigene Kopien
+  const X_SHOP = (w) => [["Plätzchen-Teller", "plaetzchen", 6, "deco", 60, "bounce"], ["Leuchtstern", "stern", 8, "float", 60, "glow"], ["Weihnachtsglocke", "glocke", 10, "float", 58, "bell"],
+    ["Überraschungs-Geschenk", "geschenk", 12, "deco", 64, "gift"], ["Schneemann", "schneemann", 14, "deco", 90, "bounce"], ["Lichterkette", "lichter", 15, "float", 116, "lights"],
+    [w === "polly" ? "Weihnachtsmütze für Polly" : "Weihnachtsmütze für Nemo", "muetze", 18, "deco", 58, "hat"], ["Adventskranz", "kranz", 20, "deco", 92, "advent"], ["Schneekugel", "schneekugel", 25, "deco", 74, "snow"],
+    ["Weihnachtsbaum", "baum", 30, "deco", 124, "lights"], [w === "polly" ? "Rentier" : "Rentier-Seepferdchen", w === "polly" ? "rentier" : "seepferd", 35, "swim", w === "polly" ? 84 : 72], ["Lebkuchenhaus", "lebkuchen", 40, "deco", 96, "bounce"]
+  ].map(([n, src, p, k, z, fx]) => Object.assign({ id: (w === "polly" ? "xp_" : "xn_") + src, n, p, k, c: "weihnacht", z, fx, xm: true }, w === "polly" ? { w: "polly" } : {}));
+  SHOP.push(...X_SHOP("nemo")); SHOP_P.push(...X_SHOP("polly"));
+  const isXTool = (w) => /^x[np]_/.test(w.id);
+  const XADV = {};   // wie viele Kerzen am Adventskranz brennen (pro Kranz, solange die Seite offen ist)
+  const xHatOn = () => { const w = W.id === "polly" ? "xp" : "xn"; return invW().some(a => a.id === w + "_muetze") && !(S.xhatOff && S.xhatOff[W.id]); };
+  function xToolFx(it, w, a) {
+    const t = $("tank");
+    it.classList.remove("fx-on"); void it.offsetWidth; it.classList.add("fx-on", "fx-" + (w.fx || "bounce")); setTimeout(() => it.classList.remove("fx-on"), 2600);
+    if (w.fx === "snow") {   // Schneekugel: es schneit im ganzen Aquarium bzw. Dschungel
+      tone([784, 988, 1175, 988], 0.09);
+      for (let i = 0; i < 28; i++) { const f = el("span", "xsnowf", i % 3 ? "❄️" : "•"); f.style.left = (Math.random() * 98) + "%"; f.style.animationDuration = (3.5 + Math.random() * 3) + "s"; f.style.animationDelay = (Math.random() * 1.6) + "s"; f.style.fontSize = (12 + Math.random() * 14) + "px"; t.appendChild(f); setTimeout(() => f.remove(), 7600); }
+    } else if (w.fx === "gift") { tone([523, 659, 784, 1047], 0.08); confetti(["🎁", "⭐", "✨", "🍪", "🎀"]); }
+    else if (w.fx === "bell") { tone([1047, 784, 1047, 784], 0.18); }
+    else if (w.fx === "lights") { tone([659, 784, 880, 1047], 0.07); }
+    else if (w.fx === "advent") {
+      const n = ((XADV[a.uid] || 0) + 1) % 5; XADV[a.uid] = n; xAdvent(it, n);
+      if (n) { tone([523 + n * 60], 0.12); speak(n === 4 ? "Alle vier Kerzen brennen. Bald ist Weihnachten!" : `${["Eine", "Zwei", "Drei"][n - 1]} ${n === 1 ? "Kerze brennt" : "Kerzen brennen"}.`); } else tone([392], 0.1);
+    } else if (w.fx === "hat") {
+      S.xhatOff = S.xhatOff || {}; S.xhatOff[W.id] = !S.xhatOff[W.id]; save(); tone(S.xhatOff[W.id] ? [523, 392] : [523, 784], 0.1);
+      speak(S.xhatOff[W.id] ? `${W.hero} nimmt die Mütze ab.` : `${W.hero} trägt jetzt eine Weihnachtsmütze!`); setTimeout(renderTank, 250);
+    } else tone([660, 880], 0.05);
+  }
+  const xAdvent = (it, n) => it.querySelectorAll(".xa-fl").forEach((f, i) => { f.classList.toggle("on", i < n); });
   const SHOP_E = [
     { id: "fliegenpilz", n: "Fliegenpilz", p: 5, k: "deco", c: "deko", z: 64 },
     { id: "glockenblume", n: "Glockenblumen", p: 7, k: "deco", c: "deko", z: 74 },
@@ -15115,11 +15455,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       }
       it.style.height = w.z + "px"; if (!it.classList.contains("swim")) it.style.width = w.z + "px";
       if (editMode) makeDraggable(it, a, w);
+      else if (isXTool(w) && w.k !== "swim") { it.classList.add("tapme"); it.addEventListener("click", () => xToolFx(it, w, a)); if (w.fx === "advent") xAdvent(it, XADV[a.uid] || 0); }
       else if ((W.id === "waschbaer" || W.id === "maus") && w.k !== "swim") { it.classList.add("tapme"); it.addEventListener("click", () => gadgetFx(it, w)); }
       t.appendChild(it);
     });
     if (!editMode) {
-      const ds = W.id === "waschbaer" || W.id === "maus", nm = el("div", "item swim" + (sa || ds ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}</div></div>`);
+      const ds = W.id === "waschbaer" || W.id === "maus", nm = el("div", "item swim" + (sa || ds ? " walk" : ""), `<div class="flip rev"><div class="nemo-fish">${pol || eu || sa ? birdHTML("84px") : W.emo}${(pol || W.id === "nemo") && xHatOn() ? `<span class="xhat-on${pol ? " p" : ""}">${xHatSVG(pol ? 44 : 40)}</span>` : ""}</div></div>`);
       nm.style.setProperty("--t", sa ? "18s" : pol || eu ? "13s" : "16s"); nm.style.setProperty("--w", "76px"); nm.style.height = "76px"; nm.style.top = sa ? "64%" : ds ? "66%" : pol || eu ? "22%" : W.id === "otter" ? "46%" : "34%";
       nm.style.animationDelay = nm.firstChild.style.animationDelay = "-3s"; t.appendChild(nm);
     }
@@ -15147,10 +15488,12 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     it.addEventListener("pointerup", end); it.addEventListener("pointercancel", end);
   }
   let asking = null;
+  // in der Weihnachtszeit steht die Weihnachts-Abteilung ganz oben im Laden
+  const xCats = (list) => xmasNow() ? [["weihnacht", "🎄 Weihnachten – zum Antippen und Ausprobieren!"]].concat(list) : list;
   function renderShop() {
     const box = $("shop"); box.innerHTML = "";
     box.appendChild(el("div", "shop-title", "🛒 Laden – tippe zweimal zum Kaufen"));
-    (W.id === "maus" ? SHOP_CATS_M : W.id === "waschbaer" ? SHOP_CATS_R : W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? SHOP_CATS_P : SHOP_CATS).forEach(([cat, title]) => {
+    (W.id === "maus" ? SHOP_CATS_M : W.id === "waschbaer" ? SHOP_CATS_R : W.id === "eule" || W.id === "werk" ? SHOP_CATS_E : savW() ? SHOP_CATS_L : W.id === "otter" ? [["tiere", "🐟 Tiere am Bach"], ["deko", "🌿 Ufer & Wasser"], ["schatz", "💰 Schätze"]] : W.id === "schach" ? SHOP_CATS_S : isPolly() ? xCats(SHOP_CATS_P) : xCats(SHOP_CATS)).forEach(([cat, title]) => {
       box.appendChild(el("div", "head s", title));
       const grid = el("div", "shop");
       shopW().filter(w => w.c === cat).forEach(w => {
@@ -15720,7 +16063,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
                       zones: [{ x: 360, y: 56, w: 1625, h: 330, label: "🔤 Wortarten" }, { x: 360, y: 436, w: 960, h: 340, label: "✏️ Richtig schreiben" }, { x: 1340, y: 436, w: 310, h: 340, label: "📖 Lesen" }, { x: 1668, y: 436, w: 317, h: 340, label: "🕵️ Raten" }], wr: [1826, 610] };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAt = i; save(); swimTo(i, renderMap); };
-    const canBuy = SHOP.some(w => !owned(w) && S.coins >= w.p);
+    const canBuy = SHOP.some(w => !owned(w) && S.coins >= w.p && (!w.xm || xmasNow()));
     const LC = LERNCH(), lernNew = LC.find(c => c.neu && !starTotal(c)), dnL = LC.some(c => islandsDoneCount(c)) ? "done" : "";
     const lernSub = `⭐ ${LC.reduce((a, c) => a + starTotal(c), 0)}/${LC.reduce((a, c) => a + c.levels.length * DK.length * 3, 0)} · 💎 ${LC.reduce((a, c) => a + perfectCount(c), 0)}/${LC.reduce((a, c) => a + c.levels.length, 0)}`;
     const nodes = [
@@ -15749,6 +16092,16 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
     const edges = P ? [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [2, 8, dn(wr)], [2, 3, dnL], [3, 6, dn(rs)], [6, 9, dn(stg)], [9, 5, dn(lese)]]
                     : [[0, 1, dn(nom)], [1, 4, dn(lt)], [4, 2, dn(vb)], [2, 7, dn(ad)], [7, 8, dn(wr)], [0, 3, dnL], [3, 6, dn(rs)], [6, 9, dn(stg)], [9, 5, dn(lese)]];
+    // Weihnachtsinsel (nur in der Weihnachtszeit): unter Nemos Riff
+    const xmN = CHAPTERS.find(c => c.id === "nweihnacht");
+    if (xmasNow() && xmN) {
+      const xy = P ? [300, 2790] : [190, 738];
+      if (P) pos.h = 2980; else pos.h = 900;
+      pos.zones = pos.zones.concat([P ? { x: 120, y: 2640, w: 360, h: 310, label: "🎄 Weihnachten" } : { x: 36, y: 612, w: 308, h: 272, label: "🎄 Weihnachten" }]);
+      nodes.push({ x: xy[0], y: xy[1], r: pos.r * 0.9, icon: "🎄", grass: "#e3f1fb", label: "Weihnachtsinsel", big: true, sub: starTotal(xmN) ? chapSub(xmN) : "🎁 Neu!", subGold: !starTotal(xmN), next: !starTotal(xmN),
+        deco: [[-0.54, -0.3, "⛄", 0.4], [0.55, -0.28, "🎁", 0.34]], aria: "Weihnachtsinsel: Wiederholen mit Weihnachtswörtern", ch: xmN, tap: enter(xmN) });
+      edges.push([0, nodes.length - 1, dn(xmN)]);
+    }
     if (FREI) freiLock(nodes);
     drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, edges, zones: pos.zones, at: S.homeAt || 0, label: "Ozean-Karte", seed: 5, nemo: 64, wrapBig: P });
     setCoins(false);
@@ -15810,7 +16163,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
                       zones: [{ x: 340, y: 50, w: 300, h: 690, label: "🔢 Zahlen" }, { x: 670, y: 50, w: 590, h: 690, label: "🧮 Rechnen bis 100" }, { x: 1290, y: 50, w: 320, h: 690, label: "✖️ Mal & Doppelt" }, { x: 1630, y: 190, w: 290, h: 380, label: "🏃 Rechenspiel" }] };
     const chapSub = (ch) => `⭐ ${starTotal(ch)}/${ch.levels.length * DK.length * 3} · 💎 ${perfectCount(ch)}/${ch.levels.length}${S.bonus[ch.id] ? " · 👑" : ""}`;
     const enter = (ch) => (i) => { CH = ch; S.homeAtP = i; save(); swimTo(i, renderMap); };
-    const J = invOf({ w: "polly" }), canBuy = SHOP_P.some(w => !owned(w) && S.coins >= w.p);
+    const J = invOf({ w: "polly" }), canBuy = SHOP_P.some(w => !owned(w) && S.coins >= w.p && (!w.xm || xmasNow()));
     const nodes = [
       { x: pos.nest[0], y: pos.nest[1], r: pos.r0, icon: "🌴", draw: "jungle", subGold: canBuy, grass: "#8fd694", label: "Pollys Dschungel", big: true,
         sub: canBuy ? `💰 ${S.coins} Münzen – ab in den Laden! 🛒` : (J.length ? `🌴 ${J.length} ${J.length === 1 ? "Sache" : "Sachen"} im Dschungel` : "Sammle Münzen! 🪙"),
@@ -15835,9 +16188,20 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         deco: [[-0.55, -0.28, "🏁", 0.36], [0.56, -0.24, "🌴", 0.44]], aria: "Eckenrechnen: Rechenspiel gegen drei Computerkinder", ch: ec, tap: enter(ec) }
     ];
     const dn = (ch) => islandsDoneCount(ch) ? "done" : "";
+    const edgesP = P ? [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [7, 5, dn(vc)], [5, 8, dn(mc0)], [8, 9, dn(ec)]]
+      : [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [2, 5, dn(vc)], [5, 8, dn(mc0)], [5, 9, dn(ec)]];
+    // Weihnachtsinsel (nur in der Weihnachtszeit): im Querformat rechts oben, das Eckenrechnen rückt darunter; im Hochformat unter dem Dschungel
+    const xmP = CHAPTERS.find(c => c.id === "pweihnacht");
+    if (xmasNow() && xmP) {
+      let xy;
+      if (P) { xy = [300, 2540]; pos.h = 2730; pos.zones = pos.zones.concat([{ x: 120, y: 2390, w: 360, h: 310, label: "🎄 Weihnachten" }]); }
+      else { xy = [1770, 210]; nodes[9].y = 575; pos.zones = pos.zones.slice(0, 3).concat([{ x: 1630, y: 410, w: 290, h: 340, label: "🏃 Rechenspiel" }, { x: 1630, y: 50, w: 290, h: 340, label: "🎄 Weihnachten" }]); }
+      nodes.push({ x: xy[0], y: xy[1], r: pos.r0, icon: "🎄", grass: "#e3f1fb", label: "Weihnachtsinsel", big: true, sub: starTotal(xmP) ? chapSub(xmP) : "🎁 Neu!", subGold: !starTotal(xmP), next: !starTotal(xmP),
+        deco: [[-0.55, -0.28, "⛄", 0.38], [0.56, -0.24, "🍪", 0.32]], aria: "Weihnachtsinsel: Wiederholen in der Weihnachtsbäckerei", ch: xmP, tap: enter(xmP) });
+      edgesP.push(P ? [0, nodes.length - 1, dn(xmP)] : [8, nodes.length - 1, dn(xmP)]);
+    }
     if (FREI) freiLock(nodes);
-    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: P ? [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [7, 5, dn(vc)], [5, 8, dn(mc0)], [8, 9, dn(ec)]]
-      : [[0, 1, dn(zc)], [1, 6, dn(wc)], [1, 3, dn(pc)], [3, 4, dn(mc)], [4, 2, dn(rc)], [2, 7, dn(sc)], [2, 5, dn(vc)], [5, 8, dn(mc0)], [5, 9, dn(ec)]], at: S.homeAtP || 0, label: "Papageien-Inseln", seed: 7, nemo: 62, wrapBig: true, clouds: 4 });
+    drawSea($("homeMap"), { w: pos.w, h: pos.h, nodes, zones: pos.zones, edges: edgesP, at: S.homeAtP || 0, label: "Papageien-Inseln", seed: 7, nemo: 62, wrapBig: true, clouds: 4 });
     setCoins(false);
   }
 
@@ -17161,6 +17525,8 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         ${head}${arm}
       </g></g></g>`;
   }
+  // in der Weihnachtszeit trägt der Superheld im Schulhaus eine Weihnachtsmütze
+  const kidX = (k) => xmasNow() ? kidSVG(k).replace(/<\/g><\/g><\/g>\s*$/, XHAT_KID + "</g></g></g>") : kidSVG(k);
   const kidIcon = (k, sz) => `<svg viewBox="-46 -140 92 148" style="width:${sz};height:${sz}" aria-hidden="true">${kidSVG(k)}</svg>`;
   // kleine Zufallsfolge, damit Blätter und Pflastersteine bei jedem Zeichnen gleich liegen
   const rnd = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -17231,6 +17597,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     /* ---- Neubau: drei Stockwerke ---- */
     // Lampen
     [[200, 200], [500, 200], [800, 200], [200, 432], [500, 432], [800, 432], [320, 662], [690, 662], [1080, 662]].forEach(([x, y]) => { s += `<path d="M${x} ${y} V${y + 14}" stroke="#55606a" stroke-width="2"/><path d="M${x - 14} ${y + 26} Q${x} ${y + 8} ${x + 14} ${y + 26} Z" fill="#ffd166" stroke="#e0a400" stroke-width="2"/><ellipse cx="${x}" cy="${y + 27}" rx="16" ry="4" fill="#fff6c9"/>`; });
+    if (xmasNow()) s += xGarland(38, 950, 202) + xGarland(38, 950, 433) + xGarland(38, 958, 663);
     // Lisenen-Spitzen unter dem Obergeschoss (wie am echten Haus)
     [380, 670, 900].forEach(x => { s += `<polygon points="${x - 10},430 ${x + 10},430 ${x},454" fill="#ded7cc" stroke="#c6bdb0" stroke-width="2"/>`; });
     // Türen, Schilder und Bilder neben den Türen
@@ -17269,6 +17636,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       if (r.k) s = s.slice(0, s0) + `<g transform="translate(${px} ${py}) scale(${r.k * 0.98}) translate(${-px} ${-py})">` + s.slice(s0).replace(/\s*<svg x="[^"]*" y="[^"]*" width="\d+" height="\d+" viewBox="0 0 100 100">[\s\S]*?<\/svg>`?$/, "").replace(/<svg x="[^"]*" y="[^"]*" width="\d+" height="\d+" viewBox="0 0 100 100">[\s\S]*?<\/svg>\s*$/, "") + `</g>`;
       s += `</g>`;
     });
+    if (xmasNow()) { ROOMS.filter(r => r.world).forEach(r => { s += xWreath(r.x - 2, FLOORS[r.floor] - 26, 13); }); s += xTree(905, 860, .78, true); }
     // Decken und Böden als Schnitt, Lisenen-Spitzen unter dem Obergeschoss, Pfosten vor dem Erdgeschoss
     s += `<rect x="22" y="410" width="946" height="22" fill="#b8b1a6"/><rect x="22" y="640" width="1276" height="22" fill="#b8b1a6"/><rect x="22" y="860" width="1276" height="20" fill="#9a938a"/>
       <rect x="968" y="410" width="120" height="22" fill="#b8b1a6"/><rect x="${ST.down - 60}" y="640" width="120" height="22" fill="#d9d2c6"/>
@@ -17280,6 +17648,55 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     s += `<g id="schKid"></g></svg>`;
     return s;
   }
+  /* ---- Weihnachten: vom 1. Dezember bis nach den Weihnachtsferien (bis 17. Januar) ist die Schule geschmückt ----
+     Außen: Lichterketten an Dach und Giebel, geschmückter Baum vor dem Altbau, Kranz an der Eingangstür, Sterne in den Fenstern,
+     Weihnachtsmützen für Schneemann, Polly und den Superhelden, ein Schlitten am Himmel.
+     Innen: Tannengirlanden unter den Decken, Kränze an den Klassentüren, Weihnachtsbaum mit Geschenken im Keller-Flur. */
+  const xmasNow = () => { if (window.__XMAS != null) return !!window.__XMAS; const d = window.__DATE ? new Date(window.__DATE) : new Date(), m = d.getMonth(), t = d.getDate(); return m === 11 || (m === 0 && t <= 17); };
+  // Lichterkette entlang einer Linie: durchhängender Draht, bunte Birnchen funkeln nacheinander
+  function xLights(pts, n, sag) {
+    let s = "", k = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], cx = (x1 + x2) / 2, cy = (y1 + y2) / 2 + sag * 2;
+      s += `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#2f3e46" stroke-width="2"/>`;
+      for (let j = 1; j < n; j++) { const t = j / n, u = 1 - t, x = u * u * x1 + 2 * u * t * cx + t * t * x2, y = u * u * y1 + 2 * u * t * cy + t * t * y2;
+        s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2.5" y="-1" width="5" height="5" fill="#55606a"/><ellipse class="xbulb" cy="9" rx="4.6" ry="6.6" fill="${XB[k % 5]}" style="animation-delay:-${((k * 0.37) % 1.8).toFixed(2)}s"/></g>`; k++; }
+    }
+    return `<g class="xlights">${s}</g>`;
+  }
+  // kleiner Stern (fünf Zacken)
+  const xStar = (x, y, r, fill, cls) => `<polygon class="${cls || ""}" points="${Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; return `${(x + Math.cos(a) * q).toFixed(1)},${(y + Math.sin(a) * q).toFixed(1)}`; }).join(" ")}" fill="${fill}" stroke="#c9971f" stroke-width="${(r / 8).toFixed(1)}" stroke-linejoin="round"/>`;
+  // geschmückter Tannenbaum: Stamm, drei Etagen, Kugeln, Lichter, Stern – auf Wunsch mit Geschenken
+  function xTree(x, y, k, gifts) {
+    let s = `<g class="xtree" transform="translate(${x} ${y}) scale(${k})"><rect x="-10" y="-28" width="20" height="28" fill="#6b4226"/>`;
+    [[-24, -100, 66], [-72, -142, 52], [-116, -178, 38]].forEach(([b, t, w]) => { s += `<polygon points="${-w},${b} ${w},${b} 0,${t}" fill="#2d6a4f" stroke="#1b4332" stroke-width="3" stroke-linejoin="round"/><path d="M${-w + 6} ${b} Q0 ${b - 12} ${w - 6} ${b}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>`; });
+    s += `<path d="M-50 -40 Q0 -60 48 -46 M-38 -86 Q0 -104 36 -92 M-24 -128 Q0 -142 22 -132" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;
+    [[-38, -36, 0], [12, -40, 1], [40, -32, 2], [-14, -60, 3], [-30, -84, 1], [22, -86, 0], [0, -110, 2], [-14, -132, 4], [12, -150, 0]].forEach(([bx, by, c]) => { s += `<circle cx="${bx}" cy="${by}" r="7" fill="${XB[c]}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle cx="${bx - 2.5}" cy="${by - 2.5}" r="2" fill="#fff" opacity=".7"/>`; });
+    [[-46, -46], [-2, -50], [30, -54], [-20, -94], [8, -96], [-6, -136], [16, -126]].forEach(([lx, ly], i) => { s += `<circle class="xbulb" cx="${lx}" cy="${ly}" r="3.4" fill="#fff6a8" style="animation-delay:-${(i * .41).toFixed(2)}s"/>`; });
+    s += xStar(0, -186, 16, "#ffd166", "xstar");
+    if (gifts) s += `<g><rect x="-74" y="-26" width="34" height="26" rx="3" fill="#e63946"/><path d="M-57 -26 V0 M-74 -13 H-40" stroke="#ffd166" stroke-width="4"/><path d="M-57 -26 q-10 -10 -4 -12 q4 0 4 12 q0 -12 6 -12 q6 2 -6 12" fill="none" stroke="#ffd166" stroke-width="3"/>
+      <rect x="40" y="-22" width="30" height="22" rx="3" fill="#3a86ff"/><path d="M55 -22 V0 M40 -11 H70" stroke="#fff" stroke-width="4"/><rect x="18" y="-14" width="22" height="14" rx="2" fill="#2a9d8f"/><path d="M29 -14 V0" stroke="#ffd166" stroke-width="3"/></g>`;
+    return s + `</g>`;
+  }
+  // Türkranz mit Schleife und Beeren
+  const xWreath = (x, y, r) => `<g class="xwreath"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#2d6a4f" stroke-width="${(r * .55).toFixed(1)}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#52b788" stroke-width="${(r * .18).toFixed(1)}" stroke-dasharray="${(r * .35).toFixed(1)} ${(r * .3).toFixed(1)}"/>
+    ${[[-.7, -.7], [.75, -.55], [-.2, .95]].map(([a, b]) => `<circle cx="${(x + a * r).toFixed(1)}" cy="${(y + b * r).toFixed(1)}" r="${(r * .2).toFixed(1)}" fill="#e63946"/>`).join("")}
+    <path d="M${x} ${y + r * .9} l${-r * .7} ${-r * .45} v${r * .9} Z M${x} ${y + r * .9} l${r * .7} ${-r * .45} v${r * .9} Z" fill="#e63946"/><circle cx="${x}" cy="${y + r * .9}" r="${(r * .2).toFixed(1)}" fill="#c1121f"/></g>`;
+  // Tannengirlande unter der Decke: Bögen mit Kugeln
+  function xGarland(x1, x2, y) {
+    let d = `M${x1} ${y}`, b = "", n = Math.max(1, Math.round((x2 - x1) / 64)), w = (x2 - x1) / n;
+    for (let i = 0; i < n; i++) { d += ` q${(w / 2).toFixed(1)} 20 ${w.toFixed(1)} 0`; const bx = x1 + w * i + w / 2; b += `<path d="M${bx.toFixed(1)} ${y + 10} v6" stroke="#c9971f" stroke-width="1.5"/><circle cx="${bx.toFixed(1)}" cy="${y + 21}" r="6" fill="${XB[i % 5]}" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>`; }
+    return `<g class="xgarland"><path d="${d}" fill="none" stroke="#2d6a4f" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#52b788" stroke-width="3" stroke-dasharray="6 7"/>${b}</g>`;
+  }
+  // Fensterstern an einem Faden
+  const xWinStar = (x, y, i) => `<path d="M${x} ${y} v14" stroke="#c9971f" stroke-width="1.5"/>${xStar(x, y + 28, 14, ["#fff6c9", "#ffd166", "#ff8fa3"][i % 3])}`;
+  // Weihnachtsmütze (für den Superhelden: Kopf bei 0 / -96)
+  const XHAT_KID = `<g class="xhat"><path d="M-20 -104 Q-14 -134 10 -138 Q28 -138 34 -116 Q22 -126 16 -121 L20 -104 Z" fill="#e63946" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/><rect x="-23" y="-109" width="46" height="10" rx="5" fill="#fff"/><circle cx="34" cy="-115" r="6" fill="#fff"/></g>`;
+  const xHatSVG = (sz) => `<svg viewBox="0 0 60 50" width="${sz}" height="${sz * 50 / 60}" aria-hidden="true"><path d="M8 40 Q14 10 34 6 Q52 6 56 26 Q46 18 40 22 L44 40 Z" fill="#e63946" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/><rect x="4" y="36" width="44" height="11" rx="5.5" fill="#fff"/><circle cx="55" cy="27" r="6" fill="#fff"/></svg>`;
+  // Schlitten mit zwei Rentieren am Himmel (fliegt langsam vorbei)
+  const xSleigh = (y) => `<g class="xsleigh"><g transform="translate(0 ${y}) scale(-1 1)"><g fill="#33415c">${[0, 56].map(dx => `<g transform="translate(${dx} 0)"><ellipse cx="20" cy="0" rx="20" ry="9"/><path d="M4 4 l-4 16 M10 6 l-2 16 M32 4 l4 16 M36 2 l6 14" stroke="#33415c" stroke-width="3.5" stroke-linecap="round"/><path d="M38 -4 q8 -10 12 -6 l-4 8 Z"/><path d="M46 -10 l4 -12 M46 -10 l-6 -10 M50 -22 l6 -4" stroke="#33415c" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join("")}
+    <path d="M0 0 L-24 8 M56 0 L32 0" stroke="#c9971f" stroke-width="2"/><path d="M-80 -6 H-30 Q-22 -6 -24 8 L-28 18 H-74 Q-82 10 -80 -6 Z" fill="#c1121f"/><path d="M-84 24 H-22 Q-14 24 -14 16" fill="none" stroke="#c9971f" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-74" y="-18" width="16" height="14" rx="2" fill="#2a9d8f"/><rect x="-56" y="-22" width="16" height="18" rx="2" fill="#ffd166"/></g></g></g>`;
   /* ---- Jahreszeiten: Himmel, Bäume, Wiese und Schnee richten sich nach dem Datum ---- */
   const seasonNow = () => { const w = window.__SEASON; if (w) return w; const m = new Date().getMonth(); return m === 11 || m <= 1 ? "winter" : m <= 4 ? "fruehling" : m <= 7 ? "sommer" : "herbst"; };
   const SEAS = {
@@ -17372,13 +17789,14 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <polygon points="952,178 1125,48 1298,178" fill="#f4f1ea"/>
       <polygon points="930,186 1125,36 1320,186 1320,204 1125,54 930,204" fill="#4a5059"/>
       <circle cx="1125" cy="104" r="14" fill="#5b6b78" stroke="#fff" stroke-width="5"/><path d="M1111 104 H1139 M1125 90 V118" stroke="#fff" stroke-width="2.5"/>
-      ${seasonNow() === "winter" ? `<path d="M930 184 L1125 34 L1320 184" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><rect x="1045" y="6" width="44" height="9" rx="4" fill="#fff"/>` : ""}`;
+      ${seasonNow() === "winter" ? `<path d="M930 184 L1125 34 L1320 184" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><rect x="1045" y="6" width="44" height="9" rx="4" fill="#fff"/>` : ""}${xmasNow() ? xLights([[936, 192], [1030, 120], [1125, 46], [1220, 120], [1314, 192]], 6, 3) : ""}`;
   // Blechblende des Neubaus mit Schriftzug
   function fasciaBits() {
     let s = `<rect x="14" y="150" width="954" height="50" fill="#8f989f"/><rect x="14" y="144" width="954" height="10" rx="2" fill="#78818a"/>`;
     for (let x = 30; x < 965; x += 28) s += `<path d="M${x} 154 V200" stroke="#838c93" stroke-width="2"/>`;
     s += `<text x="490" y="186" text-anchor="middle" class="schoolname">Unsere Schule</text>`;
-    return s + (seasonNow() === "winter" ? `<rect x="8" y="134" width="966" height="16" rx="8" fill="#fff"/><path d="M60 150 q8 14 16 0 M300 150 q8 18 16 0 M620 150 q8 12 16 0 M880 150 q8 16 16 0" fill="#fff"/>` : "");
+    return s + (seasonNow() === "winter" ? `<rect x="8" y="134" width="966" height="16" rx="8" fill="#fff"/><path d="M60 150 q8 14 16 0 M300 150 q8 18 16 0 M620 150 q8 12 16 0 M880 150 q8 16 16 0" fill="#fff"/>` : "")
+      + (xmasNow() ? xLights([[14, 147], [204, 147], [394, 147], [584, 147], [774, 147], [968, 147]], 7, 5) : "");
   }
   // großer Baum links neben dem Haus: Stamm steht auf der Wiese (nur außen zu sehen), die Krone hängt über das Dach.
   // Immer gleich gezeichnet (eigener Zufall), damit Schnitt und Umgebung nahtlos zusammenpassen. Blätter nach Jahreszeit, im Winter kahl mit Schnee.
@@ -17410,6 +17828,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bfe2f2"/>` + (room ? peek(room, x + w / 2, y + h) : "");
     s += `<path d="M${x + 10} ${y + 34} l22 0 l-16 34 l-22 0 Z M${x + w - 40} ${y + 12} l14 0 l-10 22 l-14 0 Z" fill="rgba(255,255,255,.45)"/>`;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-width="7"/><path d="M${x + w / 2} ${y + 30} V${y + h} M${x} ${y + 30} H${x + w}" stroke="#fff" stroke-width="5"/>`;
+    if (xmasNow()) s += xWinStar(x + w - 26, y + 3, Math.round(x / 7));
     return s + `<rect x="${x - 6}" y="${y + h + 3}" width="${w + 12}" height="8" rx="2" fill="#a9a196"/>`;
   }
   function facadePart(part) {
@@ -17443,6 +17862,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
         <polygon points="${D - 57},478 ${D + 57},478 ${D + 50},494 ${D - 50},494" fill="#4a5059"/><rect x="${D - 52}" y="646" width="104" height="8" rx="2" fill="#9aa1a6"/>`;
       // am Altbau: das Schild der Haiklasse (Nemos Klasse)
       s += `<circle cx="1206" cy="548" r="36" fill="#fff" stroke="#3a86ff" stroke-width="6"/><text x="1206" y="563" text-anchor="middle" class="emo" font-size="40">🦈</text>`;
+      if (xmasNow()) s += xWreath(D, 540, 17) + xTree(1068, 652, .8, true);
     } else {
       // die Insel: Wiese, Sandstrand, Meer – mit Nemo im Wasser
       s += `<rect x="0" y="740" width="1400" height="220" fill="#3fa7d6"/>`;
@@ -17581,6 +18001,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     [[-210, 40, 1, se === "winter" ? "#f4f7fa" : null], [300, -200, .8], [1000, -200, .9], [1640, -190, .7], [-240, 260, .7]].forEach(([x, y, k, c]) => { s += cloud(x, y, k, c); });
     // im Hintergrund: die Burg Neuerburg auf ihrem Berg
     s += burgHill();
+    if (xmasNow()) s += xSleigh(70);
     // Meer und Wellen
     s += `<rect x="-700" y="736" width="2800" height="700" fill="#3fa7d6"/>`;
     for (let i = 0; i < 9; i++) s += `<path d="M${-700 + (i % 3) * 40} ${790 + i * 50} ${Array.from({ length: 42 }, () => "q35 -14 70 0").join(" ")}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/>`;
@@ -17603,6 +18024,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     if (se === "winter") {
       s += `<g transform="translate(-120 650)"><circle cy="-24" r="26" fill="#fff" stroke="#c3d3e0" stroke-width="3"/><circle cy="-66" r="19" fill="#fff" stroke="#c3d3e0" stroke-width="3"/><path d="M0 -66 L18 -62 L0 -58 Z" fill="#f77f00"/><circle cx="-6" cy="-72" r="2.5" fill="#33415c"/><circle cx="6" cy="-72" r="2.5" fill="#33415c"/><rect x="-14" y="-98" width="28" height="16" fill="#33415c"/><rect x="-20" y="-84" width="40" height="5" fill="#33415c"/><path d="M-16 -50 H16" stroke="#e63946" stroke-width="7"/></g>
         <path d="M-300 650 Q-100 636 100 648 T500 648 T900 648 T1300 648 T1704 650 V662 H-300 Z" fill="#fff"/>`;
+      if (xmasNow()) s += `<g transform="translate(-120 650)"><path d="M-17 -80 Q-12 -106 6 -108 Q20 -108 25 -91 Q15 -97 10 -93 L16 -80 Z" fill="#e63946"/><rect x="-20" y="-85" width="40" height="9" rx="4.5" fill="#fff"/><circle cx="25" cy="-90" r="5" fill="#fff"/></g>`;
       let f = `<g clip-path="url(#${gid}c)">`; for (let i = 0; i < 46; i++) f += `<circle class="flake" cx="${(-320 + R() * 2040).toFixed(0)}" cy="${(-320 + R() * 300).toFixed(0)}" r="${(3 + R() * 4).toFixed(1)}" fill="#fff" style="animation-duration:${(9 + R() * 8).toFixed(1)}s;animation-delay:-${(R() * 16).toFixed(1)}s"/>`;
       s += f + `</g>`;
     } else if (se === "herbst") {
@@ -17643,7 +18065,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   function outsideSVG() {
     let s = `<svg viewBox="-280 -350 1960 1458" class="school outside" role="img" aria-label="Neugierburg: unsere Schule mit dem Schriftzug Neugierburg, dahinter auf dem Berg die Burg Neuerburg">`;
     s += sceneBits("stSky", false) + skyBits() + gableBits() + facadePart("kg") + facadePart("eg") + facadePart("og") + fasciaBits() + treeBits();
-    s += `<svg x="560" y="76" width="84" height="84" viewBox="0 0 100 100" class="roofpolly">${ART.polly ? shade3d(ART.polly) : ""}</svg>`;
+    s += `<svg x="560" y="76" width="84" height="84" viewBox="0 0 100 100" class="roofpolly">${ART.polly ? shade3d(ART.polly) : ""}${xmasNow() ? `<g transform="translate(30 -6) scale(.78)">${xHatSVG(60).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>` : ""}</svg>`;
     return s + burgBanner() + `</svg>`;
   }
   /* ==== SCHULHAUS ENDE ==== */
@@ -17660,9 +18082,9 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   const kidOutAt = (x, y = GROUND, k = .78) => { const g = $("schKidOut"); if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`); };
   function drawSchool() {
     const wrap = $("schoolWrap"); wrap.innerHTML = `<div class="schstage${inside ? "" : " out"}" id="schStage">${sceneSVG("wsSky")}${schoolSVG()}${inside ? "" : facadeHTML()}</div>`;
-    $("schKid").innerHTML = kidSVG(S.fig == null ? 0 : S.fig);
+    $("schKid").innerHTML = kidX(S.fig == null ? 0 : S.fig);
     kidAt(hero.x, FLOORS[hero.floor]);
-    if (!inside) { $("schKidOut").innerHTML = kidSVG(S.fig == null ? 0 : S.fig); kidOutAt(outX, outY); $("schFac").addEventListener("click", () => goIn()); }
+    if (!inside) { $("schKidOut").innerHTML = kidX(S.fig == null ? 0 : S.fig); kidOutAt(outX, outY); $("schFac").addEventListener("click", () => goIn()); }
     wrap.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => goRoom(d.dataset.room)));
     if (!inside) placeBurgHot(wrap);
     const ph = wrap.querySelector(".facade .posthot");
