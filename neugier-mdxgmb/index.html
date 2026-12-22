@@ -758,6 +758,11 @@ svg.sea .shopsign { animation: nbob 1.6s ease-in-out infinite; }
 .padgo:disabled { opacity: .45; box-shadow: none; }
 @media (max-width: 560px) { .schpad .padgo { order: -1; flex-basis: 100%; max-width: 330px; } .schpad { max-width: 340px; margin: 0 auto; } .padb { width: 66px; } }
 .school .door { cursor: pointer; }
+.school .exitdoor { cursor: pointer; } .school .exitdoor .exitleaf { animation: doorGlow 1.8s ease-in-out infinite; }
+.school .exitt { font-size: 18px; font-weight: 900; fill: #fff; } .school .exitar { font-size: 26px; font-weight: 900; fill: #1a9e4b; animation: exitNudge 1.2s ease-in-out infinite; }
+@keyframes exitNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .school .exitar, .school .exitdoor .exitleaf { animation: none; } }
+#mvIn.outgo { background: #d8f3dc; color: #145c2c; }
 .school .door.open > rect:nth-child(2) { animation: doorGlow 1.8s ease-in-out infinite; }
 @keyframes doorGlow { 50% { filter: brightness(1.12) drop-shadow(0 0 8px #fff6a8); } }
 .school .door.shake { animation: doorShake .4s ease-in-out; transform-box: fill-box; transform-origin: center; }
@@ -1988,7 +1993,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       <button class="padgo" id="mvIn">🚪 Rein!</button>
       <button class="padb" id="mvD" aria-label="Treppe runter">▼</button><button class="padb" id="mvR" aria-label="Nach rechts">▶</button>
     </div>
-    <div class="foot"><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom wasch-r" id="goWasch"><span aria-hidden="true">🦝</span> Waschbärklasse <span class="wt" id="wtWasch"></span></button><button class="qroom maus-r" id="goMaus"><span aria-hidden="true">🐭</span> Mausklasse <span class="wt" id="wtMaus"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
+    <div class="foot"><button class="qroom out-r" id="goOutBtn" hidden>🌳 Raus aus der Schule</button><button class="qroom nemo-r" id="goNemo"><span aria-hidden="true">🦈</span> Nemos Klasse <span class="wt" id="wtNemo"></span></button><button class="qroom polly-r" id="goPolly"><span class="pollyfig" aria-hidden="true">🦜</span> Pollys Klasse <span class="wt" id="wtPolly"></span></button><button class="qroom eule-r" id="goEule"><span aria-hidden="true">🦉</span> Eulenklasse <span class="wt" id="wtEule"></span></button><button class="qroom loewe-r" id="goLoewe"><span aria-hidden="true">🦁</span> Löwenklasse <span class="wt" id="wtLoewe"></span></button><button class="qroom werk-r" id="goWerk"><span aria-hidden="true">🦫</span> Lernwerkstatt <span class="wt" id="wtWerk"></span></button><button class="qroom otter-r" id="goOtter"><span aria-hidden="true">🦦</span> Otterklasse <span class="wt" id="wtOtter"></span></button><button class="qroom wasch-r" id="goWasch"><span aria-hidden="true">🦝</span> Waschbärklasse <span class="wt" id="wtWasch"></span></button><button class="qroom maus-r" id="goMaus"><span aria-hidden="true">🐭</span> Mausklasse <span class="wt" id="wtMaus"></span></button><button class="qroom schach-r" id="goSchach"><span aria-hidden="true">♟️</span> Schachschule <span class="wt" id="wtSchach"></span></button><button class="qroom burg-r" id="goBurgBtn"><span aria-hidden="true">🏰</span> Burg Neuerburg</button><button class="voice" id="figBtn">🦸 Superheld wechseln</button><span class="who" id="whoTag2" hidden></span><button class="reset" id="resetBtn2">Neues Kind / neu starten</button></div>
   </section>
 
   <!-- HOME -->
@@ -1996,7 +2001,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     <div class="head l" id="homeTitle">Nemos Spielplatz</div>
     <div class="head s" id="homeHello"></div>
     <div class="mapwrap" id="homeMap"></div>
-    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.25 · Weihnachten: Deko, Weihnachtsinseln, Weihnachts-Sachen</span></div>
+    <div class="foot"><button class="voice" id="voiceBtn">🔊 Stimme</button><span class="who" id="whoTag" hidden></span><button class="reset" id="resetBtn">Neues Kind / neu starten</button><span class="savestate" id="saveState" hidden></span><span class="frei-tag" id="freiTag" hidden></span><span class="ver">Version 1.26 · Ausgang im Schulhaus gut sichtbar</span></div>
   </section>
 
   <!-- AQUARIUM -->
@@ -17591,8 +17596,13 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     s += stairs([ST.up, 640], ST.landUp) + `<rect x="1226" y="525" width="64" height="16" fill="#9aa1a6"/>` + stairs(ST.landUp, [ST.up, 410]);
     s += stairs([ST.down, 640], ST.landDown) + `<rect x="968" y="750" width="56" height="16" fill="#9aa1a6"/>` + stairs(ST.landDown, [ST.down, 860]);
     // Stockwerk-Schilder im Treppenhaus
-    // Eingangstür rechts
-    s += `<rect x="1280" y="486" width="22" height="154" fill="#cde9f7" stroke="#55606a" stroke-width="4"/>`;
+    // Ausgang rechts: gut sichtbare Tür mit grünem Schild – antippen und man geht hinaus
+    s += `<g class="exitdoor" role="button" aria-label="Ausgang: aus der Schule gehen"><title>Ausgang – raus aus der Schule</title>
+      <rect x="1256" y="478" width="48" height="164" rx="4" fill="#6b4e35"/><rect x="1262" y="484" width="38" height="156" rx="3" fill="#2a9d8f" class="exitleaf"/>
+      <rect x="1268" y="494" width="26" height="62" rx="4" fill="#cde9f7" stroke="#1d6f64" stroke-width="3"/><path d="M1272 548 L1290 500" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <circle cx="1269" cy="584" r="4.5" fill="#f1f1f1" stroke="#1d6f64" stroke-width="2"/>
+      <rect x="1150" y="436" width="118" height="36" rx="7" fill="#1a9e4b" stroke="#fff" stroke-width="3"/><text x="1158" y="462" class="emo" font-size="19">🏃</text><text x="1182" y="461" class="exitt">Ausgang</text>
+      <text x="1226" y="502" class="exitar">➜</text></g>`;
 
     /* ---- Neubau: drei Stockwerke ---- */
     // Lampen
@@ -18086,6 +18096,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     kidAt(hero.x, FLOORS[hero.floor]);
     if (!inside) { $("schKidOut").innerHTML = kidX(S.fig == null ? 0 : S.fig); kidOutAt(outX, outY); $("schFac").addEventListener("click", () => goIn()); }
     wrap.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => goRoom(d.dataset.room)));
+    wrap.querySelectorAll(".exitdoor").forEach(d => d.addEventListener("click", () => leaveSchool()));
     if (!inside) placeBurgHot(wrap);
     const ph = wrap.querySelector(".facade .posthot");
     if (ph) { ph.addEventListener("click", (e) => { e.stopPropagation(); openPost(); }); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openPost(); } }); }
@@ -18206,7 +18217,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
       const st = stopsOf(hero.floor), nx = dir === "l" ? st.filter(x => x < hero.x - 1).pop() : st.find(x => x > hero.x + 1);
       if (nx == null && dir === "r" && hero.floor === "eg") return goOut();
       if (nx == null) { tone([220], 0.04); return; }
-      move({ pts: [[nx, FLOORS[hero.floor]]], floor: hero.floor, x: nx }, () => { const r = roomAt(); speak(r ? (r.world ? r.name : `Die ${r.name}`) : "Der Eingang"); });
+      move({ pts: [[nx, FLOORS[hero.floor]]], floor: hero.floor, x: nx }, () => { const r = roomAt(); speak(r ? (r.world ? r.name : `Die ${r.name}`) : "Hier ist der Ausgang. Tippe auf die grüne Tür, dann gehst du raus."); });
       return;
     }
     const order = ["og", "eg", "kg"], i = order.indexOf(hero.floor), j = dir === "u" ? i - 1 : i + 1;
@@ -18238,10 +18249,10 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
     $("goOutBtn").hidden = !inside;
     if (!inside) { info.textContent = "📍 Vor der Schule"; info.classList.remove("warn"); go.disabled = false; go.textContent = "🚪 Rein in die Schule!"; go.classList.add("live");
       ["mvL", "mvR", "mvU", "mvD"].forEach(id => $(id).disabled = true); return; }
-    const where = r ? `vor der ${r.world === "werk" ? "Lernwerkstatt" : r.world ? "Klasse von " + WORLDS[r.world].hero : r.name}` : Math.abs(hero.x - ST.entry) < 2 ? "am Eingang" : "im Treppenhaus";
+    const where = r ? `vor der ${r.world === "werk" ? "Lernwerkstatt" : r.world ? "Klasse von " + WORLDS[r.world].hero : r.name}` : Math.abs(hero.x - ST.entry) < 2 ? "am Ausgang 🚪" : "im Treppenhaus";
     info.textContent = msg || `📍 ${FLOOR_NAME[hero.floor]} · ${where}`;
     info.classList.toggle("warn", !!msg);
-    go.disabled = !r; go.textContent = r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world === "waschbaer" ? "die Waschbärklasse" : r.world === "maus" ? "die Mausklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
+    go.disabled = false; go.classList.toggle("outgo", !r); go.textContent = !r ? "🌳 Raus aus der Schule" : r ? `🚪 Rein in ${r.world === "eule" ? "die Eulenklasse" : r.world === "loewe" ? "die Löwenklasse" : r.world === "werk" ? "die Lernwerkstatt" : r.world === "otter" ? "die Otterklasse" : r.world === "waschbaer" ? "die Waschbärklasse" : r.world === "maus" ? "die Mausklasse" : r.world ? (r.world === "polly" ? "Pollys" : "Nemos") + " Klasse" : "die " + r.name}!` : "🚪 Rein!";
     go.classList.toggle("live", !!(r && r.world));
     const st = stopsOf(hero.floor);
     $("mvL").disabled = !st.some(x => x < hero.x - 1); $("mvR").disabled = !st.some(x => x > hero.x + 1) && !(hero.floor === "eg" && Math.abs(hero.x - ST.entry) < 2);
@@ -18391,7 +18402,7 @@ svg.trace .trdemo { fill: #ffb703; stroke: #fff; stroke-width: 1.5; }
   $("figBtn").addEventListener("click", () => openFigPick(false));
   $("mvL").addEventListener("click", () => heroStep("l")); $("mvR").addEventListener("click", () => heroStep("r"));
   $("mvU").addEventListener("click", () => heroStep("u")); $("mvD").addEventListener("click", () => heroStep("d"));
-  $("mvIn").addEventListener("click", () => enterRoom());
+  $("mvIn").addEventListener("click", () => { if (inside && !roomAt()) return leaveSchool(); enterRoom(); });
   // Pfeiltasten und Enter (Smartboard, PC)
   document.addEventListener("keydown", (e) => {
     if (current !== "scrWorld" || !$("figPop").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
